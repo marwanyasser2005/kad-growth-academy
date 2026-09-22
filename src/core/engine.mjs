@@ -25,10 +25,13 @@ export function viewingComplete(progress) {
   return coverage(progress) >= REQUIRED_WATCH_PERCENT;
 }
 export function canAttemptQuiz(progress) {
-  return viewingComplete(progress);
+  // YouTube playback is an optional learning resource. Availability, embeds,
+  // duration reporting and playback events are controlled by a third party,
+  // so they must never block an assessment or distort completion.
+  return true;
 }
 export function lessonComplete(progress) {
-  return viewingComplete(progress) && (progress?.bestScore ?? 0) >= PASS_SCORE &&
+  return (progress?.bestScore ?? 0) >= PASS_SCORE &&
     typeof progress?.reflection === "string" && progress.reflection.trim().length >= REFLECTION_MIN;
 }
 export function unitComplete(progress) {

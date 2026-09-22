@@ -1,4 +1,4 @@
-# KAD ELEVATE Academy 2.0 — Architecture
+# KAD ELEVATE Academy 2.1 — Architecture
 
 ## Runtime modes
 

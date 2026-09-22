@@ -18,7 +18,7 @@ test("curriculum has 9 modules, 20 unique videos, 119 bilingual questions",()=>{
  assert.equal(cases.length,9);assert.equal(tools.length,9);
  for(const l of curriculum.lessons){assert.equal(questionBank[l.id].length,l.questionCount);assert(l.title.en&&l.title.ar);assert(l.brief.every(b=>b.en&&b.ar));}
 });
-test("ELEVATE 2.0 publishes five tracks, 30 units and 150 bilingual questions",()=>{
+test("ELEVATE 2.1 publishes five tracks, 30 units and 150 bilingual questions",()=>{
  assert.equal(academyTracks.length,5);assert.equal(academyUnits.length,30);assert.equal(Object.values(academyQuestions).flat().length,150);
  assert.deepEqual(academyStats,{tracks:5,units:30,questions:150,minutes:450});
  assert.equal(new Set(academyUnits.map(unit=>unit.id)).size,30);
@@ -83,12 +83,13 @@ test("only measured 90 percent coverage completes the viewing step",()=>{
  assert(!viewingComplete({}));
  assert.equal(REQUIRED_WATCH_PERCENT,90);
 });
-test("quiz stays locked below 90 percent and unlocks at 90 percent",()=>{
- assert.equal(canAttemptQuiz({duration:100,watched:[0]}),false);
+test("quiz remains available independently of YouTube playback",()=>{
+ assert.equal(canAttemptQuiz(),true);
+ assert.equal(canAttemptQuiz({duration:100,watched:[0]}),true);
  assert.equal(canAttemptQuiz({duration:100,watched:Array.from({length:90},(_,i)=>i)}),true);
 });
-test("lesson requires viewing, a passed quiz, and reflection",()=>{
- assert(lessonComplete(complete));assert(!lessonComplete({...complete,watched:[0,1]}));
+test("lesson completion requires a passed quiz and reflection, not YouTube telemetry",()=>{
+ assert(lessonComplete(complete));assert(lessonComplete({...complete,watched:[],duration:0}));
  assert(!lessonComplete({...complete,bestScore:79}));assert(!lessonComplete({...complete,reflection:"short"}));
 });
 test("blank-space reflection does not meet length",()=>assert(!lessonComplete({...complete,reflection:" ".repeat(90)})));

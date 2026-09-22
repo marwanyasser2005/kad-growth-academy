@@ -62,4 +62,4 @@ for(const lang of ["ar","en"]){
 }
 assert.equal(videoCandidates.ar.length,9);
 assert.equal(videoCandidates.en.length,11);
-console.log(JSON.stringify({release:"2.0",tracks:5,units:30,academyQuestions:150,legacyModules:9,legacyLessons:20,legacyQuestions:total,scenarios:9,tools:9,strictKadVideoMode:STRICT_KAD_VIDEO_MODE,status:"PASS"},null,2));
+console.log(JSON.stringify({release:"2.1",tracks:5,units:30,academyQuestions:150,legacyModules:9,legacyLessons:20,legacyQuestions:total,scenarios:9,tools:9,strictKadVideoMode:STRICT_KAD_VIDEO_MODE,status:"PASS"},null,2));

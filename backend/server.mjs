@@ -32,8 +32,8 @@ function refreshServerCompletion(userId,unitId){const row=db.prepare("SELECT rea
 async function api(req,res,url){
  const method=req.method||"GET",path=url.pathname,ip=req.socket.remoteAddress||"unknown";
  if(method!=="GET"&&!requestOriginOk(req))return fail(res,403,"ORIGIN","Origin check failed");
- if(method==="GET"&&path==="/api/health")return json(res,200,{status:"ok",release:"2.0",database:"sqlite",time:now()});
- if(method==="GET"&&path==="/api/catalog")return json(res,200,{release:"2.0",tracks:publicCatalog()});
+ if(method==="GET"&&path==="/api/health")return json(res,200,{status:"ok",release:"2.1",database:"sqlite",time:now()});
+ if(method==="GET"&&path==="/api/catalog")return json(res,200,{release:"2.1",tracks:publicCatalog()});
  if(method==="POST"&&path==="/api/auth/login"){
   if(!rateLimit(`login:${ip}`,{limit:8,windowMs:15*60000}))return fail(res,429,"RATE_LIMIT","Try again later");
   const data=await body(req),email=safeText(data.email,254).toLowerCase(),password=String(data.password||"");const user=db.prepare("SELECT * FROM users WHERE email=?").get(email);
@@ -77,4 +77,4 @@ async function api(req,res,url){
 }
 async function serveStatic(req,res,url){let relative=url.pathname==="/"?"index.html":decodeURIComponent(url.pathname.slice(1));if(relative.includes("..")||relative.includes("\\"))return fail(res,400,"PATH","Invalid path");let file=resolve(distRoot,relative);if(!file.startsWith(distRoot+sep)&&file!==distRoot)return fail(res,403,"PATH","Invalid path");try{const info=await stat(file);if(!info.isFile())throw new Error();const data=await readFile(file);res.writeHead(200,headers({"Content-Type":mime[extname(file)]||"application/octet-stream","Cache-Control":relative==="index.html"?"no-cache":"public, max-age=3600"}));res.end(data);}catch{const data=await readFile(resolve(distRoot,"index.html"));res.writeHead(200,headers({"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-cache"}));res.end(data);}}
 const server=createServer(async(req,res)=>{try{const url=new URL(req.url||"/",`http://${req.headers.host||host}`);if(url.pathname.startsWith("/api/"))await api(req,res,url);else await serveStatic(req,res,url);}catch(error){console.error(error);fail(res,error.status||500,error.status?"BAD_REQUEST":"INTERNAL",error.status?error.message:"Unexpected server error");}});
-server.listen(port,host,()=>console.log(`KAD ELEVATE Team 2.0 listening on http://${host}:${port}\nDatabase: ${databasePath}`));
+server.listen(port,host,()=>console.log(`KAD ELEVATE Team 2.1 listening on http://${host}:${port}\nDatabase: ${databasePath}`));

@@ -24,14 +24,14 @@ export function migrateV1toV2(data) {
   const base = freshState();
   const migrated = {...base,...data,schemaVersion:SCHEMA_VERSION,profile:{...base.profile,...(data.profile||{})},capstone:{...base.capstone,...(data.capstone||{})}};
   migrated.migratedFrom = migrated.migratedFrom || "kad-growth.open.v1";
-  // Manual viewing credit ends at v2: verified playback coverage is the only
-  // viewing evidence. Quiz attempts, reflections, notes, and practices are
-  // preserved untouched; affected lessons simply return to "viewing remaining".
+  // Legacy viewing fields remain readable for backup compatibility. Starting
+  // with ELEVATE 2.1, third-party playback is optional and never gates quizzes
+  // or lesson completion. Quiz attempts, reflections, notes and practices stay intact.
   let grandfathered = 0;
   for(const p of Object.values(migrated.progress||{})) {
     if(p && typeof p==="object" && p.selfConfirmed){ p.selfConfirmed = false; grandfathered++; }
   }
-  migrated.migrationAudit = [...(Array.isArray(data.migrationAudit)?data.migrationAudit:[]),{at:new Date().toISOString(),from:"kad-growth.open.v1",to:"schema-2",grandfatheredSelfConfirmations:grandfathered,note:"Manual viewing credit removed. All attempts, reflections, notes, and practices preserved."}];
+  migrated.migrationAudit = [...(Array.isArray(data.migrationAudit)?data.migrationAudit:[]),{at:new Date().toISOString(),from:"kad-growth.open.v1",to:"schema-2",grandfatheredSelfConfirmations:grandfathered,note:"Legacy viewing confirmation removed. Video playback is optional; all attempts, reflections, notes, and practices are preserved."}];
   return migrated;
 }
 export let storageStatus = {available:true,message:""};

@@ -10,8 +10,8 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const folder=resolve(root,"content");
 await mkdir(folder,{recursive:true});
 const snapshots={
-  "academy.json":{version:"2.0.0",stats:academyStats,developmentLevels,tracks:academyTracks.map(({units,...track})=>({...track,unitIds:units.map(unit=>unit.id)})),units:academyUnits.map(({questions,...unit})=>unit)},
-  "academy-question-bank.json":{version:"2.0.0",assessmentType:"original_bilingual_formative",questionBank:academyQuestions},
+  "academy.json":{version:"2.1.0",stats:academyStats,developmentLevels,tracks:academyTracks.map(({units,...track})=>({...track,unitIds:units.map(unit=>unit.id)})),units:academyUnits.map(({questions,...unit})=>unit)},
+  "academy-question-bank.json":{version:"2.1.0",assessmentType:"original_bilingual_formative",questionBank:academyQuestions},
   "curriculum.json":curriculum,
   "question-bank.json":{version:curriculum.version,assessmentType:"original_topic_aligned_formative",questionBank},
   "practice.json":{version:curriculum.version,cases,tools,futureTracks},

@@ -45,13 +45,13 @@ with sync_playwright() as p:
     check("Empty search handled",page.locator(".empty-state").count()==1)
     nav(page,"/learn/what-is-leadership")
     check("Lesson starts incomplete",page.locator(".completion-message").count()==0)
-    check("Quiz is locked before 90% measured viewing",page.locator('[data-action="start-quiz"]').count()==0)
+    check("Quiz is visible without depending on YouTube playback",page.locator('[data-action="start-quiz"]').count()==1)
     nav(page,"/settings")
     with page.expect_download() as seed_dl:
         page.locator('[data-action="export-data"]').click()
     seed_dl.value.save_as(str(ROOT/"evidence/seed-base.json"))
     seed=json.loads((ROOT/"evidence/seed-base.json").read_text())
-    seed["progress"]["what-is-leadership"]={"duration":100,"watched":list(range(90)),"bestScore":0,"reflection":"","attempts":[]}
+    seed["progress"]["what-is-leadership"]={"bestScore":0,"reflection":"","attempts":[]}
     seed.pop("checksum",None)
     (ROOT/"evidence/seed-coverage.json").write_text(json.dumps(seed))
     page.locator("#import-data").set_input_files(str(ROOT/"evidence/seed-coverage.json"))
@@ -71,7 +71,7 @@ with sync_playwright() as p:
     page.locator("#lesson-reflection").fill("In my next coordination meeting, I will confirm the owner, deadline, and unresolved decision before closing.")
     check("Reflection persists before explicit save or delayed callbacks",stored(page)["progress"]["what-is-leadership"]["reflection"].startswith("In my next coordination"))
     page.locator('[data-action="save-reflection"]').click()
-    check("Lesson completes with all three requirements",page.locator(".completion-message").count()==1)
+    check("Lesson completes from quiz and reflection without video telemetry",page.locator(".completion-message").count()==1)
     page.locator('[data-action="save-lesson"]').first.click()
     check("Bookmark persisted", "what-is-leadership" in stored(page)["saved"])
     nav(page,"/saved")
