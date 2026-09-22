@@ -1227,6 +1227,43 @@ html[dir=rtl] .quiz-option:hover{transform:translateX(-2px)}
 html.reduced-motion .module-card,html.reduced-motion .lesson-card,html.reduced-motion .case-card,html.reduced-motion .tool-card,html.reduced-motion .elevate-track-card,html.reduced-motion .btn,html.reduced-motion .quiz-option,html.reduced-motion .nav-link,html.reduced-motion .progress-track>span{transition:none!important}
 html.reduced-motion .quiz-result,html.reduced-motion .completion-message,html.reduced-motion .quiz-option.correct-option{animation:none!important}
 @media(prefers-reduced-motion:reduce){.module-card,.lesson-card,.case-card,.tool-card,.elevate-track-card,.btn,.quiz-option,.nav-link,.progress-track>span{transition:none!important}.quiz-result,.completion-message,.quiz-option.correct-option{animation:none!important}}
+
+/* ============================================================
+   CLEAR ANSWER SELECTION (v1.2) — works via .selected class AND
+   CSS-only :has(:checked) so the choice is always obvious.
+   ============================================================ */
+.quiz-option{position:relative;border-width:1.5px}
+.quiz-option.selected,
+.quiz-option:has(input:checked:not(:disabled)){
+  border-color:var(--color-accent)!important;
+  background:var(--bg-tint-accent)!important;
+  box-shadow:0 0 0 3px rgba(212,31,64,.14);
+}
+html.theme-dark .quiz-option.selected,
+html.theme-dark .quiz-option:has(input:checked:not(:disabled)){
+  background:rgba(255,91,108,.12)!important;
+  box-shadow:0 0 0 3px rgba(255,91,108,.22);
+}
+/* Accent bar on the leading edge of the chosen option */
+.quiz-option.selected::before,
+.quiz-option:has(input:checked:not(:disabled))::before{
+  content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;
+  background:var(--color-accent);border-start-start-radius:7px;border-end-start-radius:7px;
+}
+.quiz-option.selected .option-letter,
+.quiz-option:has(input:checked:not(:disabled)) .option-letter{
+  background:var(--color-accent);color:#fff;border-color:var(--color-accent);font-weight:700;
+}
+/* Graded states keep priority over the live-selected look */
+.quiz-option.correct-option,.quiz-option.correct-option:has(input:checked){border-color:var(--color-success)!important;background:var(--bg-tint-success)!important;box-shadow:none}
+.quiz-option.correct-option::before{background:var(--color-success)}
+.quiz-option.wrong-option,.quiz-option.wrong-option:has(input:checked){border-color:var(--color-accent-dark)!important;background:var(--bg-tint-danger)!important;box-shadow:none}
+.quiz-option.correct-option .option-letter{background:var(--color-success);color:#fff;border-color:var(--color-success)}
+
+/* Unit video frame */
+.unit-video{margin:0 0 8px}
+.unit-video .video-container{aspect-ratio:16/9;background:#0f0f11;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.unit-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head><body><div id="app"></div>
 <noscript>This application requires JavaScript. See the source register in the project documentation.</noscript>
@@ -9046,10 +9083,31 @@ function questionSet(unit){
   ];
 }
 
+// Curated, verified YouTube resources per track (public title/URL matched).
+// A supporting video is an OPTIONAL resource: it never blocks the check or completion.
+const trackVideoPools={
+  lead:["ieYl_Uht-_k","LU84BFFqKvI","a5oKAWzy4F8","P8ojeO9za84","-rnGUbhFhdg","53VDbPb2X0A","dGA9P4g8fDM","O_sbecnb45M","G7OzFyilUOM","RJkW1ovaMo0"],
+  connect:["aDMtx5ivKK0","e3-cc6bxRjc","HAnw168huqA","FbtHJm8vFpE","ltMIpsV6Fao"],
+  solve:["HAnw168huqA","OntE3tCaUR0","O8OytB6LfXo","MmkTKE5B7Q4","2ZuT9_BVr1M"],
+  deliver:["7ZAP4UggsjE","byUbSHzgxB8","dGA9P4g8fDM","ltMIpsV6Fao","LZGZDRcLQTk"],
+  adapt:["yN3FLEuMU10","jhtwqK3iOV8","G7OzFyilUOM","vtr7aPzqGQg","OntE3tCaUR0"]
+};
+const videoSourceLabels={
+  ieYl_Uht_k:"Edraak",a5oKAWzy4F8:"Edraak",O_sbecnb45M:"Edraak",vtr7aPzqGQg:"Edraak",RJkW1ovaMo0:"Edraak",
+  G7OzFyilUOM:"Edraak",yN3FLEuMU10:"Edraak","53VDbPb2X0A":"Edraak",dGA9P4g8fDM:"Edraak","e3-cc6bxRjc":"Edraak",
+  "2ZuT9_BVr1M":"Edraak","7ZAP4UggsjE":"Edraak",byUbSHzgxB8:"Edraak",ltMIpsV6Fao:"Edraak",
+  LU84BFFqKvI:"Harvard Business Review",aDMtx5ivKK0:"Harvard Business Review",MmkTKE5B7Q4:"Harvard Business Review",
+  O8OytB6LfXo:"Stanford GSB",OntE3tCaUR0:"Harvard Business Review",FbtHJm8vFpE:"Harvard Business Review",
+  jhtwqK3iOV8:"Harvard Business Review",HAnw168huqA:"Stanford GSB",GZgmoxOgfig:"Amy Edmondson",
+  P8ojeO9za84:"Simon Sinek","-rnGUbhFhdg":"TEDx",LZGZDRcLQTk:"Simon Sinek"
+};
+
 const academyTracks=rawTracks.map(([id,code,title,description,months,icon,units],trackIndex)=>({
   id,code,title,description,months,icon,order:trackIndex+1,
   units:units.map(([slug,title,principle,scenario,mistake,mission,level],unitIndex)=>{
-    const unit={id:`${id}-${slug}`,slug,trackId:id,number:unitIndex+1,title,principle,scenario,mistake,mission,level,estimatedMinutes:15,sourceIds:[]};
+    const pool=trackVideoPools[id]||[];
+    const youtubeId=pool.length?pool[unitIndex%pool.length]:null;
+    const unit={id:`${id}-${slug}`,slug,trackId:id,number:unitIndex+1,title,principle,scenario,mistake,mission,level,estimatedMinutes:15,sourceIds:[],youtubeId,videoSource:(youtubeId&&videoSourceLabels[youtubeId])||"Public source"};
     unit.questions=questionSet(unit);
     return unit;
   })
@@ -9625,7 +9683,7 @@ function unitPageV21(id){
  return `<div class="unit-breadcrumb"><a href="#/academy">KAD ELEVATE</a><span>/</span><a href="#/academy/${track.id}">${track.code}</a><span>/</span><strong>${String(unit.number).padStart(2,"0")}</strong></div>
  <section class="unit-hero track-${track.id}"><div><span class="eyebrow">KAD ${track.code} · ${unit.level} · ${number(unit.estimatedMinutes)} ${T("MIN","دقيقة")}</span><h1>${esc(tr(unit.title))}</h1><p>${esc(tr(unit.principle))}</p></div><div class="unit-status-ring ${complete?"complete":""}"><strong>${progress.bestScore||0}<small>%</small></strong><span>${complete?T("Complete","مكتملة"):T("Knowledge score","درجة المعرفة")}</span></div></section>
  <nav class="unit-flow-nav" aria-label="${T("Unit learning stages","مراحل الوحدة")}"><a class="${readDone?"done":"active"}" href="#unit-learn" data-section="unit-learn"><span>01</span><b>${T("Learn","تعلّم")}</b><small>${readDone?T("Read","تمت القراءة"):T("Build context","ابنِ السياق")}</small></a><a class="${quizDone?"done":""}" href="#unit-check" data-section="unit-check"><span>02</span><b>${T("Check","اختبر")}</b><small>${quizDone?T("Passed","تم الاجتياز"):T("Always available","متاح دائمًا")}</small></a><a class="${applyDone?"done":""}" href="#unit-apply" data-section="unit-apply"><span>03</span><b>${T("Apply","طبّق")}</b><small>${applyDone?T("Evidence saved","حُفظ الدليل"):T("Create evidence","أنشئ دليلًا")}</small></a></nav>
- <section class="unit-stage" id="unit-learn"><div class="stage-heading"><span class="stage-index">01</span><div><span class="eyebrow">${T("LEARN","تعلّم")}</span><h2>${T("Understand the idea in context.","افهم الفكرة داخل سياقها.")}</h2><p>${T("Read the principle, recognize the situation and leave with one practical mission.","اقرأ المبدأ، وتعرّف على الموقف، واخرج بمهمة عملية واحدة.")}</p></div></div><div class="unit-layout"><article class="unit-content"><section class="unit-block"><span class="unit-step">01</span><div><div class="eyebrow">${T("PRINCIPLE","المبدأ")}</div><h2>${T("What good looks like","كيف تبدو الممارسة الجيدة")}</h2><p class="unit-lead">${esc(tr(unit.principle))}</p></div></section><section class="unit-block scenario"><span class="unit-step">02</span><div><div class="eyebrow">${T("KAD SITUATION","موقف من كاد")}</div><h2>${T("Make it real","ضعه في سياق العمل")}</h2><p>${esc(tr(unit.scenario))}</p></div></section><section class="unit-block mistake"><span class="unit-step">03</span><div><div class="eyebrow">${T("COMMON TRAP","خطأ شائع")}</div><h2>${T("What to watch for","ما الذي تنتبه إليه")}</h2><p>${esc(tr(unit.mistake))}</p></div></section><section class="unit-block mission"><span class="unit-step">04</span><div><div class="eyebrow">${T("WORKPLACE MISSION","مهمة تطبيقية")}</div><h2>${T("Try this at work","جرّب هذا في العمل")}</h2><p>${esc(tr(unit.mission))}</p></div></section></article><aside class="unit-aside"><div class="panel unit-checklist"><h3>${T("Your path","مسارك")}</h3><div class="${readDone?"done":""}">${icon(readDone?"checkCircle":"book")}<span>${T("Confirm understanding","أكد الفهم")}</span></div><div class="${quizDone?"done":""}">${icon(quizDone?"checkCircle":"target")}<span>${T("Pass the check","اجتز الاختبار")}</span></div><div class="${applyDone?"done":""}">${icon(applyDone?"checkCircle":"pen")}<span>${T("Capture application","وثّق التطبيق")}</span></div></div><a class="text-link" href="#/academy/${track.id}">${T("View track","عرض المسار")}${icon("arrow","directional")}</a></aside></div></section>
+ <section class="unit-stage" id="unit-learn"><div class="stage-heading"><span class="stage-index">01</span><div><span class="eyebrow">${T("LEARN","تعلّم")}</span><h2>${T("Understand the idea in context.","افهم الفكرة داخل سياقها.")}</h2><p>${T("Watch the supporting video, read the principle, and leave with one practical mission.","شاهد الفيديو الداعم، واقرأ المبدأ، واخرج بمهمة عملية واحدة.")}</p></div></div>${unit.youtubeId?`<div class="unit-video"><div class="video-container"><div id="unit-video-mount" class="video-consent"><span class="video-source-label">${esc(unit.videoSource||"Public source")}<span> / </span>${T("Optional","اختياري")}</span><div class="consent-content"><button class="play-button" data-action="load-unit-video" data-video="${esc(unit.youtubeId)}" data-title="${esc(tr(unit.title))}" aria-label="${T("Load video","تحميل الفيديو")}">${icon("play")}</button><h2>${T("A supporting perspective.","رؤية داعمة.")}</h2><p>${T("An optional public video. It enriches the unit but never blocks the knowledge check.","فيديو عام اختياري يثري الوحدة لكنه لا يمنع اختبار المعرفة أبدًا.")}</p><button class="btn btn-white" data-action="load-unit-video" data-video="${esc(unit.youtubeId)}" data-title="${esc(tr(unit.title))}">${T("Load video","تحميل الفيديو")}${icon("play")}</button></div></div></div><div class="video-toolbar"><div>${icon("info")}<span>${T("Optional resource · opens the official player","مصدر اختياري · يفتح المشغل الرسمي")}</span></div>${extLink(`https://www.youtube.com/watch?v=${unit.youtubeId}`,T("Open on YouTube","افتح على يوتيوب"))}</div></div>`:""}<div class="unit-layout"><article class="unit-content"><section class="unit-block"><span class="unit-step">01</span><div><div class="eyebrow">${T("PRINCIPLE","المبدأ")}</div><h2>${T("What good looks like","كيف تبدو الممارسة الجيدة")}</h2><p class="unit-lead">${esc(tr(unit.principle))}</p></div></section><section class="unit-block scenario"><span class="unit-step">02</span><div><div class="eyebrow">${T("KAD SITUATION","موقف من كاد")}</div><h2>${T("Make it real","ضعه في سياق العمل")}</h2><p>${esc(tr(unit.scenario))}</p></div></section><section class="unit-block mistake"><span class="unit-step">03</span><div><div class="eyebrow">${T("COMMON TRAP","خطأ شائع")}</div><h2>${T("What to watch for","ما الذي تنتبه إليه")}</h2><p>${esc(tr(unit.mistake))}</p></div></section><section class="unit-block mission"><span class="unit-step">04</span><div><div class="eyebrow">${T("WORKPLACE MISSION","مهمة تطبيقية")}</div><h2>${T("Try this at work","جرّب هذا في العمل")}</h2><p>${esc(tr(unit.mission))}</p></div></section></article><aside class="unit-aside"><div class="panel unit-checklist"><h3>${T("Your path","مسارك")}</h3><div class="${readDone?"done":""}">${icon(readDone?"checkCircle":"book")}<span>${T("Confirm understanding","أكد الفهم")}</span></div><div class="${quizDone?"done":""}">${icon(quizDone?"checkCircle":"target")}<span>${T("Pass the check","اجتز الاختبار")}</span></div><div class="${applyDone?"done":""}">${icon(applyDone?"checkCircle":"pen")}<span>${T("Capture application","وثّق التطبيق")}</span></div></div><a class="text-link" href="#/academy/${track.id}">${T("View track","عرض المسار")}${icon("arrow","directional")}</a></aside></div></section>
  <form id="unit-form" data-id="${unit.id}" class="unit-form unit-learning-flow"><section class="unit-stage assessment-stage" id="unit-check"><div class="stage-heading"><span class="stage-index">02</span><div><span class="eyebrow">${T("CHECK","اختبر")}</span><h2>${T("Make the learning stick.","ثبّت ما تعلمته.")}</h2><p>${T("Five formative questions. The check is available immediately and never depends on YouTube playback.","خمسة أسئلة تكوينية. الاختبار متاح فورًا ولا يعتمد أبدًا على تشغيل يوتيوب.")}</p></div><div class="stage-meta">${pill(`${number(questions.length)} ${T("questions","أسئلة")}`)}${pill(T("80% to pass","80٪ للنجاح"),"accent")}</div></div><label class="read-confirm"><input type="checkbox" name="readConfirmed" ${readDone?"checked":""}><span>${T("I understood the unit and considered the KAD situation.","فهمت الوحدة وفكرت في موقف كاد.")}</span></label><div class="unit-questions">${questionMarkup}</div></section>
  <section class="unit-stage application-stage" id="unit-apply"><div class="stage-heading"><span class="stage-index">03</span><div><span class="eyebrow">${T("APPLY","طبّق")}</span><h2>${T("Turn insight into evidence.","حوّل الفهم إلى دليل.")}</h2><p>${T("Describe one action, what happened, and what you will adjust next time.","صف إجراءً واحدًا، وما حدث، وما الذي ستعدله في المرة القادمة.")}</p></div></div>${submitted?`<div class="unit-result ${progress.bestScore>=PASS_SCORE?"pass":"retry"}"><strong>${number(progress.bestScore)}%</strong><div><h3>${progress.bestScore>=PASS_SCORE?T("Knowledge check passed","اجتزت اختبار المعرفة"):T("Review and try again","راجع وحاول مرة أخرى")}</h3><p>${complete?T("Unit complete. Your application evidence is saved on this device.","اكتملت الوحدة. حُفظ دليل تطبيقك على هذا الجهاز."):T("Complete the remaining steps to finish the unit.","أكمل الخطوات المتبقية لإنهاء الوحدة.")}</p></div></div>`:""}<label class="application-field"><span>${T("My workplace application","تطبيقي في العمل")}</span><small>${T("What did you try, what happened, and what will you adjust?","ما الذي جربته؟ ماذا حدث؟ وما الذي ستعدله؟")}</small><textarea name="application" rows="6" maxlength="4000" placeholder="${T("Write at least 80 characters...","اكتب 80 حرفًا على الأقل...")}">${esc(progress.application||"")}</textarea></label><div id="unit-error" class="form-error" role="alert"></div><div class="flow-submit"><div><strong>${complete?T("Unit complete","الوحدة مكتملة"):T("Finish all three steps","أكمل الخطوات الثلاث")}</strong><small>${T("Your work is saved locally in Personal mode.","يُحفظ عملك محليًا في الوضع الشخصي.")}</small></div><button class="btn btn-red" type="submit">${submitted?T("Update my result","حدّث نتيجتي"):T("Complete check and save evidence","أكمل الاختبار واحفظ الدليل")}${icon("arrow","directional")}</button></div></section></form>`;
 }
@@ -10296,6 +10354,13 @@ document.addEventListener("click",async event=>{
   case "reset-content":delete state.contentOverrides[id];persist();closeModal();render({keepScroll:true});toast(T("Original source restored.","تمت استعادة المصدر الأصلي."));break;
   case "print":window.print();break;
   case "load-video":loadVideo(id);break;
+  case "load-unit-video":{
+   const mount=document.getElementById("unit-video-mount");const vid=el.dataset.video;
+   if(!mount||!validYoutubeId(vid))break;
+   if(location.protocol==="file:"){mount.innerHTML=notice(`${T("For embedded playback open the site through a local server or a hosted URL.","للتشغيل المضمّن افتح الموقع عبر خادم محلي أو رابط مستضاف.")} ${extLink(`https://www.youtube.com/watch?v=${vid}`,T("Open on YouTube","افتح على يوتيوب"))}`,"warning");break;}
+   mount.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1&hl=${state.language}" title="${esc(el.dataset.title||"")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
+   break;
+  }
   case "team-logout":{
    try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":csrfToken}});}catch{}
    teamSession=null;teamSnapshot=null;teamHydrated=true;csrfToken="";try{sessionStorage.removeItem("kad.csrf");}catch{}navigate("/login");break;
@@ -10390,6 +10455,10 @@ document.addEventListener("change",async event=>{
   draft.answers[el.name]=el.value;persist();
   document.querySelectorAll(`input[name="${el.name}"]`).forEach(r=>r.closest(".quiz-option").classList.toggle("selected",r.checked));
   document.getElementById("answered-count").textContent=`${number(Object.keys(draft.answers).length)} / ${number(questionBank[id].length)}`;
+ }
+ // Unit (ELEVATE) quiz + any radio group: reflect the chosen answer with a clear highlight.
+ if(el.matches('input[type="radio"]')&&el.closest("#unit-form")){
+  document.querySelectorAll(`#unit-form input[name="${el.name}"]`).forEach(r=>{const opt=r.closest(".quiz-option");if(opt)opt.classList.toggle("selected",r.checked);});
  }
   if(el.dataset.setting){
   const key=el.dataset.setting;

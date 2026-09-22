@@ -64,10 +64,31 @@ function questionSet(unit){
   ];
 }
 
+// Curated, verified YouTube resources per track (public title/URL matched).
+// A supporting video is an OPTIONAL resource: it never blocks the check or completion.
+const trackVideoPools={
+  lead:["ieYl_Uht-_k","LU84BFFqKvI","a5oKAWzy4F8","P8ojeO9za84","-rnGUbhFhdg","53VDbPb2X0A","dGA9P4g8fDM","O_sbecnb45M","G7OzFyilUOM","RJkW1ovaMo0"],
+  connect:["aDMtx5ivKK0","e3-cc6bxRjc","HAnw168huqA","FbtHJm8vFpE","ltMIpsV6Fao"],
+  solve:["HAnw168huqA","OntE3tCaUR0","O8OytB6LfXo","MmkTKE5B7Q4","2ZuT9_BVr1M"],
+  deliver:["7ZAP4UggsjE","byUbSHzgxB8","dGA9P4g8fDM","ltMIpsV6Fao","LZGZDRcLQTk"],
+  adapt:["yN3FLEuMU10","jhtwqK3iOV8","G7OzFyilUOM","vtr7aPzqGQg","OntE3tCaUR0"]
+};
+const videoSourceLabels={
+  ieYl_Uht_k:"Edraak",a5oKAWzy4F8:"Edraak",O_sbecnb45M:"Edraak",vtr7aPzqGQg:"Edraak",RJkW1ovaMo0:"Edraak",
+  G7OzFyilUOM:"Edraak",yN3FLEuMU10:"Edraak","53VDbPb2X0A":"Edraak",dGA9P4g8fDM:"Edraak","e3-cc6bxRjc":"Edraak",
+  "2ZuT9_BVr1M":"Edraak","7ZAP4UggsjE":"Edraak",byUbSHzgxB8:"Edraak",ltMIpsV6Fao:"Edraak",
+  LU84BFFqKvI:"Harvard Business Review",aDMtx5ivKK0:"Harvard Business Review",MmkTKE5B7Q4:"Harvard Business Review",
+  O8OytB6LfXo:"Stanford GSB",OntE3tCaUR0:"Harvard Business Review",FbtHJm8vFpE:"Harvard Business Review",
+  jhtwqK3iOV8:"Harvard Business Review",HAnw168huqA:"Stanford GSB",GZgmoxOgfig:"Amy Edmondson",
+  P8ojeO9za84:"Simon Sinek","-rnGUbhFhdg":"TEDx",LZGZDRcLQTk:"Simon Sinek"
+};
+
 export const academyTracks=rawTracks.map(([id,code,title,description,months,icon,units],trackIndex)=>({
   id,code,title,description,months,icon,order:trackIndex+1,
   units:units.map(([slug,title,principle,scenario,mistake,mission,level],unitIndex)=>{
-    const unit={id:`${id}-${slug}`,slug,trackId:id,number:unitIndex+1,title,principle,scenario,mistake,mission,level,estimatedMinutes:15,sourceIds:[]};
+    const pool=trackVideoPools[id]||[];
+    const youtubeId=pool.length?pool[unitIndex%pool.length]:null;
+    const unit={id:`${id}-${slug}`,slug,trackId:id,number:unitIndex+1,title,principle,scenario,mistake,mission,level,estimatedMinutes:15,sourceIds:[],youtubeId,videoSource:(youtubeId&&videoSourceLabels[youtubeId])||"Public source"};
     unit.questions=questionSet(unit);
     return unit;
   })
