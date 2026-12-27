@@ -7,6 +7,7 @@
 .block-main p{color:var(--text-2);font-size:1.0625rem;max-width:46rem}
 .block-cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));border-block-start:1px solid var(--line-2);margin-inline-end:-1px;margin-block-end:-1px}
 .block-cells>div{padding:var(--s3) var(--s5);min-width:0;border-inline-end:1px solid var(--line);border-block-end:1px solid var(--line)}
+.mark-cell{display:flex;justify-content:flex-end;align-items:center}
 .block-cells dt,.block-cells .k{font-size:.8125rem;color:var(--text-3);line-height:1.5}
 .block-cells dd,.block-cells .v{font-weight:600;font-size:var(--t-small);line-height:1.5}
 /* ---- Home ---- */
@@ -201,6 +202,8 @@
 @media (max-width:1180px){.lesson{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.lesson-toc{position:static;order:-1;min-width:0;grid-template-columns:minmax(0,1fr)}.lesson-toc ol{grid-auto-flow:column;overflow-x:auto;border:0;border-block-end:1px solid var(--line);scrollbar-width:none}.lesson-toc ol::-webkit-scrollbar{display:none}.lesson-toc ol a{white-space:nowrap;border-inline-start:0;border-block-end:2px solid transparent;margin:0 0 -1px;padding:.625rem .5rem}.lesson-toc .side-extra{display:none}}
 @media (max-width:720px){
   .block-main{padding:var(--s5) var(--s4)}.block-cells>div{padding:var(--s2) var(--s4)}
+  .block{position:relative}.block-cells>.mark-cell{position:absolute;inset-block-start:var(--s2);inset-inline-end:var(--s3);padding:0;border:0}
+  .stats>div:last-child:nth-child(odd){grid-column:1/-1}
   .next{grid-template-columns:minmax(0,1fr);padding:var(--s6) var(--s5);gap:var(--s5)}.next .btn{width:100%}.next::after{border-width:0 3rem 3rem 0}[dir="rtl"] .next::after{border-width:0 0 3rem 3rem}.next h2{padding-inline-end:2rem}
   .register .entry{grid-template-columns:auto minmax(0,1fr);gap:var(--s3) var(--s4);padding:var(--s4) 0}.register .code{justify-items:center}.register .entry>.meter-cell{grid-column:2}.register .entry>.go{display:none}
   .ai-table>div{grid-template-columns:minmax(0,1fr);padding:var(--s3) var(--s4)}

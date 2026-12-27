@@ -1,36 +1,73 @@
 # Architecture
 
 ```text
-Personal mode   static page  →  localStorage + IndexedDB
-Team mode       same page    →  JSON API (Node)  →  SQLite
+content/*.txt ──► build ──► dist/  (HTML, script, styles, content as JSON)
+                              │
+Personal mode   any static web server ──► browser record (localStorage + IndexedDB)
+Team mode       backend/server.mjs ─────► the same page + JSON API ──► SQLite file
+                                                     ├─► optional: AI provider, embeddings
+                                                     └─► optional: OpenID Connect sign-in
 ```
 
-No runtime or build dependencies. Playwright and axe-core are used only by the browser tests.
+One code base serves both modes. The team server marks its page with `<meta name="kad-mode" content="team">`. A static copy never calls an API and never shows a sign-in form.
 
-## Client
+## Why it is built this way
 
-| Folder | Role |
+| Decision | Reason |
 |---|---|
-| `src/app.mjs` | Router, page events and start-up |
-| `src/pages/` | One module per area. Each page is a function that returns HTML |
-| `src/ui/` | Shell, shared components, icons |
-| `src/core/store.mjs` | The open record, saving, restoring, plan helpers |
-| `src/core/state.mjs` | Record shape, migration, validation of imports |
-| `src/core/idb.mjs` | Recovery copy in IndexedDB |
-| `src/core/team.mjs` | Team session, server merge and the queue of unsent work |
-| `src/core/engine.mjs` | Scoring and completion rules, shared with the server |
-| `src/data/` | Content. `depth/` holds unit text and questions |
+| Plain ES modules and HTML templates, no framework | The project had no framework before 4.0. A rewrite would add risk and size without a gain for the learner |
+| One build tool (`esbuild`) | Splits every page into its own file and checks that all icons and content exist |
+| Content in text files | Authors read and review Arabic and English side by side. The build turns them into JSON |
+| Node.js with its built-in SQLite | One process and one file. Enough for a company of this size, easy to back up |
+| Rules shared by browser and server | `src/core/assess.mjs`, `skills.mjs`, `search.mjs` and others run in both places, so results never differ |
 
-Rules that keep it safe and simple:
+## Folders
 
-- Text from people always passes through `esc()` before it enters HTML.
-- Modules share one scope after the build, so top-level names must be unique. `scripts/build.mjs` stops when they are not. Import renaming (`as`) is not supported.
-- Updates that arrive on their own use `refreshView()`, which never replaces an open dialog.
+| Path | Role |
+|---|---|
+| `src/app.mjs` | Address table, page life cycle, start-up |
+| `src/core/` | Rules and data without any page: record, tests, skills, recommendations, search, team connection |
+| `src/ui/` | Building blocks: components, charts, frame, search window, icons |
+| `src/pages/` | One file per page. It exports `page={title,view,load?,after?,…}` |
+| `src/styles/` | `tokens.css` (values), `base.css`, `components.css`, `shell.css`, `pages.css` |
+| `content/` | Lessons, questions, prompts, templates, departments, skills, glossary, sources, company facts |
+| `backend/routes/` | One file per area. Each returns a list of `[method, path, handler, permission, options]` |
+| `backend/lib/` | Content reader, roles, settings, documents, AI adapters, sign-in, spreadsheet writer |
+| `backend/migrations.mjs` | Numbered database upgrades |
 
-## Server
+## How a page is drawn
 
-`backend/server.mjs` serves `dist/` and passes `/api/` to `backend/api.mjs`, where every route is listed with its allowed roles. `backend/db.mjs` holds the schema and numbered migrations. Add a new migration to the end of the list; never edit an old one.
+1. The address after `#` selects a row of `PAGES` in `src/app.mjs`. Its file is loaded once.
+2. `load` fetches what the page needs. `view` returns HTML as text. Every text from a person passes `esc()`.
+3. Handlers are registered with `on({"click name":…})` and found through `data-action`, `data-change`, `data-input` and `data-form`. There are no inline scripts, which the security policy forbids.
+4. When a page is drawn again, typed text, focus, cursor and scroll position are carried over. Dialogs are never replaced from behind.
 
-## Completion
+Old addresses from releases 1 to 3 are redirected by the table `MOVED`.
 
-A unit is complete with confirmed reading, a best score of 80% or more and at least 80 characters of application. The server decides this for team accounts with the same function that the browser uses.
+## Loading
+
+The first view needs the page, one style sheet, about 84 KiB of script (before compression), two fonts and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
+
+## The record
+
+`src/core/state.mjs` describes the record, repairs imported data and upgrades the records of releases 1 to 3. `store.mjs` saves it after every change and flushes typed text when the page closes. `idb.mjs` keeps a second copy. Two open tabs merge their work.
+
+In Team mode each account has its own record on the device. Reading marks, applications and lesson checks go to the server at once, or wait in a queue while the connection is down. Every lesson check carries an ID, so a repeated request is counted once. Notes, drafts, reflections and self-ratings are never sent.
+
+## Tests and answer keys
+
+The build writes questions and keys into separate files. Personal mode loads a key file only when answers are submitted. The team server grades by itself and answers every request for a key file with 404. The correct answer is sent after a pass or after the third attempt. See `src/core/assess.mjs`.
+
+## API
+
+JSON over HTTPS, 103 routes (105 with single sign-on). Every route declares the permission it needs in one place, and `tests/permissions.test.mjs` checks the complete table for every role. Errors have the form `{"error":{"code","message"}}` in the language of the reader.
+
+Roles and permissions are in `backend/lib/roles.mjs`. Who may see whom is decided in `scopeSql` in `backend/api.mjs`: HR sees everybody, a head the department, a manager the direct reports.
+
+## Changing the database
+
+Add a new entry at the end of `MIGRATIONS`. Never edit an old one, and never remove a column that an older release reads. Before an upgrade the program copies the database file. See [DATABASE_MIGRATION.md](DATABASE_MIGRATION.md).
+
+## Limits of this design
+
+One server process holds the sessions and sign-in counters. Do not run two copies on one database file. For several thousand active people a server database such as PostgreSQL would be the next step; all SQL is in `backend/`.

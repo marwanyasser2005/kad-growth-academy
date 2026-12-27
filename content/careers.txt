@@ -5,7 +5,7 @@ title: Technical specialist path || مسار المتخصص الفني
 summary: Grow by depth: harder problems, wider review and shared standards, without having to manage a team. || النمو بالتعمق: مشكلات أصعب ومراجعة أوسع ومعايير مشتركة، دون ضرورة إدارة فريق.
 role: junior Junior engineer or designer || مهندس أو مصمم مبتدئ || Delivers checked tasks || ينفذ مهام مراجعة
 role: intermediate Engineer or designer || مهندس أو مصمم || Owns a complete package || يتولى حزمة كاملة
-role: senior Senior specialist || متخصص خبير || Solves complex cases and reviews others || يحل الحالات المعقدة ويراجع الآخرين
+role: senior Senior specialist || متخصص أول || Solves complex cases and reviews others || يحل الحالات المعقدة ويراجع الآخرين
 role: section-head Discipline lead || قائد تخصص || Sets technical standards for the discipline || يضع المعايير الفنية للتخصص
 role: director Technical director || مدير فني || Guards technical quality across the company || يحمي الجودة الفنية في الشركة كلها
 skills: quality coordination problem-solving ethics-sustainability ai-engineering
@@ -13,7 +13,7 @@ skills: quality coordination problem-solving ethics-sustainability ai-engineerin
 kind: management
 title: Management and leadership path || مسار الإدارة والقيادة
 summary: Grow by scope: people, priorities and results through others. || النمو بالنطاق: الأفراد والأولويات والنتائج من خلال الآخرين.
-role: senior Senior professional || مهني خبير || Coaches one or two colleagues || يوجه زميلًا أو زميلين
+role: senior Senior professional || مهني أول || Coaches one or two colleagues || يوجه زميلًا أو زميلين
 role: team-leader Team leader || قائد فريق || Delivers through a team || يحقق النتائج من خلال فريق
 role: section-head Section head || رئيس وحدة || Plans capacity for several teams || يخطط القدرات لعدة فرق
 role: department-manager Department manager || مدير قسم || Sets direction and standards || يحدد الاتجاه والمعايير

@@ -1,19 +1,15 @@
-# Attribution and content notices
+# Notices
 
-The supplied KAD logo is included exactly as provided by the user for this requested project.
-No ownership of the KAD trademark, corporate identity, or third-party materials is asserted.
+**KAD name and logo.** The logo files in `public/assets` were supplied by the project owner for this project. They belong to KADesigns. Nothing here grants a right to use them elsewhere.
 
-Original application code, UI composition, illustrative SVG geometry, bilingual practice notes,
-formative questions, workplace cases, and templates were produced for this implementation.
-Cairo and Inter font files are bundled under the SIL Open Font License 1.1. No third-party video files or full transcripts are included.
+**Content.** Lessons, questions, simulations, prompts, templates and translations were written for this academy in its own words, with the help of AI tools, and checked by automated rules. No specialist of KAD has approved them yet. Sources are named in the lessons and in `content/sources.txt`. No text of a standard or of another course is copied.
 
-YouTube resources remain hosted by their respective uploaders. Their titles and source names identify
-the linked resource and do not indicate partnership, accreditation, or endorsement.
-Public availability is not a blanket open-content or enterprise-use license.
-The organization should complete its institutional-use review before formal rollout.
+**Videos.** Twenty public YouTube videos are linked, not copied. They belong to their publishers. A link is no partnership or endorsement, and public viewing is not a licence for company training. Ask the publisher before formal use.
 
-All support tickets, content changes, profiles, and records in the open version are local to the user's browser.
-The site is not a certified learning-management system, verified exam system, or employment decision tool.
-The in-app privacy and terms pages are operating drafts that require organizational/legal review.
+**Fonts.** Plus Jakarta Sans and IBM Plex Sans Arabic, both under the SIL Open Font License 1.1. The licence texts are in `src/styles/fonts` and in every build under `fonts/LICENSES.txt`.
 
-The included browser tests contain artificial test entries only. No real employee dataset is distributed.
+**Icons.** Lucide, ISC License, https://lucide.dev/license. Only the icons that the site uses are in `public/assets/icons.svg`.
+
+**Packages.** esbuild (MIT) builds the site. Optional on the server: @anthropic-ai/sdk (Apache-2.0), openid-client (MIT), pdfjs-dist (Apache-2.0). The browser application uses no external package.
+
+**Invented examples.** People, projects and numbers in lessons, tests and demo data are invented. Public project names of KADesigns appear only on the sector and company pages, with a link to the company website.

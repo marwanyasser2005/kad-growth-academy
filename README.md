@@ -1,64 +1,92 @@
 # KAD ELEVATE Academy
 
-أكاديمية تطوير مهارات ثنائية اللغة (عربي/إنجليزي) لفرق Kader & Associates Designs: التصميم، والهندسة، والموقع، وإدارة المشروعات، والخدمات المساندة.
+منصة تعلّم وتطوير مهني ثنائية اللغة لموظفي كاد ديزاينز (Kader & Associates Designs).
+**تعلّم. طبّق. ارتقِ.** · Learn. Apply. Elevate.
 
-## ماذا تقدم؟
+12 أكاديمية، 155 درسًا قصيرًا، 547 سؤالًا، 19 محاكاة، 78 أمرًا جاهزًا للذكاء الاصطناعي، 27 نموذج عمل، و26 مسار قسم. كل نص موجود بالعربية والإنجليزية.
 
-| الجزء | التفاصيل |
+- دليل الموظف: [docs/EMPLOYEE_GUIDE.md](docs/EMPLOYEE_GUIDE.md)
+- دليل المدير: [docs/MANAGER_GUIDE.md](docs/MANAGER_GUIDE.md)
+- دليل مسؤول النظام: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md)
+- ما الذي تحتاجه المنصة من الشركة: [docs/COMPANY_CONFIGURATION.md](docs/COMPANY_CONFIGURATION.md)
+
+## Two ways to run it
+
+| | Personal mode | Team mode |
+|---|---|---|
+| For | One person, no account | A company with accounts |
+| Needs | Any web server for static files | One Node.js process and a disk |
+| Records | In the browser of the learner | On the company server |
+| Adds | – | Assignments, evidence reviews, verified skills, company knowledge, workshops, mentoring, ideas, reports, content studio, optional AI and single sign-on |
+
+## Start on your computer
+
+Requires [Node.js](https://nodejs.org) 22.16 or newer. On Windows, double-click `START-WINDOWS.cmd`. Otherwise:
+
+```bash
+npm ci
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm start
+```
+
+Open http://localhost:4173. While you change files, use `npm run dev` instead: it rebuilds after every change.
+
+## Try Team mode with invented people
+
+```bash
+npm run team:demo -- tmp/demo
+```
+
+```bash
+KAD_DATA_DIR=tmp/demo npm run team
+```
+
+Open http://localhost:3000 and sign in as `hr@example.com`, `manager@example.com`, `employee@example.com`, `author@example.com`, `head@example.com` or `admin@example.com`. The first command prints the password. For a real installation read [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Commands
+
+| Command | What it does |
 |---|---|
-| المسارات | 6 مسارات و40 وحدة: LEAD وCONNECT وSOLVE وDELIVER وADAPT وCRAFT (الممارسة المهنية) |
-| الوحدة | موقف، 4 أفكار، مثال ضعيف وقوي، 4 خطوات، 5 أسئلة مواقف، وتطبيق في العمل |
-| خطتي | خطة لكل من 11 قسمًا و4 مراحل مهنية، مع تقييم ذاتي لمهارات القسم |
-| القطاعات | 8 أدلة: السكني، الضيافة، متعدد الاستخدامات، التعليم، الصحة، النقل، المتاحف والمباني العامة، الرياضة |
-| المكتبة | 20 درس فيديو و9 مواقف تطبيقية و9 أدوات |
-| وضع الفريق | حسابات وتكليفات وأدلة ومراجعات وتقارير وسجل نشاط |
+| `npm run dev` | Local site that rebuilds when a file changes |
+| `npm run build` | Writes the finished site to `dist/` |
+| `npm start` | Serves `dist/` in personal mode |
+| `npm run check` | Checks code, all content and the settings example |
+| `npm test` | 170+ tests of content, rules, server and upgrades (about 5 seconds) |
+| `npm run test:e2e` | Browser, layout and accessibility tests. Needs `playwright` and `axe-core`, see [CONTRIBUTING](docs/CONTENT_GUIDELINES.md#before-you-send-a-change) |
+| `npm run team` | Team mode on port 3000 |
+| `npm run team:bootstrap -- you@example.com "Your Name"` | Creates the first administrator |
+| `npm run team:backup` | Checked copy of the live database |
+| `npm run team:restore -- file.sqlite --yes` | Puts a backup in place |
+| `npm run team:demo -- folder` | Fills an empty folder with invented people |
+| `npm run verify:sources` | Looks up all source pages and videos. Needs an internet connection |
 
-تكتمل الوحدة بتأكيد القراءة، و80% أو أكثر في الاختبار، وتطبيق مكتوب من 80 حرفًا على الأقل. الدرجات لدعم التعلم وليست شهادة أو تقييم أداء.
+## Where things are
 
-الأقسام والقطاعات مبنية على الخدمات والمشروعات التي تنشرها الشركة على موقعها، وليست هيكلًا تنظيميًا رسميًا. راجعها قبل التعميم.
-
-## التشغيل
-
-يحتاج Node.js 22.16 أو أحدث، ولا يحتاج تثبيت أي حزم.
-
-الوضع الشخصي (يُحفظ كل شيء في متصفح المستخدم):
-
-```bash
-npm run dev
+```
+content/    All lessons, questions, prompts, glossary and company facts as plain text files
+src/        The browser application: core (rules, no page), ui (building blocks), pages, styles
+backend/    Team mode: server, database, routes, optional AI, documents and single sign-on
+scripts/    Build, local server and checks
+tests/      Unit, server and browser tests
+docs/       Guides and reports
 ```
 
-ثم افتح http://localhost:4173.
+## Documentation
 
-وضع الفريق (على خادم):
-
-```bash
-npm run team:bootstrap -- --email admin@company.example --name "Your Name"
-```
-
-```bash
-npm run team
-```
-
-ثم افتح http://127.0.0.1:3000/#/team. خطوات النشر كاملة في [docs/PRODUCTION_DEPLOYMENT.md](docs/PRODUCTION_DEPLOYMENT.md).
-
-## التطوير
-
-| الأمر | الوظيفة |
+| For | Documents |
 |---|---|
-| `npm run check` | فحص مكتبة الفيديو والأرقام |
-| `npm test` | اختبارات المحتوى والحالة والأمان وواجهة الخادم |
-| `npm run build` | بناء `dist/` |
-| `npm run export` | تصدير المحتوى إلى `content/` |
-| `npm run test:e2e` | اختبار المتصفح والوصولية (يحتاج playwright وaxe-core) |
-| `npm run team:backup` | نسخة احتياطية من قاعدة البيانات |
+| People who use it | [Employee guide](docs/EMPLOYEE_GUIDE.md) · [Manager guide](docs/MANAGER_GUIDE.md) · [AI usage guidelines](docs/AI_USAGE_GUIDELINES.md) |
+| People who run it | [Administrator guide](docs/ADMIN_GUIDE.md) · [Deployment](docs/DEPLOYMENT.md) · [Backup and restore](docs/BACKUP_AND_RESTORE.md) · [Database upgrades](docs/DATABASE_MIGRATION.md) · [Company configuration](docs/COMPANY_CONFIGURATION.md) · [AI integration](docs/AI_INTEGRATION.md) |
+| People who write content | [Content guidelines](docs/CONTENT_GUIDELINES.md) · [Curriculum map](docs/CURRICULUM_MAP.md) · [Skills framework](docs/SKILLS_FRAMEWORK.md) · [Research and sources](docs/RESEARCH_SOURCES.md) |
+| People who develop it | [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) |
+| Status | [Changelog](CHANGELOG.md) · [Quality report](docs/QA_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Progress](docs/PROGRESS.md) |
 
-بعد أي تعديل في `src/` أو `public/` شغّل `npm run build` و`npm run export` واحفظ الناتج، لأن CI يتأكد من تطابقه.
+## Please note
 
-## الوثائق
-
-- [ARCHITECTURE](docs/ARCHITECTURE.md): بنية الكود
-- [CONTENT_OPERATIONS](docs/CONTENT_OPERATIONS.md): إضافة المحتوى ومراجعته
-- [PRODUCTION_DEPLOYMENT](docs/PRODUCTION_DEPLOYMENT.md): النشر والنسخ الاحتياطي
-- [backend/README](backend/README.md): وضع الفريق والصلاحيات والأمان
-- [DATA_PERSISTENCE](docs/DATA_PERSISTENCE.md): حفظ البيانات
-- [QA_REPORT](docs/QA_REPORT.md): ما اختُبر وما لم يُختبر
+The academy is not an official KAD policy, not an accredited training provider and not a source of engineering approval. Departments, career stages and skill targets are proposals until the company confirms them. Twelve lessons are marked for review by a technical specialist. Names, logo and trademark belong to KADesigns; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md).

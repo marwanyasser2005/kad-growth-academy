@@ -1,12 +1,12 @@
 // Team mode in the browser: real server, invented people from the demo data, a stand-in for the AI service.
-import {mkdtempSync,readFileSync,rmSync} from "node:fs";
+import {existsSync,mkdtempSync,readFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {createTeamServer} from "../../backend/server.mjs";
 import {seedDemo} from "../../backend/demo.mjs";
 import {aiConfig} from "../../backend/lib/ai.mjs";
 import {mockAi} from "../helpers/mocks.mjs";
-import {answer,assert,go,lessons,saved,settle,text,toast} from "./kit.mjs";
+import {answer,assert,go,lessons,root,saved,settle,text,toast} from "./kit.mjs";
 export const PASSWORD="Demo-browser-phrase-7";const folders=[];let shared;
 // Every check that changes data gets its own server, so the checks cannot disturb each other.
 export async function demoTeam({ai=null}={}){
@@ -41,7 +41,7 @@ export const checks={
   "a lesson travels from draft to publication and learners get it":with_(async({t,as})=>{
     const a=await as("author"),h=await as("head"),r=await as("hr"),e=await as("employee");await go(a,"/studio/lesson/connect-listen");await a.fill('[id="title.en"]',"Listen first, our edition");await a.click('[data-action="ed-preview"]');assert.match(await a.locator("dialog").innerText(),/our edition/);await a.keyboard.press("Escape");await a.reload();await a.waitForSelector('[id="title.en"]');assert.equal(await a.inputValue('[id="title.en"]'),"Listen first, our edition","unsaved work survives a reload");
     await a.click('[data-action="ed-save"]');await settle(a);await a.click('[data-action="ed-status"][data-value="review"]');await settle(a);await go(h,"/studio/lesson/connect-listen");await h.click('[data-action="ed-status"][data-value="approved"]');await settle(h);await go(r,"/studio/lesson/connect-listen");await r.click('[data-action="ed-status"][data-value="published"]');await settle(r);
-    await e.reload();await e.waitForSelector("#side");await settle(e);await go(e,"/lesson/connect-listen");assert.equal(await text(e,"h1"),"Listen first, our edition");const catalog=await e.evaluate(()=>performance.getEntriesByType("resource").find(x=>/catalog\.json/.test(x.name)).name);assert.equal((await fetch(catalog)).status,200);assert.equal((await fetch(catalog.replace("catalog.json","keys/soft.json"))).status,404,"the server keeps the answer keys");
+    await e.reload();await e.waitForSelector("#side");await settle(e);await go(e,"/lesson/connect-listen");assert.equal(await text(e,"h1"),"Listen first, our edition");const catalog=await e.evaluate(()=>performance.getEntriesByType("resource").find(x=>/catalog\.json/.test(x.name)).name);assert.equal((await fetch(catalog)).status,200);const {academy,module}=lesson("connect-listen"),key=catalog.replace("catalog.json",`keys/${academy}.${module}.json`);assert(existsSync(join(root,"dist",new URL(key).pathname)),"the key file exists in the build");assert.equal((await fetch(key)).status,404,"the server keeps the answer keys");
   }),
   "company knowledge: write, approve, find":with_(async({as})=>{
     const e=await as("employee"),h=await as("head");await go(e,"/knowledge/write");await e.fill("#a-title","Three checks for shaft drawings");await e.fill("#a-summary","What we check before a shaft drawing leaves the office.");await e.fill("#a-body","## Before you issue\n- Clear width without the insulation\n- Access door on every floor\n- **Fire rating** of each wall");await submit(e,'form[data-form="article"]');await e.waitForFunction(()=>location.hash.includes("/knowledge/article/"));const path=e.url().split("#")[1];await e.click('[data-action="article-status"][data-value="review"]');await settle(e);

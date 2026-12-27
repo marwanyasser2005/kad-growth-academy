@@ -62,6 +62,13 @@ export const checks={
     await go(page,"/plan");for(const [value,phases] of [["7",1],["30",2],["year",4]]){await page.locator(`[name="horizon"][value="${value}"]`).check({force:true});await settle(page);assert.equal((await saved(page)).plan.horizon,value);assert(phases>0);}
     await page.click('[data-action="plan-calendar"]');await page.waitForSelector("dialog[open]");const file=await download(page,()=>page.click('dialog [type="submit"]'));assert.match(readFileSync(file.path,"utf8"),/BEGIN:VEVENT/);
   },
+  async "text typed while the page refreshes stays, and so does the place in it"({open}){
+    const page=await open(site.url);await go(page,"/lesson/connect-listen");
+    await page.evaluate(()=>{document.querySelector('[data-action="confirm-read"]').click();const t=document.querySelector("#apply-text");t.focus();t.value="Typed while the page was busy";t.dispatchEvent(new Event("input",{bubbles:true}));});await settle(page);
+    assert.match(await page.locator("#main").innerText(),/You confirmed the reading/);assert.equal(await page.inputValue("#apply-text"),"Typed while the page was busy");
+    await page.evaluate(()=>{const t=document.querySelector("#apply-text");t.focus();t.setSelectionRange(5,5);document.querySelector('.head [data-action="language"]').click();});await settle(page);
+    assert.deepEqual(await page.evaluate(()=>[document.documentElement.dir,document.activeElement.id,document.activeElement.selectionStart,document.activeElement.value]),["rtl","apply-text",5,"Typed while the page was busy"]);
+  },
   async "search: window with the keyboard, page, both languages"({open}){
     const page=await open(site.url);await page.keyboard.press("Control+k");await page.waitForSelector("dialog.palette[open]");await page.keyboard.type("negotiate");await page.waitForTimeout(300);await byKeys(page,"ArrowDown","ArrowUp","Enter");await settle(page);assert.match(page.url(),/lesson\/connect-negotiate|glossary|skills|practice|ai/);
     await page.click('.head [data-action="language"]');await settle(page);for(const [q,path] of [["التفاوض","/lesson/connect-negotiate"],["ادارة المشاريع","/academies/pm"],["مستشفيات","/knowledge/sectors/healthcare"],["RFI","/resources/rfi"]]){await go(page,`/search?q=${encodeURIComponent(q)}`);assert(await page.locator(`#main a[href="#${path}"]`).count()>0,q);}

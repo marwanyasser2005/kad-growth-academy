@@ -19,7 +19,10 @@ function index(){
   for(const key of ["academies","tracks","lessons","skills","departments","stages","sectors","simulations"])maps[key]=new Map(catalog[key].map(item=>[item.id,item]));
   catalog.modules=new Map(catalog.academies.flatMap((a,ai)=>a.modules.map((m,mi)=>[`${a.id}.${m.id}`,{...m,academy:a,key:`${a.id}.${m.id}`,number:mi+1,order:ai}])));
 }
-export async function loadCatalog(){Object.assign(catalog,await loadFile("catalog.json"));index();return catalog;}
+export async function loadCatalog(){
+  Object.assign(catalog,await loadFile("catalog.json"));for(const lesson of catalog.lessons)lesson.file=`${lesson.academy}.${lesson.module}.json`;
+  index();return catalog;
+}
 export async function loadDetails(){
   if(details)return details;
   const file=await loadFile("details.json");
@@ -66,11 +69,11 @@ export function applyDepartments(config){
 export async function loadLesson(id){
   const card=lessonCard(id);if(!card)return null;
   if(card.team&&extraLesson)return extraLesson(id);
-  const file=await loadFile(`academy/${card.academy}.json`);
+  const file=await loadFile(`lessons/${card.file}`);
   return file.lessons.find(l=>l.id===id)||null;
 }
 // Answer keys. Personal mode grades on the device and loads them only when answers are submitted.
 export async function loadKeys(ids){
-  const names=[...new Set(ids.map(id=>lessonCard(id)?.academy).filter(Boolean))];
-  return Object.assign({},...await Promise.all(names.map(name=>loadFile(`keys/${name}.json`))));
+  const names=[...new Set(ids.map(id=>lessonCard(id)?.file).filter(Boolean))];
+  return Object.assign({},...await Promise.all(names.map(name=>loadFile(`keys/${name}`))));
 }

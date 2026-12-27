@@ -26,10 +26,10 @@ export function contentFiles(options){
     articles:pick(c.articles,"id","title","summary","group"),videos:{modules,lessons:pick(videos,"id","moduleId","title","language","difficulty","questionCount","source")},
     cases:pick(c.cases,"id","title","summary","moduleId","minutes"),sources:c.sources
   };
-  for(const academy of c.academies){
-    const own=c.lessons.filter(l=>l.lesson.academy===academy.id);
-    files[`academy/${academy.id}.json`]={id:academy.id,lessons:own.map(l=>l.lesson)};
-    files[`keys/${academy.id}.json`]=Object.assign({},...own.map(l=>l.keys));
+  // One file per module: small enough for a slow phone, and the rest of the module is ready for the next lesson.
+  for(const academy of c.academies)for(const module of academy.modules){
+    const own=c.lessons.filter(l=>l.lesson.academy===academy.id&&l.lesson.module===module.id),name=`${academy.id}.${module.id}.json`;
+    files[`lessons/${name}`]={lessons:own.map(l=>l.lesson)};files[`keys/${name}`]=Object.assign({},...own.map(l=>l.keys));
   }
   files["company.json"]=c.company;files["simulations.json"]=c.simulations;files["prompts.json"]=c.prompts;files["templates.json"]=c.templates;
   files["knowledge.json"]={glossary:c.glossary,faq:c.faq,articles:c.articles};

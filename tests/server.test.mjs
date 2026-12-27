@@ -15,7 +15,7 @@ test("the page says that it has a server, and carries strict headers",async()=>{
   for(const [name,pattern] of [["content-security-policy",/script-src 'self';/],["x-frame-options",/DENY/],["x-content-type-options",/nosniff/],["referrer-policy",/strict-origin/],["permissions-policy",/camera=\(\)/],["x-robots-tag",/noindex/]])assert.match(page.headers[name],pattern,name);assert(!/script-src[^;]*unsafe/.test(page.headers["content-security-policy"]));
 });
 test("answer keys, source maps and files outside dist are never served",async()=>{
-  const keys=readdirSync(join(dist,"content",built.contentHash,"keys"));assert(keys.length>=12);for(const file of [...keys.map(k=>`/content/${built.contentHash}/keys/${k}`),`/content/${built.contentHash}//keys/ai.json`,`/content/${built.contentHash}/x/../keys/ai.json`,`/content/${built.contentHash}/%6beys/ai.json`])assert.equal((await get(file)).status,404,file);
+  const keys=readdirSync(join(dist,"content",built.contentHash,"keys"));assert(keys.length>=40);const one=keys[0];for(const file of [...keys.map(k=>`/content/${built.contentHash}/keys/${k}`),`/content/${built.contentHash}//keys/${one}`,`/content/${built.contentHash}/x/../keys/${one}`,`/content/${built.contentHash}/%6beys/${one}`])assert.equal((await get(file)).status,404,file);
   for(const path of ["/../package.json","/..%2f..%2fpackage.json","/%2e%2e/%2e%2e/etc/passwd","/js/app.js.map","/content","/.env"])assert.equal((await get(path)).status,404,path);assert.equal((await get("/%E0%A4%A")).status,400);assert.equal((await get("/","{}","POST")).status,405);
 });
 test("files are compressed, cached and revalidated",async()=>{

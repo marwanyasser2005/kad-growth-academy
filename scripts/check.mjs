@@ -3,9 +3,11 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {contentFiles} from "../backend/lib/content-output.mjs";
 import {loadContent} from "../backend/lib/content-source.mjs";
+import {MAP_FILE,curriculumMap} from "./curriculum.mjs";
 import {lint} from "./lint.mjs";
 const root=resolve(import.meta.dirname,".."),read=name=>readFileSync(resolve(root,name),"utf8"),problems=[...lint()];
 let content=null;try{content=loadContent({fresh:true});contentFiles();}catch(error){problems.push(error.message);}
+if(content&&readFileSync(MAP_FILE,"utf8").replaceAll("\r\n","\n")!==curriculumMap(content))problems.push("docs/CURRICULUM_MAP.md does not match the content. Run: npm run curriculum");
 // The same security headers must stand in every place that serves the site.
 const csp=/default-src 'self'[^"\n]*/,policies={"public/_headers":read("public/_headers").match(csp)?.[0]?.trim(),"vercel.json":JSON.parse(read("vercel.json")).headers[0].headers.find(h=>h.key==="Content-Security-Policy")?.value,"backend/server.mjs":read("backend/server.mjs").match(/csp="([^"]+)"/)?.[1]};
 if(new Set(Object.values(policies)).size!==1)problems.push(`The Content-Security-Policy differs between ${Object.keys(policies).join(", ")}`);

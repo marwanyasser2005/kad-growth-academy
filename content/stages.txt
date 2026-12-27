@@ -21,7 +21,7 @@ lessons: connect-meetings soft-assertive solve-frame lead-feedback ai-summarize 
 === senior
 rank: 4
 old: experienced
-title: Senior || خبير
+title: Senior || أول (Senior)
 summary: Leads complex work and reviews the work of others. || يقود الأعمال المعقدة ويراجع عمل الآخرين.
 levels: L2 L3
 lessons: connect-recommend lead-coach lead-conflict solve-judgment ai-accountability soft-influence

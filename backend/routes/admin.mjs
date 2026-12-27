@@ -9,7 +9,15 @@ const MAX_IMPORT=300;
 // Every table that holds something about a person, and the column that points to them.
 export const PERSONAL=[["sessions","user_id"],["preferences","user_id"],["notifications","user_id"],["unit_progress","user_id"],["quiz_attempts","user_id"],["test_sessions","user_id"],["assignments","user_id"],["evidence","user_id"],["skill_records","user_id"],["plans","user_id"],["plan_comments","user_id"],["certificates","user_id"],["certifications","user_id"],["feedback","user_id"],["onboarding","user_id"],["onboarding_notes","author_id"],["mentorships","mentee_id"],["mentorships","mentor_id"],["workshop_registrations","user_id"],["ideas","user_id"],["user_roles","user_id"],["ai_usage","user_id"]];
 
-export default function admin({one,all,run,transaction,audit,settings,library,rolesOf,nameOf,ai,databasePath,dataDir,release,startedAt}){
+// Records that belong to the person through another record. Only the export needs them: the erasure removes them with their parent.
+const RELATED={
+  sessions:"SELECT created_at,last_seen_at,expires_at,user_agent,ip FROM sessions WHERE user_id=?",reviews:"SELECT r.decision,r.comment,r.created_at,r.evidence_id FROM reviews r JOIN evidence e ON e.id=r.evidence_id WHERE e.user_id=?",
+  mentor_sessions:"SELECT s.at,s.topic,s.notes,s.mentorship_id FROM mentor_sessions s JOIN mentorships m ON m.id=s.mentorship_id WHERE m.mentee_id=? OR m.mentor_id=?",onboarding_tasks:"SELECT t.task_id,t.done_at,t.onboarding_id FROM onboarding_tasks t JOIN onboarding o ON o.id=t.onboarding_id WHERE o.user_id=?",
+  idea_events:"SELECT v.stage,v.note,v.created_at,v.idea_id FROM idea_events v JOIN ideas i ON i.id=v.idea_id WHERE i.user_id=?",articles:"SELECT id,data,status,created_at FROM articles WHERE author_id=?",
+  activity:"SELECT event_type,target_type,metadata,created_at FROM audit_events WHERE actor_id=? OR (target_type='user' AND target_id=?) ORDER BY id"
+};
+
+export default function admin({one,all,run,transaction,audit,settings,library,rolesOf,nameOf,notify,ai,databasePath,dataDir,release,startedAt}){
   const view=row=>({id:row.id,email:row.email,name:row.name,title:row.title,roles:rolesOf(row.id),department:row.department,stage:row.stage,managerId:row.manager_id||"",manager:row.manager_id?nameOf(row.manager_id):"",active:Boolean(row.active),temporary:Boolean(row.must_change_password),sso:Boolean(row.external_id),createdAt:row.created_at,lastLogin:row.last_login_at});
   const find=key=>one("SELECT * FROM users WHERE id=? AND email NOT LIKE 'erased-%@invalid'",key)||notFound(),admins=()=>one("SELECT COUNT(DISTINCT u.id) n FROM users u JOIN user_roles r ON r.user_id=u.id AND r.role='admin' WHERE u.active=1").n;
   function check(data,current=null){
@@ -31,7 +39,14 @@ export default function admin({one,all,run,transaction,audit,settings,library,ro
     return {user:view(find(key)),temporaryPassword:password};
   }
   const backups=()=>{const out=[];for(const folder of [resolve(dataDir,"backups"),dataDir]){try{for(const f of readdirSync(folder))if(/^kad-elevate-.*\.sqlite$/.test(f))out.push(statSync(resolve(folder,f)).mtime.toISOString());}catch{}}return out.sort().at(-1)||null;};
+  // Everything the server holds about one person. Session keys and the password hash are left out.
+  function personalData(u){
+    const {password_hash:_,...account}=u,data={};for(const [table,column] of PERSONAL)if(table!=="sessions")(data[table]??=[]).push(...all(`SELECT * FROM ${table} WHERE ${column}=?`,u.id));
+    for(const [name,sql] of Object.entries(RELATED))data[name]=all(sql,...Array(sql.split("?").length-1).fill(u.id));
+    return {file:`kad-elevate-person-${now().slice(0,10)}.json`,type:"application/json; charset=utf-8",raw:Buffer.from(JSON.stringify({exportedAt:now(),account:{...account,roles:rolesOf(u.id)},data},null,1))};
+  }
   return [
+    ["GET","/api/me/export",({session})=>{audit(session.userId,"personal_data_exported","user",session.userId,{own:true});return personalData(find(session.userId));}],
     ["GET","/api/admin/overview",()=>({body:{release,schema:SCHEMA_VERSION,startedAt,people:one("SELECT COUNT(*) n FROM users WHERE active=1").n,inactive:one("SELECT COUNT(*) n FROM users WHERE active=0 AND email NOT LIKE 'erased-%@invalid'").n,temporary:one("SELECT COUNT(*) n FROM users WHERE active=1 AND must_change_password=1").n,sessions:one("SELECT COUNT(DISTINCT user_id) n FROM sessions WHERE expires_at>?",now()).n,failedLogins:one("SELECT COUNT(*) n FROM audit_events WHERE event_type='login_failed' AND created_at>?",new Date(Date.now()-86400000).toISOString()).n,databaseSize:statSync(databasePath).size,lastBackup:backups(),lessons:library.catalog.lessons.length,ai:ai.status(),noManager:one("SELECT COUNT(*) n FROM users WHERE active=1 AND manager_id IS NULL").n,noDepartment:one("SELECT COUNT(*) n FROM users WHERE active=1 AND department=''").n,aiReports:all("SELECT f.id,f.text,f.created_at at,u.name by FROM feedback f JOIN users u ON u.id=f.user_id WHERE f.kind='ai' AND f.status='open' ORDER BY f.created_at DESC LIMIT 20")}}),"admin"],
     ["GET","/api/admin/users",()=>({body:{items:all("SELECT * FROM users WHERE email NOT LIKE 'erased-%@invalid' ORDER BY active DESC,name").map(view)}}),["admin","people"]],
     ["POST","/api/admin/users",async({session,data})=>({status:201,body:await insert(data,session.userId)}),"admin"],
@@ -55,10 +70,10 @@ export default function admin({one,all,run,transaction,audit,settings,library,ro
       transaction(()=>{run("UPDATE users SET password_hash=?,must_change_password=1,updated_at=? WHERE id=?",hash,now(),u.id);run("DELETE FROM sessions WHERE user_id=?",u.id);audit(session.userId,"password_reset","user",u.id);});return {body:{temporaryPassword:password}};
     },"admin"],
     ["POST","/api/admin/users/:id/sign-out",({session,params})=>{const u=find(params.id);run("DELETE FROM sessions WHERE user_id=?",u.id);audit(session.userId,"sessions_ended","user",u.id);return {body:{ok:true}};},"admin"],
-    // A copy of everything the server holds about one person, for a request under privacy rules.
+    // For a formal request under privacy rules, for example after somebody left. The person is told about it.
     ["GET","/api/admin/users/:id/export",({session,params})=>{
-      const u=find(params.id),{password_hash:_,...account}=u,data={};for(const [table,column] of PERSONAL)if(table!=="sessions")(data[table]??=[]).push(...all(`SELECT * FROM ${table} WHERE ${column}=?`,u.id));data.articles=all("SELECT id,data,status,created_at FROM articles WHERE author_id=?",u.id);
-      audit(session.userId,"personal_data_exported","user",u.id);return {file:`kad-elevate-person-${now().slice(0,10)}.json`,type:"application/json; charset=utf-8",raw:Buffer.from(JSON.stringify({exportedAt:now(),account,data},null,1))};
+      const u=find(params.id);audit(session.userId,"personal_data_exported","user",u.id);
+      if(u.id!==session.userId)notify(u.id,"feedback","An administrator downloaded a copy of your data","نزّل مسؤول النظام نسخة من بياناتك",{bodyEn:"Ask HR if you do not know why.",bodyAr:"اسأل الموارد البشرية إذا كنت لا تعرف السبب.",link:"/privacy"});return personalData(u);
     },"admin"],
     ["POST","/api/admin/users/:id/erase",({session,params})=>{
       const u=find(params.id);if(u.id===session.userId)reject(400,"OWN_ACCOUNT","You cannot erase your own account","لا يمكنك محو حسابك");if(u.active)reject(400,"STILL_ACTIVE","Deactivate the account first","أوقف الحساب أولًا");

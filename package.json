@@ -11,6 +11,7 @@
     "dev": "node scripts/serve.mjs --dev",
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
+    "curriculum": "node scripts/curriculum.mjs",
     "check": "node scripts/check.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
