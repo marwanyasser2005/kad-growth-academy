@@ -1,22 +1,30 @@
-# Content operations and editorial handoff
-
-## Open release content
-
-The Leadership track is published in the open prototype.
-Its resources have a public title/URL match record, not a guarantee of playback, reuse rights, captions, or transcript coverage.
-Every lesson includes original bilingual platform notes and an original topic-aligned knowledge check.
+# Content operations
 
 ## Files to edit
 
-| File | Responsible content |
+| File | Content |
 |---|---|
-| src/data/curriculum.mjs | Module order, objectives, original brief, YouTube ID, source metadata |
-| src/data/questions.mjs | Bilingual prompt/options/explanation and stable answer ID |
-| src/data/practice.mjs | Workplace cases, templates, future authoring blueprints |
+| `src/data/academy.mjs` | Tracks, unit titles, principle, situation, trap, mission, level, video links |
+| `src/data/depth/*.mjs` | Key ideas, weak and strong example, steps and five questions for each unit |
+| `src/data/departments.mjs` | Departments, skills, learning paths, tips per track, career stages |
+| `src/data/sectors.mjs` | Sector guides and their three questions |
+| `src/data/curriculum.mjs`, `questions.mjs`, `practice.mjs` | Video library, its questions, practice cases and tools |
 
-After changing data, run `npm run check`, `npm test`, `npm run export`, and `npm run build`.
-Editing `content/*.json` alone does not change the running site; those files are exported handoff snapshots.
-The local CMS preview can replace a YouTube ID on one device. It does not publish a new build or re-author the quiz.
+Then run `npm test`, `npm run build` and `npm run export`, and commit the output. `content/*.json` files are exports; editing them changes nothing.
+
+## Rules for units and questions
+
+- Write each text in Arabic and English. Keep the same meaning, not the same words.
+- Questions are situations with one defensible best answer. Every wrong option must be something a reasonable colleague might do.
+- Put the correct answer first in the source. The build gives each question a fixed mixed order, and the page shuffles it again on every attempt.
+- Vary length: the tests fail if the longest or the shortest option is right in half of the questions.
+- Never let a scenario bypass technical approval, safety or a code requirement.
+- Do not use real client, project or colleague details. Public project names appear only in sector guides.
+- Attach a video to a unit only when a reviewed library lesson covers the same topic.
+
+## Subject review
+
+The 3.0 content is general professional guidance. Before company-wide use, one experienced person from each department should review its path, tips and skills, and one from each sector its guide. Record the reviewer and date in the change that updates the file.
 
 ## Source review
 
@@ -47,15 +55,6 @@ Each item must have one defensible best answer under its stated conditions.
 Avoid diagnosing personalities, ranking employees, or presenting a theory as universal fact.
 Scenario answers must not bypass technical approval, safety responsibility, or the company's project authority.
 The current content explicitly distinguishes leadership influence from permission to approve engineering decisions.
-
-## Future tracks
-
-Eleven blueprints exist under `#/admin/roadmap`. Each contains an authoring structure and publication gates,
-but not a pretend completed set of future videos.
-
-To publish a future track, add a real curriculum with stable IDs, validated bilingual resources,
-actual question sets, cases/tools, rights review, and functional tests. Then extend the runtime
-track selector and route/filter logic. Flipping `visible` alone does not build the missing course.
 
 ## Maintenance policy
 

@@ -1,20 +1,22 @@
 {
   "name": "kad-growth-academy",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "KAD ELEVATE Academy 2.1: accessible bilingual learning, direct assessments and secure team mode.",
+  "description": "KAD ELEVATE Academy: bilingual workplace learning by department and sector, with an optional team service.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.16"
   },
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs --dist",
-    "team": "node backend/server.mjs",
-    "team:bootstrap": "node backend/bootstrap.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "team": "node --env-file-if-exists=.env backend/server.mjs",
+    "team:bootstrap": "node --env-file-if-exists=.env backend/bootstrap.mjs",
+    "team:backup": "node --env-file-if-exists=.env backend/backup.mjs",
     "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/browser.mjs",
     "export": "node scripts/export-content.mjs",
     "verify:sources": "node scripts/verify-resources.mjs"
   }

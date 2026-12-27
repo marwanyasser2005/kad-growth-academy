@@ -1,38 +1,50 @@
-# KAD ELEVATE Team Mode
+# Team mode
 
-Team Mode is a real Node.js and SQLite service for controlled pilots. It is separate from the local-first Personal Mode.
+One Node.js process and one SQLite file. No packages to install. Requires Node.js 22.16 or newer (`node:sqlite`, which Node still marks as experimental).
 
-## What is implemented
+## Roles
 
-- Accounts created by an administrator; no public self-registration.
-- Scrypt password hashing with random salts and forced first-login password change.
-- Opaque server sessions stored as SHA-256 hashes; HttpOnly, SameSite=Strict cookies.
-- Eight-hour absolute sessions and 30-minute idle expiry.
-- Origin checks, CSRF tokens, request-size limits, login rate limits, CSP and clickjacking protection.
-- Learner, manager and admin roles enforced on the server.
-- Server-side quiz grading; answer keys are absent from `/api/catalog`.
-- Unit progress, assignments, deliberately shared evidence, manager review and immutable audit events.
-- Managers see only explicitly assigned learners and deliberately shared evidence. Personal notes are not in the team schema.
-- WAL-mode SQLite with foreign keys, transactions and recovery-friendly single-file storage.
+| Action | Learner | Manager | Administrator |
+|---|---|---|---|
+| Learn, take checks, save applications | Yes | Yes | Yes |
+| Write evidence and choose to share it | Yes | Yes | Yes |
+| See scores, completion and assignments | Own | Direct reports | Everyone |
+| Assign units, review shared evidence, download the report | – | Direct reports | Everyone |
+| Create, import, edit, deactivate and erase accounts | – | – | Yes |
+| Read the activity log | – | – | Yes |
 
-## Start a controlled pilot
+Managers never see application text, private evidence, notes or self-ratings in the application.
 
-Requires Node.js 22.16 or newer because it uses the built-in `node:sqlite` module.
+## Start
 
 ```bash
-npm run build
-npm run team:bootstrap -- --email admin@company.example --name "KAD Administrator"
+npm run team:bootstrap -- --email admin@company.example --name "Your Name"
 npm run team
 ```
 
-Open `http://127.0.0.1:3000/#/login`, sign in with the temporary password printed once by bootstrap, and change it immediately.
+The first command prints a temporary password once. Sign in at `/#/team`, change it, then add people under **Accounts**: one by one, or with a CSV file (`name,email,role,department,stage,manager_email`). Each person gets a temporary password that opens only the password-change screen.
 
-Environment variables: `PORT` or `KAD_TEAM_PORT`, `KAD_TEAM_HOST`, `KAD_DATA_DIR`, and `KAD_COOKIE_SECURE=true` behind production HTTPS.
+## Settings
 
-The `backend/data` directory is ignored by Git. Back it up outside the server using encrypted storage and test restoration before employee use.
+Copy `.env.example` to `.env`, or set the same variables on the server.
 
-## Deployment boundary
+| Variable | Meaning |
+|---|---|
+| `KAD_TEAM_HOST`, `KAD_TEAM_PORT` | Address and port. `PORT` is used when `KAD_TEAM_PORT` is not set |
+| `KAD_DATA_DIR` | Permanent folder for the database |
+| `KAD_ORIGIN` | Public address. Required behind a proxy that changes the Host header |
+| `KAD_COOKIE_SECURE` | `true` behind HTTPS |
+| `KAD_TRUST_PROXY` | `true` only behind your own proxy, so that sign-in limits use the real address |
 
-The included Vercel configuration publishes Personal Mode only. SQLite Team Mode requires a persistent disk and a single coordinated Node service; do not deploy its database on ephemeral serverless storage. Place the Node service behind an HTTPS reverse proxy, restrict host access, set `KAD_COOKIE_SECURE=true`, monitor logs, and adopt retention and deletion rules before real employee records are added.
+## Security design
 
-This implementation is suitable for a controlled pilot after organizational, security and content approval. It is not an accreditation system, an automated promotion engine, SSO, MFA, HRIS, SCORM/xAPI, or a penetration-test claim.
+- scrypt password hashes with random salts. Sign-in takes the same work for unknown accounts.
+- Session tokens are random, stored only as SHA-256 hashes, sent in an HttpOnly SameSite=Strict cookie, and end after 8 hours or 30 idle minutes.
+- Every write needs a CSRF token and an allowed Origin.
+- 8 failed sign-ins per account and address, or 100 per address, pause sign-in for 15 minutes. Successful sign-ins are not counted. Counters are in memory and restart with the service.
+- Correct answers are returned only after a pass or a third attempt. The answers are also inside the public application files, so checks are learning tools, not secure exams.
+- Password reset, role change and deactivation end open sessions. The last active administrator cannot be removed.
+- **Erase** deletes a deactivated person's data and keeps an anonymous row for old references. Backups still contain it until they expire.
+- The activity log is kept in the same database. It is not tamper-proof against someone who controls the server.
+
+Not included: single sign-on, multi-factor authentication, email, HRIS or SCORM links, and an external penetration test.

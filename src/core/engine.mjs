@@ -1,6 +1,5 @@
 export const PASS_SCORE = 80;
 export const REFLECTION_MIN = 40;
-export const REQUIRED_WATCH_PERCENT = 90;
 export const UNIT_APPLICATION_MIN = 80;
 export function shuffle(items, random = Math.random) {
   const out = [...items];
@@ -15,20 +14,6 @@ export function calculateScore(questions, answers) {
   const correct = questions.filter(q => answers[q.id] === q.correctId).length;
   const percent = Math.round(correct / questions.length * 100);
   return {correct,total:questions.length,percent,passed:percent >= PASS_SCORE};
-}
-export function coverage(progress) {
-  if (!progress || !progress.duration || progress.duration < 1) return 0;
-  const watched = [...new Set(progress.watched || [])].filter(s => Number.isInteger(s) && s >= 0 && s < progress.duration).length;
-  return Math.min(100, Math.floor(watched / progress.duration * 100));
-}
-export function viewingComplete(progress) {
-  return coverage(progress) >= REQUIRED_WATCH_PERCENT;
-}
-export function canAttemptQuiz(progress) {
-  // YouTube playback is an optional learning resource. Availability, embeds,
-  // duration reporting and playback events are controlled by a third party,
-  // so they must never block an assessment or distort completion.
-  return true;
 }
 export function lessonComplete(progress) {
   return (progress?.bestScore ?? 0) >= PASS_SCORE &&
@@ -67,15 +52,6 @@ export function nextLesson(lessons,state,language=null) {
 }
 export function canonicalLessonId(lesson) {
   return `leadership.${lesson.moduleId}.${lesson.id}`;
-}
-export function canonicalMap(lessons) {
-  return Object.fromEntries(lessons.map(l=>[l.id,canonicalLessonId(l)]));
-}
-export function questionCountForDuration(durationSeconds) {
-  if(!Number.isFinite(durationSeconds) || durationSeconds<=0) return 5;
-  if(durationSeconds<=360) return 5;
-  if(durationSeconds<=720) return 7;
-  return 10;
 }
 export function checksumString(input) {
   const text = typeof input==="string" ? input : JSON.stringify(input);

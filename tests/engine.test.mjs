@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import {curriculum} from "../src/data/curriculum.mjs";
 import {questionBank} from "../src/data/questions.mjs";
 import {cases,tools,futureTracks} from "../src/data/practice.mjs";
-import {shuffle,calculateScore,coverage,lessonComplete,viewingComplete,canAttemptQuiz,completionStats,canIssueRecord,validYoutubeId,validateTextFields,nextLesson,canonicalLessonId,canonicalMap,questionCountForDuration,checksumString,mergeProgress,REQUIRED_WATCH_PERCENT} from "../src/core/engine.mjs";
-import {freshState,validateImport,loadState,saveState,recoverStorage,migrateV1toV2,SCHEMA_VERSION,STORAGE_KEY} from "../src/core/state.mjs";
+import {shuffle,calculateScore,lessonComplete,completionStats,canIssueRecord,validYoutubeId,validateTextFields,nextLesson,canonicalLessonId,checksumString,mergeProgress} from "../src/core/engine.mjs";
+import {recordFromLegacy} from "../src/core/idb.mjs";
+import {backupPayload,freshState,validateImport,loadState,saveState,recoverStorage,migrateV1toV2,SCHEMA_VERSION,STORAGE_KEY} from "../src/core/state.mjs";
 import {STRICT_KAD_VIDEO_MODE,videoCandidates} from "../src/data/curriculum.mjs";
-import {academyTracks,academyUnits,academyQuestions,academyStats} from "../src/data/academy.mjs";
+import {academyUnits} from "../src/data/academy.mjs";
 import {unitComplete,academyCompletionStats,UNIT_APPLICATION_MIN} from "../src/core/engine.mjs";
 import {esc,formatTime} from "../src/core/dom.mjs";
 const qs=questionBank[curriculum.lessons[0].id];
@@ -17,12 +18,6 @@ test("curriculum has 9 modules, 20 unique videos, 119 bilingual questions",()=>{
  assert.equal(Object.values(questionBank).flat().length,119);
  assert.equal(cases.length,9);assert.equal(tools.length,9);
  for(const l of curriculum.lessons){assert.equal(questionBank[l.id].length,l.questionCount);assert(l.title.en&&l.title.ar);assert(l.brief.every(b=>b.en&&b.ar));}
-});
-test("ELEVATE 2.1 publishes five tracks, 30 units and 150 bilingual questions",()=>{
- assert.equal(academyTracks.length,5);assert.equal(academyUnits.length,30);assert.equal(Object.values(academyQuestions).flat().length,150);
- assert.deepEqual(academyStats,{tracks:5,units:30,questions:150,minutes:450});
- assert.equal(new Set(academyUnits.map(unit=>unit.id)).size,30);
- for(const unit of academyUnits){assert(unit.title.ar&&unit.title.en);assert.equal(unit.questions.length,5);}
 });
 test("academy unit completion keeps reading, knowledge and application separate",()=>{
  const application="A specific workplace action with observed evidence and a clear adjustment for the next attempt.";
@@ -70,23 +65,6 @@ test("empty assessment never counts as passed",()=>assert.equal(calculateScore([
 test("shuffle preserves identities and does not mutate the input",()=>{
  const a=["a","b","c","d"],out=shuffle(a,()=>0);
  assert.deepEqual(a,["a","b","c","d"]);assert.deepEqual([...out].sort(),a);assert.notDeepEqual(out,a);
-});
-test("playback coverage counts unique seconds only",()=>{
- assert.equal(coverage({duration:10,watched:[0,1,1,1,2]}),30);
- assert.equal(coverage({duration:10,watched:[-1,0,1,100]}),20);
- assert.equal(coverage({duration:0,watched:[1]}),0);
-});
-test("seeking to the end is not coverage",()=>assert.equal(viewingComplete({duration:100,watched:[99]}),false));
-test("only measured 90 percent coverage completes the viewing step",()=>{
- assert(viewingComplete({duration:10,watched:[0,1,2,3,4,5,6,7,8]}));
- assert(!viewingComplete({selfConfirmed:true}));
- assert(!viewingComplete({}));
- assert.equal(REQUIRED_WATCH_PERCENT,90);
-});
-test("quiz remains available independently of YouTube playback",()=>{
- assert.equal(canAttemptQuiz(),true);
- assert.equal(canAttemptQuiz({duration:100,watched:[0]}),true);
- assert.equal(canAttemptQuiz({duration:100,watched:Array.from({length:90},(_,i)=>i)}),true);
 });
 test("lesson completion requires a passed quiz and reflection, not YouTube telemetry",()=>{
  assert(lessonComplete(complete));assert(lessonComplete({...complete,watched:[],duration:0}));
@@ -150,16 +128,10 @@ test("storage failures do not crash the application",()=>{
  assert.doesNotThrow(()=>loadState(storage));assert.equal(saveState(freshState(),storage),false);recoverStorage(storage);
 });
 
-test("coverage cannot round less than 90 percent up to completion",()=>{
- const p={duration:200,watched:Array.from({length:179},(_,i)=>i)};
- assert.equal(coverage(p),89);
- assert.equal(viewingComplete(p),false);
-});
 test("canonical lesson IDs are unique and stable",()=>{
  const ids=curriculum.lessons.map(canonicalLessonId);
  assert.equal(new Set(ids).size,ids.length);
  for(const l of curriculum.lessons)assert.equal(canonicalLessonId(l),`leadership.${l.moduleId}.${l.id}`);
- assert.equal(Object.keys(canonicalMap(curriculum.lessons)).length,curriculum.lessons.length);
 });
 test("next lesson stays inside the chosen language journey",()=>{
  const s=freshState();
@@ -167,14 +139,6 @@ test("next lesson stays inside the chosen language journey",()=>{
  assert.equal(ar.language,"ar");
  const en=nextLesson(curriculum.lessons,s,"en");
  assert.equal(en.language,"en");
-});
-test("visible quiz size follows video duration bands",()=>{
- assert.equal(questionCountForDuration(300),5);
- assert.equal(questionCountForDuration(360),5);
- assert.equal(questionCountForDuration(361),7);
- assert.equal(questionCountForDuration(720),7);
- assert.equal(questionCountForDuration(721),10);
- assert.equal(questionCountForDuration(null),5);
 });
 test("merge keeps united watch ranges and maximum scores",()=>{
  const merged=mergeProgress(
@@ -215,4 +179,22 @@ test("strict KAD video mode stays off and candidates stay drafts",()=>{
  assert.equal(videoCandidates.en.length,11);
  assert(videoCandidates.ar.every(c=>c.status==="draft"));
  assert(videoCandidates.en.every(c=>c.status==="draft"));
+});
+
+test("a 3.0 backup round trip keeps every record and detects tampering",()=>{
+ const s=freshState();s.language="ar";s.profile.sectors=["sports"];s.unitProgress["lead-trust"]={readConfirmed:true,bestScore:80,application:"x".repeat(80),attempts:[{percent:80,at:"2026-12-27"}]};s.skillRatings={"mep-s1":2};s.unitDrafts["lead-coach"]={answers:{"lead-coach-q1":"o2"},order:{},application:"draft"};s.teamQueue=[{kind:"quiz",unitId:"lead-trust",payload:{}}];
+ const file=JSON.parse(JSON.stringify(backupPayload(s))),back=validateImport(file);
+ assert.deepEqual(back.unitProgress,s.unitProgress);assert.deepEqual(back.unitDrafts,s.unitDrafts);assert.deepEqual(back.skillRatings,s.skillRatings);assert.deepEqual(back.teamQueue,[],"waiting team work never travels in a backup");
+ file.unitProgress["lead-trust"].bestScore=100;assert.throws(()=>validateImport(file));
+ for(const bad of [{skillRatings:{a:9}},{unitDrafts:{a:{order:{q:["o0"]}}}},{unitProgress:{a:{last:{answers:{q:5},percent:10}}}},{sectorChecks:{a:{}}},{profile:{sectors:[1]}}])assert.throws(()=>validateImport({...freshState(),...bad}));
+});
+test("backups exported by release 2.1 still import",()=>{
+ const {unitDrafts,skillRatings,sectorChecks,teamQueue,...old}=freshState();delete old.profile.sectors;old.language="en";
+ const part={schemaVersion:old.schemaVersion,progress:old.progress,notes:old.notes,saved:old.saved,practices:old.practices,capstone:old.capstone,deviceProfileId:old.deviceProfileId};
+ const back=validateImport(JSON.parse(JSON.stringify({...old,exportedAt:"2026-09-17",checksum:checksumString(part)})));
+ assert.equal(back.language,"en");assert.deepEqual(back.skillRatings,{});assert.deepEqual(back.profile.sectors,[]);
+});
+test("the split IndexedDB record of release 2.1 is rebuilt",()=>{
+ const record=recordFromLegacy({metadata:{updatedAt:"t",deviceProfileId:"d",issues:[]},preferences:{language:"ar",reducedMotion:false,highContrast:false,theme:"dark"},profile:{name:"A"},lessonProgress:{},unitProgress:{"lead-trust":{readConfirmed:true}},notes:[{id:"n",text:"kept"}]});
+ const state=validateImport(record);assert.equal(state.theme,"dark");assert.equal(state.unitProgress["lead-trust"].readConfirmed,true);assert.equal(state.notes[0].text,"kept");assert.equal(recordFromLegacy({}),null);
 });

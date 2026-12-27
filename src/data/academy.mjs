@@ -1,3 +1,10 @@
+import {leadDepth} from "./depth/lead.mjs";
+import {connectDepth} from "./depth/connect.mjs";
+import {solveDepth} from "./depth/solve.mjs";
+import {deliverDepth} from "./depth/deliver.mjs";
+import {adaptDepth} from "./depth/adapt.mjs";
+import {craftDepth,craftUnits} from "./depth/craft.mjs";
+import {buildQuestion,pair} from "./depth/format.mjs";
 const b=(en,ar)=>({en,ar});
 
 export const developmentLevels=[
@@ -51,45 +58,44 @@ const rawTracks=[
   ]]
 ];
 
-function questionSet(unit){
-  const q=(suffix,prompt,correct,wrong,explanation,type)=>({
-    id:`${unit.id}-q${suffix}`,prompt,options:[{id:"o0",text:correct},...wrong.map((text,i)=>({id:`o${i+1}`,text}))],correctId:"o0",explanation,type
-  });
-  return [
-    q(1,b(`Which statement best captures ${unit.title.en.toLowerCase()}?`,`أي عبارة تلخص ${unit.title.ar} بصورة أفضل؟`),unit.principle,[b("It depends mainly on personal charisma.","تعتمد أساسًا على الكاريزما الشخصية."),b("It removes the need for evidence.","تلغي الحاجة إلى الدليل."),b("It means adding more approvals.","تعني إضافة المزيد من الموافقات.")],unit.principle,"concept"),
-    q(2,b("What is the most useful first response in this KAD situation?","ما الاستجابة الأولى الأكثر فائدة في موقف كاد هذا؟"),unit.mission,[b("Act immediately without clarifying the intended result.","ابدأ فورًا دون توضيح النتيجة المقصودة."),b("Wait for the problem to resolve itself.","انتظر أن تُحل المشكلة من تلقاء نفسها."),b("Move responsibility to another team without a handover.","انقل المسؤولية إلى فريق آخر دون تسليم.")],b("The mission turns the principle into a bounded, observable action.","تحول المهمة المبدأ إلى إجراء محدد يمكن ملاحظته."),"kad-scenario"),
-    q(3,b("Which common mistake should be avoided?","ما الخطأ الشائع الذي يجب تجنبه؟"),unit.mistake,[b("Naming the intended outcome.","تسمية النتيجة المقصودة."),b("Making ownership visible.","إظهار المسؤولية بوضوح."),b("Reviewing evidence after action.","مراجعة الدليل بعد الإجراء.")],b("Recognizing the predictable failure pattern makes a better response easier to choose.","يساعد التعرف على نمط التعثر المتوقع في اختيار استجابة أفضل."),"concept"),
-    q(4,b("What would count as credible evidence of application?","ما الذي يعد دليلًا موثوقًا على التطبيق؟"),b("A dated example of the action, what happened and what will change next.","مثال مؤرخ للإجراء وما حدث وما الذي سيتغير لاحقًا."),[b("A claim that the topic was understood.","ادعاء فهم الموضوع."),b("A copied definition with no workplace example.","تعريف منسوخ دون مثال من العمل."),b("A perfect result with no limitation recorded.","نتيجة مثالية دون تسجيل أي حدود.")],b("Application evidence records action and learning without overstating causation.","يسجل دليل التطبيق الإجراء والتعلم دون مبالغة في ادعاء السببية."),"application"),
-    q(5,b("How should progress in this unit be interpreted?","كيف ينبغي تفسير التقدم في هذه الوحدة؟"),b("As formative learning evidence that still needs workplace practice and review.","كدليل تعلم تكويني ما زال يحتاج ممارسة ومراجعة في العمل."),[b("As an independently verified professional certification.","كاعتماد مهني متحقق منه مستقلًا."),b("As an automatic promotion recommendation.","كتوصية ترقية تلقائية."),b("As proof that future outcomes are guaranteed.","كدليل على ضمان النتائج المستقبلية.")],b("KAD ELEVATE separates learning activity from employment decisions and verified competence.","يفصل KAD ELEVATE بين نشاط التعلم وقرارات التوظيف والكفاءة المتحقق منها."),"integrity")
-  ];
-}
+// Sixth track: professional practice in a multidisciplinary design consultancy.
+rawTracks.push(["craft","CRAFT",b("Professional design practice","الممارسة المهنية للتصميم"),b("Brief, coordinate, check, cost and supervise work the way a dependable consultancy does.","اكتب الموجز ونسّق وراجع واضبط التكلفة وأشرف على العمل كما يفعل مكتب استشاري يُعتمد عليه."),"01—12","layers",
+  craftUnits.map(([slug,title,principle,scenario,mistake,mission,level])=>[slug,pair(title),pair(principle),pair(scenario),pair(mistake),pair(mission),level])]);
 
-// Curated, verified YouTube resources per track (public title/URL matched).
-// A supporting video is an OPTIONAL resource: it never blocks the check or completion.
-const trackVideoPools={
-  lead:["ieYl_Uht-_k","LU84BFFqKvI","a5oKAWzy4F8","P8ojeO9za84","-rnGUbhFhdg","53VDbPb2X0A","dGA9P4g8fDM","O_sbecnb45M","G7OzFyilUOM","RJkW1ovaMo0"],
-  connect:["aDMtx5ivKK0","e3-cc6bxRjc","HAnw168huqA","FbtHJm8vFpE","ltMIpsV6Fao"],
-  solve:["HAnw168huqA","OntE3tCaUR0","O8OytB6LfXo","MmkTKE5B7Q4","2ZuT9_BVr1M"],
-  deliver:["7ZAP4UggsjE","byUbSHzgxB8","dGA9P4g8fDM","ltMIpsV6Fao","LZGZDRcLQTk"],
-  adapt:["yN3FLEuMU10","jhtwqK3iOV8","G7OzFyilUOM","vtr7aPzqGQg","OntE3tCaUR0"]
+const unitDepth={...leadDepth,...connectDepth,...solveDepth,...deliverDepth,...adaptDepth,...craftDepth};
+
+// Supporting videos are optional and are attached only where a registered library lesson
+// covers the same topic. A unit without a matching video simply has none.
+const unitVideos={
+  "lead-purpose":["ieYl_Uht-_k","Edraak"],
+  "lead-trust":["P8ojeO9za84","Simon Sinek"],
+  "lead-feedback":["MmkTKE5B7Q4","Harvard Business Review"],
+  "lead-delegate":["-rnGUbhFhdg","Simon Sinek"],
+  "lead-conflict":["53VDbPb2X0A","Edraak"],
+  "connect-listen":["aDMtx5ivKK0","Harvard Business Review"],
+  "connect-negotiate":["OntE3tCaUR0","Harvard Business Review"],
+  "adapt-pressure":["yN3FLEuMU10","Edraak"]
 };
-const videoSourceLabels={
-  ieYl_Uht_k:"Edraak",a5oKAWzy4F8:"Edraak",O_sbecnb45M:"Edraak",vtr7aPzqGQg:"Edraak",RJkW1ovaMo0:"Edraak",
-  G7OzFyilUOM:"Edraak",yN3FLEuMU10:"Edraak","53VDbPb2X0A":"Edraak",dGA9P4g8fDM:"Edraak","e3-cc6bxRjc":"Edraak",
-  "2ZuT9_BVr1M":"Edraak","7ZAP4UggsjE":"Edraak",byUbSHzgxB8:"Edraak",ltMIpsV6Fao:"Edraak",
-  LU84BFFqKvI:"Harvard Business Review",aDMtx5ivKK0:"Harvard Business Review",MmkTKE5B7Q4:"Harvard Business Review",
-  O8OytB6LfXo:"Stanford GSB",OntE3tCaUR0:"Harvard Business Review",FbtHJm8vFpE:"Harvard Business Review",
-  jhtwqK3iOV8:"Harvard Business Review",HAnw168huqA:"Stanford GSB",GZgmoxOgfig:"Amy Edmondson",
-  P8ojeO9za84:"Simon Sinek","-rnGUbhFhdg":"TEDx",LZGZDRcLQTk:"Simon Sinek"
-};
+
+// Reading at about 150 words a minute, six minutes for the check and ten to plan and write the application.
+function minutesFor(unit){
+  const text=[unit.principle,unit.scenario,unit.mistake,unit.mission,unit.weak,unit.strong,...unit.ideas,...unit.steps];
+  const words=text.reduce((sum,item)=>sum+item.ar.split(/\s+/).length,0);
+  return Math.ceil(words/150)+16;
+}
 
 export const academyTracks=rawTracks.map(([id,code,title,description,months,icon,units],trackIndex)=>({
   id,code,title,description,months,icon,order:trackIndex+1,
   units:units.map(([slug,title,principle,scenario,mistake,mission,level],unitIndex)=>{
-    const pool=trackVideoPools[id]||[];
-    const youtubeId=pool.length?pool[unitIndex%pool.length]:null;
-    const unit={id:`${id}-${slug}`,slug,trackId:id,number:unitIndex+1,title,principle,scenario,mistake,mission,level,estimatedMinutes:15,sourceIds:[],youtubeId,videoSource:(youtubeId&&videoSourceLabels[youtubeId])||"Public source"};
-    unit.questions=questionSet(unit);
+    const unitId=`${id}-${slug}`,depth=unitDepth[unitId],video=unitVideos[unitId];
+    if(!depth)throw new Error(`Missing learning content for ${unitId}`);
+    const unit={
+      id:unitId,slug,trackId:id,number:unitIndex+1,title,principle,scenario,mistake,mission,level,
+      ideas:depth.ideas.map(pair),weak:pair(depth.weak),strong:pair(depth.strong),steps:depth.steps.map(pair),
+      sourceIds:[],youtubeId:video?.[0]||null,videoSource:video?.[1]||""
+    };
+    unit.estimatedMinutes=minutesFor(unit);
+    unit.questions=depth.q.map((item,index)=>buildQuestion(`${unitId}-q${index+1}`,item));
     return unit;
   })
 }));
@@ -97,4 +103,3 @@ export const academyTracks=rawTracks.map(([id,code,title,description,months,icon
 export const academyUnits=academyTracks.flatMap(track=>track.units);
 export const academyQuestions=Object.fromEntries(academyUnits.map(unit=>[unit.id,unit.questions]));
 export const academyStats={tracks:academyTracks.length,units:academyUnits.length,questions:academyUnits.reduce((sum,unit)=>sum+unit.questions.length,0),minutes:academyUnits.reduce((sum,unit)=>sum+unit.estimatedMinutes,0)};
-

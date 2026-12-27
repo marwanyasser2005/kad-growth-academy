@@ -1,28 +1,24 @@
 {
   "name": "KAD ELEVATE Academy",
-  "release": "2.1.0",
-  "edition": "personal_and_team",
-  "deployment": "production_ready",
+  "release": "3.0.0",
+  "status": "ready for a controlled pilot after KAD content, privacy and security approval",
   "content": {
-    "tracks": 5,
-    "units": 30,
-    "academyQuestions": 150,
-    "legacyModules": 9,
-    "legacyLessons": 20,
-    "legacyQuestions": 119,
+    "tracks": 6,
+    "units": 40,
+    "unitQuestions": 200,
+    "departments": 11,
+    "sectors": 7,
+    "libraryLessons": 20,
+    "libraryQuestions": 119,
     "practiceCases": 9,
     "tools": 9,
-    "languages": ["ar", "en"]
+    "languages": [
+      "ar",
+      "en"
+    ]
   },
   "modes": {
     "personal": "static_local_first",
     "team": "node_sqlite_authenticated"
-  },
-  "verification": {
-    "nodeTests": { "passed": 41, "total": 41 },
-    "contentCheck": "PASS",
-    "browserFlow": "PASS",
-    "responsiveFlow": "PASS",
-    "teamApiSmoke": "PASS"
   }
 }

@@ -1,0 +1,1040 @@
+{
+  "version": "3.0.0",
+  "careerStages": [
+    {
+      "id": "emerging",
+      "levels": [
+        "L1",
+        "L2"
+      ],
+      "title": {
+        "en": "Early career",
+        "ar": "بداية المسار المهني"
+      }
+    },
+    {
+      "id": "experienced",
+      "levels": [
+        "L2",
+        "L3"
+      ],
+      "title": {
+        "en": "Experienced professional",
+        "ar": "مهني ذو خبرة"
+      }
+    },
+    {
+      "id": "leader",
+      "levels": [
+        "L3",
+        "L4"
+      ],
+      "title": {
+        "en": "Team or project leader",
+        "ar": "قائد فريق أو مشروع"
+      }
+    },
+    {
+      "id": "manager",
+      "levels": [
+        "L4",
+        "L5"
+      ],
+      "title": {
+        "en": "Head of department or director",
+        "ar": "رئيس قسم أو مدير"
+      }
+    }
+  ],
+  "departments": [
+    {
+      "id": "architecture",
+      "icon": "grid",
+      "title": {
+        "en": "Architecture",
+        "ar": "العمارة"
+      },
+      "focus": {
+        "en": "Lead the design idea from brief to site, and hold the disciplines together.",
+        "ar": "قيادة فكرة التصميم من الموجز إلى الموقع وربط التخصصات معًا."
+      },
+      "interfaces": {
+        "en": "Structure, MEP, Interiors, Landscape, Site Supervision",
+        "ar": "الإنشائي، MEP، الديكور، اللاندسكيب، الإشراف"
+      },
+      "skills": [
+        {
+          "id": "architecture-s1",
+          "text": {
+            "en": "I turn client wishes into written, testable criteria.",
+            "ar": "أحوّل رغبات العميل إلى معايير مكتوبة قابلة للاختبار."
+          }
+        },
+        {
+          "id": "architecture-s2",
+          "text": {
+            "en": "I agree structural and service zones before detailing.",
+            "ar": "أتفق على مناطق الإنشائي والخدمات قبل التفصيل."
+          }
+        },
+        {
+          "id": "architecture-s3",
+          "text": {
+            "en": "I check area, levels, escape and access before every issue.",
+            "ar": "أراجع المساحات والمناسيب والهروب والوصول قبل كل إصدار."
+          }
+        },
+        {
+          "id": "architecture-s4",
+          "text": {
+            "en": "I present options with honest trade-offs.",
+            "ar": "أعرض البدائل بمفاضلات صادقة."
+          }
+        },
+        {
+          "id": "architecture-s5",
+          "text": {
+            "en": "I explain why a critical detail matters to the site team.",
+            "ar": "أشرح لفريق الموقع أهمية التفصيلة الحرجة."
+          }
+        }
+      ],
+      "path": [
+        "craft-brief",
+        "craft-stages",
+        "craft-coordination",
+        "connect-recommend",
+        "craft-checking",
+        "deliver-scope",
+        "craft-sustainability",
+        "craft-cost",
+        "deliver-handover",
+        "solve-options"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Use your next design review to practice this.",
+          "ar": "طبّق هذا في مراجعة التصميم القادمة."
+        },
+        "connect": {
+          "en": "Try it in the next client presentation or comment meeting.",
+          "ar": "جرّبه في عرض العميل أو اجتماع الملاحظات القادم."
+        },
+        "solve": {
+          "en": "Apply it to one plan or façade issue that keeps returning.",
+          "ar": "طبّقه على مشكلة متكررة في مخطط أو واجهة."
+        },
+        "deliver": {
+          "en": "Apply it to the sheets other disciplines wait for.",
+          "ar": "طبّقه على اللوحات التي تنتظرها التخصصات الأخرى."
+        },
+        "adapt": {
+          "en": "Link it to one tool or detail type you use every week.",
+          "ar": "اربطه بأداة أو تفصيلة تستخدمها أسبوعيًا."
+        },
+        "craft": {
+          "en": "Use the architectural package you are working on now.",
+          "ar": "استخدم الحزمة المعمارية التي تعمل عليها الآن."
+        }
+      }
+    },
+    {
+      "id": "interior",
+      "icon": "star",
+      "title": {
+        "en": "Interior Design",
+        "ar": "التصميم الداخلي"
+      },
+      "focus": {
+        "en": "Shape how people experience the space, with finishes and furniture that can be bought, built and maintained.",
+        "ar": "تشكيل تجربة الناس للمكان بتشطيبات وأثاث يمكن شراؤها وتنفيذها وصيانتها."
+      },
+      "interfaces": {
+        "en": "Architecture, MEP, suppliers, client brand team",
+        "ar": "العمارة، MEP، الموردون، فريق العلامة لدى العميل"
+      },
+      "skills": [
+        {
+          "id": "interior-s1",
+          "text": {
+            "en": "I connect every material choice to use, cleaning and budget.",
+            "ar": "أربط كل اختيار مادة بالاستخدام والتنظيف والميزانية."
+          }
+        },
+        {
+          "id": "interior-s2",
+          "text": {
+            "en": "I coordinate ceilings with lighting, air and sprinklers.",
+            "ar": "أنسّق الأسقف مع الإنارة والهواء والرشاشات."
+          }
+        },
+        {
+          "id": "interior-s3",
+          "text": {
+            "en": "I keep the finishes schedule equal to the drawings.",
+            "ar": "أحافظ على تطابق جدول التشطيبات مع الرسومات."
+          }
+        },
+        {
+          "id": "interior-s4",
+          "text": {
+            "en": "I show samples and mood images for what they are.",
+            "ar": "أعرض العينات وصور الإلهام على حقيقتها."
+          }
+        },
+        {
+          "id": "interior-s5",
+          "text": {
+            "en": "I record client selections with dates and names.",
+            "ar": "أسجل اختيارات العميل بالتاريخ والاسم."
+          }
+        }
+      ],
+      "path": [
+        "craft-brief",
+        "connect-listen",
+        "connect-recommend",
+        "craft-coordination",
+        "craft-tender",
+        "craft-cost",
+        "deliver-scope",
+        "deliver-close-loop",
+        "craft-ethics"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it when you guide a finishes or furniture package.",
+          "ar": "طبّقه عند قيادة حزمة تشطيبات أو أثاث."
+        },
+        "connect": {
+          "en": "Try it when a client changes a material or a mood.",
+          "ar": "جرّبه عندما يغيّر العميل مادة أو طابعًا."
+        },
+        "solve": {
+          "en": "Apply it to one ceiling, joinery or sample problem.",
+          "ar": "طبّقه على مشكلة سقف أو نجارة أو عينة."
+        },
+        "deliver": {
+          "en": "Apply it to the finishes schedule and sample approvals.",
+          "ar": "طبّقه على جدول التشطيبات واعتماد العينات."
+        },
+        "adapt": {
+          "en": "Link it to a new material, supplier or visualization tool.",
+          "ar": "اربطه بمادة أو مورد أو أداة إظهار جديدة."
+        },
+        "craft": {
+          "en": "Use one room and follow it through every document.",
+          "ar": "اختر غرفة واحدة وتتبعها في كل المستندات."
+        }
+      }
+    },
+    {
+      "id": "urban",
+      "icon": "compass",
+      "title": {
+        "en": "Urban & Master Planning",
+        "ar": "التخطيط العمراني والمخطط العام"
+      },
+      "focus": {
+        "en": "Balance land use, movement, phasing and value across whole communities.",
+        "ar": "موازنة استخدامات الأراضي والحركة والمراحل والقيمة في مجتمعات كاملة."
+      },
+      "interfaces": {
+        "en": "Infrastructure, Landscape, Real Estate, authorities, developers",
+        "ar": "البنية التحتية، اللاندسكيب، التطوير العقاري، الجهات، المطورون"
+      },
+      "skills": [
+        {
+          "id": "urban-s1",
+          "text": {
+            "en": "I keep one controlled land-use and area table.",
+            "ar": "أحافظ على جدول واحد معتمد للاستخدامات والمساحات."
+          }
+        },
+        {
+          "id": "urban-s2",
+          "text": {
+            "en": "I test roads, walking and services with Infrastructure early.",
+            "ar": "أختبر الطرق والمشي والمرافق مع البنية التحتية مبكرًا."
+          }
+        },
+        {
+          "id": "urban-s3",
+          "text": {
+            "en": "I explain planning trade-offs in simple language.",
+            "ar": "أشرح مفاضلات التخطيط بلغة بسيطة."
+          }
+        },
+        {
+          "id": "urban-s4",
+          "text": {
+            "en": "I plan phases that work on their own.",
+            "ar": "أخطط مراحل يمكن أن تعمل كل منها بمفردها."
+          }
+        },
+        {
+          "id": "urban-s5",
+          "text": {
+            "en": "I record assumptions behind density and parking numbers.",
+            "ar": "أسجل الافتراضات وراء أرقام الكثافة ومواقف السيارات."
+          }
+        }
+      ],
+      "path": [
+        "craft-brief",
+        "solve-frame",
+        "solve-options",
+        "craft-sustainability",
+        "connect-negotiate",
+        "craft-stages",
+        "craft-information",
+        "lead-strategy",
+        "connect-recommend"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it when several teams depend on one master plan.",
+          "ar": "طبّقه عندما تعتمد فرق عدة على مخطط عام واحد."
+        },
+        "connect": {
+          "en": "Try it when you explain density, roads or phasing to a client.",
+          "ar": "جرّبه عند شرح الكثافة أو الطرق أو المراحل للعميل."
+        },
+        "solve": {
+          "en": "Apply it to one conflict between area, movement and open space.",
+          "ar": "طبّقه على تعارض بين المساحة والحركة والفراغ المفتوح."
+        },
+        "deliver": {
+          "en": "Apply it to the area table and the phase boundaries.",
+          "ar": "طبّقه على جدول المساحات وحدود المراحل."
+        },
+        "adapt": {
+          "en": "Link it to a GIS, data or public-space skill.",
+          "ar": "اربطه بمهارة GIS أو بيانات أو فراغ عام."
+        },
+        "craft": {
+          "en": "Use one zone of the master plan as your example.",
+          "ar": "استخدم منطقة واحدة من المخطط العام كمثال."
+        }
+      }
+    },
+    {
+      "id": "landscape",
+      "icon": "sun",
+      "title": {
+        "en": "Landscape",
+        "ar": "تنسيق المواقع"
+      },
+      "focus": {
+        "en": "Create outdoor places people use, with planting and water choices that suit the climate.",
+        "ar": "ابتكار أماكن خارجية يستخدمها الناس باختيارات زراعة ومياه تناسب المناخ."
+      },
+      "interfaces": {
+        "en": "Architecture, Infrastructure, MEP, Structure over podiums",
+        "ar": "العمارة، البنية التحتية، MEP، الإنشائي فوق الأسقف"
+      },
+      "skills": [
+        {
+          "id": "landscape-s1",
+          "text": {
+            "en": "I coordinate finished levels and drainage before planting.",
+            "ar": "أنسّق المناسيب والصرف قبل الزراعة."
+          }
+        },
+        {
+          "id": "landscape-s2",
+          "text": {
+            "en": "I choose planting by water, shade and maintenance.",
+            "ar": "أختار النباتات حسب المياه والظل والصيانة."
+          }
+        },
+        {
+          "id": "landscape-s3",
+          "text": {
+            "en": "I share soil depth and loads with Structure.",
+            "ar": "أشارك عمق التربة والأحمال مع الإنشائي."
+          }
+        },
+        {
+          "id": "landscape-s4",
+          "text": {
+            "en": "I design for shade and night use, not only for photos.",
+            "ar": "أصمم للظل والاستخدام الليلي وليس للصور فقط."
+          }
+        },
+        {
+          "id": "landscape-s5",
+          "text": {
+            "en": "I give the maintenance team clear information.",
+            "ar": "أقدم لفريق الصيانة معلومات واضحة."
+          }
+        }
+      ],
+      "path": [
+        "craft-sustainability",
+        "craft-coordination",
+        "solve-root-cause",
+        "deliver-handover",
+        "craft-cost",
+        "connect-updates",
+        "craft-site",
+        "adapt-experiments"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it on one shared outdoor zone.",
+          "ar": "طبّقه على منطقة خارجية مشتركة."
+        },
+        "connect": {
+          "en": "Try it when you explain planting or water choices.",
+          "ar": "جرّبه عند شرح اختيارات الزراعة أو المياه."
+        },
+        "solve": {
+          "en": "Apply it to a drainage, shade or plant-loss problem.",
+          "ar": "طبّقه على مشكلة صرف أو ظل أو فقد نباتات."
+        },
+        "deliver": {
+          "en": "Apply it to levels, irrigation and soil information.",
+          "ar": "طبّقه على المناسيب والري وبيانات التربة."
+        },
+        "adapt": {
+          "en": "Link it to native planting or an irrigation trial.",
+          "ar": "اربطه بالنباتات المحلية أو تجربة ري."
+        },
+        "craft": {
+          "en": "Use one garden, from idea to maintenance.",
+          "ar": "استخدم حديقة واحدة من الفكرة إلى الصيانة."
+        }
+      }
+    },
+    {
+      "id": "structure",
+      "icon": "layers",
+      "title": {
+        "en": "Structural Engineering",
+        "ar": "الهندسة الإنشائية"
+      },
+      "focus": {
+        "en": "Protect safety while supporting the architectural idea and an efficient build.",
+        "ar": "حماية السلامة مع دعم الفكرة المعمارية وكفاءة التنفيذ."
+      },
+      "interfaces": {
+        "en": "Architecture, MEP, Infrastructure, Site Supervision, contractor",
+        "ar": "العمارة، MEP، البنية التحتية، الإشراف، المقاول"
+      },
+      "skills": [
+        {
+          "id": "structure-s1",
+          "text": {
+            "en": "I state assumptions for soil, loads and codes in writing.",
+            "ar": "أكتب افتراضات التربة والأحمال والأكواد بوضوح."
+          }
+        },
+        {
+          "id": "structure-s2",
+          "text": {
+            "en": "I explain limits early and offer alternatives.",
+            "ar": "أوضح الحدود مبكرًا وأقدم بدائل."
+          }
+        },
+        {
+          "id": "structure-s3",
+          "text": {
+            "en": "I have critical calculations independently checked.",
+            "ar": "أطلب مراجعة مستقلة للحسابات الحرجة."
+          }
+        },
+        {
+          "id": "structure-s4",
+          "text": {
+            "en": "I coordinate openings with MEP before issue.",
+            "ar": "أنسّق الفتحات مع الـMEP قبل الإصدار."
+          }
+        },
+        {
+          "id": "structure-s5",
+          "text": {
+            "en": "I answer site questions with a reference and a sketch.",
+            "ar": "أجيب أسئلة الموقع بمرجع ورسم توضيحي."
+          }
+        }
+      ],
+      "path": [
+        "solve-judgment",
+        "craft-checking",
+        "craft-coordination",
+        "craft-ethics",
+        "lead-conflict",
+        "craft-information",
+        "craft-site",
+        "craft-cost",
+        "deliver-handover"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it when you review a junior engineer’s model.",
+          "ar": "طبّقه عند مراجعة نموذج مهندس مبتدئ."
+        },
+        "connect": {
+          "en": "Try it when you explain a structural limit to an architect.",
+          "ar": "جرّبه عند شرح حد إنشائي لمعماري."
+        },
+        "solve": {
+          "en": "Apply it to one span, opening or load assumption.",
+          "ar": "طبّقه على بحر أو فتحة أو افتراض حمل."
+        },
+        "deliver": {
+          "en": "Apply it to the information Architecture and MEP need from you.",
+          "ar": "طبّقه على ما تحتاجه العمارة والـMEP منك."
+        },
+        "adapt": {
+          "en": "Link it to a software check or a new system.",
+          "ar": "اربطه بمراجعة برنامج أو نظام جديد."
+        },
+        "craft": {
+          "en": "Use one critical element and its check record.",
+          "ar": "استخدم عنصرًا حرجًا وسجل مراجعته."
+        }
+      }
+    },
+    {
+      "id": "mep",
+      "icon": "settings",
+      "title": {
+        "en": "MEP Engineering",
+        "ar": "الهندسة الكهروميكانيكية MEP"
+      },
+      "focus": {
+        "en": "Deliver comfort, safety and efficiency inside spaces that others also need.",
+        "ar": "توفير الراحة والسلامة والكفاءة داخل مساحات يحتاجها الآخرون أيضًا."
+      },
+      "interfaces": {
+        "en": "Architecture, Structure, Interiors, Infrastructure, authorities",
+        "ar": "العمارة، الإنشائي، الديكور، البنية التحتية، الجهات"
+      },
+      "skills": [
+        {
+          "id": "mep-s1",
+          "text": {
+            "en": "I give early space needs for plant rooms, shafts and ceilings.",
+            "ar": "أحدد مبكرًا احتياجات غرف المعدات والمناور والأسقف."
+          }
+        },
+        {
+          "id": "mep-s2",
+          "text": {
+            "en": "I keep access for operation and maintenance.",
+            "ar": "أحافظ على مساحة التشغيل والصيانة."
+          }
+        },
+        {
+          "id": "mep-s3",
+          "text": {
+            "en": "I show how design choices change loads and running cost.",
+            "ar": "أوضح أثر قرارات التصميم على الأحمال وتكلفة التشغيل."
+          }
+        },
+        {
+          "id": "mep-s4",
+          "text": {
+            "en": "I coordinate mechanical, electrical, plumbing and fire together.",
+            "ar": "أنسّق الميكانيكا والكهرباء والسباكة والحريق معًا."
+          }
+        },
+        {
+          "id": "mep-s5",
+          "text": {
+            "en": "I review equipment submittals against performance.",
+            "ar": "أراجع اعتمادات المعدات مقابل الأداء المطلوب."
+          }
+        }
+      ],
+      "path": [
+        "craft-coordination",
+        "lead-conflict",
+        "craft-sustainability",
+        "craft-checking",
+        "craft-site",
+        "connect-updates",
+        "craft-cost",
+        "craft-information",
+        "solve-root-cause"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it when mechanical, electrical and plumbing must agree.",
+          "ar": "طبّقه عندما يجب أن تتفق الميكانيكا والكهرباء والسباكة."
+        },
+        "connect": {
+          "en": "Try it when you ask for ceiling height or shaft space.",
+          "ar": "جرّبه عند طلب ارتفاع سقف أو مساحة منور."
+        },
+        "solve": {
+          "en": "Apply it to one noise, comfort or clash problem.",
+          "ar": "طبّقه على مشكلة ضوضاء أو راحة أو تعارض."
+        },
+        "deliver": {
+          "en": "Apply it to load data and builders’ work openings.",
+          "ar": "طبّقه على بيانات الأحمال وفتحات الأعمال المدنية."
+        },
+        "adapt": {
+          "en": "Link it to an energy model or a new equipment type.",
+          "ar": "اربطه بنموذج طاقة أو نوع معدات جديد."
+        },
+        "craft": {
+          "en": "Use one congested ceiling or plant room.",
+          "ar": "استخدم سقفًا مزدحمًا أو غرفة معدات."
+        }
+      }
+    },
+    {
+      "id": "infrastructure",
+      "icon": "arrows",
+      "title": {
+        "en": "Infrastructure",
+        "ar": "البنية التحتية"
+      },
+      "focus": {
+        "en": "Connect sites to roads, water, drainage, power and telecom in the right order.",
+        "ar": "ربط المواقع بالطرق والمياه والصرف والكهرباء والاتصالات بالترتيب الصحيح."
+      },
+      "interfaces": {
+        "en": "Urban Planning, Landscape, MEP, utility authorities",
+        "ar": "التخطيط العمراني، اللاندسكيب، MEP، جهات المرافق"
+      },
+      "skills": [
+        {
+          "id": "infrastructure-s1",
+          "text": {
+            "en": "I confirm utility connection data with its source.",
+            "ar": "أتأكد من بيانات توصيل المرافق من مصدرها."
+          }
+        },
+        {
+          "id": "infrastructure-s2",
+          "text": {
+            "en": "I coordinate corridors and levels before detailing.",
+            "ar": "أنسّق مسارات الخدمات والمناسيب قبل التفصيل."
+          }
+        },
+        {
+          "id": "infrastructure-s3",
+          "text": {
+            "en": "I plan networks that match the project phases.",
+            "ar": "أخطط شبكات تناسب مراحل المشروع."
+          }
+        },
+        {
+          "id": "infrastructure-s4",
+          "text": {
+            "en": "I track authority comments until they close.",
+            "ar": "أتابع ملاحظات الجهات حتى تُغلق."
+          }
+        },
+        {
+          "id": "infrastructure-s5",
+          "text": {
+            "en": "I show the effect of changes on networks quickly.",
+            "ar": "أوضح بسرعة أثر التغييرات على الشبكات."
+          }
+        }
+      ],
+      "path": [
+        "craft-information",
+        "craft-coordination",
+        "solve-frame",
+        "deliver-close-loop",
+        "connect-updates",
+        "craft-tender",
+        "craft-site",
+        "deliver-priorities"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it when one network affects several plots.",
+          "ar": "طبّقه عندما تؤثر شبكة واحدة على عدة قطع."
+        },
+        "connect": {
+          "en": "Try it in your next message to a utility authority.",
+          "ar": "جرّبه في رسالتك القادمة إلى جهة مرافق."
+        },
+        "solve": {
+          "en": "Apply it to one level, capacity or corridor conflict.",
+          "ar": "طبّقه على تعارض منسوب أو سعة أو مسار."
+        },
+        "deliver": {
+          "en": "Apply it to connection points and phase dates.",
+          "ar": "طبّقه على نقاط التوصيل ومواعيد المراحل."
+        },
+        "adapt": {
+          "en": "Link it to a modelling or surveying skill.",
+          "ar": "اربطه بمهارة نمذجة أو مساحة."
+        },
+        "craft": {
+          "en": "Use one road section with all of its services.",
+          "ar": "استخدم قطاع طريق واحد بكل خدماته."
+        }
+      }
+    },
+    {
+      "id": "supervision",
+      "icon": "shield",
+      "title": {
+        "en": "Site Supervision",
+        "ar": "الإشراف على التنفيذ"
+      },
+      "focus": {
+        "en": "Protect design intent, quality and safety where the building is actually made.",
+        "ar": "حماية هدف التصميم والجودة والسلامة حيث يُبنى المشروع فعلًا."
+      },
+      "interfaces": {
+        "en": "Contractor, design disciplines, client, Project Management",
+        "ar": "المقاول، تخصصات التصميم، العميل، إدارة المشروعات"
+      },
+      "skills": [
+        {
+          "id": "supervision-s1",
+          "text": {
+            "en": "I confirm site instructions in writing the same day.",
+            "ar": "أؤكد تعليمات الموقع كتابةً في اليوم نفسه."
+          }
+        },
+        {
+          "id": "supervision-s2",
+          "text": {
+            "en": "I inspect against current drawings and specifications.",
+            "ar": "أفحص وفق الرسومات والمواصفات الحالية."
+          }
+        },
+        {
+          "id": "supervision-s3",
+          "text": {
+            "en": "I stop unsafe or non-conforming work through the right route.",
+            "ar": "أوقف العمل غير الآمن أو غير المطابق عبر المسار الصحيح."
+          }
+        },
+        {
+          "id": "supervision-s4",
+          "text": {
+            "en": "I report facts with dates, places and photos.",
+            "ar": "أوثق الوقائع بالتاريخ والمكان والصور."
+          }
+        },
+        {
+          "id": "supervision-s5",
+          "text": {
+            "en": "I return site lessons to the design team.",
+            "ar": "أنقل دروس الموقع إلى فريق التصميم."
+          }
+        }
+      ],
+      "path": [
+        "craft-site",
+        "craft-ethics",
+        "craft-information",
+        "lead-feedback",
+        "solve-root-cause",
+        "connect-negotiate",
+        "deliver-close-loop",
+        "adapt-pressure",
+        "deliver-handover"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it in your next site walk with the contractor.",
+          "ar": "طبّقه في جولتك القادمة مع المقاول."
+        },
+        "connect": {
+          "en": "Try it in the next site meeting or inspection comment.",
+          "ar": "جرّبه في اجتماع الموقع أو ملاحظة الفحص القادمة."
+        },
+        "solve": {
+          "en": "Apply it to one repeated defect.",
+          "ar": "طبّقه على عيب متكرر واحد."
+        },
+        "deliver": {
+          "en": "Apply it to open RFIs, submittals and snags.",
+          "ar": "طبّقه على الاستفسارات والاعتمادات والملاحظات المفتوحة."
+        },
+        "adapt": {
+          "en": "Link it to a safer or simpler site routine.",
+          "ar": "اربطه بإجراء موقع أكثر أمانًا أو بساطة."
+        },
+        "craft": {
+          "en": "Use one real inspection from this week.",
+          "ar": "استخدم فحصًا حقيقيًا من هذا الأسبوع."
+        }
+      }
+    },
+    {
+      "id": "pm",
+      "icon": "flag",
+      "title": {
+        "en": "Project Management",
+        "ar": "إدارة المشروعات"
+      },
+      "focus": {
+        "en": "Keep scope, time, cost, quality and people moving toward the same result.",
+        "ar": "توجيه النطاق والوقت والتكلفة والجودة والأشخاص نحو نتيجة واحدة."
+      },
+      "interfaces": {
+        "en": "Client, all disciplines, finance, contractor",
+        "ar": "العميل، كل التخصصات، المالية، المقاول"
+      },
+      "skills": [
+        {
+          "id": "pm-s1",
+          "text": {
+            "en": "I keep one visible plan with owners and dates.",
+            "ar": "أحافظ على خطة واحدة واضحة بمسؤولين ومواعيد."
+          }
+        },
+        {
+          "id": "pm-s2",
+          "text": {
+            "en": "I show the effect of a change before it is accepted.",
+            "ar": "أوضح أثر التغيير قبل قبوله."
+          }
+        },
+        {
+          "id": "pm-s3",
+          "text": {
+            "en": "I raise risks early with options.",
+            "ar": "أرفع المخاطر مبكرًا مع بدائل."
+          }
+        },
+        {
+          "id": "pm-s4",
+          "text": {
+            "en": "I run meetings that end in decisions.",
+            "ar": "أدير اجتماعات تنتهي بقرارات."
+          }
+        },
+        {
+          "id": "pm-s5",
+          "text": {
+            "en": "I close comments, approvals and lessons.",
+            "ar": "أغلق الملاحظات والاعتمادات والدروس."
+          }
+        }
+      ],
+      "path": [
+        "deliver-scope",
+        "deliver-priorities",
+        "connect-updates",
+        "connect-meetings",
+        "craft-stages",
+        "connect-negotiate",
+        "lead-delegate",
+        "solve-review",
+        "lead-conflict",
+        "craft-cost"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it with one discipline lead this week.",
+          "ar": "طبّقه مع قائد تخصص واحد هذا الأسبوع."
+        },
+        "connect": {
+          "en": "Try it in the next client update.",
+          "ar": "جرّبه في تحديث العميل القادم."
+        },
+        "solve": {
+          "en": "Apply it to your top open risk.",
+          "ar": "طبّقه على أكبر خطر مفتوح لديك."
+        },
+        "deliver": {
+          "en": "Apply it to the next milestone in your programme.",
+          "ar": "طبّقه على المحطة القادمة في برنامجك الزمني."
+        },
+        "adapt": {
+          "en": "Link it to one planning or reporting habit.",
+          "ar": "اربطه بعادة تخطيط أو تقارير واحدة."
+        },
+        "craft": {
+          "en": "Use the current stage gate of your project.",
+          "ar": "استخدم نقطة اعتماد المرحلة الحالية في مشروعك."
+        }
+      }
+    },
+    {
+      "id": "realestate",
+      "icon": "chart",
+      "title": {
+        "en": "Real Estate & Urban Economics",
+        "ar": "الاستشارات العقارية والاقتصاد العمراني"
+      },
+      "focus": {
+        "en": "Connect design decisions with demand, value and long-term feasibility.",
+        "ar": "ربط قرارات التصميم بالطلب والقيمة والجدوى طويلة المدى."
+      },
+      "interfaces": {
+        "en": "Urban Planning, Architecture, Project Management, investors",
+        "ar": "التخطيط العمراني، العمارة، إدارة المشروعات، المستثمرون"
+      },
+      "skills": [
+        {
+          "id": "realestate-s1",
+          "text": {
+            "en": "I separate data, assumptions and opinion.",
+            "ar": "أفصل بين البيانات والافتراضات والرأي."
+          }
+        },
+        {
+          "id": "realestate-s2",
+          "text": {
+            "en": "I show results as ranges, not one certain number.",
+            "ar": "أعرض النتائج كنطاقات وليس رقمًا واحدًا مؤكدًا."
+          }
+        },
+        {
+          "id": "realestate-s3",
+          "text": {
+            "en": "I explain what market data means for the design.",
+            "ar": "أشرح ما تعنيه بيانات السوق للتصميم."
+          }
+        },
+        {
+          "id": "realestate-s4",
+          "text": {
+            "en": "I name the source and date of each figure.",
+            "ar": "أذكر مصدر كل رقم وتاريخه."
+          }
+        },
+        {
+          "id": "realestate-s5",
+          "text": {
+            "en": "I protect confidential client information.",
+            "ar": "أحمي معلومات العميل السرية."
+          }
+        }
+      ],
+      "path": [
+        "solve-frame",
+        "solve-judgment",
+        "connect-recommend",
+        "craft-ethics",
+        "craft-cost",
+        "lead-strategy",
+        "adapt-responsible-ai",
+        "solve-options"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it when your study shapes someone else’s decision.",
+          "ar": "طبّقه عندما تؤثر دراستك في قرار شخص آخر."
+        },
+        "connect": {
+          "en": "Try it when you explain a forecast to a non-specialist.",
+          "ar": "جرّبه عند شرح توقع لشخص غير متخصص."
+        },
+        "solve": {
+          "en": "Apply it to the assumption that changes the result most.",
+          "ar": "طبّقه على الافتراض الأكثر تأثيرًا في النتيجة."
+        },
+        "deliver": {
+          "en": "Apply it to the inputs planners wait for.",
+          "ar": "طبّقه على المدخلات التي ينتظرها المخططون."
+        },
+        "adapt": {
+          "en": "Link it to one data or modelling skill.",
+          "ar": "اربطه بمهارة بيانات أو نمذجة."
+        },
+        "craft": {
+          "en": "Use one unit mix or land-use decision.",
+          "ar": "استخدم قرارًا واحدًا عن مزيج الوحدات أو الاستخدامات."
+        }
+      }
+    },
+    {
+      "id": "support",
+      "icon": "briefcase",
+      "title": {
+        "en": "Business Support",
+        "ar": "الخدمات المساندة"
+      },
+      "focus": {
+        "en": "Help project teams succeed through people, finance, IT, administration and business development.",
+        "ar": "مساعدة فرق المشروعات على النجاح من خلال الموارد البشرية والمالية والتقنية والإدارة وتطوير الأعمال."
+      },
+      "interfaces": {
+        "en": "Every department, suppliers, candidates, clients",
+        "ar": "كل الأقسام، الموردون، المرشحون، العملاء"
+      },
+      "skills": [
+        {
+          "id": "support-s1",
+          "text": {
+            "en": "I ask internal customers what “ready” means.",
+            "ar": "أسأل العملاء الداخليين عن معنى «جاهز»."
+          }
+        },
+        {
+          "id": "support-s2",
+          "text": {
+            "en": "I give a clear reply time and keep it.",
+            "ar": "أحدد وقت رد واضحًا وألتزم به."
+          }
+        },
+        {
+          "id": "support-s3",
+          "text": {
+            "en": "I protect personal and financial data.",
+            "ar": "أحمي البيانات الشخصية والمالية."
+          }
+        },
+        {
+          "id": "support-s4",
+          "text": {
+            "en": "I remove repeated causes of delay.",
+            "ar": "أزيل الأسباب المتكررة للتأخير."
+          }
+        },
+        {
+          "id": "support-s5",
+          "text": {
+            "en": "I explain rules simply and respectfully.",
+            "ar": "أشرح القواعد ببساطة واحترام."
+          }
+        }
+      ],
+      "path": [
+        "deliver-internal-service",
+        "connect-listen",
+        "deliver-priorities",
+        "lead-trust",
+        "connect-updates",
+        "solve-root-cause",
+        "adapt-responsible-ai",
+        "craft-ethics",
+        "adapt-adoption"
+      ],
+      "lens": {
+        "lead": {
+          "en": "Practice it with one department that depends on you.",
+          "ar": "طبّقه مع قسم يعتمد عليك."
+        },
+        "connect": {
+          "en": "Try it in your next reply to an internal request.",
+          "ar": "جرّبه في ردك القادم على طلب داخلي."
+        },
+        "solve": {
+          "en": "Apply it to the request that is returned most often.",
+          "ar": "طبّقه على الطلب الأكثر إعادة."
+        },
+        "deliver": {
+          "en": "Apply it to one service promise.",
+          "ar": "طبّقه على وعد خدمة واحد."
+        },
+        "adapt": {
+          "en": "Link it to one form, tool or routine.",
+          "ar": "اربطه بنموذج أو أداة أو إجراء."
+        },
+        "craft": {
+          "en": "See how your work helps a project team issue on time.",
+          "ar": "لاحظ كيف يساعد عملك فريق المشروع على الإصدار في موعده."
+        }
+      }
+    }
+  ]
+}

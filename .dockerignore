@@ -1,0 +1,9 @@
+.git
+evidence
+docs
+tests
+content
+backend/data
+.env
+.env.example
+node_modules

@@ -1,50 +1,41 @@
-import {readFile,writeFile,mkdir,copyFile,stat,cp} from "node:fs/promises";
-import {resolve,dirname} from "node:path";
+// Dependency-free build: joins the ES modules in import order into one self-contained page.
+import {readFile,writeFile,mkdir,copyFile,cp,rm} from "node:fs/promises";
+import {dirname,relative,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
-const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
-const modules=[
- "src/data/curriculum.mjs","src/data/questions.mjs","src/data/practice.mjs","src/data/academy.mjs",
- "src/core/engine.mjs","src/core/state.mjs","src/core/idb.mjs","src/core/dom.mjs","src/ui/icons.mjs","src/app.mjs"
-];
-const logo=(await readFile(resolve(root,"public/assets/kad-logo.png"))).toString("base64");
-const dataUrl=`data:image/png;base64,${logo}`;
-let bundle="";
-for(const path of modules){
- let source=await readFile(resolve(root,path),"utf8");
- source=source.replace(/^import .+;\r?\n/gm,"").replace(/^export /gm,"");
- bundle+=`\n// ---------- ${path} ----------\n${source}\n`;
+const root=resolve(dirname(fileURLToPath(import.meta.url)),".."),entry=resolve(root,"src/app.mjs");
+const IMPORT=/^import\s*(?:\{([^}]*)\}\s*from\s*)?["']([^"']+)["'];?[ \t]*\r?\n?/gm;
+const order=[],sources=new Map(),visiting=new Set();
+async function visit(file){
+ if(sources.has(file)||visiting.has(file))return;
+ visiting.add(file);const source=await readFile(file,"utf8");
+ for(const [,names="",path] of source.matchAll(IMPORT)){
+  if(!path.startsWith("."))throw new Error(`${relative(root,file)}: only local modules can be bundled (${path})`);
+  if(/\sas\s/.test(names))throw new Error(`${relative(root,file)}: renamed imports are not supported`);
+  await visit(resolve(dirname(file),path));
+ }
+ sources.set(file,source);order.push(file);
 }
-bundle=bundle.replaceAll('src="./assets/kad-logo.png"',`src="${dataUrl}"`);
-const css=await readFile(resolve(root,"src/styles.css"),"utf8");
-const fontCss=await readFile(resolve(root,"public/fonts.css"),"utf8");
-const html=`<!doctype html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="KAD ELEVATE Academy 2.1: five bilingual development tracks, practical learning and workplace application.">
-<meta name="theme-color" content="#111112" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0f" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>KAD ELEVATE Academy 2.1</title>
-<link rel="icon" type="image/png" href="${dataUrl}">
-<link rel="manifest" href="./manifest.webmanifest">
-<style>${fontCss}\n${css}</style>
-</head><body><div id="app"></div>
-<noscript>This application requires JavaScript. See the source register in the project documentation.</noscript>
-<script type="module">${bundle.replace(/<\/script/gi,"<\\/script")}</script>
-<script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("./sw.js").catch(function(){});}</script>
-</body></html>`;
-await mkdir(resolve(root,"dist"),{recursive:true});
-await mkdir(resolve(root,"dist/assets"),{recursive:true});
-await writeFile(resolve(root,"dist/index.html"),html);
-await copyFile(resolve(root,"public/robots.txt"),resolve(root,"dist/robots.txt"));
-await copyFile(resolve(root,"public/_headers"),resolve(root,"dist/_headers"));
-await copyFile(resolve(root,"public/manifest.webmanifest"),resolve(root,"dist/manifest.webmanifest"));
-await copyFile(resolve(root,"public/sw.js"),resolve(root,"dist/sw.js"));
-await copyFile(resolve(root,"public/assets/kad-logo.png"),resolve(root,"dist/assets/kad-logo.png"));
-await cp(resolve(root,"public/fonts"),resolve(root,"dist/fonts"),{recursive:true,force:true});
-const bytes=(await stat(resolve(root,"dist/index.html"))).size;
-console.log(`Built dist/index.html: ${(bytes/1024).toFixed(1)} KiB, self-contained UI with embedded original logo.`);
-console.log("Cairo and Inter are bundled locally as WOFF2. Videos require an internet connection.");
+await visit(entry);
+// All modules share one scope in the bundle, so a repeated top-level name would break it.
+const owners=new Map();
+for(const file of order)for(const [,name] of sources.get(file).matchAll(/^(?:export\s+)?(?:async\s+)?(?:const|let|var|class|function)\s+([\w$]+)/gm)){
+ if(owners.has(name))throw new Error(`Top-level name "${name}" is declared in ${relative(root,owners.get(name))} and ${relative(root,file)}`);
+ owners.set(name,file);
+}
+const bundle=order.map(file=>`\n// ${relative(root,file)}\n${sources.get(file).replace(IMPORT,"").replace(/^export\s+(?=(?:async|const|let|var|class|function)\b)/gm,"")}`).join("");
+if(/^(?:import|export)\s/m.test(bundle))throw new Error("An import or export statement was not bundled");
+const css=`${await readFile(resolve(root,"public/fonts.css"),"utf8")}\n${await readFile(resolve(root,"src/styles.css"),"utf8")}`.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\n\s*\n+/g,"\n");
+const page=(await readFile(resolve(root,"index.html"),"utf8"))
+ .replace(/ ?<link rel="stylesheet"[^>]*>\r?\n/g,"").replace(/(href|content)="\/(?!\/)/g,'$1="./')
+ .replace("</head>",()=>`<style>${css}</style>\n</head>`)
+ .replace(/<script type="module"[^>]*><\/script>/,()=>`<script type="module">${bundle.replace(/<\/script/gi,"<\\/script")}</script>\n <script>if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("./sw.js").catch(function(){});</script>`);
+const dist=resolve(root,"dist");
+await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});
+await cp(resolve(root,"public/fonts"),resolve(dist,"fonts"),{recursive:true});await cp(resolve(root,"public/assets"),resolve(dist,"assets"),{recursive:true});
+for(const file of ["robots.txt","_headers","manifest.webmanifest"])await copyFile(resolve(root,"public",file),resolve(dist,file));
+await writeFile(resolve(dist,"index.html"),page);
+// The cache name follows the content, so every release replaces the previous offline copy.
+const {createHash}=await import("node:crypto"),version=createHash("sha256").update(page).digest("hex").slice(0,12);
+await writeFile(resolve(dist,"sw.js"),(await readFile(resolve(root,"public/sw.js"),"utf8")).replace("__VERSION__",version));
+console.log(`Built dist/index.html from ${order.length} modules: ${(Buffer.byteLength(page)/1024).toFixed(0)} KiB`);

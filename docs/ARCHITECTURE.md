@@ -1,35 +1,36 @@
-# KAD ELEVATE Academy 2.1 — Architecture
-
-## Runtime modes
+# Architecture
 
 ```text
-Personal Mode (Vercel/static)
-  Browser → bilingual hash-routed UI → IndexedDB/localStorage
-
-Team Mode (persistent Node host)
-  Browser → same UI → authenticated JSON API → SQLite/WAL
+Personal mode   static page  →  localStorage + IndexedDB
+Team mode       same page    →  JSON API (Node)  →  SQLite
 ```
 
-Personal Mode works without an account and keeps progress on the learner's device. Team Mode adds institutional accounts, assignments, evidence review, server-side grading and audit events. Its SQLite database requires a persistent filesystem, so it must run on a persistent Node host rather than an ephemeral serverless function.
+No runtime or build dependencies. Playwright and axe-core are used only by the browser tests.
 
-## Learning model
+## Client
 
-The academy contains five tracks and 30 bilingual units. LEAD has ten units; CONNECT, SOLVE, DELIVER and ADAPT have five each. Every unit has a principle, KAD scenario, common mistake, mission and five-question knowledge check. Completion requires reading confirmation, an 80% knowledge score and application evidence.
+| Folder | Role |
+|---|---|
+| `src/app.mjs` | Router, page events and start-up |
+| `src/pages/` | One module per area. Each page is a function that returns HTML |
+| `src/ui/` | Shell, shared components, icons |
+| `src/core/store.mjs` | The open record, saving, restoring, plan helpers |
+| `src/core/state.mjs` | Record shape, migration, validation of imports |
+| `src/core/idb.mjs` | Recovery copy in IndexedDB |
+| `src/core/team.mjs` | Team session, server merge and the queue of unsent work |
+| `src/core/engine.mjs` | Scoring and completion rules, shared with the server |
+| `src/data/` | Content. `depth/` holds unit text and questions |
 
-The original library remains available: 20 videos, 119 questions, nine cases and nine tools. Existing stable IDs are retained so earlier local progress can migrate safely.
+Rules that keep it safe and simple:
 
-## Client and persistence
+- Text from people always passes through `esc()` before it enters HTML.
+- Modules share one scope after the build, so top-level names must be unique. `scripts/build.mjs` stops when they are not. Import renaming (`as`) is not supported.
+- Updates that arrive on their own use `refreshView()`, which never replaces an open dialog.
 
-The client uses native ES modules, CSS and HTML. The build script emits a static `dist/index.html` and copies required assets. Hash routing keeps deep links compatible with static hosting.
+## Server
 
-IndexedDB `kad_growth_v2` is primary, with a localStorage mirror and explicit JSON import/export. Database schema version 3 adds academy unit progress. Imports are size-limited, type-checked and restricted to known IDs.
+`backend/server.mjs` serves `dist/` and passes `/api/` to `backend/api.mjs`, where every route is listed with its allowed roles. `backend/db.mjs` holds the schema and numbered migrations. Add a new migration to the end of the list; never edit an old one.
 
-## Team security boundary
+## Completion
 
-Team Mode hashes passwords with salted scrypt, stores only hashed session tokens, enforces expiry, CSRF and Origin/Host checks, rate-limits login, and applies strict browser security headers. Role checks protect manager/admin endpoints. Answer keys and grading stay on the server in Team Mode.
-
-The bootstrap command creates the first administrator with a one-time password that must be changed. Runtime data is excluded from Git.
-
-## Deployment boundary
-
-`vercel.json` publishes Personal Mode from `dist/`. Run Team Mode with `npm run team:start` on a Node host with persistent storage and a configured `KAD_ORIGIN`. See `backend/README.md` and `docs/PRODUCTION_DEPLOYMENT.md`.
+A unit is complete with confirmed reading, a best score of 80% or more and at least 80 characters of application. The server decides this for team accounts with the same function that the browser uses.

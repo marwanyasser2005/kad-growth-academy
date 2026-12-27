@@ -1,0 +1,22 @@
+# Team mode with automatic HTTPS. Set ACADEMY_HOST to a domain that points to this server, then:
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#   docker compose -f deploy/docker-compose.yml exec academy node backend/bootstrap.mjs --email you@company.example --name "Your Name"
+services:
+  academy:
+    build: ..
+    restart: unless-stopped
+    environment:
+      KAD_ORIGIN: https://${ACADEMY_HOST:?Set ACADEMY_HOST}
+      KAD_COOKIE_SECURE: "true"
+      KAD_TRUST_PROXY: "true"
+    volumes: [academy-data:/data]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [academy]
+    command: caddy reverse-proxy --from ${ACADEMY_HOST:?Set ACADEMY_HOST} --to academy:3000
+    ports: ["80:80", "443:443"]
+    volumes: [caddy-data:/data]
+volumes:
+  academy-data:
+  caddy-data:

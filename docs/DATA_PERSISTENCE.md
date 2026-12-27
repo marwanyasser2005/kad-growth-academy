@@ -1,34 +1,18 @@
-# Data persistence · ثبات البيانات
+# Data persistence · حفظ البيانات
 
-## Where progress lives (open edition)
+## On the device
 
-Primary store: **IndexedDB** database `kad_growth_v2` (object stores:
-profile, preferences, lessonProgress, videoProgress, quizAttempts,
-reflections, notes, bookmarks, practices, assessments, capstone,
-achievements, contentOverrides, metadata).
+- `localStorage` is the working copy. Every change is saved at once, including unfinished answers and application drafts.
+- IndexedDB (`kad_growth_v2`, store `snapshots`) holds a recovery copy, written shortly after each change. If the working copy is missing or damaged, the recovery copy is restored at start-up. A damaged copy is kept under a `.damaged` key.
+- Personal mode uses one record. Each team account has its own record on a shared device, and sign-out offers to remove it.
+- Two open tabs exchange changes, so an old tab does not overwrite newer work.
 
-Synchronous mirror: the original `localStorage` key `kad-growth.open.v1`
-is kept as a write-through mirror so the UI never blocks on async I/O and
-existing backups keep working.
+Clearing all site data, private browsing, or another browser, device or address means a new, empty record. Export a backup from Settings first.
 
-## Honest guarantees
+## Team mode
 
-Survives on the same browser + origin: tab close, browser close, normal
-device restart. Requested via `navigator.storage.persist()` on HTTPS where
-supported; the Settings → Storage health panel shows IndexedDB status,
-persistence state, stored-data estimate, and last save time.
+The server copy of reading marks, applications, scores and completion wins. Changes that could not be sent wait in the account record and are sent after reconnecting or signing in again. Notes, tools, practice cases, self-ratings and sector checks stay on the device.
 
-Does NOT survive: browser-data deletion, private browsing, device or
-browser change, or domain change. Only a future authenticated backend can
-move records across devices. Nothing here is presented otherwise.
+## Backups
 
-## Autosave and safety
-
-Writes are debounced on every meaningful action (video progress every few
-seconds, quiz answers, reflections, practices, notes, bookmarks, settings)
-and flushed on `pagehide` and `visibilitychange` (hidden-tab playback never
-counts toward coverage). Imports are schema-validated, size-bounded,
-prototype-key rejected, and ID-filtered against the known curriculum.
-Exports carry an integrity checksum plus device ID; mismatched files are
-rejected. Import shows a device-vs-backup comparison with Merge (union of
-watched seconds, maximum scores, combined notes) or Replace options.
+The exported file carries a checksum that detects accidental damage and simple edits. It is not a signature. Files from releases 1 and 2 still import. Import is available in Personal mode only, because the server is the source of truth for team accounts.

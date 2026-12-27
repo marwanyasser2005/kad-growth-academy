@@ -5,7 +5,7 @@ No ownership of the KAD trademark, corporate identity, or third-party materials 
 
 Original application code, UI composition, illustrative SVG geometry, bilingual practice notes,
 formative questions, workplace cases, and templates were produced for this implementation.
-No font files, third-party video files, or full transcripts are included.
+Cairo and Inter font files are bundled under the SIL Open Font License 1.1. No third-party video files or full transcripts are included.
 
 YouTube resources remain hosted by their respective uploaders. Their titles and source names identify
 the linked resource and do not indicate partnership, accreditation, or endorsement.
