@@ -25,7 +25,7 @@ export const page={
   details:true,title:()=>T("AI workspace","مساحة الذكاء الاصطناعي"),
   async load(p,query){context={sim:query.get("sim")||"",lesson:query.get("lesson")||""};current=TOOLS().some(([id])=>id===query.get("tool"))?query.get("tool"):"assistant";info=signedIn()&&feature("ai")?await request("GET","/ai").catch(()=>null):null;return info;},
   view(p,status){
-    const head=`${pageHead(T("AI workspace","مساحة الذكاء الاصطناعي"),T("Use AI for drafts and ideas. You check the result and stay responsible for it.","استخدم الذكاء الاصطناعي للمسودات والأفكار، وراجع أنت النتيجة وتبقى مسؤولًا عنها."))}<div>${aiTabs("/ai")}`;
+    const head=`${pageHead(T("AI workspace","مساحة الذكاء الاصطناعي"),T("Use AI for drafts and ideas. You check the result and stay responsible for it.","استخدم الذكاء الاصطناعي للمسودات والأفكار، وراجع أنت النتيجة وتبقى مسؤولًا عنها."),{help:"ai-data"})}<div>${aiTabs("/ai")}`;
     const works=section(T("Works now, without an AI service","يعمل الآن دون خدمة ذكاء اصطناعي"),rows([
       row({path:"/ai/prompts",title:T("Prompt library","مكتبة الأوامر"),text:T(`${number(details.prompts.length)} texts for real tasks. Copy them into the tool that your company allows.`,`${number(details.prompts.length)} نصًا لمهام حقيقية. انسخها إلى الأداة التي تسمح بها شركتك.`),mark:icon("library","s"),end:icon("chevron-right","s")}),
       row({path:"/ai/checker",title:T("Prompt checker","مدقق الأوامر"),text:T("Finds missing parts and data that should not leave the company.","يكتشف الأجزاء الناقصة والبيانات التي يجب ألا تخرج من الشركة."),mark:icon("search-check","s"),end:icon("chevron-right","s")}),

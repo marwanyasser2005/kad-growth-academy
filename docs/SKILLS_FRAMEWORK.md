@@ -44,7 +44,7 @@ The gap is the target minus the level used for planning. That level is the verif
 
 ## Targets
 
-The proposal follows department and career stage (`skillTargets` in `src/core/skills.mjs`): main skills of the department rise from 1 to 4, shared skills such as communication, security and responsible AI apply to everybody, leadership begins at the third stage. Targets that the company sets in **Administration → Skill targets** replace the proposal and are marked as company targets.
+The proposal follows department and career stage (`skillTargets` in `src/core/skills.mjs`): main skills of the department rise from 1 to 4, shared skills such as communication, security and responsible AI apply to everybody, leadership begins at the third stage. Targets that the company sets in **Administration → Skill targets** replace the proposal and are marked as company targets. The main skills and lessons of a department, and the lessons of a career stage, are changed under **Departments**.
 
 ## Suggestions
 

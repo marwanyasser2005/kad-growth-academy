@@ -1,7 +1,7 @@
 // Pieces that show learning items in the same way on every page.
 import {esc} from "../core/dom.mjs";
-import {catalog,lessonCard,moduleOf,skill} from "../core/content.mjs";
-import {T,dateText,isDone,isMarked,isStarted,nMinutes,number,tr} from "../core/store.mjs";
+import {catalog,details,lessonCard,moduleOf,simulationCard,skill} from "../core/content.mjs";
+import {T,dateText,isDone,isMarked,isStarted,nMinutes,number,state,tr} from "../core/store.mjs";
 import {icon} from "./icons.mjs";
 import {iconButton,levelName,row,tag} from "./components.mjs";
 
@@ -14,6 +14,15 @@ export function lessonRow(id,{number:n="",reason="",end="",showAcademy=false}={}
   return row({path:`/lesson/${id}`,title:esc(tr(lesson.title)),text:reason?`${reason}<br><span class="muted tiny">${bits}</span>`:`<span class="tiny muted">${bits}</span>`,mark:n!==""?number(n):icon("book-open","s"),done,
     end:end||(done?tag(T("Completed","مكتمل"),"ok"):isStarted(id)?tag(T("In progress","قيد التقدم"),"info"):icon("chevron-right","s"))});
 }
+// Anything that can be saved or that was opened: {type, id, title for articles}. Returns null for something that is gone.
+export function itemOf({type,id,title}){
+  const find=list=>list?.find(x=>x.id===id),kinds={lesson:[lessonCard(id),`/lesson/${id}`,"book-open",T("Lesson","درس")],video:[find(details?.videos.lessons),`/knowledge/video/${id}`,"video",T("Video lesson","درس فيديو")],prompt:[find(details?.prompts),`/ai/prompts/${id}`,"brain-circuit",T("Prompt","أمر")],
+    template:[find(details?.templates),`/resources/${id}`,"clipboard-list",T("Template","نموذج")],guide:[find(details?.articles),`/knowledge/guide/${id}`,"file-text",T("Guide","دليل")],sim:[simulationCard(id),`/practice/sim/${id}`,"flask-conical",T("Simulation","محاكاة")],article:[title?{title:{en:title,ar:title}}:null,`/knowledge/article/${id}`,"file-text",T("Article","مقال")]};
+  const [item,path,name,label]=kinds[type]||[];return item?{title:tr(item.title),path,icon:name,label}:null;
+}
+export function itemRow(entry,{mark=false}={}){const x=itemOf(entry);return x?row({path:x.path,title:esc(x.title),text:`<span class="tiny muted">${x.label}</span>`,mark:icon(x.icon,"s"),end:mark?`<span class="above">${markButton(entry.type,entry.id)}</span>`:icon("chevron-right","s")}):"";}
+// The last things that were opened. The open page itself is left out.
+export const recentItems=(limit=6)=>state.recent.filter(r=>itemOf(r)&&itemOf(r).path!==location.hash.slice(1).split("?")[0]).slice(0,limit);
 // Turns reason codes from the recommendation rules into a sentence.
 export function reasonText(reasons,limit=2){
   const priority=["overdue","assigned","onboarding","missed","gap","goal","pinned","started","department","stage","next","sector"];

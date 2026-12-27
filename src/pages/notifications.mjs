@@ -1,17 +1,17 @@
 import {esc} from "../core/dom.mjs";
 import {navigate,on,refresh} from "../core/kit.mjs";
 import {NOTICE_TYPES,notices,serverNotices} from "../core/notices.mjs";
-import {T,dateText,persist,state} from "../core/store.mjs";
-import {request,signedIn} from "../core/team.mjs";
+import {T,dateText,persist,state,teamFacts} from "../core/store.mjs";
+import {feature,request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {button,empty,pageHead,tabs,tag,toggle,toast} from "../ui/components.mjs";
-const ICONS={assignment:"clipboard-check",review:"history",plan:"route",feedback:"message-square-text",content:"book-open",workshop:"calendar",certificate:"award",idea:"lightbulb",mentoring:"messages-square"};
+import {button,empty,pageHead,segments,tabs,tag,toggle,toast} from "../ui/components.mjs";
+const ICONS={assignment:"clipboard-check",review:"history",plan:"route",feedback:"message-square-text",content:"book-open",workshop:"calendar",certificate:"award",idea:"lightbulb",mentoring:"messages-square",suggestion:"calendar-check"};
 export const page={
   title:()=>T("Notifications","الإشعارات"),
   view(p,d,query){
     const tab=query.get("tab")||"",list=notices(),open=list.filter(n=>!n.read).length;
     return `<div class="page read">${pageHead(T("Notifications","الإشعارات"),"",{actions:open&&!tab?button(T("Mark all as read","حدد الكل كمقروء"),{action:"notice-all",small:true,icon:"check-check"}):""})}<div>${tabs([["/notifications",T("Messages","الرسائل"),open],["/notifications?tab=settings",T("Settings","الإعدادات")]],`/notifications${tab?`?tab=${tab}`:""}`,T("Notifications","الإشعارات"))}
-    ${tab?`<div class="card stack">${Object.entries(NOTICE_TYPES).map(([k,[en,ar]])=>toggle({id:`no-${k}`,label:T(en,ar),checked:!state.notices.off.includes(k),attrs:`data-change="notice-type" data-value="${k}"`})).join("")}</div><p class="hint" style="margin-block-start:var(--s4)">${T("Notices appear only inside the academy. Email, Teams and Outlook messages are switched off unless your company connects them.","تظهر الإشعارات داخل الأكاديمية فقط. رسائل البريد وTeams وOutlook متوقفة ما لم تربطها شركتك.")}</p>`
+    ${tab?`<div class="card stack">${Object.entries(NOTICE_TYPES).map(([k,[en,ar]])=>toggle({id:`no-${k}`,label:T(en,ar),checked:!state.notices.off.includes(k),attrs:`data-change="notice-type" data-value="${k}"`})).join("")}</div><p class="hint" style="margin-block-start:var(--s4)">${feature("mail")?T("Your company also sends emails. A notice that you read here within five minutes is not sent.","ترسل شركتك بريدًا أيضًا. الإشعار الذي تقرؤه هنا خلال خمس دقائق لا يُرسل."):T("Notices appear only inside the academy. Email is switched off unless your company connects it.","تظهر الإشعارات داخل الأكاديمية فقط. والبريد متوقف ما لم تربطه شركتك.")}</p>${feature("mail")?`<div class="card stack" style="margin-block-start:var(--s4)"><h2 style="font-size:var(--t-card)">${T("Email","البريد")}</h2>${segments({name:"no-mail",label:T("Email","البريد"),value:teamFacts.mail,options:[["important",T("Important only","المهم فقط")],["all",T("Everything","كل شيء")],["off",T("None","لا شيء")]],attrs:'data-change="notice-mail"'})}<p class="hint">${T("Important: due dates, feedback, workshops, mentoring and onboarding.","المهم: المواعيد والملاحظات والورش والإرشاد والتأهيل.")}</p></div>`:""}`
     :list.length?`<ul class="rows">${list.map(n=>`<li class="row lead"${n.read?"":' style="background:var(--surface)"'}><span class="row-mark ${n.read?"":"done"}">${icon(ICONS[n.type]||"bell","s")}</span><div class="row-main"><a class="row-title cover" href="#${esc(n.path)}" data-action="notice-open" data-id="${esc(n.id)}" data-local="${n.local?1:""}">${esc(n.title)}</a><span class="row-text">${esc(n.text||"")}</span></div><div class="end">${n.read?"":tag(T("New","جديد"),"brand")}<span class="nowrap">${dateText(n.at,{day:"numeric",month:"short"})}</span></div></li>`).join("")}</ul>`:empty("bell",T("Nothing new","لا جديد"),T("Due dates, review checks and answers to your work appear here.","تظهر هنا المواعيد واختبارات المراجعة والردود على عملك."))}</div></div>`;
   }
 };
@@ -23,5 +23,6 @@ async function read(ids){
 on({
   "click notice-open":async el=>{const path=el.getAttribute("href").slice(1);read([el.dataset.id]);navigate(path);},
   "click notice-all":async()=>{await read(notices().filter(n=>!n.read).map(n=>n.id));toast(T("All read.","قُرئ الكل."));return refresh();},
+  "change notice-mail":async el=>{await request("PUT","/preferences",{mail:el.value});teamFacts.mail=el.value;toast(T("Saved.","تم الحفظ."));},
   "change notice-type":el=>{const v=el.dataset.value;state.notices.off=el.checked?state.notices.off.filter(x=>x!==v):[...new Set([...state.notices.off,v])];persist();}
 });

@@ -94,7 +94,7 @@ npm run build
 The browser tests need two extra packages. They are not part of the project, so that a normal installation stays small:
 
 ```bash
-npm install --no-save playwright@1.63.0 axe-core@4.11.0 && npx playwright install chromium
+npm install --no-save playwright@1.63.0 axe-core@4.10.3 && npx playwright install chromium
 ```
 
 ```bash

@@ -120,12 +120,14 @@ export const MIGRATIONS=[
     CREATE TABLE content_versions(item_id TEXT NOT NULL REFERENCES content_items(id) ON DELETE CASCADE,version INTEGER NOT NULL,data TEXT NOT NULL,by_user TEXT,created_at TEXT NOT NULL,PRIMARY KEY(item_id,version)) WITHOUT ROWID;
     CREATE TABLE content_events(id INTEGER PRIMARY KEY AUTOINCREMENT,item_id TEXT NOT NULL REFERENCES content_items(id) ON DELETE CASCADE,status TEXT NOT NULL,note TEXT NOT NULL DEFAULT '',by_user TEXT,created_at TEXT NOT NULL);`);
   },
-  // 7: ideas and AI usage. AI usage never holds the text of a request.
+  // 7: ideas, AI usage and the queue of messages. AI usage never holds the text of a request.
   db=>{
     db.exec(`CREATE TABLE ideas(id TEXT PRIMARY KEY,user_id ${user},title TEXT NOT NULL,data TEXT NOT NULL,stage TEXT NOT NULL DEFAULT 'submitted' CHECK(stage IN ('submitted','review','info','pilot','progress','implemented','declined','archived')),owner TEXT NOT NULL DEFAULT '',saving REAL,measured TEXT NOT NULL DEFAULT '',measured_hours REAL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
     CREATE INDEX idx_ideas_stage ON ideas(stage,updated_at);
     CREATE TABLE idea_events(id INTEGER PRIMARY KEY AUTOINCREMENT,idea_id TEXT NOT NULL REFERENCES ideas(id) ON DELETE CASCADE,by_user TEXT,stage TEXT NOT NULL DEFAULT '',note TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL);
     CREATE TABLE ai_usage(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id TEXT REFERENCES users(id) ON DELETE SET NULL,tool TEXT NOT NULL,provider TEXT NOT NULL,model TEXT NOT NULL,input_tokens INTEGER NOT NULL DEFAULT 0,output_tokens INTEGER NOT NULL DEFAULT 0,milliseconds INTEGER NOT NULL DEFAULT 0,status TEXT NOT NULL,created_at TEXT NOT NULL);
-    CREATE INDEX idx_ai_usage ON ai_usage(user_id,created_at);`);
+    CREATE INDEX idx_ai_usage ON ai_usage(user_id,created_at);
+    CREATE TABLE deliveries(id INTEGER PRIMARY KEY AUTOINCREMENT,channel TEXT NOT NULL CHECK(channel IN ('mail','teams')),user_id TEXT REFERENCES users(id) ON DELETE CASCADE,notification_id TEXT REFERENCES notifications(id) ON DELETE CASCADE,data TEXT NOT NULL DEFAULT '{}',status TEXT NOT NULL DEFAULT 'waiting' CHECK(status IN ('waiting','sent','failed')),attempts INTEGER NOT NULL DEFAULT 0,next_at TEXT NOT NULL,error TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,sent_at TEXT);
+    CREATE INDEX idx_deliveries_next ON deliveries(status,next_at);`);addColumn(db,"preferences","mail","TEXT NOT NULL DEFAULT 'important'");
   }
 ];

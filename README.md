@@ -17,7 +17,7 @@
 | For | One person, no account | A company with accounts |
 | Needs | Any web server for static files | One Node.js process and a disk |
 | Records | In the browser of the learner | On the company server |
-| Adds | – | Assignments, evidence reviews, verified skills, company knowledge, workshops, mentoring, ideas, reports, content studio, optional AI and single sign-on |
+| Adds | – | Assignments, evidence reviews, verified skills, company knowledge, workshops, mentoring, ideas, reports, content studio. Optional and off by default: AI, single sign-on, email, Teams |
 
 ## Start on your computer
 
@@ -57,7 +57,8 @@ Open http://localhost:3000 and sign in as `hr@example.com`, `manager@example.com
 | `npm run build` | Writes the finished site to `dist/` |
 | `npm start` | Serves `dist/` in personal mode |
 | `npm run check` | Checks code, all content and the settings example |
-| `npm test` | 170+ tests of content, rules, server and upgrades (about 5 seconds) |
+| `npm run curriculum` | Writes the curriculum map from the content |
+| `npm test` | Tests of content, rules, server and upgrades (about 6 seconds) |
 | `npm run test:e2e` | Browser, layout and accessibility tests. Needs `playwright` and `axe-core`, see [CONTRIBUTING](docs/CONTENT_GUIDELINES.md#before-you-send-a-change) |
 | `npm run team` | Team mode on port 3000 |
 | `npm run team:bootstrap -- you@example.com "Your Name"` | Creates the first administrator |

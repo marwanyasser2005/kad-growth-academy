@@ -1,10 +1,10 @@
 // Everything that changes learning progress, for both modes. Personal mode grades here with the key files.
 // Team mode sends answers to the server and never downloads a key.
-import {REVIEW_DAYS,TESTS,answered,grade,pickQuestions,review,testId,testLessons} from "./assess.mjs";
+import {REVIEW_DAYS,TESTS,answered,grade,passFor,pickQuestions,review,testId,testLessons} from "./assess.mjs";
 import {catalog,lessonCard,loadFile,loadKeys,loadLesson} from "./content.mjs";
 import {uid} from "./dom.mjs";
 import {UNIT_APPLICATION_MIN} from "./engine.mjs";
-import {addActivity,isDone,persist,state,upsertProgress} from "./store.mjs";
+import {addActivity,isDone,passMark,persist,rules,state,upsertProgress} from "./store.mjs";
 import {TeamError,enqueue,flushQueue,mark,refreshTeam,request,signedIn} from "./team.mjs";
 
 function finish(id,before){
@@ -21,7 +21,7 @@ export function saveApplication(id,text){
   if(state.unitDrafts[id])delete state.unitDrafts[id].application;persist();
   if(signedIn()&&enqueue("progress",id,{application:p.application}))flushQueue().catch(()=>{});
 }
-function recordPass(id,percent){if(percent>=80)state.reviews[id]??={at:new Date().toISOString()};}
+function recordPass(id,percent){if(percent>=passMark(id))state.reviews[id]??={at:new Date().toISOString()};}
 // Grades the questions of one lesson. Returns {percent, passed, correct, total, revealed, items} or {queued:true}.
 export async function submitLessonCheck(lesson,answers){
   const before=isDone(lesson.id);let result;
@@ -34,8 +34,8 @@ export async function submitLessonCheck(lesson,answers){
       mark("offline",true);enqueue("quiz",lesson.id,{answers});return {queued:true};
     }
   }else{
-    const keys=await loadKeys([lesson.id]),g=grade(lesson.check,keys,answers),attempts=(state.unitProgress[lesson.id]?.attempts?.length||0)+1;
-    result={...g,...review(lesson.check,keys,answers,{passed:g.passed,attempts})};
+    const keys=await loadKeys([lesson.id]),g=grade(lesson.check,keys,answers,passMark(lesson.id)),attempts=(state.unitProgress[lesson.id]?.attempts?.length||0)+1;
+    result={...g,...review(lesson.check,keys,answers,{passed:g.passed,attempts,after:rules.reveal})};
   }
   const p=upsertProgress(lesson.id);p.attempts=[...(p.attempts||[]),{percent:result.percent,at:new Date().toISOString()}].slice(-100);
   p.bestScore=Math.max(p.bestScore||0,result.percent);p.last={answers,percent:result.percent};recordPass(lesson.id,result.percent);
@@ -61,7 +61,7 @@ export async function startTest(kind,ref){
 }
 export async function submitTest(kind,ref){
   const id=testId(kind,ref),draft=state.testDrafts[id];if(!draft)throw new TeamError("NO_TEST","Start the test first",400);
-  const questions=await testQuestions(draft.ids),config=TESTS[kind];let result;
+  const questions=await testQuestions(draft.ids);let result;
   if(signedIn()&&kind!=="review"){
     const r=await request("POST",`/tests/${encodeURIComponent(draft.seed)}/submit`,{answers:draft.answers});
     result={percent:r.percent,passed:r.passed,correct:r.correct,total:r.total,revealed:r.revealed,items:r.items};
@@ -69,8 +69,8 @@ export async function submitTest(kind,ref){
     // A review check is private practice, so it is graded by the lesson rules in both modes.
     if(signedIn()){const r=await request("POST","/tests/review",{ref,ids:draft.ids,answers:draft.answers});result=r;}
     else{
-      const keys=await loadKeys([...new Set(draft.ids.map(q=>q.replace(/-q\d+$/,"")))]),g=grade(questions,keys,draft.answers,config.pass),attempts=(state.tests[id]?.attempts?.length||0)+1;
-      const seen=review(questions,keys,draft.answers,{passed:kind==="review"?true:g.passed,attempts});
+      const keys=await loadKeys([...new Set(draft.ids.map(q=>q.replace(/-q\d+$/,"")))]),g=grade(questions,keys,draft.answers,passFor(kind,rules.pass)),attempts=(state.tests[id]?.attempts?.length||0)+1;
+      const seen=review(questions,keys,draft.answers,{passed:kind==="review"?true:g.passed,attempts,after:rules.reveal});
       result={...g,...seen};if(kind==="base")result.items=result.items.map(({why,answer,...item})=>item);
     }
   }

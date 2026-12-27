@@ -1,5 +1,5 @@
 // Application frame: start, routes, drawing and events. Pages load on demand.
-import {esc} from "./core/dom.mjs";
+import {esc,uid} from "./core/dom.mjs";
 import {ContentError,loadCatalog,loadDetails,loadFile,loadLesson} from "./core/content.mjs";
 import {handlers,navigate as go,on,setFrame} from "./core/kit.mjs";
 import {T,adoptExternalChange,flushRecord,onSave,openRecord,persist,rememberedAccount,route,setJourneys,setRoute,state,toggleMark} from "./core/store.mjs";
@@ -50,13 +50,18 @@ function caret(){const el=document.activeElement;try{return el?.id&&el.selection
 function restoreForm(values){for(const [id,value] of values){const el=document.getElementById(id);if(!el)continue;if(typeof value==="boolean")el.checked=value;else if(el.value!==value&&!(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===value)))el.value=value;}}
 
 let current=null,ticket=0,drawn="",main=()=>document.getElementById("main");
+// Going back returns to the same place on the page and to the link that was used. Every history entry has a key.
+const PLACES="kad-growth.places",places=new Map();let entry="";
+try{for(const [k,v] of JSON.parse(sessionStorage.getItem(PLACES)||"[]"))places.set(k,v);history.scrollRestoration="manual";}catch{}
+const leavePlace=()=>{if(entry&&drawn)places.set(entry,{y:Math.round(window.scrollY),focus:focusKey()});};
+window.addEventListener("pagehide",()=>{leavePlace();try{sessionStorage.setItem(PLACES,JSON.stringify([...places].slice(-60)));}catch{}});
 async function render({keep=false,fields=true,focus="",local=false}={}){
   const next=parse();
   if(next.moved!==undefined){location.replace(`#${next.moved}`);return;}
   if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
   else setRoute(next);
   const mine=++ticket,same=keep&&drawn===location.hash;document.body.classList.remove("nav-open");
-  if(!same&&!keep){current?.leave?.();current=null;}
+  const moved=!same&&!keep;if(moved){leavePlace();current?.leave?.();current=null;}
   let module,html,trail=[],title="KAD ELEVATE Academy",problem=null;
   const wait=!same&&setTimeout(()=>{if(mine===ticket&&main())main().innerHTML=`<div class="page">${skeleton()}</div>`;},180);
   if(route.row.pattern==="/lesson/:id")loadLesson(route.params.id).catch(()=>{});
@@ -78,13 +83,15 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   if(mine!==ticket)return;
   // Read the open page at the last moment, so that nothing typed while the data was on its way is lost.
   const scroll=window.scrollY,key=same?focusKey():"",at=same&&caret(),values=same&&fields?formValues():[];
-  applyAppearance();app.innerHTML=module?.page?.bare&&!problem?html:shell(html,trail);
+  const first=!drawn;if(!same&&!history.state?.key)history.replaceState({key:uid("p")},"");if(!same)entry=history.state?.key||"";
+  const place=moved||first?places.get(entry):null;
+  applyAppearance();app.innerHTML=module?.page?.bare&&!problem?html:shell(html,trail);if(moved&&!first)document.querySelector("#main .page")?.classList.add("enter");
   document.title=`${title||"KAD ELEVATE"} | KAD ELEVATE Academy`;
   if(same)restoreForm(values);
-  window.scrollTo(0,same?scroll:0);drawn=location.hash;
+  window.scrollTo(0,same?scroll:place?.y||0);drawn=location.hash;
   if(!problem)current?.after?.(route.params,current.data);
-  const target=(focus&&document.querySelector(focus))||(key&&document.querySelector(key));
-  if(target){target.focus({preventScroll:!focus});if(at&&target.id===at[0])target.setSelectionRange?.(at[1],at[2]);}else if(!same&&history.state!=="first")document.querySelector("#main h1")?.focus({preventScroll:true});
+  const target=(focus&&document.querySelector(focus))||(key&&document.querySelector(key))||(moved&&!first&&place?.focus&&document.querySelector(place.focus));
+  if(target){target.focus({preventScroll:!focus});if(at&&target.id===at[0])target.setSelectionRange?.(at[1],at[2]);}else if(!same&&!first)document.querySelector("#main h1")?.focus({preventScroll:true});
   for(const el of document.querySelectorAll(".tabs [aria-current],#side [aria-current]")){const box=el.closest(".tabs,.side-nav");if(!box)continue;const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.left<b.left||a.right>b.right)box.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top+a.height/2-(b.top+b.height/2);}
 }
 const needSignIn=()=>`<div class="page read">${alert("",T("This page needs Team mode","هذه الصفحة تحتاج وضع الفريق"),team.available?T("Sign in with your company account to open it.","سجّل الدخول بحساب الشركة لفتحها."):T("Your company has not connected the team service here. Everything in Personal mode keeps working.","لم تربط الشركة خدمة الفريق هنا. كل ما في الوضع الشخصي يعمل كالمعتاد."),{actions:team.available?`<a class="btn primary" href="#/signin">${T("Sign in","تسجيل الدخول")}</a>`:`<a class="btn" href="#/help">${T("What is Team mode?","ما هو وضع الفريق؟")}</a>`})}</div>`;
@@ -155,8 +162,7 @@ async function start(){
   const quiet=job=>job?.catch(()=>{}),opened=await openRecord(rememberedAccount());applyAppearance();
   if(state.language){quiet(loadFile("details.json"));quiet(parse().row?.load());}else quiet(PAGES["/welcome"]());
   try{await loadCatalog();}catch{app.innerHTML=`<main class="main" id="main">${failure(new ContentError("offline"))}</main>`;return;}
-  history.replaceState("first","");
-  await render();history.replaceState(null,"");
+  await render();
   if(opened.restored)toast(T("Your record was restored from the copy in this browser.","تمت استعادة سجلك من النسخة المحفوظة في هذا المتصفح."));
   const result=await connect();
   if(result==="ended")toast(T("Your session has ended. Sign in again to open your team record.","انتهت جلستك. سجّل الدخول مرة أخرى لفتح سجل الفريق."));

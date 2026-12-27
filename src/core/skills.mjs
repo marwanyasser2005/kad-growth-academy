@@ -24,8 +24,8 @@ export function skillTargets({department=null,rank=0,company=null}={}){
   return targets;
 }
 const YEAR=365*86400000;
-export function skillStatus({skill,lessons,progress={},target=null,self=null,records=[],practice=0,now=Date.now()}){
-  const own=lessons.filter(l=>l.skills.includes(skill)),passed=own.filter(l=>(progress[l.id]?.bestScore||0)>=80);
+export function skillStatus({skill,lessons,progress={},target=null,self=null,records=[],practice=0,pass=80,now=Date.now()}){
+  const own=lessons.filter(l=>l.skills.includes(skill)),passed=own.filter(l=>(progress[l.id]?.bestScore||0)>=(l.pass||pass));
   const share=own.length?passed.length/own.length:0;
   const verified=[...records].filter(r=>r.skill===skill&&r.level).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))[0]||null;
   // How much the tests show. It stops at 3, because a test cannot show advanced practice.

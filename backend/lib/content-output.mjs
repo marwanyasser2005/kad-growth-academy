@@ -4,7 +4,7 @@ import {loadContent} from "./content-source.mjs";
 
 // What a list needs to show a lesson. Summaries and search words travel in details.json.
 export const lessonCard=lesson=>({id:lesson.id,title:lesson.title,level:lesson.level,minutes:lesson.minutes,academy:lesson.academy,module:lesson.module,skills:lesson.skills,
-  ...(lesson.pre?.length?{pre:lesson.pre}:{}),...(lesson.review?{review:lesson.review}:{}),...(lesson.tool?{tool:lesson.tool}:{}),checks:lesson.check.length});
+  ...(lesson.pre?.length?{pre:lesson.pre}:{}),...(lesson.review?{review:lesson.review}:{}),...(lesson.tool?{tool:lesson.tool}:{}),...(lesson.pass?{pass:lesson.pass}:{}),...(lesson.stages?.length?{stages:lesson.stages}:{}),...(lesson.depts?.length?{depts:lesson.depts}:{}),checks:lesson.check.length});
 const pick=(list,...keys)=>list.map(item=>Object.fromEntries(keys.filter(key=>item[key]!==undefined).map(key=>[key,item[key]])));
 
 export function contentFiles(options){
@@ -22,7 +22,7 @@ export function contentFiles(options){
     skills:Object.fromEntries(c.skills.map(({id,summary,behaviors})=>[id,{summary,behaviors}])),
     departments:Object.fromEntries(c.departments.map(({id,focus,interfaces,habits,lens})=>[id,{focus,interfaces,habits,lens:lens||null}])),
     sectors:Object.fromEntries(c.sectors.map(({id,intro,words})=>[id,{intro,words}])),simulations:Object.fromEntries(c.simulations.map(({id,summary})=>[id,{summary}])),
-    careers:c.careers,journeys:c.journeys,prompts:pick(c.prompts,"id","title","purpose","group","level","data","depts"),templates:pick(c.templates,"id","title","purpose","group"),
+    careers:c.careers,journeys:c.journeys,prompts:pick(c.prompts,"id","title","purpose","group","level","data","input","format","depts"),templates:pick(c.templates,"id","title","purpose","group"),
     articles:pick(c.articles,"id","title","summary","group"),videos:{modules,lessons:pick(videos,"id","moduleId","title","language","difficulty","questionCount","source")},
     cases:pick(c.cases,"id","title","summary","moduleId","minutes"),sources:c.sources
   };

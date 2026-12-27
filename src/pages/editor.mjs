@@ -4,11 +4,11 @@ import {academy,catalog,details} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {AI_FIELDS,LEVELS,splitLesson} from "../core/lesson-schema.mjs";
 import {T,dateText,number,persist,persistSoon,state,tr} from "../core/store.mjs";
-import {request} from "../core/team.mjs";
+import {feature,request} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,check,closeDialog,confirmDialog,field,iconButton,levelName,openDialog,pageHead,section,select,tag,textarea,toast} from "../ui/components.mjs";
 import {STATUS} from "./studio.mjs";
-let doc=null,meta=null,kind="",dirty=false,problems=null;
+let doc=null,meta=null,kind="",dirty=false,problems=null,files=[];
 const P=()=>({en:"",ar:""}),key=()=>`studio:${kind}:${doc.id}`;
 const blankLesson=id=>({id,academy:catalog.academies[0].id,module:catalog.academies[0].modules[0].id,title:P(),summary:P(),level:"L1",skills:[],pre:[],refs:[],keywords:"",review:"general",goals:[P(),P()],why:P(),case:P(),learn:[P(),P()],ideas:[],steps:[P(),P(),P()],weak:P(),strong:P(),diff:P(),mistakes:[P()],tips:[P()],activity:{type:"sort",intro:P(),buckets:[{id:"a",text:P()},{id:"b",text:P()}],items:[]},apply:P(),reflect:P(),take:[P(),P()],questions:[newQuestion("single"),newQuestion("single"),newQuestion("single")]});
 const blankAcademy=id=>({id,code:id.replace(/[^a-z0-9]/g,"").slice(0,4).toUpperCase(),icon:"book-open",title:P(),summary:P(),audience:P(),outcomes:[P()],modules:[{id:"start",title:P()}]});
@@ -36,12 +36,20 @@ function questionEditor(q,i){
   ${q.type==="order"?list(`${path}.items`,T("Steps in the right order","الخطوات بالترتيب الصحيح")):q.type==="match"?`${q.pairs.map((_,n)=>`<div class="stack s">${pair(`${path}.pairs.${n}.left`,`${T("Left","الطرف الأول")} ${number(n+1)}`)}${pair(`${path}.pairs.${n}.right`,`${T("Right","الطرف الثاني")} ${number(n+1)}`)}</div>`).join("")}<div>${button(T("Add pair","أضف زوجًا"),{action:"ed-add",small:true,icon:"plus",attrs:`data-path="${path}.pairs" data-value="both"`})}</div>`:`${list(`${path}.correct`,q.type==="multi"?T("Right answers","الإجابات الصحيحة"):T("Right answer","الإجابة الصحيحة"))}${list(`${path}.wrong`,T("Wrong answers: plausible and about as long as the right one","الإجابات الخاطئة: معقولة وبطول قريب من الصحيحة"))}`}
   ${pair(`${path}.why`,T("Explanation","التفسير"),2)}</div>`;
 }
+const plain=(path,label,{hint="",type="text",attrs="",value}={})=>field({id:path,label,hint,optional:true,control:`<input class="input" id="${path}" type="${type}" value="${esc(value??get(path)??"")}"${hint?` aria-describedby="${path}-hint"`:""} data-input="ed" data-path="${path}" ${attrs}>`});
+// Everything a lesson can carry besides its text.
+const extrasForm=()=>`<div class="form-grid">${plain("minutes",T("Time in minutes","الوقت بالدقائق"),{type:"number",attrs:'min="5" max="180"',hint:T("Empty: calculated from the text.","فارغ: يُحسب من طول النص.")})}${plain("pass",T("Own pass mark, percent","درجة نجاح خاصة بالمئة"),{type:"number",attrs:'min="50" max="100"',hint:T("Empty: the rule of the company.","فارغ: قاعدة الشركة.")})}${plain("tool",T("Named software","البرنامج المذكور"),{attrs:'maxlength="200"',hint:T("The lesson then says that availability depends on the company.","سيوضح الدرس أن التوفر حسب الشركة.")})}</div>
+  <div class="form-grid">${field({id:"video-id",label:T("YouTube video","فيديو يوتيوب"),optional:true,hint:T("Paste the address. Watch it first and check that you may use it.","الصق العنوان. شاهده أولًا وتأكد من السماح باستخدامه."),control:`<input class="input" id="video-id" dir="ltr" value="${esc(doc.video?.youtubeId?`https://youtu.be/${doc.video.youtubeId}`:"")}" aria-describedby="video-id-hint" data-change="ed-video">`})}${doc.video?plain("video.source",T("Publisher of the video","ناشر الفيديو"),{attrs:'maxlength="120"'}):""}</div>
+  <div class="stack s"><span class="label">${T("Links for further reading","روابط لقراءة إضافية")}</span>${(doc.links||[]).map((_,i)=>`<div class="card stack s"><div class="card-head" style="margin:0"><span class="label">${number(i+1)}</span>${remove("links",i)}</div>${pair(`links.${i}.title`,T("Title","العنوان"))}${plain(`links.${i}.url`,T("Address, https only","العنوان، https فقط"),{attrs:'dir="ltr" maxlength="500"'})}</div>`).join("")}<div>${button(T("Add link","أضف رابطًا"),{action:"ed-add",small:true,icon:"plus",attrs:'data-path="links" data-value="link"'})}</div></div>
+  ${feature("documents")?many("files",T("Company files","ملفات الشركة"),files.map(f=>[f.id,f.title]))+`<p class="hint">${T("Upload and approve a file under Documents first. Its access rights also apply here.","ارفع الملف واعتمده في المستندات أولًا. تسري صلاحياته هنا أيضًا.")}</p>`:""}
+  ${many("depts",T("Suggest to these departments","اقترحه على هذه الأقسام"),catalog.departments.map(d=>[d.id,tr(d.title)]))}${many("stages",T("Suggest to these career stages","اقترحه على هذه المراحل المهنية"),catalog.stages.map(s=>[s.id,tr(s.title)]))}`;
 const lessonForm=()=>{
   const mods=academy(doc.academy)?.modules||[];
   return `${box(T("Basics","الأساسيات"),`${pair("title",T("Title","العنوان"))}${pair("summary",T("Summary","الملخص"),2)}<div class="form-grid">${pick("academy",T("Academy","الأكاديمية"),catalog.academies.map(a=>[a.id,esc(tr(a.title))]))}${pick("module",T("Module","الوحدة"),mods.map(m=>[m.id,esc(tr(m.title))]))}${pick("level",T("Level","المستوى"),LEVELS.map(l=>[l,levelName(l)]))}${pick("review",T("Review needed","المراجعة المطلوبة"),[["general",T("General","عامة")],["specialist",T("Technical specialist","متخصص فني")]])}</div>${many("skills",T("Skills","المهارات"),catalog.skills.map(s=>[s.id,tr(s.title)]))}${many("pre",T("Lessons to complete first","دروس تسبقه"),catalog.lessons.filter(l=>l.id!==doc.id).map(l=>[l.id,tr(l.title)]))}${many("refs",T("Sources","المصادر"),details.sources.map(s=>[s.id,`${s.publisher}: ${s.name}`]))}${field({id:"keywords",label:T("Search words, Arabic and English","كلمات البحث بالعربية والإنجليزية"),optional:true,control:`<input class="input" id="keywords" value="${esc(doc.keywords||"")}" data-input="ed" data-path="keywords" maxlength="400">`})}`,true)}
   ${box(T("Learn","التعلم"),`${list("goals",T("What the learner will be able to do","ما سيستطيع المتعلم فعله"))}${pair("why",T("Why it matters","لماذا هو مهم"),3)}${pair("case",T("A situation from the office","موقف من المكتب"),3)}${list("learn",T("Explanation in paragraphs","الشرح في فقرات"),3)}${list("ideas",T("Key points","النقاط الرئيسية"))}${list("steps",T("Steps","الخطوات"))}`)}
   ${box(T("Examples, mistakes and tips","أمثلة وأخطاء ونصائح"),`${pair("weak",T("Weak example","مثال ضعيف"),2)}${pair("strong",T("Better example","مثال أفضل"),2)}${pair("diff",T("What makes the difference","ما الذي يصنع الفرق"),2)}${list("mistakes",T("Common mistakes","أخطاء شائعة"))}${list("tips",T("Practical tips","نصائح عملية"))}`)}
   ${box(T("AI rules (only for lessons about AI)","قواعد الذكاء الاصطناعي (لدروسه فقط)"),doc.ai?`${AI_FIELDS.map(f=>pair(`ai.${f}`,{inputs:T("What you give it","ما تعطيه للأداة"),outputs:T("What you can expect","ما تتوقعه"),use:T("Good use","الاستخدام المناسب"),fail:T("How it can fail","كيف قد تخطئ"),check:T("How to check","كيف تراجع"),privacy:T("Confidentiality","السرية"),approve:T("Who approves","من يعتمد")}[f],2)).join("")}<div>${button(T("Remove this part","أزل هذا الجزء"),{action:"ed-ai",small:true,variant:"quiet"})}</div>`:button(T("Add this part","أضف هذا الجزء"),{action:"ed-ai",small:true,icon:"plus"}))}
+  ${box(T("Time, pass mark, files and audience","الوقت ودرجة النجاح والملفات والجمهور"),extrasForm())}
   ${box(T("Activity","النشاط"),activityEditor())}
   ${box(`${T("Questions","الأسئلة")} (${number(doc.questions.length)})`,`<p class="hint">${T("At least three. Test the use of the idea, not a definition.","ثلاثة على الأقل. اختبر استخدام الفكرة وليس التعريف.")}</p>${doc.questions.map(questionEditor).join("")}<div>${button(T("Add question","أضف سؤالًا"),{action:"ed-add",icon:"plus",attrs:'data-path="questions" data-value="question"'})}</div>`)}
   ${box(T("Application and summary","التطبيق والخلاصة"),`${pair("apply",T("Task at work","مهمة في العمل"),3)}${pair("reflect",T("Question for reflection","سؤال للتأمل"),2)}${list("take",T("Remember","تذكّر"))}`)}`;
@@ -53,7 +61,8 @@ export const page={
   async load({kind:k,id},query){
     if(doc&&kind===k&&doc.id===id&&dirty)return meta;kind=k==="academy"?"academy":"lesson";problems=null;dirty=false;
     try{meta=await request("GET",`/studio/${kind}/${encodeURIComponent(id)}`);doc=structuredClone(meta.data);}catch(error){if(error.status!==404||query.get("new")!=="1")throw error;meta={status:"draft",version:0,builtIn:false,can:{edit:true,next:[]},history:[],problems:[],isNew:true};doc=kind==="lesson"?blankLesson(id):blankAcademy(id);}
-    for(const k2 of ["pre","refs","ideas","learn"])if(kind==="lesson")doc[k2]??=[];
+    for(const k2 of ["pre","refs","ideas","learn","links","files","depts","stages"])if(kind==="lesson")doc[k2]??=[];
+    if(kind==="lesson"&&feature("documents"))files=await request("GET","/documents").then(r=>r.items.filter(d=>d.status==="approved"),()=>[]);
     const saved=state.drafts[key()];if(saved)try{const d=JSON.parse(saved);if(d.version===meta.version){doc=d.doc;dirty=true;}}catch{}
     return meta;
   },
@@ -74,8 +83,12 @@ on({
   "input ed":el=>{set(el.dataset.path,el.value);touch(false);},
   "change ed-pick":el=>{set(el.dataset.path,el.value);if(el.dataset.path==="academy")doc.module=academy(el.value)?.modules[0]?.id||"";return touch(true);},
   "change ed-tag":el=>{if(el.value)set(el.dataset.path,[...(get(el.dataset.path)||[]),el.value]);return touch(true);},"click ed-tag-remove":el=>{set(el.dataset.path,get(el.dataset.path).filter(v=>v!==el.dataset.value));return touch(true);},
-  "click ed-add":el=>{const {path,value}=el.dataset,make={pair:P,both:()=>({left:P(),right:P()}),text:()=>({text:P()}),sorted:()=>({text:P(),bucket:"a"}),question:()=>newQuestion("single"),module:()=>({id:"",title:P()})};set(path,[...(get(path)||[]),make[value]()]);return touch(true);},
+  "click ed-add":el=>{const {path,value}=el.dataset,make={pair:P,both:()=>({left:P(),right:P()}),text:()=>({text:P()}),sorted:()=>({text:P(),bucket:"a"}),question:()=>newQuestion("single"),module:()=>({id:"",title:P()}),link:()=>({title:P(),url:""})};set(path,[...(get(path)||[]),make[value]()]);return touch(true);},
   "click ed-remove":el=>{const i=Number(el.dataset.value);set(el.dataset.path,get(el.dataset.path).filter((_,n)=>n!==i));return touch(true);},
+  "change ed-video":el=>{
+    const id=/(?:v=|youtu\.be\/|embed\/|shorts\/|^)([A-Za-z0-9_-]{11})(?:[?&#/]|$)/.exec(el.value.trim())?.[1];if(el.value.trim()&&!id){toast(T("This is not the address of a YouTube video.","هذا ليس عنوان فيديو على يوتيوب."));return;}
+    if(id)doc.video={youtubeId:id,source:doc.video?.source||""};else delete doc.video;return touch(true);
+  },
   "change ed-qtype":el=>{const i=Number(el.dataset.value),old=doc.questions[i];doc.questions[i]={...newQuestion(el.value),prompt:old.prompt,why:old.why};return touch(true);},
   "change ed-activity":el=>{doc.activity=newActivity(el.value);return touch(true);},"click ed-activity":el=>{doc.activity=newActivity(el.dataset.value);return touch(true);},"change ed-bad":el=>{const x=doc.activity.items[Number(el.dataset.value)];x.bad=el.checked;if(el.checked)x.reason??=P();else delete x.reason;return touch(true);},
   "click ed-ai":()=>{if(doc.ai)delete doc.ai;else doc.ai=Object.fromEntries(AI_FIELDS.map(f=>[f,P()]));return touch(true);},

@@ -22,8 +22,9 @@
 2. **إدارة النظام ← الشركة**: الترحيب وجهات الاتصال والمواعيد والسياسات (بروابط `https`) ونص الخصوصية بعد اعتماده.
 3. **إدارة النظام ← الأقسام**: عدّل الأسماء، وأخفِ ما لا يوجد لديكم، وأضف الناقص، وأكد ما راجعته الإدارة. يظهر أي قسم غير مؤكد كاقتراح.
 4. **إدارة النظام ← مستهدفات المهارات**: اعتمد مستوى كل مهارة لكل مرحلة، أو اترك الاقتراح.
-5. **إدارة النظام ← الأشخاص والأدوار**: أضف الأشخاص أو استورد ملف CSV.
-6. **إدارة النظام ← الميزات والذكاء الاصطناعي**: أوقف ما لا تريدونه الآن، مثل الإرشاد أو الأفكار.
+5. **إدارة النظام ← القواعد والبيانات**: درجة النجاح ومتى تظهر الإجابات ومدة حفظ البيانات القديمة.
+6. **إدارة النظام ← الأشخاص والأدوار**: أضف الأشخاص أو استورد ملف CSV.
+7. **إدارة النظام ← الميزات والذكاء الاصطناعي**: أوقف ما لا تريدونه الآن، مثل الإرشاد أو الأفكار.
 
 ## استيراد الأشخاص
 
@@ -63,6 +64,10 @@ Example Lead,lead@example.com,Head of Architecture,architecture,department-manag
 
 في **التحليلات** اختر الفترة والقسم والمرحلة والأكاديمية، ثم نزّل CSV أو Excel أو اطبع. تعريف كل رقم مكتوب أسفل الصفحة. تُجمع الأقسام الأقل من 5 أشخاص معًا. لا يوجد ترتيب للموظفين، ولا تستخدم الأرقام لقرارات الأجر أو الترقية أو الجزاء.
 
+## البريد وTeams
+
+متوقفان افتراضيًا. يضبط مسؤول الخادم العنوان أولًا ([DEPLOYMENT.md](DEPLOYMENT.md))، ثم تُشغّلهما من **الميزات والذكاء الاصطناعي**. ابدأ بوضع الاختبار الذي يكتب الرسائل في مجلد ولا يرسلها. تصل بالبريد المواعيد والملاحظات والورش والإرشاد فقط، دون نص التعليق نفسه، ويستطيع كل شخص إيقافها من **الإشعارات ← الإعدادات**.
+
 ## الوثائق والذكاء الاصطناعي
 
 الاثنان اختياريان ويحتاجان موافقة الشركة أولًا. اقرأ [AI_INTEGRATION.md](AI_INTEGRATION.md) قبل رفع أي وثيقة حقيقية.
@@ -80,6 +85,10 @@ Example Lead,lead@example.com,Head of Architecture,architecture,department-manag
 **People.** *More* next to a name gives a temporary password, ends all sessions, downloads the data of a person (who is told about it) or erases a deactivated account for good. Deactivating keeps the records.
 
 **Content studio.** Draft → review → approved → published → archived. The author cannot approve their own work, and HR publishes. Problems are listed before sending. Versions can be restored, and completion records stay.
+
+**Rules and data.** Set the pass mark, when right answers appear, a waiting time after a failed final test, and how long old notifications, audit entries and AI usage are kept. Raising the pass mark takes no finished lesson away.
+
+**Email and Teams.** Off by default. The server needs an address first ([DEPLOYMENT.md](DEPLOYMENT.md)); then switch them on under *Features and AI*. Begin with the test mode, which writes messages to a folder.
 
 **Reports.** Filter, then download CSV or Excel, or print. Definitions stand below the figures. Departments with fewer than five people are combined. There is no ranking of people.
 

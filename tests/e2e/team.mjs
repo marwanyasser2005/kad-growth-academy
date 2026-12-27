@@ -1,17 +1,18 @@
 // Team mode in the browser: real server, invented people from the demo data, a stand-in for the AI service.
-import {existsSync,mkdtempSync,readFileSync,rmSync} from "node:fs";
+import {existsSync,mkdtempSync,readFileSync,readdirSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {createTeamServer} from "../../backend/server.mjs";
 import {seedDemo} from "../../backend/demo.mjs";
 import {aiConfig} from "../../backend/lib/ai.mjs";
+import {deliveryConfig} from "../../backend/lib/delivery.mjs";
 import {mockAi} from "../helpers/mocks.mjs";
 import {answer,assert,go,lessons,root,saved,settle,text,toast} from "./kit.mjs";
 export const PASSWORD="Demo-browser-phrase-7";const folders=[];let shared;
 // Every check that changes data gets its own server, so the checks cannot disturb each other.
-export async function demoTeam({ai=null}={}){
-  const dataDir=mkdtempSync(join(tmpdir(),"kad-e2e-"));folders.push(dataDir);const logged=[],team=createTeamServer({dataDir,ai:ai||aiConfig({}),log:error=>logged.push(error)});await seedDemo(team.database,{password:PASSWORD});await new Promise(done=>team.server.listen(0,"127.0.0.1",done));
-  return {url:`http://127.0.0.1:${team.server.address().port}`,team,db:team.database,logged,close:()=>team.close(300)};
+export async function demoTeam({ai=null,...options}={}){
+  const dataDir=mkdtempSync(join(tmpdir(),"kad-e2e-"));folders.push(dataDir);const logged=[],team=createTeamServer({dataDir,ai:ai||aiConfig({}),...options,log:error=>logged.push(error)});await seedDemo(team.database,{password:PASSWORD});await new Promise(done=>team.server.listen(0,"127.0.0.1",done));
+  return {url:`http://127.0.0.1:${team.server.address().port}`,dataDir,team,db:team.database,logged,close:()=>team.close(300)};
 }
 export const start=async()=>{shared=await demoTeam();},stop=async()=>{await shared.close();for(const f of folders)rmSync(f,{recursive:true,force:true});};
 export const url=()=>shared.url;
@@ -62,6 +63,16 @@ export const checks={
     await go(a,"/admin/targets");await a.selectOption("#ad-stage","intermediate");await settle(a);await a.selectOption('[data-target="coordination"]',"5");await submit(a,'form[data-form="ad-targets"]');await e.reload();await e.waitForSelector("#side");await settle(e);assert.equal(await e.locator('#side a[href="#/innovation"]').count(),0,"a feature that is off leaves the menu");await go(e,"/onboarding");assert.match(await main(e),/Ask for Nour/);await go(e,"/knowledge/departments/mep");assert.match(await text(e,"h1"),/Building Services/);assert(await e.locator('#main a[href="#/lesson/dig-api"]').count()>0,"the changed path is there, also after the names were saved");await go(e,"/skills/coordination");assert.match(await main(e),/company/i);
     await go(a,"/admin/people");await a.click('[data-action="ad-import"]');await a.fill("#im-text","name,email,department,manager\nSara Example,sara@example.com,mep,mentor@example.com\nBad,bad,,");await dialogSubmit(a);assert.match(await a.locator("dialog").innerText(),/1 account created[\s\S]*Line 3/);await a.keyboard.press("Escape");await go(a,"/admin/audit");assert.match(await main(a),/Setting changed/);await go(e,"/admin");assert.match(await main(e),/do not have access|not allow/i);
   }),
+  async "administration: test rules, career stages and email reach the employee"({open}){
+    const t=await demoTeam({delivery:deliveryConfig({KAD_MAIL:"outbox",KAD_ORIGIN:"https://academy.example.com"}),deliveryDelay:0}),as=user=>open(t.url,{user,password:PASSWORD}),box=()=>{const folder=join(t.dataDir,"outbox");return existsSync(folder)?readdirSync(folder).map(f=>JSON.parse(readFileSync(join(folder,f),"utf8"))):[];};
+    try{
+      const a=await as("admin");await go(a,"/admin/rules");await a.fill("#ru-pass","30");await submit(a,'form[data-form="ad-tests"]');assert.equal(t.db.one("SELECT COUNT(*) n FROM settings WHERE key='tests'").n>0&&JSON.parse(t.db.one("SELECT value v FROM settings WHERE key='tests'").v).pass<50,false,"a mark below 50 is not stored");
+      await a.fill("#ru-pass","90");await submit(a,'form[data-form="ad-tests"]');await a.selectOption("#rt-audit","365");await submit(a,'form[data-form="ad-retention"]');await go(a,"/admin/departments");await a.fill('[data-stage="intermediate"][data-l="en"]',"Project engineer");await submit(a,'form[data-form="ad-departments"]');
+      const e=await as("employee");await go(e,"/test/final/ai");assert.match(await main(e),/90%/);await go(e,"/profile");assert.match(await e.locator("#pf-stage").innerText(),/Project engineer/);await go(e,"/notifications?tab=settings");assert.equal(await e.locator('[name="no-mail"]').count(),0,"no choice while email is off");
+      await go(a,"/admin/features");await a.click('[data-action="ad-mail-test"]');await settle(a);assert.deepEqual(box().map(m=>m.to),["admin@example.com"]);await a.check("#ft-mail");await submit(a,'form[data-form="ad-features"]');
+      await e.reload();await e.waitForSelector("#side");await go(e,"/notifications?tab=settings");await e.locator('[name="no-mail"][value="off"]').check({force:true});await settle(e);assert.equal(t.db.one("SELECT mail FROM preferences p JOIN users u ON u.id=p.user_id WHERE u.email='employee@example.com'").mail,"off");assert.deepEqual(t.logged.map(String),[]);
+    }finally{await t.close();}
+  },
   async "AI workspace and documents with a connected service"({open}){
     const mock=await mockAi(()=>({text:"## Draft\n- Please confirm the level [1].\n<img src=x onerror=alert(1)>"})),t=await demoTeam({ai:aiConfig({KAD_AI_PROVIDER:"openai-compatible",KAD_AI_MODEL:"m",KAD_AI_BASE_URL:`${mock.url}/v1`,KAD_AI_LABEL:"Test service"})}),as=user=>open(t.url,{user,password:PASSWORD});
     try{

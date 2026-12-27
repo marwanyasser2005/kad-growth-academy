@@ -49,17 +49,21 @@ In Team mode grading happens on the server. Key files are never sent. The right 
 
 See [AI_INTEGRATION.md](AI_INTEGRATION.md). In short: off by default, key only on the server, the text of requests is not stored, document passages are marked as untrusted material, and an answer without a valid reference is not shown.
 
+## Messages
+
+Email and Teams are off by default and need a server setting and a switch. An email says that there is a notice and links to it; comments, evidence and results stay inside. The Teams channel gets company news without names. Passwords are never sent. The address of the mail server and the webhook stay on the server.
+
 ## Data at rest
 
 The database file is readable only by the account that runs the service (mode 600, folder 700). It is **not encrypted** by the academy. Use an encrypted disk and encrypted backups.
 
 ## Audit log
 
-Sign-ins, failed sign-ins, changes to accounts, roles and settings, exports, reviews, verified skills, publications and document access are recorded with time and actor. Administrators can read and export the log but cannot change it in the academy. Anyone with access to the database file can.
+Sign-ins, failed sign-ins, changes to accounts, roles and settings, exports, reviews, verified skills, publications and document access are recorded with time and actor. Administrators can read and export the log but cannot change it in the academy. Anyone with access to the database file can. The company sets how long entries are kept, at least 90 days.
 
 ## Dependencies
 
-The browser uses no external package. The server needs none; three optional ones serve AI, sign-on and PDF files. `npm audit` reported no known vulnerability on 27 December 2026. Repeat it before every release:
+The browser uses no external package. The server needs none; four optional ones serve AI, sign-on, email and PDF files. `npm audit` reported no known vulnerability on 27 December 2026. Repeat it before every release:
 
 ```bash
 npm audit

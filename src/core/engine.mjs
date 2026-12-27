@@ -11,10 +11,12 @@ export function lessonComplete(progress) {
   return (progress?.bestScore ?? 0) >= PASS_SCORE &&
     typeof progress?.reflection === "string" && progress.reflection.trim().length >= REFLECTION_MIN;
 }
-export function unitComplete(progress) {
-  return Boolean(progress?.readConfirmed) && (progress?.bestScore ?? 0) >= PASS_SCORE &&
+export function unitComplete(progress, pass = PASS_SCORE) {
+  return Boolean(progress?.readConfirmed) && (progress?.bestScore ?? 0) >= pass &&
     typeof progress?.application === "string" && progress.application.trim().length >= UNIT_APPLICATION_MIN;
 }
+// Once complete, always complete: a new rule never takes a finished lesson away.
+export const lessonDone = (progress, pass) => Boolean(progress?.completedAt) || unitComplete(progress, pass);
 export function canIssueRecord(lessons, cases, state) {
   return lessons.every(l=>lessonComplete(state.progress[l.id])) &&
     cases.every(c=>state.practices[c.id]?.status==="submitted") &&

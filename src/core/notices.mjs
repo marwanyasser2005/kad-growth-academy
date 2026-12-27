@@ -1,10 +1,10 @@
 // Notices come from two places: the learning record on this device, and the team server when someone is signed in.
-import {addDays,daysBetween,today} from "./dom.mjs";
-import {lessonCard} from "./content.mjs";
-import {T,dateText,reviewsDue,state,teamFacts,tr} from "./store.mjs";
+import {addDays,daysBetween,localDay,today} from "./dom.mjs";
+import {catalog,lessonCard} from "./content.mjs";
+import {T,academyRecordReady,dateText,isDone,reviewsDue,state,teamFacts,timeText,tr} from "./store.mjs";
 export const NOTICE_TYPES={
   assignment:["Assignments and due dates","التكليفات والمواعيد"],review:["Review checks","اختبارات المراجعة"],plan:["Development plan","خطة التطوير"],feedback:["Reviewed evidence and feedback","الأدلة المراجعة والملاحظات"],
-  content:["New and updated content","المحتوى الجديد والمحدّث"],workshop:["Workshops","ورش العمل"],certificate:["Certificates and milestones","الشهادات والإنجازات"],idea:["Ideas","الأفكار"],mentoring:["Mentoring and onboarding","الإرشاد والتأهيل"]
+  suggestion:["Suggestions for the week","اقتراحات الأسبوع"],content:["New and updated content","المحتوى الجديد والمحدّث"],workshop:["Workshops","ورش العمل"],certificate:["Certificates and milestones","الشهادات والإنجازات"],idea:["Ideas","الأفكار"],mentoring:["Mentoring and onboarding","الإرشاد والتأهيل"]
 };
 export const serverNotices={items:[]};
 export function notices(){
@@ -18,6 +18,14 @@ export function notices(){
   }
   for(const g of state.plan.goals)if(!g.done&&g.due&&g.due<=addDays(now,7).toISOString().slice(0,10))add(`goal:${g.id}:${g.due}`,"plan",g.due<now?T("A goal date has passed","مر موعد أحد أهدافك"):T("A goal is due soon","اقترب موعد أحد أهدافك"),g.text.slice(0,120),"/plan",g.due);
   if(state.plan.reviewAt&&state.plan.reviewAt<=now)add(`plan:${state.plan.reviewAt}`,"plan",T("Review your development plan","راجع خطة تطويرك"),T(`Planned for ${dateText(state.plan.reviewAt)}`,`كانت مقررة في ${dateText(state.plan.reviewAt)}`),"/plan",state.plan.reviewAt);
+  // A workshop with a seat for this person, from one day before.
+  for(const w of teamFacts.highlights.workshops)if(w.registered&&daysBetween(now,w.at)<=1)add(`workshop:${w.id}:${w.at}`,"workshop",T("Your workshop is about to start","اقترب موعد ورشتك"),`${w.title} · ${dateText(w.at)} ${timeText(w.at)}`,"/knowledge/workshops",now);
+  const done=catalog.lessons.filter(l=>isDone(l.id)),last=done.map(l=>state.unitProgress[l.id]?.completedAt||"").sort();
+  for(const n of [5,10,25,50,100])if(done.length>=n&&done.length<n*2)add(`milestone:${n}`,"certificate",T(`You have finished ${n} lessons`,`أنهيت ${n} درسًا`),T("See which badges are close.","شاهد الشارات القريبة منك."),"/achievements",last[n-1]||now);
+  for(const a of catalog.academies)if(academyRecordReady(a))add(`record:${a.id}`,"certificate",T("Your completion record is ready","سجل إتمامك جاهز"),tr(a.title),`/certificate/${a.id}`,last.at(-1)||now);
+  // Once a week, and only for people who have started and not learned yet this week.
+  const sunday=localDay(addDays(now,-new Date(`${now}T12:00:00`).getDay()));
+  if(done.length&&!Object.entries(state.activity).some(([day,a])=>day>=sunday&&a.minutes))add(`week:${sunday}`,"suggestion",T("Your suggestions for this week are ready","اقتراحات هذا الأسبوع جاهزة"),T("Chosen by your role, gaps and goals.","مختارة حسب دورك وفجواتك وأهدافك."),"/plan",sunday);
   return [...out,...serverNotices.items.filter(n=>!off.has(n.type))].sort((a,b)=>Number(a.read)-Number(b.read)||String(b.at).localeCompare(String(a.at)));
 }
 export const unread=()=>notices().filter(n=>!n.read).length;

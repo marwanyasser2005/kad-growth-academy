@@ -1,12 +1,13 @@
-// A small static check without a dependency: unused imports, imports that do not exist, and names that are
-// used but never defined or imported. Run by "npm run check"; "--fix" removes unused imports.
+// A small static check: files that do not parse, imports that do not exist and imports that nobody uses. Run by "npm run check"; "--fix" removes unused imports.
 import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
+import {transformSync} from "esbuild";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const FOLDERS=["src","src/core","src/ui","src/pages","backend","backend/lib","backend/routes","scripts","tests","tests/helpers","tests/e2e"];
 export function lint({fix=false}={}){
   const files=FOLDERS.flatMap(d=>{try{return readdirSync(resolve(root,d)).filter(f=>f.endsWith(".mjs")).map(f=>`${d}/${f}`);}catch{return [];}}),text=new Map(files.map(f=>[f,readFileSync(resolve(root,f),"utf8")])),problems=[];
+  for(const [file,source] of text)try{transformSync(source,{format:"esm",target:"es2022",logLevel:"silent"});}catch(error){for(const e of error.errors||[error])problems.push(`${file}:${e.location?.line||"?"}: ${e.text||e.message}`);}
   const exported=new Map([...text].map(([f,s])=>{
     const names=new Set([...s.matchAll(/^export (?:async )?(?:function\*?|class) (\w+)/gm)].map(m=>m[1]));
     for(const m of s.matchAll(/^export (?:const|let) (.+)$/gm)){names.add(/^\w+/.exec(m[1])?.[0]);let depth=0,quote="";const line=m[1];for(let i=0;i<line.length;i++){const c=line[i];if(quote){if(c==="\\")i++;else if(c===quote)quote="";continue;}if("\"'`/".includes(c)&&(c!=="/"||/[=(,:]/.test(line[i-1]||""))){quote=c;continue;}if("([{".includes(c))depth++;else if(")]}".includes(c))depth--;else if(c===";"&&depth===0)break;else if(c===","&&depth===0){const n=/^,\s*(\w+)\s*=/.exec(line.slice(i));if(n)names.add(n[1]);}}}

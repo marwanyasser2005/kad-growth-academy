@@ -14,7 +14,8 @@
 ## معلومات تكملها الموارد البشرية
 
 - [ ] **الأقسام.** 26 مسارًا، منها ما هو مذكور كخدمة على موقع الشركة ومنها المقترح. راجع الأسماء، وأخفِ غير الموجود، وعدّل المهارات والدروس من زر «عدّل المسار»، ثم ضع علامة «مؤكد».
-- [ ] **المراحل المهنية.** ثماني مراحل من متدرب إلى مدير عام. تأكد أنها تناسب المسميات لديكم.
+- [ ] **المراحل المهنية.** ثماني مراحل من متدرب إلى مدير عام. عدّل أسماءها أو أخفِ ما لا تستخدمونه.
+- [ ] **قواعد الاختبارات.** المقترح: النجاح من 80%، وتظهر الإجابات بعد المحاولة الثالثة، ودون انتظار بعد اختبار نهائي لم يُجتز. تُضبط من «القواعد والبيانات».
 - [ ] **مستهدفات المهارات.** المقترح محسوب بقاعدة عامة. ناقشه مع رؤساء الأقسام ثم اعتمده لكل مرحلة.
 - [ ] **التأهيل.** الترحيب وجهات الاتصال ومواعيد العمل والأنظمة. تظهر رسالة «لم تُضف تفاصيل الشركة بعد» حتى تُكتب.
 - [ ] **السياسات.** روابط `https` للسياسات المعتمدة. المنصة لا تكتب أي سياسة.
@@ -36,7 +37,8 @@
 | خدمة ذكاء اصطناعي | مزود معتمد ونموذج ومفتاح وعقد | جاهزة ومتوقفة |
 | البحث بالمعنى في الوثائق | خدمة embeddings معتمدة | جاهز ومتوقف |
 | الهوية البصرية | دليل الهوية الرسمي والشعار بصيغة SVG | الألوان مأخوذة من الموقع |
-| بريد أو Teams أو تقويم | غير مبنية. يوجد إشعار داخلي وملف تقويم | قرار لاحق |
+| البريد | خادم SMTP وعنوان مرسل | جاهز ومتوقف |
+| قناة Teams لأخبار الأكاديمية | عنوان Webhook للقناة | جاهزة ومتوقفة |
 
 لا تضع أي مفتاح أو كلمة مرور في الملفات أو في بلاغ على GitHub. مكانها إعدادات الخادم فقط.
 
@@ -46,4 +48,4 @@
 
 ---
 
-**In English.** The project knows only public facts about KAD. Before launch the company decides on the mode, administrators, privacy notice and AI policy. HR completes departments, stages, targets, onboarding text, policy links, people and mentors in Administration. Specialists review thirteen marked lessons. Single sign-on, AI and search by meaning are built and switched off until the company supplies approved credentials. Email, Teams and calendar connections are not built.
+**In English.** The project knows only public facts about KAD. Before launch the company decides on the mode, administrators, privacy notice and AI policy. HR completes departments, stages, targets, onboarding text, policy links, people and mentors in Administration. Specialists review thirteen marked lessons. Single sign-on, AI, search by meaning, email and a Teams channel are built and switched off until the company supplies approved credentials.

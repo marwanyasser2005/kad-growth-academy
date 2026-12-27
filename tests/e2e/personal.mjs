@@ -19,7 +19,7 @@ export const checks={
     await page.click('[data-action="save-application"]');await settle(page);await page.click('form[data-form="lesson-check"] [type="submit"]');await settle(page);assert.equal(await page.locator("#check-result").count(),0,"open questions are named first");
     await answer(page,"lesson",l.check,2);await page.click('form[data-form="lesson-check"] [type="submit"]');await settle(page);assert.match(await text(page,"#check-result"),/40%/);assert.equal(await page.locator("#check .option.right").count(),2,"right answers stay hidden after a first failure");assert(await page.locator("#check .answer-note").count()===5);
     await page.click('[data-action="lesson-retry"]');await settle(page);await answer(page,"lesson",l.check);await page.click('form[data-form="lesson-check"] [type="submit"]');await settle(page);assert.match(await text(page,"#check-result"),/100%/);
-    await page.click('[data-action="confirm-read"]');await settle(page);const p=(await saved(page)).unitProgress["connect-listen"];assert(p.completedAt&&p.bestScore===100&&p.attempts.length===2);await go(page,"/academies/soft");assert.match(await page.locator("#main").innerText(),/1 \/ 28|1 of 28/);
+    await page.click('[data-action="confirm-read"]');await settle(page);const p=(await saved(page)).unitProgress["connect-listen"];assert(p.completedAt&&p.bestScore===100&&p.attempts.length===2);await go(page,"/academies/soft");const size=content.academies.find(a=>a.id==="soft").modules.flatMap(m=>m.lessons).length;assert.match(await page.locator("#main").innerText(),new RegExp(`1 / ${size}|1 of ${size}`));
   },
   async "every type of question and activity works with clicks"({open}){
     const page=await open(site.url),types=new Set(),wanted=["multi","order","match"].map(t=>lessons.find(l=>l.check.some(q=>q.type===t)).id);
@@ -48,7 +48,7 @@ export const checks={
     await go(page,"/practice/challenge");for(const f of await page.locator('[data-input="challenge-field"]').all())await f.fill("A clear answer with enough detail for this field of the challenge.");await page.check("#ch-honest");await page.click('form[data-form="challenge"] [type="submit"]');await settle(page);assert.equal((await saved(page)).capstone.status,"submitted");
   },
   async "prompt library: search, fill in, copy, own prompt, risk warning"({open}){
-    const page=await open(site.url,{permissions:["clipboard-read","clipboard-write"]});await go(page,"/ai/prompts");const all=await page.locator('#main a[href^="#/ai/prompts/"]').count();assert(all>=70);await page.fill("#p-search","rfi");await settle(page);assert((await page.locator('#main a[href^="#/ai/prompts/"]').count())<all);
+    const page=await open(site.url,{permissions:["clipboard-read","clipboard-write"]});await go(page,"/ai/prompts");const all=await page.locator('#main a[href^="#/ai/prompts/"]').count();assert(all>=70);await page.fill("#p-search","rfi");await settle(page);assert((await page.locator('#main a[href^="#/ai/prompts/"]').count())<all);await page.fill("#p-search","");await page.selectOption("#p-format","code");await settle(page);assert.equal(await page.locator('#main a[href^="#/ai/prompts/"]').count(),content.prompts.filter(p=>p.format==="code").length);await page.selectOption("#p-format","");await settle(page);
     await go(page,"/ai/prompts/rfi-draft");for(const f of await page.locator('[data-input="prompt-slot"]').all())await f.fill("Level 2, axis C, sheet A-101");await page.click('[data-action="prompt-copy"]');await settle(page);assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/axis C/);
     await go(page,"/ai/checker");await page.fill("#check-text","Write an email to sara@client.com about the EGP 1,250,000 claim");await page.waitForTimeout(300);const report=await page.locator("#main").innerText();assert.match(report,/email address/i);assert.match(report,/amount of money/i);
   },
@@ -61,6 +61,17 @@ export const checks={
     await go(page,"/plan?tab=goals");await page.fill("#goal-text","Lead one design review with an agenda");await page.selectOption("#goal-skill","communication");await page.fill("#goal-due","2027-03-01");await page.click('form[data-form="goal"] [type="submit"]');await settle(page);assert.equal((await saved(page)).plan.goals.length,1);
     await go(page,"/plan");for(const [value,phases] of [["7",1],["30",2],["year",4]]){await page.locator(`[name="horizon"][value="${value}"]`).check({force:true});await settle(page);assert.equal((await saved(page)).plan.horizon,value);assert(phases>0);}
     await page.click('[data-action="plan-calendar"]');await page.waitForSelector("dialog[open]");const file=await download(page,()=>page.click('dialog [type="submit"]'));assert.match(readFileSync(file.path,"utf8"),/BEGIN:VEVENT/);
+  },
+  async "going back returns to the same place and link, also after a reload"({open}){
+    const page=await open(site.url);await go(page,"/academies/soft");const link=page.locator('#main a[href="#/lesson/lead-conflict"]').first();await link.scrollIntoViewIfNeeded();const at=()=>page.evaluate(()=>Math.round(scrollY)),before=await at();assert(before>300,String(before));
+    await link.click();await settle(page);assert.match(page.url(),/lead-conflict/);assert.equal(await at(),0);await page.evaluate(()=>window.scrollTo(0,500));await page.waitForTimeout(60);
+    await page.goBack();await settle(page);assert(Math.abs(await at()-before)<=2,`${await at()} instead of ${before}`);assert.equal(await page.evaluate(()=>document.activeElement.getAttribute("href")),"#/lesson/lead-conflict");await page.goForward();await settle(page);assert.equal(await at(),500);
+    await page.reload();await page.waitForSelector("#main h1");await settle(page);assert(Math.abs(await at()-500)<60,"fonts may move the text a little");
+  },
+  async "recently opened items and the answer in Help are one click away"({open}){
+    const page=await open(site.url);for(const path of ["/lesson/lead-trust","/resources/rfi","/ai/prompts/rfi-draft"])await go(page,path);await go(page,"/learning");const list=page.locator("#main section",{hasText:"Recently opened"}).last();assert.equal(await list.locator("a").count(),3);assert.match(await list.innerText(),/Prompt[\s\S]*Template[\s\S]*Lesson/);
+    await go(page,"/");assert.match(await page.locator("#main aside").innerText(),/Recently opened/);await go(page,"/skills");await page.click("#main .help-link");await settle(page);assert.match(page.url(),/help\?q=skill-levels/);assert.equal(await page.locator("details[open]").getAttribute("id"),"faq-skill-levels");assert(await page.locator("details[open] p").isVisible());
+    for(const path of ["/lesson/lead-trust","/test/base/ai","/ai","/achievements","/settings"]){await go(page,path);const id=(await page.locator("#main .help-link").first().getAttribute("href")).split("q=")[1];assert(content.faq.some(f=>f.id===id),`${path}: ${id}`);}
   },
   async "text typed while the page refreshes stays, and so does the place in it"({open}){
     const page=await open(site.url);await go(page,"/lesson/connect-listen");

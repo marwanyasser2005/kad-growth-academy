@@ -1,7 +1,7 @@
 // Browser side of Team mode. The server is the source of truth for team records; work done while
 // the connection is down waits in the account record and is sent later.
 import {addTeamContent,applyDepartments,lessonCard} from "./content.mjs";
-import {forgetAccountRecord,openRecord,persist,rememberedAccount,state,teamFacts,upsertProgress} from "./store.mjs";
+import {forgetAccountRecord,openRecord,persist,rememberedAccount,passMark,setRules,state,teamFacts,upsertProgress} from "./store.mjs";
 import {serverNotices} from "./notices.mjs";
 
 export const team={available:false,checked:false,user:null,permissions:[],data:null,csrf:"",expired:false,offline:false,features:{},company:null};
@@ -32,15 +32,15 @@ function mergeServerProgress(rows){
   for(const row of rows){
     if(pending.has(row.unit_id))continue;
     Object.assign(upsertProgress(row.unit_id),{readConfirmed:Boolean(row.read_confirmed),application:row.application,bestScore:row.best_score,completedAt:row.completed_at});
-    if(row.best_score>=80)state.reviews[row.unit_id]??={at:row.completed_at||row.updated_at};
+    if(row.best_score>=passMark(row.unit_id))state.reviews[row.unit_id]??={at:row.completed_at||row.updated_at};
   }
 }
 function applyMe(me){
   team.user=me.user;team.csrf=me.csrfToken;team.permissions=me.permissions||[];team.features=me.features||{};team.company=me.company||null;team.expired=false;team.offline=false;team.data={...team.data,...me};
-  teamFacts.active=true;teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];
+  teamFacts.active=true;teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];teamFacts.highlights=me.highlights||{workshops:[],articles:[]};teamFacts.mail=me.preferences?.mail||"important";
   teamFacts.assignments=(me.assignments||[]).map(a=>({id:a.id,lesson:lessonCard(a.unit_id)?a.unit_id:"",due:a.due_at||"",by:a.assigned_by,status:a.status,at:a.created_at}));
   serverNotices.items=(me.notifications||[]).map(n=>({id:n.id,type:n.kind,title:n.title,text:n.body,path:n.link||"/",at:n.created_at,read:Boolean(n.read_at)}));
-  applyDepartments(me.departments);
+  applyDepartments(me.departments);setRules(me.testRules);
   if(me.content?.length||me.academies?.length)addTeamContent(me.content,async id=>(await request("GET",`/content/lessons/${encodeURIComponent(id)}`)).lesson,me.academies);
 }
 export async function refreshTeam(){
@@ -68,8 +68,8 @@ export async function connect(){
   }
 }
 function clearTeam(){
-  Object.assign(team,{user:null,permissions:[],data:null,csrf:"",expired:false,features:{},company:null});serverNotices.items=[];
-  Object.assign(teamFacts,{active:false,assignments:[],records:[],companyTargets:null,company:null});
+  Object.assign(team,{user:null,permissions:[],data:null,csrf:"",expired:false,features:{},company:null});serverNotices.items=[];setRules();
+  Object.assign(teamFacts,{active:false,assignments:[],records:[],companyTargets:null,company:null,highlights:{workshops:[],articles:[]}});
 }
 export async function signIn(email,password){
   const result=await request("POST","/auth/login",{email,password});team.csrf=result.csrfToken;team.user=result.user;await refreshTeam();await flushQueue();

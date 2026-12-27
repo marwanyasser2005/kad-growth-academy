@@ -28,3 +28,15 @@ test("CSV and Excel files are correct and safe",async()=>{
   const xlsx=(await hr.get("/api/analytics/export?format=xlsx&lang=ar")).raw;assert.equal(xlsx.toString("latin1",0,2),"PK");const sheet=unzipOne(xlsx,"xl/worksheets/sheet2.xml").toString("utf8");assert(sheet.includes("rightToLeft"));assert(!/<f>/.test(sheet));assert(unzipOne(xlsx,"[Content_Types].xml"));assert(unzipOne(xlsx,"xl/workbook.xml").toString("utf8").includes("الملخص"));
   assert.deepEqual(t.logged,[]);
 });
+test("results: before and after, what stays after a week, and verified levels against targets",async()=>{
+  const exam=(user,kind,ref,percent,days,passed=0)=>t.run("INSERT INTO test_sessions(id,user_id,kind,ref,questions,started_at,submitted_at,percent,correct,total,passed,wrong) VALUES(?,?,?,?,'[]',?,?,?,5,10,?,'[]')",`x-${user}-${kind}-${ref}-${days}`,user,kind,ref,day(days),day(days),percent,passed);
+  exam("employee","base","security",40,30);exam("employee","base","security",90,20);exam("employee","final","security",70,10);exam("employee","final","security",90,5,1);exam("manager","base","security",50,30);exam("employee","review","connect-listen.7",67,1);exam("manager","review","connect-listen.7",100,1);exam("manager","review","connect-listen.30",33,1);
+  t.run("INSERT INTO quiz_attempts(id,user_id,unit_id,score,answer_count,created_at) VALUES('q1','employee','lead-trust',40,5,?),('q2','employee','lead-trust',100,5,?)",day(4),day(3));t.run("INSERT INTO skill_records(id,user_id,skill,level,source,by_user,created_at) VALUES('s1','employee','coordination',1,'manager','manager',?),('s2','employee','coordination',5,'manager','manager',?)",day(9),day(2));
+  const d=(await hr.get("/api/analytics")).data;assert.deepEqual(d.improvement,{pairs:1,before:40,after:90},"first baseline against best final test, only for people with both");assert.deepEqual(d.retention,[{days:7,checks:2,average:84},{days:30,checks:1,average:33}]);assert.deepEqual(d.firstTry,{checks:1,average:40});
+  const gap=d.gaps.find(g=>g.skill==="coordination"),level=d.levels.find(l=>l.skill==="coordination");assert.equal(gap.reached,1);assert.equal(gap.below,0,"the latest record counts");assert.equal(gap.people,gap.reached+gap.below+gap.open);assert.deepEqual(level.counts,[0,0,0,0,1]);
+  assert.equal(d.hours,Math.round(d.rows.filter(r=>r.status==="completed").reduce((n,r)=>n+t.library.card(r.lesson).minutes,0)/6)/10);assert.deepEqual(d.readiness.map(r=>r.area),["ai","digital","security"]);assert(!(await head.get("/api/analytics")).data.levels.length,"a head sees no distribution for fewer than five people");
+  assert.equal((await hr.get("/api/analytics?academy=lead")).data.improvement.pairs,0);
+});
+test("the team page names skills to work on without self-ratings",async()=>{
+  const d=(await t.as.manager.get("/api/team")).data;assert.equal(d.months.length,6);assert(d.gaps.length&&d.gaps.length<=8);assert(d.gaps.every(g=>g.reached<g.people));assert(!/self/i.test(JSON.stringify(d.gaps)));assert.equal((await t.as.employee.get("/api/team")).code,"FORBIDDEN");
+});

@@ -1,17 +1,10 @@
 import {id,now} from "../db.mjs";
-import {PASS,REVEAL_AFTER,TESTS,answered,pickQuestions,testLessons} from "../../src/core/assess.mjs";
-import {unitComplete} from "../../src/core/engine.mjs";
+import {TESTS,answered,passFor,pickQuestions,testLessons} from "../../src/core/assess.mjs";
 import {clean,isObject,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 import {userView} from "./auth.mjs";
 
-export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith}){
+export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion}){
   const lessonId=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف");
-  function refreshCompletion(userId,unit){
-    const row=one("SELECT read_confirmed,application,best_score,completed_at FROM unit_progress WHERE user_id=? AND unit_id=?",userId,unit);
-    if(!row||!unitComplete({readConfirmed:Boolean(row.read_confirmed),application:row.application,bestScore:row.best_score}))return;
-    if(!row.completed_at)run("UPDATE unit_progress SET completed_at=?,updated_at=? WHERE user_id=? AND unit_id=?",now(),now(),userId,unit);
-    run("UPDATE assignments SET status='completed' WHERE user_id=? AND unit_id=? AND status='assigned'",userId,unit);
-  }
   const progress=(userId,unit)=>one("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=? AND unit_id=?",userId,unit);
   function testsOf(userId){
     const out={};
@@ -24,21 +17,35 @@ export default function learning({one,all,run,transaction,audit,library,settings
   const notices=(userId,arabic)=>all("SELECT * FROM notifications WHERE user_id=? ORDER BY read_at IS NOT NULL,created_at DESC LIMIT 80",userId).map(n=>({id:n.id,kind:n.kind,title:arabic?n.title_ar:n.title_en,body:arabic?n.body_ar:n.body_en,link:n.link,created_at:n.created_at,read_at:n.read_at}));
   // What a learner may see after a graded test. "why" is always given; answers only after a pass or the third attempt.
   const present=(grade,{passed,reveal,explain=true})=>({percent:grade.percent,passed,correct:grade.correct,total:grade.total,revealed:reveal,items:grade.items.map(i=>({id:i.id,correct:i.correct,...(explain?{why:i.why}:{}),...(reveal&&explain?{answer:i.answer}:{})}))});
+  // The next workshops and the newest company articles, for the home page.
+  const highlights=session=>({
+    workshops:settings.feature("workshops")?all("SELECT w.id,w.title,w.at,w.place,EXISTS(SELECT 1 FROM workshop_registrations r WHERE r.workshop_id=w.id AND r.user_id=?) registered FROM workshops w WHERE w.cancelled=0 AND w.at>? ORDER BY w.at LIMIT 3",session.userId,now()).map(w=>({...w,registered:Boolean(w.registered)})):[],
+    articles:all("SELECT id,json_extract(live,'$.title') title,published_at at FROM articles WHERE live IS NOT NULL AND (json_array_length(live,'$.audience')=0 OR EXISTS(SELECT 1 FROM json_each(live,'$.audience') a WHERE a.value=?)) ORDER BY published_at DESC LIMIT 3",session.user.department)
+  });
   return [
     // Answers calmly when nobody is signed in: asking is not an error.
     ["GET","/api/me",({session,arabic})=>{
       if(!session)return {body:{user:null}};
       const user=session.user,locked=Boolean(user.must_change_password),uid=session.userId,extra=locked?{academies:[],lessons:[]}:library.additions();
-      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:session.permissions,features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),
-        preferences:one("SELECT language,reduced_motion,high_contrast FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
+      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:session.permissions,features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
+        preferences:one("SELECT language,mail FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
         ...(locked?{progress:[],assignments:[],notifications:[],skillRecords:[],tests:{},content:[],academies:[]}:{
           skillTargets:settings.targetsFor(user.stage),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,u.name by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
           progress:all("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=?",uid),
           assignments:all("SELECT a.id,a.unit_id,a.due_at,a.status,a.created_at,u.name assigned_by FROM assignments a JOIN users u ON u.id=a.assigned_by WHERE a.user_id=? AND a.status<>'cancelled' ORDER BY a.status='completed',a.due_at IS NULL,a.due_at",uid),
-          notifications:notices(uid,arabic),tests:testsOf(uid),content:extra.lessons,academies:extra.academies})}};
+          notifications:notices(uid,arabic),highlights:highlights(session),tests:testsOf(uid),content:extra.lessons,academies:extra.academies})}};
     },null,{public:true,maybe:true}],
-    ["PUT","/api/preferences",({session,data})=>{const language=oneOf(data.language,["ar","en"]);run("INSERT INTO preferences(user_id,language,updated_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET language=excluded.language,updated_at=excluded.updated_at",session.userId,language,now());return {body:{ok:true}};}],
-    ["GET","/api/content/lessons/:id",({params})=>library.isTeam(params.id)?{body:{lesson:library.lesson(params.id)}}:notFound()],
+    ["PUT","/api/preferences",({session,data})=>{
+      run("INSERT INTO preferences(user_id,updated_at) VALUES(?,?) ON CONFLICT(user_id) DO NOTHING",session.userId,now());
+      if("language" in data)run("UPDATE preferences SET language=?,updated_at=? WHERE user_id=?",oneOf(data.language,["ar","en"]),now(),session.userId);
+      if("mail" in data)run("UPDATE preferences SET mail=?,updated_at=? WHERE user_id=?",oneOf(data.mail,["off","important","all"]),now(),session.userId);return {body:{ok:true}};
+    }],
+    ["GET","/api/content/lessons/:id",({session,params})=>{
+      if(!library.isTeam(params.id))notFound();const {files=[],...lesson}=library.lesson(params.id);
+      // Attached files keep their own access rights: a person sees only those meant for the own department.
+      const open=files.map(f=>one("SELECT id,title,file_name name,audience FROM documents WHERE id=? AND status='approved'",f)).filter(d=>d&&(session.can("documents")||(a=>!a.length||a.includes(session.user.department))(parse(d.audience,[]))));
+      return {body:{lesson:{...lesson,...(open.length?{files:open.map(({audience:_,...d})=>d)}:{})}}};
+    }],
     ["PUT","/api/progress/:id",({session,data,params})=>{
       const unit=lessonId(params.id),uid=session.userId;
       // Only the fields that were sent change, so saving one step cannot erase another.
@@ -46,28 +53,31 @@ export default function learning({one,all,run,transaction,audit,library,settings
         run("INSERT INTO unit_progress(user_id,unit_id,updated_at) VALUES(?,?,?) ON CONFLICT(user_id,unit_id) DO NOTHING",uid,unit,now());
         if(typeof data.readConfirmed==="boolean")run("UPDATE unit_progress SET read_confirmed=?,updated_at=? WHERE user_id=? AND unit_id=?",data.readConfirmed?1:0,now(),uid,unit);
         if(typeof data.application==="string")run("UPDATE unit_progress SET application=?,updated_at=? WHERE user_id=? AND unit_id=?",clean(data.application),now(),uid,unit);
-        refreshCompletion(uid,unit);audit(uid,"progress_updated","lesson",unit);
+        completion.refresh(uid,unit);audit(uid,"progress_updated","lesson",unit);
       });
       return {body:{progress:progress(uid,unit)}};
     }],
     ["POST","/api/quizzes/:id/attempts",({session,data,params})=>{
       const unit=lessonId(params.id),uid=session.userId,lesson=library.lesson(unit),answers=isObject(data.answers)?data.answers:{},requestId=clean(data.requestId,80)||null;
       if(lesson.check.some(q=>!answered(q,answers[q.id])))reject(400,"INCOMPLETE","Answer every question first","أجب عن كل الأسئلة أولًا");
-      const grade=library.grade(lesson.check.map(q=>q.id),answers),passed=grade.percent>=PASS;
+      const grade=library.grade(lesson.check.map(q=>q.id),answers),passed=grade.percent>=completion.passMark(unit);
       // The same request may arrive twice after a lost connection. It is graded again but counted once.
       const repeated=requestId&&one("SELECT id FROM quiz_attempts WHERE user_id=? AND request_id=?",uid,requestId);
       if(!repeated)transaction(()=>{
         run("INSERT INTO quiz_attempts(id,user_id,unit_id,score,answer_count,created_at,request_id) VALUES(?,?,?,?,?,?,?)",id("attempt"),uid,unit,grade.percent,grade.total,now(),requestId);
         run("INSERT INTO unit_progress(user_id,unit_id,best_score,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id,unit_id) DO UPDATE SET best_score=MAX(best_score,excluded.best_score),updated_at=excluded.updated_at",uid,unit,grade.percent,now());
-        refreshCompletion(uid,unit);audit(uid,"quiz_graded","lesson",unit,{score:grade.percent});
+        completion.refresh(uid,unit);audit(uid,"quiz_graded","lesson",unit,{score:grade.percent});
       });
-      const attempts=one("SELECT COUNT(*) n FROM quiz_attempts WHERE user_id=? AND unit_id=?",uid,unit).n,view=present(grade,{passed,reveal:passed||attempts>=REVEAL_AFTER});
+      const attempts=one("SELECT COUNT(*) n FROM quiz_attempts WHERE user_id=? AND unit_id=?",uid,unit).n,view=present(grade,{passed,reveal:passed||attempts>=settings.read("tests").reveal});
       return {body:{score:view.percent,passed,correct:view.correct,total:view.total,revealed:view.revealed,results:view.items.map(({why,...i})=>({...i,explanation:why}))}};
     }],
     ["POST","/api/tests",({session,data})=>{
       const kind=oneOf(data.kind,["module","final","base"]),ref=clean(data.ref,140),uid=session.userId,ids=testLessons(library.catalog,kind,ref);if(!ids.length)notFound();
       const open=one("SELECT * FROM test_sessions WHERE user_id=? AND kind=? AND ref=? AND submitted_at IS NULL AND started_at>? ORDER BY started_at DESC",uid,kind,ref,new Date(Date.now()-86400000).toISOString());
       if(open&&parse(open.questions,[]).every(q=>library.question(q)))return {body:{id:open.id,questions:parse(open.questions,[]),answers:{},startedAt:open.started_at}};
+      // The company can ask for a pause after a failed final test, so that people learn before they try again.
+      const wait=kind==="final"?settings.read("tests").wait:0,last=wait&&one("SELECT submitted_at,passed FROM test_sessions WHERE user_id=? AND kind='final' AND ref=? AND submitted_at IS NOT NULL ORDER BY submitted_at DESC",uid,ref),free=last&&!last.passed?Date.parse(last.submitted_at)+wait*3600000:0;
+      if(free>Date.now()){const hours=Math.ceil((free-Date.now())/3600000);reject(409,"WAIT",`You can try again in ${hours} hours. Use the time for the lessons that the result named`,`يمكنك المحاولة مرة أخرى بعد ${hours} ساعة. استغل الوقت في الدروس التي ذكرتها النتيجة`);}
       const past=all("SELECT questions,wrong FROM test_sessions WHERE user_id=? AND kind=? AND ref=? AND submitted_at IS NOT NULL ORDER BY submitted_at DESC LIMIT 3",uid,kind,ref),testId=id("test"),startedAt=now();
       const questions=pickQuestions({lessons:ids.map(library.lesson).filter(Boolean),count:TESTS[kind].count,seed:testId,wrong:parse(past[0]?.wrong,[]),seen:past.flatMap(p=>parse(p.questions,[]))});
       run("INSERT INTO test_sessions(id,user_id,kind,ref,questions,started_at) VALUES(?,?,?,?,?,?)",testId,uid,kind,ref,JSON.stringify(questions),startedAt);
@@ -83,8 +93,8 @@ export default function learning({one,all,run,transaction,audit,library,settings
     ["POST","/api/tests/:id/submit",({session,data,params})=>{
       const row=one("SELECT * FROM test_sessions WHERE id=? AND user_id=?",params.id,session.userId);if(!row)notFound();
       if(row.submitted_at)return {body:parse(row.result,{})};
-      const ids=parse(row.questions,[]),config=TESTS[row.kind],grade=library.grade(ids,isObject(data.answers)?data.answers:{}),passed=config.pass===null?null:grade.percent>=config.pass,attempts=one("SELECT COUNT(*) n FROM test_sessions WHERE user_id=? AND kind=? AND ref=? AND submitted_at IS NOT NULL",session.userId,row.kind,row.ref).n+1;
-      const view=present(grade,{passed,reveal:row.kind!=="base"&&(passed||attempts>=REVEAL_AFTER),explain:row.kind!=="base"});
+      const ids=parse(row.questions,[]),pass=passFor(row.kind,settings.read("tests").pass),grade=library.grade(ids,isObject(data.answers)?data.answers:{}),passed=pass===null?null:grade.percent>=pass,attempts=one("SELECT COUNT(*) n FROM test_sessions WHERE user_id=? AND kind=? AND ref=? AND submitted_at IS NOT NULL",session.userId,row.kind,row.ref).n+1;
+      const view=present(grade,{passed,reveal:row.kind!=="base"&&(passed||attempts>=settings.read("tests").reveal),explain:row.kind!=="base"});
       transaction(()=>{run("UPDATE test_sessions SET submitted_at=?,percent=?,correct=?,total=?,passed=?,wrong=?,result=? WHERE id=?",now(),grade.percent,grade.correct,grade.total,passed?1:0,JSON.stringify(grade.items.filter(i=>!i.correct).map(i=>i.id)),JSON.stringify(view),row.id);audit(session.userId,"test_graded","test",`${row.kind}:${row.ref}`,{score:grade.percent});});
       return {body:view};
     }],

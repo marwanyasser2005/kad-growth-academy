@@ -10,6 +10,6 @@
 
 **Icons.** Lucide, ISC License, https://lucide.dev/license. Only the icons that the site uses are in `public/assets/icons.svg`.
 
-**Packages.** esbuild (MIT) builds the site. Optional on the server: @anthropic-ai/sdk (Apache-2.0), openid-client (MIT), pdfjs-dist (Apache-2.0). The browser application uses no external package.
+**Packages.** esbuild (MIT) builds the site. Optional on the server: @anthropic-ai/sdk (Apache-2.0), openid-client (MIT), pdfjs-dist (Apache-2.0), nodemailer (MIT-0). The browser application uses no external package.
 
 **Invented examples.** People, projects and numbers in lessons, tests and demo data are invented. Public project names of KADesigns appear only on the sector and company pages, with a link to the company website.

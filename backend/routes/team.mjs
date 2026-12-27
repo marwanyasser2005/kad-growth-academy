@@ -1,7 +1,7 @@
 import {id,now} from "../db.mjs";
 import {clean,dateOnly,integer,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 
-export default function team({one,all,run,transaction,audit,library,settings,notify,scoped,requirePerson,personView,nameOf}){
+export default function team({one,all,run,transaction,audit,library,settings,gaps,notify,scoped,requirePerson,personView,nameOf}){
   const today=()=>now().slice(0,10),lesson=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف"),skill=value=>oneOf(value,[...settings.skillIds],{en:"Choose a skill",ar:"اختر مهارة"});
   const evidenceView=rows=>rows.map(e=>({id:e.id,userId:e.user_id,name:e.name,lesson:e.unit_id,summary:e.summary,result:e.result,nextStep:e.next_step,shared:Boolean(e.shared_with_manager),createdAt:e.created_at,updatedAt:e.updated_at,
     reviews:all("SELECT r.decision,r.comment,r.created_at at,u.name reviewer FROM reviews r JOIN users u ON u.id=r.reviewer_id WHERE r.evidence_id=? ORDER BY r.created_at DESC,r.rowid DESC",e.id)}));
@@ -39,7 +39,10 @@ export default function team({one,all,run,transaction,audit,library,settings,not
       const rows=scoped(session),by=(sql,...args)=>new Map(all(sql,...args).map(r=>[r.user_id,r]));
       const progress=by("SELECT user_id,COUNT(*) started,SUM(completed_at IS NOT NULL) completed,MAX(updated_at) last FROM unit_progress GROUP BY user_id"),open=by("SELECT user_id,COUNT(*) open,SUM(due_at IS NOT NULL AND due_at<?) late FROM assignments WHERE status='assigned' GROUP BY user_id",today()),
         waiting=by("SELECT e.user_id,COUNT(*) n FROM evidence e WHERE e.shared_with_manager=1 AND NOT EXISTS(SELECT 1 FROM reviews r WHERE r.evidence_id=e.id AND r.created_at>=e.updated_at) GROUP BY e.user_id"),certs=by("SELECT user_id,COUNT(*) n FROM certifications WHERE status='pending' GROUP BY user_id"),plans=by("SELECT user_id,shared_at FROM plans"),onb=by("SELECT user_id,journey,start_on FROM onboarding WHERE status='active'");
-      return {body:{scope:session.can("people")?"all":session.can("department")&&session.user.department?"department":"reports",items:rows.map(r=>({...personView(r),manager:r.manager_id===session.userId,started:progress.get(r.id)?.started||0,completed:progress.get(r.id)?.completed||0,last:progress.get(r.id)?.last||null,open:open.get(r.id)?.open||0,late:open.get(r.id)?.late||0,evidence:waiting.get(r.id)?.n||0,certificates:certs.get(r.id)?.n||0,plan:plans.has(r.id),onboarding:onb.get(r.id)?.journey||""}))}};
+      // Lessons finished in each of the last six months, and skills whose target is not verified yet. No names.
+      const ids=new Set(rows.map(r=>r.id)),months=[],end=new Date();for(let i=5;i>=0;i--)months.push(new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-i,1)).toISOString().slice(0,7));
+      const finished=all("SELECT user_id,substr(completed_at,1,7) month FROM unit_progress WHERE completed_at>=?",months[0]).filter(r=>ids.has(r.user_id));
+      return {body:{months:months.map(m=>({month:m,completed:finished.filter(r=>r.month===m).length})),gaps:gaps(rows).filter(g=>g.reached<g.people).slice(0,8),scope:session.can("people")?"all":session.can("department")&&session.user.department?"department":"reports",items:rows.map(r=>({...personView(r),manager:r.manager_id===session.userId,started:progress.get(r.id)?.started||0,completed:progress.get(r.id)?.completed||0,last:progress.get(r.id)?.last||null,open:open.get(r.id)?.open||0,late:open.get(r.id)?.late||0,evidence:waiting.get(r.id)?.n||0,certificates:certs.get(r.id)?.n||0,plan:plans.has(r.id),onboarding:onb.get(r.id)?.journey||""}))}};
     },"team"],
     ["GET","/api/team/people/:id",({session,params})=>{
       const person=requirePerson(session,params.id),plan=one("SELECT * FROM plans WHERE user_id=?",person.id);

@@ -19,6 +19,10 @@
 3. إذا أثبت العمل مستوى مهارة فعلًا فسجّله مع سبب واضح. يستطيع الشخص قراءة السبب.
 4. اسأل من تأخر عمّا يعيقه قبل أن ترسل تذكيرًا.
 
+## أين ينمو فريقك؟
+
+يعرض **فريقي** المهارات التي لم يصل مستواها المتحقق منه إلى المستهدف. «لم يُتحقق بعد» تعني أن أحدًا لم يسجل مستوى، وليست ضعفًا. تحدث مع الشخص أولًا، ثم كلفه بدرس من الزر المجاور.
+
 ## التكليف بدرس
 
 **فريقي ← تكليف بدروس**: اختر الأشخاص، ثم درسًا أو درسين، ثم الموعد. دروس قليلة مع سبب واضح أفضل من قائمة طويلة. يتم تخطي الدروس التي أكملها الشخص. ويمكنك سحب تكليف مفتوح من صفحة الشخص، ويبقى تقدمه كما هو.
@@ -50,5 +54,7 @@
 **Ten minutes a week.** Open *My team*. Look at *Needs you this week*, review one piece of evidence, name one thing that worked and one next step, and ask people with late lessons what stands in the way.
 
 **Assign.** Choose people, one or two lessons and a date. Completed or already assigned lessons are skipped. You can withdraw an open assignment; progress stays.
+
+**Where your team can grow.** *My team* lists skills whose verified level is below the target or not recorded yet. "Not verified yet" is an open question, not a weakness.
 
 **Verify a skill.** Record only what you observed, with a reason. The person reads it. Nobody can verify or review their own work.

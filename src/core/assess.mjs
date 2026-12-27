@@ -1,6 +1,10 @@
 // Test rules shared by the browser (personal mode) and the server (team mode).
 import {stableHash} from "./lesson-schema.mjs";
 export const PASS=80,REVEAL_AFTER=3;
+// Rules that a company can change in Administration: pass mark, attempts before the answers appear, and hours to wait
+// after a failed final test. Personal mode uses these values.
+export const RULES={pass:PASS,reveal:REVEAL_AFTER,wait:0};
+export const passFor=(kind,pass=PASS)=>TESTS[kind].pass===null?null:pass;
 // kind: how many questions, and whether a pass mark applies.
 export const TESTS={
   lesson:{pass:PASS},module:{count:10,pass:PASS},final:{count:12,pass:PASS},
@@ -50,8 +54,8 @@ export function grade(questions,keys,answers,pass=PASS){
   return {items,correct,total:questions.length,percent,passed:pass===null?null:questions.length>0&&percent>=pass};
 }
 // What a learner may see afterwards. The right answer appears after a pass or after the third attempt.
-export function review(questions,keys,answers,{passed,attempts}){
-  const reveal=passed===true||attempts>=REVEAL_AFTER;
+export function review(questions,keys,answers,{passed,attempts,after=REVEAL_AFTER}){
+  const reveal=passed===true||attempts>=after;
   return {revealed:reveal,items:questions.map(q=>({id:q.id,correct:isCorrect(q,keys[q.id],answers?.[q.id]),why:keys[q.id]?.why||null,...(reveal?{answer:keys[q.id]?.answer}:{})}))};
 }
 export const testId=(kind,ref)=>`${kind}:${ref}`;

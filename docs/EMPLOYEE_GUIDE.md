@@ -15,7 +15,7 @@
 الدرس نحو 15 دقيقة، ويكتمل بثلاث خطوات بأي ترتيب:
 
 1. تؤكد أنك قرأته.
-2. تحصل على 80% أو أكثر في الاختبار. المحاولات غير محدودة، وتظهر الإجابات الصحيحة بعد النجاح أو بعد المحاولة الثالثة.
+2. تحصل على 80% أو أكثر في الاختبار. المحاولات غير محدودة، وتظهر الإجابات الصحيحة بعد النجاح أو بعد المحاولة الثالثة. قد تضبط شركتك درجة أخرى، وستجدها مكتوبة قبل كل اختبار.
 3. تكتب ما جربته في عملك في 80 حرفًا على الأقل. اكتب ما حدث فعلًا دون أسماء عملاء أو بيانات سرية.
 
 بعد 7 أيام و30 يومًا تظهر ثلاثة أسئلة قصيرة للمراجعة. لا تغيّر نتيجتها اكتمال الدرس.
@@ -57,6 +57,10 @@
 
 يستطيع مسؤول النظام تنزيل نسخة من بياناتك على الخادم عند وجود طلب رسمي، ويُسجَّل ذلك ويصلك إشعار به. ويمكنك تنزيل نسختك بنفسك من الإعدادات.
 
+## الإشعارات والبريد
+
+تظهر المواعيد والردود واختبارات المراجعة في صفحة **الإشعارات**. من تبويب **الإعدادات** تختار الأنواع التي تهمك. وإذا شغّلت شركتك البريد فاختر من المكان نفسه: المهم فقط أو كل شيء أو لا شيء.
+
 ## أين يُحفظ عملي؟
 
 في الوضع الشخصي يُحفظ كل شيء في هذا المتصفح فقط. صدّر نسخة احتياطية من **الإعدادات** قبل تغيير الجهاز أو مسح بيانات المتصفح. في وضع الفريق يُحفظ التقدم على خادم الشركة، أما الملاحظات والمسودات والتقييم الذاتي فتبقى في المتصفح.
@@ -77,11 +81,13 @@
 
 **Start.** Choose a language, your department, your career stage and the time you have. Home shows one next step and says why it was chosen. In Team mode, sign in from the account menu and replace the temporary password.
 
-**A lesson is complete** after three steps in any order: confirm the reading, score 80% or more, and write at least 80 characters about what you tried at work. Attempts are unlimited. Right answers appear after a pass or after the third attempt. Three short review questions return after 7 and 30 days.
+**A lesson is complete** after three steps in any order: confirm the reading, score 80% or more, and write at least 80 characters about what you tried at work. Attempts are unlimited. Right answers appear after a pass or after the third attempt. Your company can set another pass mark; every test shows it before you start. Three short review questions return after 7 and 30 days.
 
 **Skills.** Your own rating, test results and practice are shown next to each other. Only a manager who saw your work, reviewed evidence or a confirmed certificate creates a verified level.
 
 **Privacy.** Your manager sees completed lessons, best scores and assignments, plus evidence and plans that you share yourself. Nobody else reads your notes, reflections, drafts, self-ratings or the text of your applications. An administrator can export your server data for a formal request; you are notified when this happens. You can download your own copy in Settings.
+
+**Notices.** Due dates, answers and review checks appear on the page *Notifications*. Choose the types you want in its settings. If your company sends emails, choose there between important ones, all or none.
 
 **Saving.** In personal mode everything stays in this browser, so export a backup from Settings before you change device. In Team mode progress is on the company server; notes, drafts and self-ratings stay in the browser. Without a connection you can keep working, and the work is sent later.
 

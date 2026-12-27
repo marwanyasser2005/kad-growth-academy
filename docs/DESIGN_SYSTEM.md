@@ -51,6 +51,7 @@ All are functions in `src/ui/components.mjs` that return HTML. Use them instead 
 |---|---|
 | Actions | `button`, `iconButton`, `linkButton`, `textLink`, `external`, `segments`, `toggle`, `chips` |
 | Forms | `field`, `input`, `textarea`, `select`, `check`, `searchBox`, `fieldError` |
+| Help | `helpLink`: a link to the answer in Help that belongs to the page |
 | Structure | `pageHead`, `section`, `tabs`, `table`, `pager`, `row`, `rows`, `ticks` |
 | State | `alert`, `empty`, `skeleton`, `toast`, `tag`, `meta`, `bar`, `progressLine`, `levelBar` |
 | Windows | `openDialog`, `confirmDialog`, `closeDialog` |

@@ -58,6 +58,8 @@
 .form-grid{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 fieldset>legend.label{margin-block-end:var(--s2)}
 .btn:disabled,.icon-btn:disabled{opacity:.4}
+.help-link{display:inline-flex;align-items:center;gap:var(--s2);min-height:1.75rem;font-size:var(--t-meta);color:var(--text-3);width:max-content;max-width:100%}
+.help-link:hover{color:var(--text)}
 .form-grid.tight{gap:0 var(--s4);max-block-size:18rem;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r2);padding:var(--s2) var(--s4)}
 .upload{border:1px dashed var(--control-line);border-radius:var(--r2);padding:var(--s6);display:grid;justify-items:center;gap:var(--s2);text-align:center;background:var(--surface)}
 .upload.over{border-color:var(--info);background:var(--info-soft)}
@@ -123,6 +125,8 @@ fieldset>legend.label{margin-block-end:var(--s2)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2) var(--s4);align-items:center;padding:var(--s4) var(--s5);text-decoration:none;position:relative;width:100%}
 .row.lead{grid-template-columns:auto minmax(0,1fr) auto}
 a.row:hover,button.row:hover,.row:has(>.row-main>a.cover:hover){background:var(--surface-2)}
+/* A button beside a label needs its own line on a phone. */
+@media (max-width:480px){.row.lead:has(>.end>.btn):has(>.end>*+*){grid-template-columns:auto minmax(0,1fr)}.row:not(.lead):has(>.end>.btn):has(>.end>*+*){grid-template-columns:minmax(0,1fr)}.row:has(>.end>.btn):has(>.end>*+*)>.end{grid-column:-2/-1;justify-self:start}}
 .row-title{font-weight:600;line-height:1.5;text-decoration:none;display:block}
 .row-text{color:var(--text-2);font-size:var(--t-small);line-height:1.6}
 .row .end{display:flex;gap:var(--s3);align-items:center;color:var(--text-3);font-size:var(--t-meta);justify-self:end}
@@ -154,6 +158,8 @@ dialog::backdrop{background:var(--overlay)}
 .dialog-foot{display:flex;flex-wrap:wrap;gap:var(--s3);justify-content:flex-end;padding:var(--s4) var(--s6);border-block-start:1px solid var(--line)}
 .panel{position:fixed;inset-block:0;inset-inline-end:0;inset-inline-start:auto;margin:0;width:min(30rem,100vw);height:100dvh;background:var(--surface);border-inline-start:1px solid var(--line);box-shadow:var(--shadow-pop)}
 .panel[open]{display:flex;flex-direction:column;animation:slide var(--slow) var(--ease)}
+@media (prefers-reduced-motion:no-preference){:root:not(.reduced-motion) .page.enter{animation:enter var(--mid) var(--ease)}}
+@keyframes enter{from{opacity:.3;transform:translateY(4px)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
 [dir="rtl"] .panel[open]{animation-name:slide-rtl}

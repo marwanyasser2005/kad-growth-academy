@@ -15,7 +15,10 @@ The academy grew from a leadership course into a learning and development platfo
 - **Knowledge hub**: guides, 83 terms, sectors, department pages, articles by colleagues with review and versions, workshops, directory and searchable documents with access rights.
 - **Innovation hub**, achievements, completion records that can be verified, notifications with preferences.
 - **Team mode**: eight roles, content studio, analytics with CSV and Excel, administration of company text, departments with their paths, skill targets and features, optional single sign-on.
-- Search in both languages with Arabic spelling variants, a command window (`Ctrl` + `K`), saved and recent items.
+- **Rules without code**: pass mark, when answers appear, waiting time after a failed final test, names of departments and career stages, their lessons and skills, and how long old data is kept.
+- **Results** in the analytics: first answers, baseline against final test, what people remember after 7 and 30 days, verified levels against targets. Managers see where their team can grow, without private data.
+- **Email and Teams**, off by default. Email needs a server address and a switch in Administration, and everybody can turn it off. Teams receives company news only.
+- Search in both languages with Arabic spelling variants, a command window (`Ctrl` + `K`), saved and recently opened items. Going back returns to the same place on the page.
 - Your own data on the company server can be downloaded in Settings. If an administrator downloads it, you are told.
 
 ### Changed
@@ -40,7 +43,7 @@ The academy grew from a leadership course into a learning and development platfo
 - Records, backup files and team databases of releases 1 to 3 open without a manual step. See [docs/DATABASE_MIGRATION.md](docs/DATABASE_MIGRATION.md).
 - A half-finished quiz of release 3.0 starts again, because its questions changed. Scores, completed lessons, notes and applications stay.
 - Old addresses are forwarded to the new pages.
-- Run `npm ci` once: the project now uses `esbuild`, and three optional packages on the server.
+- Run `npm ci` once: the project now uses `esbuild`, and four optional packages on the server.
 
 ## 3.0.0 · 27 December 2026
 

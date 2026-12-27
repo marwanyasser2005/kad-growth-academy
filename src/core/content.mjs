@@ -57,13 +57,16 @@ export function addTeamContent(items,loader,academies=[]){
   index();
 }
 // Department names, paths and additions that the company set in Administration.
-let applied="";const originals=new Map(),PATH=["skills","technical","digital","ai"];
+let applied="";const originals=new Map(),stageNames=new Map(),PATH=["skills","technical","digital","ai"];
 export const originalPath=id=>originals.get(id)?.path||null;
+export const originalStage=id=>stageNames.get(id)||null;
 export function applyDepartments(config){
   if(!config||JSON.stringify(config)===applied)return;applied=JSON.stringify(config);
   if(!originals.size)for(const d of catalog.departments)originals.set(d.id,{title:d.title,status:d.status,path:Object.fromEntries(PATH.map(k=>[k,d[k]]))});
   catalog.departments=catalog.departments.filter(d=>originals.has(d.id));
   for(const d of catalog.departments){const c=config.changes?.[d.id]||{},o=originals.get(d.id);d.title=c.title||o.title;d.hidden=Boolean(c.hidden);d.status=c.confirmed?"company":o.status;for(const k of PATH)d[k]=c[k]||o.path[k];}
+  if(!stageNames.size)for(const s of catalog.stages)stageNames.set(s.id,{title:s.title,lessons:s.lessons});
+  for(const s of catalog.stages){const c=config.stages?.[s.id]||{},o=stageNames.get(s.id);s.title=c.title||o.title;s.lessons=c.lessons||o.lessons;s.hidden=Boolean(c.hidden);}
   for(const d of config.added||[])catalog.departments.push({icon:"briefcase",family:"support",habits:[],interfaces:{en:"",ar:""},lens:null,...d,status:"company"});
   index();
 }

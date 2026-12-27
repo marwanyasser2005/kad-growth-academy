@@ -7,7 +7,7 @@ const CATEGORIES=["lesson","practice","procedure","template","reference","standa
 // From each status: where it may go, and whether a reviewer is needed.
 const STEPS={draft:{review:false},review:{approved:true,draft:true},approved:{published:true,draft:true},published:{archived:true},archived:{draft:true}};
 
-export default function knowledge({one,all,run,transaction,audit,settings,notify,usersWith,nameOf}){
+export default function knowledge({one,all,run,transaction,audit,settings,delivery,notify,usersWith,nameOf}){
   const reviewer=session=>session.can("knowledge.review");
   const fields=data=>({title:text(data.title,{min:5,max:160,en:"The title",ar:"العنوان"}),summary:text(data.summary,{min:10,max:300,en:"The summary",ar:"الملخص"}),body:text(data.body,{min:40,max:30000,en:"The text",ar:"النص"}),category:oneOf(data.category,CATEGORIES),language:oneOf(data.language,["ar","en"]),tags:strings(data.tags,10,40),audience:strings(data.audience,30,40).filter(d=>settings.departmentIds().has(d)),links:strings(data.links,10,500).map(httpsLink),owner:clean(data.owner,120),reviewAt:dateOnly(data.reviewAt)});
   const inAudience=(session,data)=>!data.audience?.length||data.audience.includes(session.user.department)||reviewer(session);
@@ -35,7 +35,9 @@ export default function knowledge({one,all,run,transaction,audit,settings,notify
     ["GET","/api/knowledge/:id",({session,params})=>{
       const row=find(params.id),v=visible(session,row);if(!v)notFound();
       const history=v.full?[...all("SELECT version,by_user,created_at FROM article_versions WHERE article_id=?",row.id).map(x=>({version:x.version,by:nameOf(x.by_user),at:x.created_at})),...all("SELECT status,note,by_user,created_at FROM article_events WHERE article_id=?",row.id).map(x=>({status:x.status,note:x.note,by:nameOf(x.by_user),at:x.created_at}))].sort((a,b)=>b.at.localeCompare(a.at)):[];
-      return {body:{article:{...card(row,v),body:v.data.body,links:v.data.links,approvedBy:row.approved_by?nameOf(row.approved_by):"",publishedAt:row.published_at},can:{edit:editable(session,row),next:next(session,row)},history}};
+      // Published articles with the same tags or the same category that this person may read.
+      const tags=new Set(v.data.tags),related=all("SELECT * FROM articles WHERE live IS NOT NULL AND id<>?",row.id).map(r=>[r,parse(r.live,{})]).filter(([,d])=>inAudience(session,d)).map(([r,d])=>({id:r.id,title:d.title,summary:d.summary,points:d.tags.filter(t=>tags.has(t)).length*2+(d.category===v.data.category?1:0)})).filter(r=>r.points).sort((a,b)=>b.points-a.points).slice(0,4).map(({points:_,...r})=>r);
+      return {body:{related,article:{...card(row,v),body:v.data.body,links:v.data.links,approvedBy:row.approved_by?nameOf(row.approved_by):"",publishedAt:row.published_at},can:{edit:editable(session,row),next:next(session,row)},history}};
     }],
     ["PUT","/api/knowledge/:id",({session,params,data})=>{
       const row=find(params.id);if(!visible(session,row))notFound();if(!editable(session,row))reject(403,"FORBIDDEN","This article is being reviewed. Wait for the reviewer","المقال قيد المراجعة. انتظر المراجع");
@@ -49,7 +51,13 @@ export default function knowledge({one,all,run,transaction,audit,settings,notify
         if(to==="published")run("UPDATE articles SET live=data,live_version=version,published_at=? WHERE id=?",now(),row.id);if(to==="archived")run("UPDATE articles SET live=NULL,live_version=NULL WHERE id=?",row.id);
         event(row.id,to,note,session.userId);audit(session.userId,"article_status","article",row.id,{status:to});
       });
-      const title=parse(row.data,{}).title||"";if(to==="review")for(const person of usersWith("knowledge.review").filter(p=>p!==session.userId).slice(0,20))notify(person,"content","An article waits for review","مقال ينتظر المراجعة",{bodyEn:title,bodyAr:title,link:`/knowledge/article/${row.id}`});
+      const title=parse(row.data,{}).title||"";
+      // The first publication is news for everybody who may read it. Later versions change quietly.
+      if(to==="published"&&!row.live_version){
+        const {audience=[]}=parse(row.data,{}),link=`/knowledge/article/${row.id}`;for(const p of all("SELECT id,department FROM users WHERE active=1 AND id<>? AND id<>?",session.userId,row.author_id||""))if(!audience.length||audience.includes(p.department))notify(p.id,"content","New article in the knowledge hub","مقال جديد في مركز المعرفة",{bodyEn:title,bodyAr:title,link});
+        if(!audience.length)delivery.announce(`New in the knowledge hub: ${title}`,`جديد في مركز المعرفة: ${title}`,link);
+      }
+      if(to==="review")for(const person of usersWith("knowledge.review").filter(p=>p!==session.userId).slice(0,20))notify(person,"content","An article waits for review","مقال ينتظر المراجعة",{bodyEn:title,bodyAr:title,link:`/knowledge/article/${row.id}`});
       else if(row.author_id&&row.author_id!==session.userId){const w={draft:["Your article came back with a note","عاد مقالك مع ملاحظة"],approved:["Your article was approved","اعتُمد مقالك"],published:["Your article was published","نُشر مقالك"],archived:["Your article was archived","أُرشف مقالك"]}[to];notify(row.author_id,"content",w[0],w[1],{bodyEn:title,bodyAr:title,link:`/knowledge/article/${row.id}`});}
       return {body:{ok:true}};
     }],

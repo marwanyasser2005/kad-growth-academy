@@ -23,6 +23,7 @@
 - No advertising, tracking or external analytics.
 - No automatic decision about pay, promotion, discipline or dismissal, and no ranking of employees.
 - No contact with YouTube before somebody presses Play.
+- No email unless the company switches it on. An email names the notice, not its private content, and everybody can turn it off.
 - No message to an AI service unless the company has connected one and the person presses Send.
 
 ## Small groups
@@ -44,7 +45,7 @@ Sign out and choose to remove the local copy. Otherwise the record stays in that
 
 - [ ] Purpose and legal basis, and how employees are informed
 - [ ] Contact person for privacy
-- [ ] How long records, audit log and backups are kept. The software deletes read notifications after 180 days and expired sessions; everything else stays until somebody deletes it
+- [ ] How long data is kept. Read notifications are deleted after 180 days; that period and those of the audit log and the AI usage list are set in **Administration → Rules and data**. Learning records stay until an administrator erases them, backups until their files are deleted
 - [ ] Who receives the roles HR and administrator
 - [ ] Location of the server and of backups
 - [ ] Contract with an AI provider, if one is connected

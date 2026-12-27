@@ -4,37 +4,75 @@ kind: technical
 title: Technical specialist path || مسار المتخصص الفني
 summary: Grow by depth: harder problems, wider review and shared standards, without having to manage a team. || النمو بالتعمق: مشكلات أصعب ومراجعة أوسع ومعايير مشتركة، دون ضرورة إدارة فريق.
 role: junior Junior engineer or designer || مهندس أو مصمم مبتدئ || Delivers checked tasks || ينفذ مهام مراجعة
+exp: Six months of checked drawings or calculations in one discipline || ستة أشهر من الرسومات أو الحسابات المراجعة في تخصص واحد
+exp: One full round of changes after comments from site or client || جولة تعديل كاملة واحدة بعد ملاحظات من الموقع أو العميل
 role: intermediate Engineer or designer || مهندس أو مصمم || Owns a complete package || يتولى حزمة كاملة
+exp: One complete package carried from concept to issue || حزمة كاملة واحدة من الفكرة حتى الإصدار
+exp: Coordination with at least two other disciplines || التنسيق مع تخصصين آخرين على الأقل
 role: senior Senior specialist || متخصص أول || Solves complex cases and reviews others || يحل الحالات المعقدة ويراجع الآخرين
+exp: Two projects in different stages, one of them under construction || مشروعان في مرحلتين مختلفتين أحدهما تحت التنفيذ
+exp: Regular checks of work by colleagues, with written comments || مراجعة منتظمة لعمل الزملاء بملاحظات مكتوبة
 role: section-head Discipline lead || قائد تخصص || Sets technical standards for the discipline || يضع المعايير الفنية للتخصص
+exp: Responsibility for technical decisions on several projects || مسؤولية القرارات الفنية في عدة مشروعات
+exp: One standard or template that the office still uses || معيار أو نموذج واحد ما زال المكتب يستخدمه
 role: director Technical director || مدير فني || Guards technical quality across the company || يحمي الجودة الفنية في الشركة كلها
+exp: Technical risk reviews on large or unusual projects || مراجعات للمخاطر الفنية في مشروعات كبيرة أو غير معتادة
+exp: At least two colleagues developed into lead roles || تطوير زميلين على الأقل إلى أدوار قيادية
 skills: quality coordination problem-solving ethics-sustainability ai-engineering
 === management
 kind: management
 title: Management and leadership path || مسار الإدارة والقيادة
 summary: Grow by scope: people, priorities and results through others. || النمو بالنطاق: الأفراد والأولويات والنتائج من خلال الآخرين.
 role: senior Senior professional || مهني أول || Coaches one or two colleagues || يوجه زميلًا أو زميلين
+exp: A junior colleague guided through a complete task || توجيه زميل مبتدئ خلال مهمة كاملة
+exp: Meetings led to decisions with owners and dates || إدارة اجتماعات انتهت بقرارات لها مسؤول وموعد
 role: team-leader Team leader || قائد فريق || Delivers through a team || يحقق النتائج من خلال فريق
+exp: Work planned and delivered for three to six people || تخطيط وتسليم عمل من ثلاثة إلى ستة أشخاص
+exp: Regular feedback talks, also about difficult topics || محادثات ملاحظات منتظمة تشمل موضوعات صعبة
 role: section-head Section head || رئيس وحدة || Plans capacity for several teams || يخطط القدرات لعدة فرق
+exp: Capacity balanced between several teams or projects || موازنة القدرات بين عدة فرق أو مشروعات
+exp: One process improved, with numbers from before and after || تحسين عملية واحدة بأرقام من قبل وبعد
 role: department-manager Department manager || مدير قسم || Sets direction and standards || يحدد الاتجاه والمعايير
+exp: Responsibility for a yearly plan with people and budget || مسؤولية خطة سنوية تشمل الأفراد والميزانية
+exp: New team members chosen, introduced and developed || اختيار أعضاء جدد وتأهيلهم وتطويرهم
 role: director Director || مدير تنفيذي || Shapes focus and future leaders || يشكل التركيز وقادة المستقبل
+exp: A change led across several departments || قيادة تغيير شمل عدة أقسام
+exp: A successor prepared for at least one key role || إعداد بديل لدور رئيسي واحد على الأقل
 skills: leading-people coaching strategy-change planning-control communication
 === project
 kind: management
 title: Project delivery path || مسار إدارة وتسليم المشروعات
 summary: Grow by responsibility for time, cost, quality and clients. || النمو بمسؤولية الوقت والتكلفة والجودة والعملاء.
 role: intermediate Project coordinator || منسق مشروع || Keeps plans, records and actions current || يحافظ على تحديث الخطط والسجلات والإجراءات
+exp: Schedule, minutes and action log kept for one full stage || متابعة الجدول والمحاضر وسجل الإجراءات خلال مرحلة كاملة
+exp: A list of deliverables closed before a client submission || إغلاق قائمة تسليمات قبل تقديمها للعميل
 role: senior Assistant project manager || مساعد مدير مشروع || Manages part of a project || يدير جزءًا من مشروع
+exp: One work package managed with cost and time targets || إدارة حزمة عمل واحدة بمستهدفات تكلفة ووقت
+exp: One change request followed from its cause to the decision || متابعة طلب تغيير واحد من سببه حتى القرار
 role: team-leader Project manager || مدير مشروع || Owns scope, time and client communication || يتولى النطاق والوقت والتواصل مع العميل
+exp: A project with several disciplines led through two stages || قيادة مشروع متعدد التخصصات خلال مرحلتين
+exp: Regular reports to a client on time, cost and risk || تقارير منتظمة لعميل عن الوقت والتكلفة والمخاطر
 role: department-manager Programme manager || مدير برامج || Balances several projects || يوازن بين عدة مشروعات
+exp: Several projects in parallel with shared people || عدة مشروعات متوازية بأفراد مشتركين
+exp: A project with serious problems brought back on track || إعادة مشروع متعثر إلى مساره
 role: director Projects director || مدير المشروعات || Answers for delivery across the company || مسؤول عن التسليم في الشركة كلها
+exp: Responsibility for all projects of an office or region || مسؤولية كل مشروعات مكتب أو منطقة
+exp: Large contracts negotiated together with legal advisers || التفاوض على عقود كبيرة مع مستشارين قانونيين
 skills: planning-control risk-change client-service negotiation data-storytelling
 === digital
 kind: technical
 title: Digital and AI specialist path || مسار متخصص التحول الرقمي والذكاء الاصطناعي
 summary: Grow by improving how the whole office works. || النمو بتحسين طريقة عمل المكتب كله.
 role: junior Digital support || دعم رقمي || Helps colleagues use shared tools || يساعد الزملاء في استخدام الأدوات المشتركة
+exp: Recurring tool questions answered and written down || الإجابة عن أسئلة الأدوات المتكررة وتوثيقها
+exp: Part in one small automation or template project || المشاركة في مشروع أتمتة أو نموذج صغير واحد
 role: intermediate BIM or automation specialist || متخصص BIM أو أتمتة || Builds and maintains workflows || يبني تدفقات العمل ويصونها
+exp: One workflow built that colleagues use without help || بناء تدفق عمل واحد يستخدمه الزملاء دون مساعدة
+exp: Model checks or data exchange on a live project || فحوص نموذج أو تبادل بيانات في مشروع قائم
 role: senior Digital lead for a department || قائد رقمي لقسم || Redesigns a process with its users || يعيد تصميم عملية مع مستخدميها
+exp: One process mapped, changed and measured with its users || رسم عملية وتغييرها وقياسها مع مستخدميها
+exp: A group trained, and its use checked after a month || تدريب مجموعة ومراجعة الاستخدام بعد شهر
 role: section-head Digital transformation lead || قائد التحول الرقمي || Runs the roadmap and measures results || يدير خارطة الطريق ويقيس النتائج
+exp: A roadmap with owners, costs and results || خارطة طريق بمسؤولين وتكاليف ونتائج
+exp: An initiative stopped for good reasons, and explained || إيقاف مبادرة لأسباب وجيهة مع توضيحها
 skills: digital-engineering automation transformation responsible-ai process-improvement

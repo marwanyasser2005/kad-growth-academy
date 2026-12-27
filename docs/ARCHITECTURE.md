@@ -6,7 +6,8 @@ content/*.txt ──► build ──► dist/  (HTML, script, styles, content as
 Personal mode   any static web server ──► browser record (localStorage + IndexedDB)
 Team mode       backend/server.mjs ─────► the same page + JSON API ──► SQLite file
                                                      ├─► optional: AI provider, embeddings
-                                                     └─► optional: OpenID Connect sign-in
+                                                     ├─► optional: OpenID Connect sign-in
+                                                     └─► optional: email, Teams channel
 ```
 
 One code base serves both modes. The team server marks its page with `<meta name="kad-mode" content="team">`. A static copy never calls an API and never shows a sign-in form.
@@ -32,7 +33,7 @@ One code base serves both modes. The team server marks its page with `<meta name
 | `src/styles/` | `tokens.css` (values), `base.css`, `components.css`, `shell.css`, `pages.css` |
 | `content/` | Lessons, questions, prompts, templates, departments, skills, glossary, sources, company facts |
 | `backend/routes/` | One file per area. Each returns a list of `[method, path, handler, permission, options]` |
-| `backend/lib/` | Content reader, roles, settings, documents, AI adapters, sign-in, spreadsheet writer |
+| `backend/lib/` | Content reader, roles, settings, completion rules, skill gaps, documents, AI adapters, sign-in, message queue, spreadsheet writer |
 | `backend/migrations.mjs` | Numbered database upgrades |
 
 ## How a page is drawn
@@ -40,13 +41,13 @@ One code base serves both modes. The team server marks its page with `<meta name
 1. The address after `#` selects a row of `PAGES` in `src/app.mjs`. Its file is loaded once.
 2. `load` fetches what the page needs. `view` returns HTML as text. Every text from a person passes `esc()`.
 3. Handlers are registered with `on({"click name":…})` and found through `data-action`, `data-change`, `data-input` and `data-form`. There are no inline scripts, which the security policy forbids.
-4. When a page is drawn again, typed text, focus, cursor and scroll position are carried over. Dialogs are never replaced from behind.
+4. When a page is drawn again, typed text, focus, cursor and scroll position are carried over. Dialogs are never replaced from behind. Going back restores the place and the link that was used.
 
 Old addresses from releases 1 to 3 are redirected by the table `MOVED`.
 
 ## Loading
 
-The first view needs the page, one style sheet, about 84 KiB of script (before compression), two fonts and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
+The first view needs the page, one style sheet, about 88 KiB of script (before compression), two fonts and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
 
 ## The record
 
@@ -60,9 +61,13 @@ The build writes questions and keys into separate files. Personal mode loads a k
 
 ## API
 
-JSON over HTTPS, 103 routes (105 with single sign-on). Every route declares the permission it needs in one place, and `tests/permissions.test.mjs` checks the complete table for every role. Errors have the form `{"error":{"code","message"}}` in the language of the reader.
+JSON over HTTPS, 104 routes (106 with single sign-on). Every route declares the permission it needs in one place, and `tests/permissions.test.mjs` checks the complete table for every role. Errors have the form `{"error":{"code","message"}}` in the language of the reader.
 
 Roles and permissions are in `backend/lib/roles.mjs`. Who may see whom is decided in `scopeSql` in `backend/api.mjs`: HR sees everybody, a head the department, a manager the direct reports.
+
+## Messages
+
+`notify()` in `backend/api.mjs` writes a notice into the database. If email is configured, switched on and wanted by the person, `backend/lib/delivery.mjs` puts it into the table `deliveries`. A timer sends what is due every 30 seconds, tries again up to six times with growing pauses, and skips a notice that was read in the meantime. Channels are small functions, so another one can be added there.
 
 ## Changing the database
 

@@ -1,9 +1,9 @@
 // Rule-based recommendations. Every item carries the reasons that put it there, so a learner can judge them.
-import {unitComplete} from "./engine.mjs";
+import {lessonDone} from "./engine.mjs";
 const WEIGHTS={assigned:100,overdue:40,pinned:60,onboarding:45,missed:35,gap:22,department:20,stage:14,goal:18,sector:8,next:10,started:16};
 
 export function recommend({lessons,progress={},department=null,stage=null,statuses={},assignments=[],pinned=[],hidden=[],missed={},goalSkills=[],sectors=[],journey=[],order=[],today=""}){
-  const byId=new Map(lessons.map(l=>[l.id,l])),done=id=>unitComplete(progress[id]),scores=new Map();
+  const byId=new Map(lessons.map(l=>[l.id,l])),done=id=>lessonDone(progress[id]),scores=new Map();
   const add=(id,code,points,params={})=>{
     const lesson=byId.get(id);if(!lesson||done(id))return;
     const item=scores.get(id)||{lesson,score:0,reasons:[]};item.score+=points;
@@ -15,6 +15,8 @@ export function recommend({lessons,progress={},department=null,stage=null,status
   for(const [id,count] of Object.entries(missed))add(id,"missed",WEIGHTS.missed,{count});
   if(department)for(const [i,id] of [...department.technical,...department.digital,...department.ai].entries())add(id,"department",WEIGHTS.department-Math.min(i,10));
   if(stage)for(const [i,id] of stage.lessons.entries())add(id,"stage",WEIGHTS.stage-i);
+  // Lessons that the company wrote for a department or a career stage.
+  for(const l of lessons){if(department&&l.depts?.includes(department.id))add(l.id,"department",WEIGHTS.department);if(stage&&l.stages?.includes(stage.id))add(l.id,"stage",WEIGHTS.stage);}
   for(const list of sectors)for(const id of list)add(id,"sector",WEIGHTS.sector);
   const gaps=Object.values(statuses).filter(s=>s.gap>0).sort((a,b)=>b.gap-a.gap);
   for(const lesson of lessons){

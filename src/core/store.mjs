@@ -1,6 +1,6 @@
 // The open record and everything a page needs to read or change it.
-import {REFLECTION_MIN,unitComplete} from "./engine.mjs";
-import {PASS,dueReviews} from "./assess.mjs";
+import {REFLECTION_MIN,lessonDone} from "./engine.mjs";
+import {RULES,dueReviews} from "./assess.mjs";
 import {academy,academyLessons,catalog,department as findDepartment,lessonCard,sector,stage as findStage} from "./content.mjs";
 import {localDay,today} from "./dom.mjs";
 import {deleteSnapshot,readSnapshot,writeSnapshot} from "./idb.mjs";
@@ -95,16 +95,20 @@ export function adoptExternalChange(event){
 }
 
 // ---- Team facts that personal mode does not have. team.mjs fills them in. ----
-export const teamFacts={active:false,assignments:[],records:[],companyTargets:null,company:null,features:null,practice:{}};
+export const teamFacts={active:false,assignments:[],records:[],companyTargets:null,company:null,features:null,practice:{},highlights:{workshops:[],articles:[]},mail:"important"};
 
 // ---- Learning ----
 export const progressOf=id=>state.unitProgress[id]||{};
 export const upsertProgress=id=>(state.unitProgress[id]??={readConfirmed:false,attempts:[],bestScore:0,application:""});
-export const isDone=id=>unitComplete(state.unitProgress[id]);
+export const rules={...RULES};
+export const setRules=next=>{Object.assign(rules,RULES,next||{});};
+// A lesson from the content studio can have its own pass mark.
+export const passMark=id=>(id&&lessonCard(id)?.pass)||rules.pass;
+export const isDone=id=>lessonDone(state.unitProgress[id],passMark(id));
 export const isStarted=id=>{const p=state.unitProgress[id];return Boolean(p&&(p.readConfirmed||p.bestScore||p.application?.trim()||p.attempts?.length))||Boolean(state.activities[id]);};
 export const shareDone=ids=>ids.length?Math.round(ids.filter(isDone).length/ids.length*100):0;
 export const testOf=(kind,ref)=>state.tests[`${kind}:${ref}`]||{attempts:[],best:0,passedAt:null};
-export const testPassed=(kind,ref)=>testOf(kind,ref).best>=PASS;
+export const testPassed=(kind,ref)=>{const t=testOf(kind,ref);return Boolean(t.passedAt)||t.best>=rules.pass;};
 export const reviewsDue=()=>dueReviews(state.reviews).filter(r=>lessonCard(r.lesson));
 export const myDepartment=()=>findDepartment(state.profile.department)||null;
 export const myStage=()=>findStage(state.profile.role)||null;
@@ -117,7 +121,7 @@ export function practiceCount(skillId){
 }
 export function statuses(){
   const goal=targets(),out={};
-  for(const s of catalog.skills)out[s.id]=skillStatus({skill:s.id,lessons:catalog.lessons,progress:state.unitProgress,target:goal[s.id]||null,self:state.selfSkills[s.id]||null,records:teamFacts.records,practice:practiceCount(s.id)});
+  for(const s of catalog.skills)out[s.id]=skillStatus({skill:s.id,lessons:catalog.lessons,progress:state.unitProgress,target:goal[s.id]||null,self:state.selfSkills[s.id]||null,records:teamFacts.records,practice:practiceCount(s.id),pass:rules.pass});
   return out;
 }
 // Lessons whose questions were answered wrongly in module, final or review tests.
@@ -165,7 +169,7 @@ export function weekStreak(){
 // Notes the page that a person opened. A redraw of the same page writes nothing: otherwise two open tabs would
 // answer each other’s changes for ever.
 let opened="";
-export function remember(type,id){if(opened===`${type}:${id}`)return;opened=`${type}:${id}`;state.recent=[{type,id,at:new Date().toISOString()},...state.recent.filter(r=>!(r.type===type&&r.id===id))].slice(0,20);persist();}
+export function remember(type,id,title=""){if(opened===`${type}:${id}`)return;opened=`${type}:${id}`;state.recent=[{type,id,...(title?{title:title.slice(0,300)}:{}),at:new Date().toISOString()},...state.recent.filter(r=>!(r.type===type&&r.id===id))].slice(0,20);persist();}
 export const isMarked=(type,id)=>state.marks.some(m=>m.type===type&&m.id===id);
 export function toggleMark(type,id){
   const on=!isMarked(type,id);state.marks=on?[{type,id,at:new Date().toISOString()},...state.marks]:state.marks.filter(m=>!(m.type===type&&m.id===id));

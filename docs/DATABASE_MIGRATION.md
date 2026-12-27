@@ -15,7 +15,7 @@
 | 4 | 4.0 | Onboarding, mentoring, workshops |
 | 5 | 4.0 | Company articles with versions, searchable documents |
 | 6 | 4.0 | Content studio with versions |
-| 7 | 4.0 | Ideas, AI usage without texts |
+| 7 | 4.0 | Ideas, AI usage without texts, queue of messages |
 
 No step removes or renames a table or column. The test `tests/migrations.test.mjs` upgrades a real database of release 3.0 and compares every record.
 

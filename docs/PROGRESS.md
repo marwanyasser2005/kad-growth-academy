@@ -52,6 +52,13 @@ Branch: `claude/compassionate-ramanujan-41f6ho` (pull request 1). Never merge or
 | Department paths could be renamed but not changed without code | Done: "Edit path" in Administration |
 | Chart text was too small on phones, name fields too narrow in tables | Done |
 | A lesson needed 2.8 s on a slow phone because its files loaded one after the other | Done: 1.9 s |
+| Pass mark, retry rules, career stages and data periods could only be changed in code | Done: Administration, "Rules and data" and "Departments" |
+| The browser's back button always led to the top of a page | Done: it returns to the place and the link, also after a reload |
+| Analytics showed activity but not results: no baseline against final test, no retention, no gaps | Done: the tab "Results", and gaps for a manager's own team |
+| Recently opened items were stored but shown nowhere | Done: Home, My learning and the command window |
+| Email and Teams existed only as a sentence in the documentation | Done: built, off by default, tested with local stand-ins |
+| The syntax check missed a duplicate name that stopped the server | Done: every file is parsed |
+| The short fade of a new page lowered the text contrast for a moment, also for people who ask for less motion | Done: no fade with reduced motion |
 
 ## Milestones
 

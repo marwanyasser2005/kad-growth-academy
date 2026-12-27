@@ -2,16 +2,22 @@
 // version stays online while the next one is prepared, and learning history is never touched.
 import {id,now} from "../db.mjs";
 import {academyProblems,joinLesson,lessonProblems,problemText} from "../../src/core/lesson-schema.mjs";
-import {clean,isObject,notFound,oneOf,parse,reject,text} from "../lib/http.mjs";
+import {clean,httpsLink,integer,isObject,notFound,oneOf,parse,reject,text} from "../lib/http.mjs";
 const STEPS={draft:{review:"content.write"},review:{approved:"content.review",draft:"content.review"},approved:{published:"content.publish",draft:"content.review"},published:{archived:"content.publish"},archived:{draft:"content.publish"}};
 
-export default function studio({one,all,run,transaction,audit,library,notify,usersWith,nameOf}){
+export default function studio({one,all,run,transaction,audit,library,settings,delivery,notify,usersWith,nameOf}){
   const base=library.base,known=()=>({lessons:new Set(library.catalog.lessons.map(l=>l.id)),skills:new Set(base.skills.map(s=>s.id)),refs:new Set(base.sources.map(s=>s.id))}),builtInLesson=new Map(base.lessons.map(l=>[l.lesson.id,l])),builtInAcademy=new Map(base.academies.map(a=>[a.id,a]));
   // Only known fields are stored, with limits, so that a file from elsewhere cannot bring anything unexpected.
   const two=(v,max=4000)=>({en:clean(v?.en,max),ar:clean(v?.ar,max)}),many=(v,n,max)=>(Array.isArray(v)?v:[]).slice(0,n).map(x=>two(x,max)).filter(x=>x.en||x.ar),ids=(v,n)=>[...new Set((Array.isArray(v)?v:[]).map(x=>clean(x,80)).filter(Boolean))].slice(0,n);
+  // Optional facts about a lesson: a fixed time, an own pass mark, links, approved company files, and for whom it is meant.
+  function extras(d){
+    const number=(v,min,max)=>v===undefined||v===null||String(v).trim()===""?null:integer(v,min,max),out={minutes:number(d.minutes,5,180),pass:number(d.pass,50,100)},links=(Array.isArray(d.links)?d.links:[]).slice(0,8).map(l=>({title:two(l?.title,200),url:httpsLink(l?.url)})).filter(l=>l.url||l.title.en||l.title.ar);
+    const departments=settings.departmentIds(),lists={links,files:ids(d.files,8).filter(f=>one("SELECT 1 ok FROM documents WHERE id=? AND status<>'archived'",f)),depts:ids(d.depts,40).filter(x=>departments.has(x)),stages:ids(d.stages,8).filter(x=>settings.stageIds.has(x))};
+    return Object.fromEntries([...Object.entries(out).filter(([,v])=>v!==null),...Object.entries(lists).filter(([,v])=>v.length)]);
+  }
   function shapeLesson(d){
     const activity=isObject(d.activity)?{type:clean(d.activity.type,20),intro:two(d.activity.intro),items:(Array.isArray(d.activity.items)?d.activity.items:[]).slice(0,20).map(i=>({...(i?.text?{text:two(i.text)}:{}),...(i?.left?{left:two(i.left)}:{}),...(i?.right?{right:two(i.right)}:{}),...(i?.bucket?{bucket:clean(i.bucket,4)}:{}),...(i?.bad===true?{bad:true}:{}),...(i?.reason?{reason:two(i.reason)}:{})})),...(Array.isArray(d.activity.buckets)?{buckets:d.activity.buckets.slice(0,5).map(b=>({id:clean(b?.id,4),text:two(b?.text)}))}:{}),...(d.activity.text?{text:two(d.activity.text)}:{}),...(d.activity.model?{model:two(d.activity.model)}:{})}:null;
-    return {id:clean(d.id,60),academy:clean(d.academy,40),module:clean(d.module,40),title:two(d.title,160),summary:two(d.summary,400),level:clean(d.level,2),skills:ids(d.skills,5),pre:ids(d.pre,6),refs:ids(d.refs,8),keywords:clean(d.keywords,400),review:["general","specialist"].includes(d.review)?d.review:"general",...(clean(d.tool,200)?{tool:clean(d.tool,200)}:{}),...(isObject(d.video)&&/^[A-Za-z0-9_-]{11}$/.test(d.video.youtubeId||"")?{video:{youtubeId:d.video.youtubeId,source:clean(d.video.source,120)}}:{}),
+    return {id:clean(d.id,60),academy:clean(d.academy,40),module:clean(d.module,40),title:two(d.title,160),summary:two(d.summary,400),level:clean(d.level,2),skills:ids(d.skills,5),pre:ids(d.pre,6),refs:ids(d.refs,8),keywords:clean(d.keywords,400),review:["general","specialist"].includes(d.review)?d.review:"general",...(clean(d.tool,200)?{tool:clean(d.tool,200)}:{}),...(isObject(d.video)&&/^[A-Za-z0-9_-]{11}$/.test(d.video.youtubeId||"")?{video:{youtubeId:d.video.youtubeId,source:clean(d.video.source,120)}}:{}),...extras(d),
       goals:many(d.goals,6),why:two(d.why),case:two(d.case),learn:many(d.learn,6),ideas:many(d.ideas,8),steps:many(d.steps,10),weak:two(d.weak),strong:two(d.strong),diff:two(d.diff),mistakes:many(d.mistakes,6),tips:many(d.tips,6),activity,apply:two(d.apply),reflect:two(d.reflect),take:many(d.take,6),...(isObject(d.ai)?{ai:Object.fromEntries(["inputs","outputs","use","fail","check","privacy","approve"].map(k=>[k,two(d.ai[k])]))}:{}),
       questions:(Array.isArray(d.questions)?d.questions:[]).slice(0,15).map(q=>({type:clean(q?.type,10),prompt:two(q?.prompt),why:two(q?.why),...(q?.type==="order"?{items:many(q.items,7)}:q?.type==="match"?{pairs:(Array.isArray(q.pairs)?q.pairs:[]).slice(0,6).map(p=>({left:two(p?.left),right:two(p?.right)}))}:{correct:many(q?.correct,5),wrong:many(q?.wrong,5)})}))};
   }
@@ -19,7 +25,8 @@ export default function studio({one,all,run,transaction,audit,library,notify,use
   const shape=(kind,d)=>kind==="lesson"?shapeLesson(d):shapeAcademy(d);
   function problems(kind,d){
     if(kind==="academy")return academyProblems(d,{builtIn:builtInAcademy.get(d.id)?.modules.map(m=>m.id)||[]});
-    const out=lessonProblems(d,{known:known()});if(!library.academy(d.academy)?.modules.some(m=>m.id===d.module))out.push("module: at least 1 required");return out;
+    const out=lessonProblems(d,{known:known()});if(!library.academy(d.academy)?.modules.some(m=>m.id===d.module))out.push("module: at least 1 required");
+    if(d.video&&!d.video.source)out.push("video: name the publisher");(d.links||[]).forEach((l,i)=>{if(!l.url||!l.title.en||!l.title.ar)out.push(`links ${i+1}: English and Arabic are required`);});return out;
   }
   const localized=(list,arabic)=>list.map(p=>problemText(p,arabic?"ar":"en"));
   const find=(kind,ref)=>one("SELECT * FROM content_items WHERE kind=? AND ref=?",kind,ref),kindOf=v=>oneOf(v,["lesson","academy"]);
@@ -65,6 +72,11 @@ export default function studio({one,all,run,transaction,audit,library,notify,use
       });library.refresh();
       const link=`/studio/${kind}/${row.ref}`,body={bodyEn:d.title?.en||"",bodyAr:d.title?.ar||"",link};if(to==="review"||to==="approved")for(const p of usersWith(to==="review"?"content.review":"content.publish").filter(p=>p!==session.userId).slice(0,20))notify(p,"content",to==="review"?"Content waits for review":"Content is ready to publish",to==="review"?"محتوى ينتظر المراجعة":"محتوى جاهز للنشر",body);
       if(row.author_id&&row.author_id!==session.userId&&["draft","published"].includes(to))notify(row.author_id,"content",to==="draft"?"Your content came back with a note":"Your content was published",to==="draft"?"عاد محتواك مع ملاحظة":"نُشر محتواك",body);
+      // Learners hear about a new lesson when it was written for their department or career stage.
+      if(to==="published"&&!row.published_version&&kind==="lesson"){
+        const link=`/lesson/${row.ref}`,news={bodyEn:d.title.en,bodyAr:d.title.ar,link};if(d.depts?.length||d.stages?.length)for(const p of all("SELECT id,department,stage FROM users WHERE active=1 AND id<>? AND id<>?",session.userId,row.author_id||""))if((!d.depts?.length||d.depts.includes(p.department))&&(!d.stages?.length||d.stages.includes(p.stage)))notify(p.id,"content","A new lesson for you","درس جديد لك",news);
+        delivery.announce(`New lesson: ${d.title.en}`,`درس جديد: ${d.title.ar}`,link);
+      }
       return {body:{ok:true}};
     },"content"],
     ["POST","/api/studio/:kind/:ref/restore",({session,params,data})=>{const kind=kindOf(params.kind),row=find(kind,params.ref),old=row&&one("SELECT data FROM content_versions WHERE item_id=? AND version=?",row.id,Number(data.version)||0);if(!old)notFound();return {body:save(kind,parse(old.data,{}),session)};},["content.write","content.review"]],

@@ -2,6 +2,22 @@
 
 Nothing in this project is live yet. Publishing needs a decision by the company.
 
+| | Static site | Team mode | Team mode with AI |
+|---|---|---|---|
+| Needs | Any web server or static hosting | A server that is always on, a permanent disk, HTTPS | The same, plus an approved provider |
+| Data | In the browser of each person | SQLite file on the server | The same. Requests go to the provider |
+| Accounts, reports, reviews | No | Yes | Yes |
+| Serverless hosting such as Vercel | Works | **Does not work**: no permanent disk, no permanent process | Does not work |
+
+Default state of the optional parts:
+
+| Part | After installation | Switched on by |
+|---|---|---|
+| Mentoring, workshops, ideas, directory, documents | On | Administrator can switch each one off |
+| AI service, search by meaning | Off | Server settings, then the administrator |
+| Email, Teams channel | Off | Server settings, then the administrator |
+| Single sign-on | Off | Server settings |
+
 ## Personal mode (static site)
 
 ```bash
@@ -68,13 +84,19 @@ Run the last command as a service, for example with systemd, and let nginx, Cadd
 
 ### Optional services
 
-Both are off until you set them, and both need approval by the company. See [AI_INTEGRATION.md](AI_INTEGRATION.md) for AI. For single sign-on with Microsoft Entra ID:
+All of them are off until you set them, and each needs approval by the company. See [AI_INTEGRATION.md](AI_INTEGRATION.md) for AI. For single sign-on with Microsoft Entra ID:
 
 1. Register a web application with the redirect address `https://academy.example.com/api/auth/sso/callback`.
 2. Set `KAD_OIDC_ISSUER`, `KAD_OIDC_CLIENT_ID` and `KAD_OIDC_CLIENT_SECRET`.
 3. Create the accounts in the academy as usual. The first sign-in links an account by its email. Unknown people cannot enter.
 
 This was tested against a local test provider, not against a real Entra ID tenant.
+
+**Email.** Begin with `KAD_MAIL=outbox`. Every message becomes a file in `KAD_DATA_DIR/outbox`, and nothing is sent. Read a few, then set `KAD_MAIL=smtp`, `KAD_SMTP_URL` and `KAD_MAIL_FROM`. In both cases an administrator switches **Send emails to employees** on in **Administration → Features and AI** and can send a test message to the own address. An email names the notice and links to the academy. Comments and learning texts are never part of it.
+
+**Teams.** Create a workflow of the type "Post to a channel when a webhook request is received" and set its address as `KAD_TEAMS_WEBHOOK`. The channel receives new lessons, articles for everybody and workshops, without names.
+
+**Calendar.** No connection is needed. Learning times, mentoring meetings and workshops are offered as calendar files for Outlook, Google Calendar and phones.
 
 ## Before the first employee signs in
 

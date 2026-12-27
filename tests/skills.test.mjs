@@ -37,7 +37,8 @@ test("a week and longer plans respect the time a person has",()=>{
 });
 test("every department and stage gets a useful plan",()=>{for(const department of catalog.departments)for(const s of catalog.stages){const goal=skillTargets({department,rank:Number(s.rank)}),statuses=Object.fromEntries(catalog.skills.map(k=>[k.id,skillStatus({skill:k.id,lessons,target:goal[k.id]||null})])),list=recommend({lessons,order,department,stage:s,statuses});assert(list.filter(i=>i.kind==="recommended").length>=10,`${department.id} ${s.id}`);}});
 test("badges need real work and show the way",()=>{
-  const facts=extra=>badgeFacts({catalog,isDone:()=>false,...extra});assert(badgeStatus(facts({})).every(b=>!b.earned&&b.percent===0&&b.total>0),"nothing is given for free");assert.equal(BADGES.length,8);
+  const team=(evidence,mentoring)=>badgeStatus(badgeFacts({catalog,isDone:()=>false,evidence,mentoring})).filter(b=>["practice","mentor"].includes(b.id)).map(b=>b.earned);assert.deepEqual(team(2,2),[false,false]);assert.deepEqual(team(3,3),[true,true]);
+  const facts=extra=>badgeFacts({catalog,isDone:()=>false,...extra});assert(badgeStatus(facts({})).every(b=>!b.earned&&b.percent===0&&b.total>0),"nothing is given for free");assert.equal(BADGES.length,10);
   const all=badgeStatus(facts({isDone:()=>true}));assert(!all.find(b=>b.id==="ai-essentials").earned,"the final test is missing");assert(badgeStatus(facts({isDone:()=>true,finals:()=>true})).find(b=>b.id==="ai-essentials").earned);
   const weeks=n=>Object.fromEntries(Array.from({length:n},(_,i)=>[new Date(Date.UTC(2026,0,4+i*14)).toISOString().slice(0,10),{minutes:15,points:1}]));assert(!badgeStatus(facts({activity:weeks(7)})).find(b=>b.id==="learner").earned);assert(badgeStatus(facts({activity:weeks(8)})).find(b=>b.id==="learner").earned,"weeks do not have to follow each other");
 });

@@ -47,7 +47,7 @@ const SHAPE={
   selfSkills:map(object({level:int(1,5),at:str(40)})),skillHistory:list(object({id,level:int(0,5),at:str(40),source:str(30)}),3000),
   plan:object({goals:list(object({id,text:str(2000),skill:str(60),due:str(20),done:bool,evidence:str(LONG)}),60),pinned:list(id,200),hidden:list(id,300),targetRole:str(80),career:str(60),horizon:one("7","30","60","90","quarter","year"),reviewAt:str(20),history:list(object({at:str(40),text:str(500)}),200)}),
   prompts:object({own:list(object({id,title:str(200),text:str(LONG),at:str(40)}),300),values:map(map(str(LONG),30))}),
-  marks:list(object({type:str(30),id,at:str(40),title:maybe(str(300))}),1000),recent:list(object({type:str(30),id,at:str(40)}),60),onboarding:object({journey:str(60),startedAt:str(40),done:map(str(40),200)}),
+  marks:list(object({type:str(30),id,at:str(40),title:maybe(str(300))}),1000),recent:list(object({type:str(30),id,at:str(40),title:maybe(str(300))}),60),onboarding:object({journey:str(60),startedAt:str(40),done:map(str(40),200)}),
   activity:map(object({minutes:num(0,1440),points:num(0,5000)}),4000),notices:object({read:list(str(200),2000),off:list(str(40),40)}),
   prefs:object({sidebar:one("open","mini"),textSize:one("normal","large"),streak:bool,setup:bool}),
   ideas:list(object({id,at:str(40),status:str(30),fields:map(str(LONG),20)}),300),drafts:map(str(200000),500)

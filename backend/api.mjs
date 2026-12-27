@@ -6,7 +6,10 @@ import {ApiError,readBody,reject} from "./lib/http.mjs";
 import {now,id} from "./db.mjs";
 import {createLimiter,csrfFor,parseCookies,safeEqual,sha256} from "./security.mjs";
 import {createAi} from "./lib/ai.mjs";
+import {createDelivery} from "./lib/delivery.mjs";
 import {createDocuments} from "./lib/documents.mjs";
+import {createCompletion} from "./lib/completion.mjs";
+import {createGaps} from "./lib/gaps.mjs";
 import authRoutes from "./routes/auth.mjs";
 import learningRoutes from "./routes/learning.mjs";
 import peopleRoutes from "./routes/people.mjs";
@@ -23,7 +26,7 @@ import aiRoutes from "./routes/ai.mjs";
 export {ApiError};
 export const RELEASE="4.0",SESSION_HOURS=8,IDLE_MINUTES=30;
 
-export function createApi(database,{secureCookie=false,origin="",trustProxy=false,ai:aiConfig,oidc=null,log=()=>{}}={}){
+export function createApi(database,{secureCookie=false,origin="",trustProxy=false,ai:aiConfig,oidc=null,delivery:deliveryConfig,deliveryDelay,log=()=>{}}={}){
   const {one,all,run,transaction,audit}=database,limiter=createLimiter(),library=createLibrary(database),settings=createSettings(database,library);
   const cookie=(value,maxAge,name="kad_session")=>`${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=${name==="kad_session"?"Strict":"Lax"}; Max-Age=${maxAge}${secureCookie?"; Secure":""}`;
   const address=req=>{
@@ -42,9 +45,10 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
     const roles=rolesOf(row.id),permissions=permissionsOf(roles);
     return {user:row,userId:row.id,roles,permissions,raw,hash,can:permission=>permissions.includes(permission)};
   }
-  // A notice inside the academy, in both languages. Nothing leaves the server.
+  const delivery=createDelivery({...database,settings,config:deliveryConfig,log,...(deliveryDelay===undefined?{}:{delay:deliveryDelay})});
+  // A notice inside the academy, in both languages. The delivery queue decides whether an email follows.
   function notify(userId,kind,en,ar,{bodyEn="",bodyAr="",link="/"}={}){
-    if(!userId)return;run("INSERT INTO notifications(id,user_id,kind,title_en,title_ar,body_en,body_ar,link,created_at) VALUES(?,?,?,?,?,?,?,?,?)",id("notice"),userId,kind,en,ar,bodyEn.slice(0,300),bodyAr.slice(0,300),link,now());
+    if(!userId)return;const key=id("notice");run("INSERT INTO notifications(id,user_id,kind,title_en,title_ar,body_en,body_ar,link,created_at) VALUES(?,?,?,?,?,?,?,?,?)",key,userId,kind,en,ar,bodyEn.slice(0,300),bodyAr.slice(0,300),link,now());delivery.notice(userId,kind,key);
   }
   const usersWith=permission=>{const roles=Object.keys(PERMISSIONS).filter(r=>PERMISSIONS[r].includes(permission));return roles.length?all(`SELECT DISTINCT u.id FROM users u JOIN user_roles r ON r.user_id=u.id WHERE u.active=1 AND r.role IN (${roles.map(()=>"?").join(",")})`,...roles).map(r=>r.id):[];};
   // People whose learning someone may see: HR everybody, a head the department, a manager the direct reports.
@@ -55,7 +59,8 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
   const nameOf=userId=>userId?one("SELECT name FROM users WHERE id=?",userId)?.name||"—":"—";
 
   const ai=createAi({...database,settings,config:aiConfig,log}),documents=createDocuments({...database,settings,ai,log});
-  const context={...database,library,settings,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
+  const completion=createCompletion(database,{library,settings}),gaps=createGaps(database,{library,settings});
+  const context={...database,library,settings,completion,gaps,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
   const routes=[authRoutes,learningRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
@@ -78,9 +83,15 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
       return await route.handler({req,url,params,arabic,session,data:await body()});
     }catch(error){if(error instanceof ApiError&&arabic)error.message=error.ar;throw error;}
   }
+  let cleaned="";
   function housekeeping(){
     limiter.prune();run("DELETE FROM sessions WHERE expires_at<=? OR last_seen_at<=?",now(),new Date(Date.now()-IDLE_MINUTES*60000).toISOString());
-    run("DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at<?",new Date(Date.now()-180*86400000).toISOString());
+    // Old entries go once a day, by the periods that the company set.
+    const day=now().slice(0,10);if(day===cleaned)return;cleaned=day;
+    delivery.remind(library.title);delivery.tidy();
+    const keep=settings.read("retention"),before=days=>new Date(Date.now()-days*86400000).toISOString(),gone={notifications:run("DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at<?",before(keep.notifications)).changes};
+    if(keep.audit)gone.audit=run("DELETE FROM audit_events WHERE created_at<?",before(keep.audit)).changes;if(keep.aiUsage)gone.aiUsage=run("DELETE FROM ai_usage WHERE created_at<?",before(keep.aiUsage)).changes;
+    if(gone.audit||gone.aiUsage)audit(null,"retention_applied","setting","retention",gone);
   }
-  return {handle,housekeeping,context,routes};
+  return {handle,housekeeping,deliver:delivery.flush,context,routes};
 }
