@@ -51,6 +51,6 @@ export const checks={
     for(const link of [...known]){await go(page,link);assert(!/This page does not exist/.test(await page.locator("#main").innerText()),link);}assert(known.size>80,String(known.size));
   },
   async "large text, strong contrast and zoom to 200 percent keep the layout"({open}){
-    const page=await open(site.url,{language:"ar"});await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem("kad-growth.open.v1"));s.prefs.textSize="large";s.highContrast=true;localStorage.setItem("kad-growth.open.v1",JSON.stringify(s));});await page.reload();await page.waitForSelector("#side");for(const route of ["/","/lesson/connect-listen","/skills","/plan","/ai/prompts/rfi-draft","/settings"]){await go(page,route);await fits(page,`large ${route}`,[320,390,683,1366]);await accessible(page,`large ${route}`);}
+    const page=await open(site.url,{language:"ar"});await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem("kad-growth.open.v4"));s.prefs.textSize="large";s.highContrast=true;localStorage.setItem("kad-growth.open.v1",JSON.stringify(s));});await page.reload();await page.waitForSelector("#side");for(const route of ["/","/lesson/connect-listen","/skills","/plan","/ai/prompts/rfi-draft","/settings"]){await go(page,route);await fits(page,`large ${route}`,[320,390,683,1366]);await accessible(page,`large ${route}`);}
   }
 };

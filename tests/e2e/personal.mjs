@@ -97,13 +97,28 @@ export const checks={
     await go(page,"/settings");await page.setInputFiles("#backup-file",{name:"x.json",mimeType:"application/json",buffer:Buffer.from('{"schemaVersion":3,"evil":1}')});assert.match(await toast(page),/not a valid/);await page.setInputFiles("#backup-file",file.path);await page.click('dialog [value="yes"]');await settle(page);assert.equal((await saved(page)).unitProgress["lead-trust"].readConfirmed,true);
   },
   async "a cleared or damaged browser record comes back by itself"({open}){
-    for(const damage of [null,"{broken"]){const page=await open(site.url);await go(page,"/lesson/lead-trust");await page.click('[data-action="confirm-read"]');await page.waitForTimeout(700);await page.goto("about:blank");await page.goto(`${site.url}/robots.txt`);await page.evaluate(v=>v===null?localStorage.removeItem("kad-growth.open.v1"):localStorage.setItem("kad-growth.open.v1",v),damage);
+    for(const damage of [null,"{broken"]){const page=await open(site.url);await go(page,"/lesson/lead-trust");await page.click('[data-action="confirm-read"]');await page.waitForTimeout(700);await page.goto("about:blank");await page.goto(`${site.url}/robots.txt`);await page.evaluate(v=>v===null?localStorage.removeItem("kad-growth.open.v4"):localStorage.setItem("kad-growth.open.v4",v),damage);
       await page.goto(site.url);await page.waitForSelector("#side");assert.equal((await saved(page)).unitProgress["lead-trust"].readConfirmed,true,String(damage));await page.context().close();}
   },
   async "two tabs do not overwrite each other"({open}){
     const one=await open(site.url),two=await one.context().newPage();watch(two);await two.goto(site.url);await two.waitForSelector("#side");await go(one,"/lesson/lead-trust");await one.click('[data-action="confirm-read"]');await go(two,"/lesson/lead-coach");await two.click('[data-action="confirm-read"]');await settle(two);
     const p=(await saved(one)).unitProgress;assert(p["lead-trust"].readConfirmed&&p["lead-coach"].readConfirmed);
     for(const page of [one,two])assert.equal(await page.evaluate(()=>new Promise(done=>{let n=0;const watch=new MutationObserver(()=>{n++;});watch.observe(document.body,{childList:true,subtree:true});setTimeout(()=>{watch.disconnect();done(n);},700);})),0,"the tabs come to rest and do not answer each other for ever");
+  },
+  async "a tab that still shows an earlier release cannot overwrite newer work"({open}){
+    // The other page stands for a forgotten tab: it writes the record of release 2.1 the way that release did.
+    const older={schemaVersion:2,language:"en",theme:"system",profile:{name:"",department:"",role:"",weeklyGoal:90,sectors:[]},notes:[],unitProgress:{"connect-listen":{readConfirmed:true,bestScore:100,application:NOTE,attempts:[{percent:100,at:"2026-09-01T10:00:00.000Z"}],completedAt:"2026-09-01T10:00:00.000Z"}}},page=await open(site.url,{state:older}),tab=await page.context().newPage();
+    const write=change=>tab.evaluate(v=>localStorage.setItem("kad-growth.open.v1",JSON.stringify(v)),Object.assign(older,change)),state=()=>saved(page);await tab.goto(`${site.url}/robots.txt`);assert((await state()).unitProgress["connect-listen"].completedAt,"the earlier record came over");
+    await go(page,"/plan?tab=goals");await page.fill("#goal-text","Lead one design review with an agenda");await page.click('form[data-form="goal"] [type="submit"]');await settle(page);
+    await write({notes:[{id:"note-old",text:"Written in the old tab",at:"2026-12-27T10:00:00.000Z"}],unitProgress:{...older.unitProgress,"lead-trust":{readConfirmed:true,bestScore:80,application:NOTE,attempts:[],completedAt:"2026-12-27T10:00:00.000Z"}}});await page.waitForFunction(()=>JSON.parse(localStorage.getItem("kad-growth.open.v4")).notes.length===1);
+    let now=await state();assert.equal(now.plan.goals.length,1,"the goal of the new release is still there");assert.equal(now.notes[0].text,"Written in the old tab");assert.equal(now.unitProgress["lead-trust"].bestScore,80);
+    // The same change arrives when the new release was closed at that moment. What was deleted here stays deleted.
+    await go(page,"/notes");await page.locator('[data-action="note-delete"]').first().click();await page.locator('dialog [value="yes"]').click().catch(()=>{});await settle(page);await page.goto(`${site.url}/robots.txt`);await write({theme:"dark",notes:[...older.notes,{id:"note-2",text:"A second one",at:"2026-12-27T11:00:00.000Z"}]});await page.goto(site.url);await page.waitForSelector("#main h1");await settle(page);now=await state();
+    assert.deepEqual([now.notes.map(n=>n.id),now.plan.goals.length,now.theme],[["note-2"],1,"dark"]);assert.equal(JSON.parse(await page.evaluate(()=>localStorage.getItem("kad-growth.open.v1"))).schemaVersion,2,"the earlier record is never changed");
+  },
+  async "an idea keeps its draft, also when the page is left at once"({open}){
+    const page=await open(site.url);await go(page,"/innovation?new=1");await page.fill("#idea-title","One list for door comments");await page.evaluate(()=>{location.hash="#/innovation";});await settle(page);await page.waitForTimeout(600);
+    await go(page,"/innovation?new=1");assert.equal(await page.inputValue("#idea-title"),"One list for door comments");
   },
   async "a record of release 3.0 opens complete, and its old addresses still work"({open}){
     const state={schemaVersion:2,updatedAt:"2026-12-01T00:00:00.000Z",language:"en",profile:{name:"Mona",department:"mep",role:"experienced",weeklyGoal:60,sectors:["healthcare"]},unitProgress:{"lead-trust":{readConfirmed:true,bestScore:100,application:NOTE,completedAt:"2026-12-01T00:00:00.000Z",attempts:[{percent:100,at:"2026-12-01"}]}},unitDrafts:{"lead-coach":{answers:{"lead-coach-q1":"o2"},order:{},application:"Half a sentence"}},toolValues:{manual:{f1:"I need facts early"}},saved:[old.videos[0]],notes:[{id:"n1",text:"A note from release 3"}]};

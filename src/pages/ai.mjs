@@ -18,7 +18,7 @@ export const TOOLS=()=>[
   ["quiz","list-checks",T("Practice questions","أسئلة تدريب"),T("Writes draft questions from your notes. A person must review them.","يكتب مسودة أسئلة من ملاحظاتك، ويجب أن يراجعها شخص."),T("Paste your notes or a topic.","الصق ملاحظاتك أو اكتب موضوعًا.")]
 ];
 // Conversations live in memory only. They are gone when the page is left or reloaded.
-const talks=new Map();let info=null,busy=false,current="assistant",context={};
+const talks=new Map();let info=null,busy=false,visit=0,current="assistant",context={};
 const talk=()=>talks.get(current)||talks.set(current,[]).get(current);
 const rules=()=>section(T("What may I paste?","ماذا يمكنني أن ألصق؟"),`<div class="rows">${[["circle-check","ok",T("Public","عام"),T("Published texts, general questions, invented examples. Fine in any tool that the company allows.","نصوص منشورة وأسئلة عامة وأمثلة مخترعة. مناسبة لأي أداة تسمح بها الشركة.")],["triangle-alert","warn",T("Internal","داخلي"),T("Procedures, drafts, notes without names. Only in a tool that the company approved.","إجراءات ومسودات وملاحظات دون أسماء. فقط في أداة معتمدة من الشركة.")],["lock","danger",T("Confidential","سري"),T("Client names, prices, drawings, contracts, personal data. Only with an approved tool and clear permission. If unsure, do not paste.","أسماء العملاء والأسعار والرسومات والعقود والبيانات الشخصية. فقط بأداة معتمدة وإذن واضح. وإذا شككت فلا تلصق.")]].map(([i,t,a,b])=>`<div class="row lead"><span class="row-mark" style="color:var(--${t});background:var(--${t}-soft)">${icon(i,"s")}</span><div class="row-main"><span class="row-title">${a}</span><span class="row-text">${b}</span></div></div>`).join("")}</div>`);
 export const page={
@@ -44,7 +44,7 @@ export const page={
     <section class="card stack"><h2 style="font-size:var(--t-card)">${T("AI must not decide","ما لا يقرره الذكاء الاصطناعي")}</h2><p class="small soft">${T("Calculations, code compliance, structural safety, approvals, contracts and decisions about people always need a responsible person.","الحسابات والمطابقة للأكواد والسلامة الإنشائية والاعتمادات والعقود وقرارات الأشخاص تحتاج دائمًا إلى شخص مسؤول.")}</p></section></aside></div>
     <div class="stack l" style="margin-block-start:var(--s8)">${rules()}</div></div></div>`;
   },
-  leave(){talks.clear();busy=false;}
+  leave(){visit++;talks.clear();busy=false;}
 };
 const messageMarkup=(m,i)=>m.role==="user"?`<div class="msg me"><p class="pre">${esc(m.text)}</p></div>`:`<div class="msg ai"><span class="who">${icon("sparkles","s")} ${T("AI answer. Check it before you use it.","إجابة ذكاء اصطناعي. راجعها قبل استخدامها.")}</span><div class="rich" dir="auto">${richText(m.text)}</div><div class="actions">${button(T("Copy","نسخ"),{action:"ai-copy",small:true,variant:"quiet",icon:"copy",attrs:`data-value="${i}"`})}${button(T("Report a problem","أبلغ عن مشكلة"),{action:"ai-report",small:true,variant:"quiet",icon:"flag",attrs:`data-value="${i}"`})}</div></div>`;
 // A last look at the text before it leaves the browser.
@@ -61,11 +61,12 @@ on({
   "change ai-lesson":el=>{context.lesson=el.value;},
   "submit ai-send":async()=>{
     const box=document.getElementById("ai-text"),text=box.value.trim();if(!text||busy)return;if(!await confirmRisks(text))return;
-    const list=talk();list.push({role:"user",text});busy=true;await refresh({fields:false});
+    const list=talk();list.push({role:"user",text});busy=true;const here=visit;await refresh({fields:false});
     try{const r=await request("POST",`/ai/${current}`,{language:state.language,messages:list,lesson:context.lesson,simulation:context.sim});list.push({role:"assistant",text:r.text});info.used=r.used;delete state.drafts[`ai:${current}`];persist();}
     catch(error){list.pop();state.drafts[`ai:${current}`]=text;aiError(error);}
-    finally{busy=false;}
-    return refresh({fields:false,focus:"#ai-text"});
+    finally{if(here===visit)busy=false;}
+    // The answer may arrive when the person is already on another page. That page stays as it is.
+    if(here!==visit)return;return refresh({fields:false,focus:"#ai-text"});
   },
   "click ai-reset":()=>{talks.delete(current);return refresh({fields:false,focus:"#ai-text"});},
   "click ai-copy":el=>copyText(talk()[Number(el.dataset.value)].text,T("Copied. Check it before you use it.","تم النسخ. راجعه قبل استخدامه.")),

@@ -1,6 +1,6 @@
-import {debounce,esc,today,uid} from "../core/dom.mjs";
+import {esc,today,uid} from "../core/dom.mjs";
 import {on,navigate,redraw} from "../core/kit.mjs";
-import {T,addActivity,dateText,number,persist,state} from "../core/store.mjs";
+import {T,addActivity,dateText,number,persist,persistSoon,state} from "../core/store.mjs";
 import {request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,chips,empty,field,fieldError,input,linkButton,pageHead,row,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
@@ -34,12 +34,13 @@ function formView(data){
 }
 const val=id=>document.getElementById(id)?.value.trim()||"";
 const collect=()=>({title:val("idea-title"),...Object.fromEntries(FIELDS().map(([k])=>[k,val(`idea-${k}`)])),effort:val("idea-effort"),saving:val("idea-saving")});
-const keep=debounce(()=>{state.drafts[`${KEY}:${editId}`]=JSON.stringify(collect()).slice(0,20000);persist();},400);
+// Read at once, saved after a short pause: the form may be gone when the pause is over.
+const keep=()=>{state.drafts[`${KEY}:${editId}`]=JSON.stringify(collect());persistSoon();};
 on({
   "click idea-stage":el=>{stage=el.dataset.value;return redraw();},"input idea-draft":keep,"change idea-draft":keep,
   "submit idea":async()=>{
     const v=collect();let ok=fieldError("idea-title",v.title.length<5?T("Write at least 5 characters.","اكتب 5 أحرف على الأقل."):"");for(const [k,,,min] of FIELDS())ok=fieldError(`idea-${k}`,v[k].length<min?T(`Write at least ${number(min)} characters.`,`اكتب ${number(min)} حرفًا على الأقل.`):"")&&ok;
-    if(!ok)return document.querySelector('[aria-invalid="true"]')?.focus();keep.cancel();let id=editId;
+    if(!ok)return document.querySelector('[aria-invalid="true"]')?.focus();let id=editId;
     if(signedIn())id=(await request(id?"PUT":"POST",id?`/ideas/${id}`:"/ideas",v)).id;
     else{const at=new Date().toISOString();if(id)state.ideas=state.ideas.map(i=>i.id===id?{...i,fields:v}:i);else{id=uid("idea");state.ideas=[{id,at,status:"draft",fields:v},...state.ideas].slice(0,300);addActivity("idea",5);}}
     delete state.drafts[`${KEY}:${editId}`];persist();toast(signedIn()?T("Idea sent. Thank you.","أُرسلت الفكرة. شكرًا لك."):T("Idea saved.","حُفظت الفكرة."));navigate(`/innovation/${id}`);

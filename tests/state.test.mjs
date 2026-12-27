@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {applicationProblem,canIssueRecord,checksumString,lessonComplete,unitComplete,validateTextFields,validYoutubeId} from "../src/core/engine.mjs";
 import {recordFromLegacy} from "../src/core/idb.mjs";
-import {SCHEMA_VERSION,STORAGE_KEY,accountKey,backupPayload,freshState,loadState,recoverStorage,saveState,validateImport} from "../src/core/state.mjs";
+import {OLDER_KEY,SCHEMA_VERSION,STORAGE_KEY,accountKey,backupPayload,freshState,loadState,mergeOlder,olderKey,recoverStorage,saveState,validateImport} from "../src/core/state.mjs";
 const copy=x=>JSON.parse(JSON.stringify(x)),TEXT="A specific workplace action with observed evidence and a clear adjustment for the next attempt.";
 const memory=()=>{const entries=new Map();return {entries,getItem:k=>entries.get(k)||null,setItem:(k,v)=>entries.set(k,v),removeItem:k=>entries.delete(k)};};
 
@@ -45,6 +45,16 @@ test("records of releases 1, 2 and 3 arrive complete",()=>{
   const three={schemaVersion:2,updatedAt:"2026-12-01T00:00:00.000Z",language:"en",theme:"dark",profile:{name:"A",department:"MEP",role:"leader",weeklyGoal:90,sectors:["culture"]},unitProgress:{"lead-trust":{readConfirmed:true,bestScore:100,application:TEXT,completedAt:"2026-11-20T00:00:00.000Z",attempts:[{percent:100,at:"2026-11-20"}]}},unitDrafts:{"lead-coach":{answers:{"lead-coach-q1":"o2"},order:{},application:"half a sentence"}},saved:["what-is-leadership"],toolValues:{manual:{f1:"mine"}},skillRatings:{"mep-s1":2},notes:[{id:"n",text:"kept"}]};
   const s=validateImport(copy(three));assert.deepEqual(s.unitProgress,three.unitProgress);assert.deepEqual([s.profile.department,s.profile.role,s.profile.weeklyGoal,s.theme],["mep","team-leader",90,"dark"]);assert.equal(s.unitDrafts["lead-coach"].application,"half a sentence");assert.equal(s.unitDrafts["lead-coach"].answers,undefined,"old answer numbers mean something else now");
   assert.equal(s.reviews["lead-trust"].at,"2026-11-20T00:00:00.000Z","passed lessons enter the review rhythm");assert.deepEqual(s.marks.map(m=>[m.type,m.id]),[["video","what-is-leadership"]]);assert.equal(s.toolValues.manual.f1,"mine");assert.equal(s.notes[0].text,"kept");assert.equal(s.prefs.setup,true);assert.deepEqual(validateImport(copy(s)),s,"a second import changes nothing");
+});
+test("changes from a tab of an earlier release come over, and nothing newer gets lost",()=>{
+  assert.notEqual(STORAGE_KEY,OLDER_KEY);assert.equal(olderKey(accountKey("a")),`${OLDER_KEY}.account.a`);
+  const old=extra=>validateImport({schemaVersion:2,language:"ar",theme:"light",profile:{name:"Mona",department:"",role:"",weeklyGoal:60,sectors:[]},notes:[{id:"n1",text:"one"},{id:"n2",text:"two"}],saved:["v1"],unitProgress:{u1:{readConfirmed:true,bestScore:60,application:"short",attempts:[{percent:60,at:"2026-01-01"}]}},practices:{c1:{fields:{a:"x"},status:"draft"}},toolValues:{},...extra}),base=old({});
+  const mine=copy(base);mine.plan.goals=[{id:"g",text:"New goal",skill:"",due:"",done:false,evidence:""}];mine.notes=[{id:"n2",text:"two, longer here"}];mine.theme="dark";mine.unitProgress.u1.application="a much longer text here";mine.unitProgress.u2={readConfirmed:true,bestScore:100,application:"",attempts:[]};mine.marks=[];
+  assert.deepEqual(mergeOlder(mine,copy(base),base),mine,"without a change there nothing happens here");
+  const theirs=old({theme:"light",language:"en",notes:[{id:"n1",text:"one"},{id:"n2",text:"two"},{id:"n3",text:"three"}],saved:["v1","v2"],unitProgress:{u1:{readConfirmed:true,bestScore:100,application:"short",attempts:[{percent:60,at:"2026-01-01"},{percent:100,at:"2026-01-02"}],completedAt:"2026-01-02"}},practices:{c1:{fields:{a:"x",b:"y"},status:"submitted"}}}),both=mergeOlder(mine,theirs,base);
+  assert.deepEqual(both.notes.map(n=>[n.id,n.text]),[["n2","two, longer here"],["n3","three"]],"a note deleted here stays deleted");assert.deepEqual([both.unitProgress.u1.bestScore,both.unitProgress.u1.application,both.unitProgress.u1.attempts.length,both.unitProgress.u2.bestScore],[100,"a much longer text here",2,100]);
+  assert.deepEqual([both.plan.goals.length,both.theme,both.language,both.practices.c1.status,both.practices.c1.fields.b],[1,"dark","en","submitted","y"]);assert.deepEqual(both.marks.map(m=>m.id),["v2"]);assert.equal(both.reviews.u1.at,"2026-01-02");assert.deepEqual(validateImport(copy(both)).plan,both.plan,"the result is a valid record");
+  const lost=mergeOlder(mine,theirs,null);assert.equal(lost.plan.goals.length,1);assert(lost.notes.length>=2,"without the earlier copy everything is kept");
 });
 test("backup files written by releases 2.1 and 3.0 still open",()=>{
   const old={schemaVersion:2,language:"en",progress:{},notes:[],saved:[],practices:{},capstone:{fields:{},status:"draft"},deviceProfileId:"d",unitProgress:{"lead-trust":{readConfirmed:true}}},part=Object.fromEntries(["schemaVersion","progress","notes","saved","practices","capstone","deviceProfileId"].map(k=>[k,old[k]]));

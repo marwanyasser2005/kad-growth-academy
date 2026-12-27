@@ -24,7 +24,7 @@ export const page={
 };
 const val=id=>document.getElementById(id).value.trim();
 const collect=()=>({title:val("a-title"),summary:val("a-summary"),category:val("a-category"),language:val("a-language"),body:val("a-body"),tags:val("a-tags").split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,10),owner:val("a-owner"),audience:val("a-audience")?[val("a-audience")]:[],reviewAt:val("a-review"),links:val("a-links").split("\n").map(x=>x.trim()).filter(Boolean).slice(0,10)});
-const keep=()=>{state.drafts[key()]=JSON.stringify(collect()).slice(0,20000);persist();};
+const keep=()=>{state.drafts[key()]=JSON.stringify(collect());persist();};
 on({
   "input article-draft":keep,"change article-draft":keep,
   "submit article":async(form,event)=>{

@@ -48,7 +48,7 @@ export async function settle(page){
 }
 export async function go(page,path){await page.evaluate(p=>{location.hash=`#${p}`;},path);await settle(page);}
 export const text=(page,selector)=>page.locator(selector).first().innerText();
-export const saved=page=>page.evaluate(()=>{const id=localStorage.getItem("kad-growth.active-account"),base="kad-growth.open.v1";return JSON.parse(localStorage.getItem(id?`${base}.account.${id}`:base)||"null");});
+export const saved=page=>page.evaluate(()=>{const id=localStorage.getItem("kad-growth.active-account"),base="kad-growth.open.v4";return JSON.parse(localStorage.getItem(id?`${base}.account.${id}`:base)||"null");});
 export const toast=async page=>{await page.waitForSelector(".toast");return page.locator(".toast").first().innerText();};
 // Answers the questions that are on the page, the way a person would: clicks, menus and arrows.
 export async function answer(page,scope,questions,right=questions.length){

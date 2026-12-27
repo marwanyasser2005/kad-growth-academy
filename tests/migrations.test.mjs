@@ -1,7 +1,7 @@
 // Old databases are upgraded in place, nothing is lost, and the way back stays open.
 import test from "node:test";
 import assert from "node:assert/strict";
-import {copyFileSync,existsSync,mkdtempSync,readFileSync,rmSync,statSync} from "node:fs";
+import {copyFileSync,existsSync,mkdtempSync,readFileSync,rmSync,statSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {DatabaseSync} from "node:sqlite";
@@ -29,6 +29,10 @@ test("an upgraded and a new database have the same shape",()=>{
 test("the copy from before the upgrade opens the old way again",()=>folder((dir,file)=>{
   write(file,OLD);const d=openDatabase(dir),copy=d.upgradeCopy;d.close();assert(existsSync(copy));assert.equal(statSync(copy).mode&0o777,0o600);const old=new DatabaseSync(copy,{readOnly:true});assert.equal(old.prepare("PRAGMA user_version").get().user_version,1);assert.equal(old.prepare("SELECT COUNT(*) n FROM users").get().n,3);old.close();
   copyFileSync(copy,file);for(const end of ["-wal","-shm"])rmSync(file+end,{force:true});const again=openDatabase(dir);assert.equal(again.upgradedFrom,1);again.close();const third=openDatabase(dir);assert.equal(third.upgradedFrom,null,"the second start changes nothing");third.close();
+}));
+test("a copy that broke off is written again before the upgrade",()=>folder((dir,file)=>{
+  write(file,OLD);const part=`${file.replace(/\.sqlite$/,"")}.before-v${SCHEMA_VERSION}.sqlite.part`;writeFileSync(part,"half a file");const d=openDatabase(dir),copy=d.upgradeCopy;d.close();
+  assert.equal(`${copy}.part`,part);assert(!existsSync(part));const old=new DatabaseSync(copy,{readOnly:true});assert.equal(old.prepare("SELECT COUNT(*) n FROM users").get().n,3);old.close();
 }));
 test("a 2.1 database upgrades, too, and double assignments are closed",()=>folder((dir,file)=>{
   write(file,`CREATE TABLE users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE COLLATE NOCASE,name TEXT NOT NULL,role TEXT NOT NULL,manager_id TEXT,password_hash TEXT NOT NULL,must_change_password INTEGER NOT NULL DEFAULT 1,active INTEGER NOT NULL DEFAULT 1,created_at TEXT NOT NULL,updated_at TEXT NOT NULL);

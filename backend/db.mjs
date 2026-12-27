@@ -1,4 +1,4 @@
-import {chmodSync,existsSync,mkdirSync} from "node:fs";
+import {chmodSync,existsSync,mkdirSync,renameSync,rmSync} from "node:fs";
 import {resolve} from "node:path";
 import {DatabaseSync} from "node:sqlite";
 import {BASE_SCHEMA,MIGRATIONS} from "./migrations.mjs";
@@ -20,7 +20,8 @@ export function openDatabase(directory=process.env.KAD_DATA_DIR||"backend/data")
   if(used&&version<MIGRATIONS.length){
     // A complete copy before every upgrade. To go back, stop the service and put this file in place of the database.
     upgradeCopy=resolve(dataDir,`kad-elevate.before-v${MIGRATIONS.length}.sqlite`);
-    if(!existsSync(upgradeCopy)){db.prepare("VACUUM INTO ?").run(upgradeCopy);chmodSync(upgradeCopy,0o600);}
+    // It gets its name only when it is complete, so that a copy that broke off is never taken for a good one.
+    if(!existsSync(upgradeCopy)){const part=`${upgradeCopy}.part`;rmSync(part,{force:true});db.prepare("VACUUM INTO ?").run(part);chmodSync(part,0o600);renameSync(part,upgradeCopy);}
   }
   db.exec(BASE_SCHEMA);
   for(let next=version;next<MIGRATIONS.length;next++)transaction(()=>{MIGRATIONS[next](db);db.exec(`PRAGMA user_version=${next+1}`);});

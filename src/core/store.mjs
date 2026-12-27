@@ -6,7 +6,7 @@ import {localDay,today} from "./dom.mjs";
 import {deleteSnapshot,readSnapshot,writeSnapshot} from "./idb.mjs";
 import {recommend} from "./recommend.mjs";
 import {INTERESTS,skillStatus,skillTargets} from "./skills.mjs";
-import {STORAGE_KEY,accountKey,freshState,loadState,recoverStorage,saveState,storageStatus,validateImport} from "./state.mjs";
+import {STORAGE_KEY,accountKey,freshState,loadState,mergeOlder,olderKey,recoverStorage,saveState,storageStatus,validateImport} from "./state.mjs";
 
 export let state=freshState();
 export let route={path:"/",params:{},query:new URLSearchParams()};
@@ -57,41 +57,55 @@ export function persistSoon(){clearTimeout(typing);typing=setTimeout(persist,400
 export function flushRecord(){if(typing)persist();flushSnapshot();}
 export function persist(){
   clearTimeout(typing);typing=null;if(!state.language)return true;
-  const ok=saveState(state,null,recordKey);for(const fn of listeners)fn(ok);
+  const ok=saveState(state,null,recordKey);if(ok)blank=false;for(const fn of listeners)fn(ok);
   clearTimeout(snapshotTimer);snapshotTimer=setTimeout(flushSnapshot,400);
   return ok;
 }
 export function replaceState(next){state=next;persist();}
-// Opens a record. When the working copy is missing or damaged, the IndexedDB copy is restored.
+// The record of an earlier release. All of it comes over on the first visit, later only what changed there.
+const seenKey=key=>`${olderKey(key)}.seen`,readRecord=text=>{try{return text?validateImport(JSON.parse(text)):null;}catch{return null;}};
+// "blank" means that this visit has no record of its own yet: nothing was read, restored or saved.
+let blank=false;
+// Puts a restored record in place. A damaged entry is kept beside it, so that nothing is thrown away.
+function restore(record){
+  if(!storageStatus.available)try{const raw=localStorage.getItem(recordKey);if(raw)localStorage.setItem(`${recordKey}.damaged`,raw);recoverStorage(null,recordKey);}catch{}
+  state=record;blank=false;persist();
+}
+function adoptOlder({again=false}={}){
+  let raw=null,seen=null;try{raw=localStorage.getItem(olderKey(recordKey));seen=localStorage.getItem(seenKey(recordKey));}catch{}
+  const older=(again||raw!==seen)&&readRecord(raw);if(!older)return false;
+  restore(blank?older:mergeOlder(state,older,readRecord(seen)));
+  if(storageStatus.available)try{localStorage.setItem(seenKey(recordKey),raw);}catch{}
+  return true;
+}
+const forget=key=>Promise.all([key,olderKey(key)].map(k=>deleteSnapshot(k).catch(()=>{})));
+async function restoreSnapshot(key){
+  try{const snapshot=await readSnapshot(key);if(!snapshot?.language)return false;restore(validateImport(snapshot));return true;}catch{return false;}
+}
+// Opens a record. When the working copy is missing or damaged, the IndexedDB copy is restored. After that comes the
+// work from an earlier release, and as a last resort the copies that the earlier release left behind.
 export async function openRecord(userId=""){
   flushSnapshot();
   const {language}=state;recordKey=userId?accountKey(userId):STORAGE_KEY;rememberAccount(userId);
-  state=loadState(null,recordKey);
-  const damaged=!storageStatus.available;let restored=false;
-  if(damaged||storageStatus.empty){
-    try{
-      const snapshot=await readSnapshot(recordKey);
-      if(snapshot?.language){
-        const record=validateImport(snapshot);
-        if(damaged){const raw=localStorage.getItem(recordKey);if(raw)localStorage.setItem(`${recordKey}.damaged`,raw);recoverStorage(null,recordKey);}
-        state=record;restored=true;persist();
-      }
-    }catch{}
-  }
+  state=loadState(null,recordKey);blank=!storageStatus.available||storageStatus.empty;
+  let restored=blank&&await restoreSnapshot(recordKey);
+  adoptOlder();
+  if(blank)restored=adoptOlder({again:true})||await restoreSnapshot(olderKey(recordKey));
   if(!state.language&&language){state.language=language;persist();}
   return {restored};
 }
 export async function resetRecord(){
   const {language}=state;clearTimeout(snapshotTimer);snapshotTimer=null;
-  recoverStorage(null,recordKey);try{localStorage.removeItem(`${recordKey}.damaged`);}catch{}await deleteSnapshot(recordKey).catch(()=>{});
+  recoverStorage(null,recordKey);try{for(const key of [`${recordKey}.damaged`,olderKey(recordKey),seenKey(recordKey)])localStorage.removeItem(key);}catch{}await forget(recordKey);
   state=freshState();state.language=language;persist();
 }
 export async function forgetAccountRecord(userId){
   const key=accountKey(userId);if(key===recordKey){clearTimeout(snapshotTimer);snapshotTimer=null;}
-  try{localStorage.removeItem(key);}catch{}await deleteSnapshot(key).catch(()=>{});
+  try{for(const name of [key,olderKey(key),seenKey(key)])localStorage.removeItem(name);}catch{}await forget(key);
 }
 // Another tab saved the same record: adopt it, so an older tab cannot overwrite newer work.
 export function adoptExternalChange(event){
+  if(event.key===olderKey(recordKey)&&event.newValue)return adoptOlder();
   if(event.key!==recordKey||!event.newValue)return false;
   try{state=validateImport(JSON.parse(event.newValue));return true;}catch{return false;}
 }

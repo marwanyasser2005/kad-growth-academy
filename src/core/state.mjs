@@ -1,7 +1,10 @@
 // The learning record of one person on one device: its shape, its checks, loading and saving.
 import {checksumString} from "./engine.mjs";
 import {anything,bool,id,int,isObject,list,map,maybe,num,object,one,str} from "./shape.mjs";
-export const STORAGE_KEY="kad-growth.open.v1";
+// Release 4 has a record of its own. A tab that still shows an earlier release cannot overwrite newer work, and going
+// back to that release finds its record untouched.
+export const STORAGE_KEY="kad-growth.open.v4",OLDER_KEY="kad-growth.open.v1";
+export const olderKey=key=>key.replace(STORAGE_KEY,OLDER_KEY);
 export const SCHEMA_VERSION=3;
 const LONG=20000;
 function deviceId(){
@@ -60,7 +63,7 @@ export function migrate(data){
   if(next.schemaVersion===1){
     let changed=0;const progress={...(next.progress||{})};
     for(const [key,p] of Object.entries(progress))if(isObject(p)&&p.selfConfirmed){progress[key]={...p,selfConfirmed:false};changed++;}
-    next={...next,progress,schemaVersion:2,migratedFrom:next.migratedFrom||STORAGE_KEY,migrationAudit:[...(Array.isArray(next.migrationAudit)?next.migrationAudit:[]),{at:new Date().toISOString(),from:STORAGE_KEY,to:"schema-2",grandfatheredSelfConfirmations:changed}]};
+    next={...next,progress,schemaVersion:2,migratedFrom:next.migratedFrom||OLDER_KEY,migrationAudit:[...(Array.isArray(next.migrationAudit)?next.migrationAudit:[]),{at:new Date().toISOString(),from:OLDER_KEY,to:"schema-2",grandfatheredSelfConfirmations:changed}]};
   }
   if(next.schemaVersion===2){
     const profile={...(isObject(next.profile)?next.profile:{})},reviews={};
@@ -95,6 +98,33 @@ export function validateImport(data){
   const output={...base,...record};
   for(const key of ["profile","capstone","plan","prompts","onboarding","notices","prefs"])output[key]={...base[key],...record[key]};
   return output;
+}
+// ---- Work that was done in a tab of an earlier release after the update ----
+const differs=(a,b)=>JSON.stringify(a)!==JSON.stringify(b),nameOf=x=>isObject(x)?x.id||x.at||JSON.stringify(x):x;
+// Three sides: here, there, and how it was there the last time. Only what changed there comes over; nothing here gets lost.
+function join(mine,theirs,was){
+  if(!differs(theirs,was))return mine;
+  if(mine===undefined||!differs(mine,was))return theirs;
+  if(Array.isArray(mine)&&Array.isArray(theirs)){
+    const old=new Map((was||[]).map(x=>[nameOf(x),x])),own=new Set(mine.map(nameOf)),there=new Map(theirs.map(x=>[nameOf(x),x])),same=(x,k)=>old.has(k)&&!differs(x,old.get(k));
+    const kept=mine.filter(x=>there.has(nameOf(x))||!same(x,nameOf(x))).map(x=>there.has(nameOf(x))?join(x,there.get(nameOf(x)),old.get(nameOf(x))):x),added=theirs.filter(x=>!own.has(nameOf(x))&&!same(x,nameOf(x)));
+    return String(theirs[0]?.at||"")>String(theirs.at(-1)?.at||"")?[...added,...kept]:[...kept,...added];
+  }
+  if(isObject(mine)&&isObject(theirs)){const out={...mine};for(const k of Object.keys(theirs)){const v=join(mine[k],theirs[k],was?.[k]);if(v!==undefined)out[k]=v;}return out;}
+  if(typeof mine==="number"&&typeof theirs==="number")return Math.max(mine,theirs);
+  if(typeof mine==="boolean"&&typeof theirs==="boolean")return mine||theirs;
+  return typeof theirs==="string"&&theirs.length>=String(mine??"").length?theirs:mine;
+}
+const PARTS=["progress","quizDrafts","notes","saved","assessments","unitProgress","practices","toolValues","capstone","issues","unitDrafts","skillRatings","sectorChecks"],CHOICES=["language","theme","highContrast","reducedMotion"];
+export function mergeOlder(current,older,before=null){
+  const was=before||freshState(),next={...current,profile:{...current.profile},reviews:{...current.reviews}};
+  for(const key of PARTS)next[key]=join(current[key],older[key],was[key]);
+  // A choice such as the language or the department follows the other tab only if it was not changed here.
+  for(const key of CHOICES)if(differs(older[key],was[key])&&!differs(current[key],was[key]))next[key]=older[key];
+  for(const key of Object.keys(older.profile))if(differs(older.profile[key],was.profile[key])&&!differs(current.profile[key],was.profile[key]))next.profile[key]=older.profile[key];
+  for(const id of Object.keys(older.reviews))if(!was.reviews[id])next.reviews[id]??=older.reviews[id];
+  const marked=new Set(current.marks.map(m=>`${m.type}:${m.id}`));next.marks=[...older.marks.filter(m=>!was.saved.includes(m.id)&&!marked.has(`${m.type}:${m.id}`)),...current.marks];
+  return next;
 }
 export let storageStatus={available:true,empty:false};
 // Personal mode uses STORAGE_KEY. Each signed-in team account has its own record on a shared device.

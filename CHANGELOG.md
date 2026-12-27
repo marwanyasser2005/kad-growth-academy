@@ -36,6 +36,9 @@ The academy grew from a leadership course into a learning and development platfo
 
 ### Fixed
 
+- A tab that still showed release 2.1 after the update could overwrite newer work. Release 4 keeps its own record (`kad-growth.open.v4`), takes over what an older tab adds, and never changes the earlier record.
+- Drafts of ideas and long articles come back complete, and a late AI answer no longer clears a form on another page.
+- The automatic database copy before an upgrade gets its name only when it is complete.
 - The complete curriculum (about 1 MB) loaded before the first screen. The first visit now needs about 250 KB, and a lesson loads only its module.
 - On a team server the answer keys were part of the public files.
 - The right answer was the longest option in 32% of the English and 40% of the Arabic questions. Now it is below 20%, so length gives no hint.
