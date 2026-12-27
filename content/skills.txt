@@ -1,0 +1,239 @@
+// Competency framework. A proposal for KAD to review: names, behaviors and targets are not approved company standards.
+=== listening
+group: people
+title: Listening and relationships || الاستماع وبناء العلاقات
+summary: Understand what people need before you answer, and keep working relationships healthy. || فهم ما يحتاجه الناس قبل الرد والحفاظ على علاقات عمل سليمة.
+behave: Repeats the other person's need correctly before offering a solution || يعيد صياغة حاجة الطرف الآخر بدقة قبل تقديم الحل
+behave: Adapts to different backgrounds, roles and working styles || يتكيف مع اختلاف الخلفيات والأدوار وأساليب العمل
+behave: Confirms agreements in writing on the same day || يؤكد الاتفاقات كتابةً في اليوم نفسه
+=== communication
+group: people
+title: Writing and speaking clearly || الكتابة والحديث بوضوح
+summary: Write and say what the reader needs in order to act. || كتابة وقول ما يحتاجه المتلقي ليتصرف.
+behave: Puts the request, date and owner where the reader sees them first || يضع الطلب والموعد والمسؤول في أول ما يراه القارئ
+behave: Explains technical points in words a client understands || يشرح النقاط الفنية بكلمات يفهمها العميل
+behave: Chooses the right channel: message, call, meeting or document || يختار القناة المناسبة: رسالة أو مكالمة أو اجتماع أو مستند
+=== presenting
+group: people
+title: Presenting and influencing || العرض والتأثير
+summary: Present ideas so that people understand the choice and decide. || عرض الأفكار بحيث يفهم الناس الاختيار ويقررون.
+behave: Opens with the decision that is needed || يبدأ بالقرار المطلوب
+behave: Uses evidence and a short story instead of volume || يستخدم الدليل وقصة قصيرة بدل كثرة الكلام
+behave: Handles questions calmly and honestly || يتعامل مع الأسئلة بهدوء وصدق
+=== collaboration
+group: people
+title: Teamwork and conflict || العمل الجماعي وإدارة الخلاف
+summary: Work across disciplines and turn disagreement into a better decision. || العمل بين التخصصات وتحويل الخلاف إلى قرار أفضل.
+behave: Shares information before others have to ask || يشارك المعلومات قبل أن يطلبها الآخرون
+behave: Separates the person from the problem || يفصل الشخص عن المشكلة
+behave: Agrees criteria before comparing solutions || يتفق على المعايير قبل مقارنة الحلول
+=== negotiation
+group: people
+title: Negotiation || التفاوض
+summary: Reach agreements that both sides can keep. || الوصول إلى اتفاقات يستطيع الطرفان الالتزام بها.
+behave: Prepares interests, limits and alternatives || يجهز المصالح والحدود والبدائل
+behave: Trades instead of giving away || يبادل بدل أن يتنازل
+behave: Records what was agreed || يوثق ما تم الاتفاق عليه
+=== self-management
+group: people
+title: Managing yourself || إدارة الذات
+summary: Manage time, attention, emotions and learning under real workload. || إدارة الوقت والانتباه والمشاعر والتعلم تحت ضغط العمل الفعلي.
+behave: Plans the week around the most useful results || يخطط الأسبوع حول أهم النتائج
+behave: Notices pressure early and asks for help with facts || يلاحظ الضغط مبكرًا ويطلب المساعدة بالحقائق
+behave: Uses feedback to change one specific habit || يستخدم الملاحظات لتغيير عادة محددة
+=== problem-solving
+group: people
+title: Thinking and problem solving || التفكير وحل المشكلات
+summary: Define the problem, test causes and choose with evidence. || تعريف المشكلة واختبار الأسباب والاختيار بناءً على الدليل.
+behave: States a problem with facts and without a hidden solution || يصيغ المشكلة بالحقائق دون حل مخفي
+behave: Compares genuinely different options || يقارن بدائل مختلفة فعلًا
+behave: Reviews decisions and changes a method, not only a result || يراجع القرارات ويغيّر الطريقة وليس النتيجة فقط
+=== leading-people
+group: leadership
+title: Leading people || قيادة الأفراد
+summary: Give direction, delegate results and build trust. || تحديد الاتجاه وتفويض النتائج وبناء الثقة.
+behave: Explains the purpose and the limits of each task || يوضح هدف كل مهمة وحدودها
+behave: Delegates decisions together with the work || يفوض القرار مع العمل
+behave: Makes it safe to raise a problem early || يجعل الإبلاغ المبكر عن المشكلات آمنًا
+=== coaching
+group: leadership
+title: Coaching and feedback || التوجيه والتغذية الراجعة
+summary: Help people improve through specific feedback and good questions. || مساعدة الأفراد على التحسن بملاحظات محددة وأسئلة جيدة.
+behave: Describes behavior and its effect, not personality || يصف السلوك وأثره وليس الشخصية
+behave: Asks questions before giving answers || يسأل قبل أن يعطي الإجابة
+behave: Agrees one next step and follows it up || يتفق على خطوة تالية واحدة ويتابعها
+=== strategy-change
+group: leadership
+title: Strategy and change || الاستراتيجية والتغيير
+summary: Choose priorities, plan capacity and lead people through change. || اختيار الأولويات وتخطيط القدرات وقيادة الناس خلال التغيير.
+behave: Names what the team will stop doing || يحدد ما سيتوقف عنه الفريق
+behave: Matches commitments to real capacity || يوائم الالتزامات مع القدرة الفعلية
+behave: Explains why, what changes and who helps || يوضح لماذا وما الذي يتغير ومن يساعد
+=== digital-collaboration
+group: digital
+title: Digital collaboration || التعاون الرقمي
+summary: Store, share and find work without confusion. || حفظ العمل ومشاركته والوصول إليه دون ارتباك.
+behave: Names and stores files so that others find the current one || يسمي الملفات ويحفظها بحيث يجد الآخرون النسخة الحالية
+behave: Works in one shared document instead of many copies || يعمل في مستند مشترك واحد بدل نسخ كثيرة
+behave: Uses channels, calendars and tasks with clear rules || يستخدم القنوات والتقويم والمهام بقواعد واضحة
+=== spreadsheets
+group: digital
+title: Spreadsheets and data tools || الجداول وأدوات البيانات
+summary: Build tables that others can check, refresh and trust. || بناء جداول يستطيع الآخرون فحصها وتحديثها والثقة بها.
+behave: Separates raw data, calculations and results || يفصل بين البيانات الخام والحسابات والنتائج
+behave: Checks totals and units before sharing || يراجع الإجماليات والوحدات قبل المشاركة
+behave: Uses a repeatable query instead of manual copying || يستخدم استعلامًا متكررًا بدل النسخ اليدوي
+=== process-improvement
+group: digital
+title: Process improvement || تحسين العمليات
+summary: See how work flows, remove waste and measure the result. || رؤية تدفق العمل وإزالة الهدر وقياس النتيجة.
+behave: Maps the real process with the people who do it || يرسم العملية الفعلية مع من ينفذونها
+behave: Finds the step where work waits || يحدد الخطوة التي ينتظر عندها العمل
+behave: Measures before and after a change || يقيس قبل التغيير وبعده
+=== automation
+group: digital
+title: Automation || الأتمتة
+summary: Automate stable, repeated work with human approval where it matters. || أتمتة العمل المستقر المتكرر مع موافقة بشرية حيث يلزم.
+behave: Judges whether a task is ready for automation || يقيّم جاهزية المهمة للأتمتة
+behave: Designs what happens when the automation fails || يصمم ما يحدث عند فشل الأتمتة
+behave: Keeps an owner for every automated flow || يحدد مسؤولًا لكل تدفق آلي
+=== digital-engineering
+group: digital
+title: Digital engineering and BIM || الهندسة الرقمية ونمذجة معلومات البناء
+summary: Use models and shared data to coordinate design and construction. || استخدام النماذج والبيانات المشتركة لتنسيق التصميم والتنفيذ.
+behave: Knows what each model may be used for || يعرف الغرض المسموح لكل نموذج
+behave: Exchanges data with agreed names, formats and status || يتبادل البيانات بأسماء وصيغ وحالات متفق عليها
+behave: Reviews digitally without losing decisions || يراجع رقميًا دون فقد القرارات
+=== transformation
+group: digital
+title: Digital transformation || التحول الرقمي
+summary: Choose, justify and introduce digital change that improves the work. || اختيار التغيير الرقمي الذي يحسن العمل وتبريره وإدخاله.
+behave: Starts from a work problem, not from a tool || يبدأ من مشكلة العمل وليس من الأداة
+behave: Compares benefit, effort and risk || يقارن الفائدة والجهد والمخاطر
+behave: Measures real use after the launch || يقيس الاستخدام الفعلي بعد الإطلاق
+=== ai-literacy
+group: ai
+title: AI literacy || الثقافة الأساسية في الذكاء الاصطناعي
+summary: Know what AI can do, where it fails and which tool fits. || معرفة ما يستطيعه الذكاء الاصطناعي وأين يخطئ وأي أداة تناسب.
+behave: Explains in simple words how an answer is produced || يشرح بكلمات بسيطة كيف تنتج الإجابة
+behave: Expects mistakes and checks facts at the source || يتوقع الأخطاء ويراجع الحقائق من مصدرها
+behave: Chooses a tool by task and data sensitivity || يختار الأداة حسب المهمة وحساسية البيانات
+=== prompting
+group: ai
+title: Prompting || صياغة الأوامر
+summary: Ask AI tools in a way that gives useful, checkable results. || طلب المهام من أدوات الذكاء الاصطناعي بشكل يعطي نتائج مفيدة وقابلة للمراجعة.
+behave: States the goal, context, limits and format || يحدد الهدف والسياق والحدود والشكل
+behave: Improves a prompt step by step || يحسن الأمر خطوة بخطوة
+behave: Saves and shares templates that work || يحفظ القوالب الناجحة ويشاركها
+=== responsible-ai
+group: ai
+title: Responsible AI || الاستخدام المسؤول للذكاء الاصطناعي
+summary: Protect data, keep human judgment and be honest about AI use. || حماية البيانات والحفاظ على الحكم البشري والصدق بشأن الاستخدام.
+behave: Never enters confidential data in an unapproved tool || لا يدخل بيانات سرية في أداة غير معتمدة
+behave: Names the person who checked and approved || يحدد الشخص الذي راجع واعتمد
+behave: Ignores instructions hidden inside documents || يتجاهل التعليمات المخفية داخل المستندات
+=== ai-engineering
+group: ai
+title: AI in engineering work || الذكاء الاصطناعي في العمل الهندسي
+summary: Use AI for drafts, comparison and search while engineers keep the decision. || استخدام الذكاء الاصطناعي في المسودات والمقارنة والبحث مع بقاء القرار للمهندس.
+behave: Uses AI output only as a draft for technical work || يستخدم مخرجات الذكاء الاصطناعي كمسودة فقط في العمل الفني
+behave: Checks every number, clause and reference || يراجع كل رقم وبند ومرجع
+behave: Records what AI did and who approved || يوثق ما أنجزه الذكاء الاصطناعي ومن اعتمد
+=== data-literacy
+group: data
+title: Data literacy || الثقافة في البيانات
+summary: Read, question and use numbers correctly. || قراءة الأرقام ومساءلتها واستخدامها بشكل صحيح.
+behave: Asks where data came from and what is missing || يسأل عن مصدر البيانات وما ينقصها
+behave: Uses the right average, percentage and comparison || يستخدم المتوسط والنسبة والمقارنة المناسبة
+behave: Does not claim a cause from a pattern alone || لا يدّعي سببًا من نمط فقط
+=== data-storytelling
+group: data
+title: Charts and reporting || الرسوم والتقارير
+summary: Turn data into a clear message and a decision. || تحويل البيانات إلى رسالة واضحة وقرار.
+behave: Picks a chart that answers one question || يختار رسمًا يجيب عن سؤال واحد
+behave: Defines each indicator before reporting it || يعرّف كل مؤشر قبل عرضه
+behave: Shows limits as well as results || يعرض الحدود مع النتائج
+=== design-process
+group: engineering
+title: Brief and design stages || الموجز ومراحل التصميم
+summary: Turn client needs into criteria and the right level of design. || تحويل احتياجات العميل إلى معايير ومستوى التصميم المناسب.
+behave: Writes criteria that can be tested || يكتب معايير يمكن اختبارها
+behave: Delivers the detail that the stage needs, not more || يقدم التفصيل الذي تحتاجه المرحلة دون زيادة
+behave: Manages change with its full effect || يدير التغيير بأثره الكامل
+=== coordination
+group: engineering
+title: Coordination and information || التنسيق وإدارة المعلومات
+summary: Keep disciplines, revisions and records aligned. || الحفاظ على توافق التخصصات والإصدارات والسجلات.
+behave: Agrees shared zones and references early || يتفق على المناطق والمراجع المشتركة مبكرًا
+behave: Uses only the current, approved revision || يستخدم الإصدار الحالي المعتمد فقط
+behave: Closes RFIs, submittals and comments with a record || يغلق الاستفسارات والاعتمادات والملاحظات بسجل
+=== quality
+group: engineering
+title: Checking and quality || المراجعة والجودة
+summary: Find errors before they leave the office or reach the site. || اكتشاف الأخطاء قبل خروجها من المكتب أو وصولها إلى الموقع.
+behave: Checks risk items first with a written list || يراجع البنود الخطرة أولًا بقائمة مكتوبة
+behave: Records who checked what || يسجل من راجع ماذا
+behave: Fixes the cause of repeated errors || يصلح سبب الأخطاء المتكررة
+=== site-support
+group: engineering
+title: Site and construction support || دعم الموقع والتنفيذ
+summary: Protect design intent and safety during construction. || حماية هدف التصميم والسلامة أثناء التنفيذ.
+behave: Answers site questions with a clear reference || يجيب أسئلة الموقع بمرجع واضح
+behave: Reports non-conforming work with facts || يوثق الأعمال غير المطابقة بالحقائق
+behave: Confirms instructions in writing || يؤكد التعليمات كتابةً
+=== cost-tender
+group: engineering
+title: Cost, quantities and tender || التكلفة والكميات والطرح
+summary: Design to a budget and prepare documents that bidders can price. || التصميم وفق ميزانية وإعداد مستندات يمكن للمتقدمين تسعيرها.
+behave: Knows which early choices drive cost || يعرف أي القرارات المبكرة تحدد التكلفة
+behave: Keeps drawings, specifications and BOQ consistent || يحافظ على اتساق الرسومات والمواصفات وجداول الكميات
+behave: Treats bidders equally || يعامل المتقدمين بالتساوي
+=== ethics-sustainability
+group: engineering
+title: Ethics, safety and sustainability || الأخلاقيات والسلامة والاستدامة
+summary: Put public safety, honest advice and responsible design first. || تقديم السلامة العامة والمشورة الصادقة والتصميم المسؤول.
+behave: Stops and asks when safety is in doubt || يتوقف ويسأل عندما تكون السلامة محل شك
+behave: Works within competence || يعمل ضمن حدود كفاءته
+behave: Reduces energy and water demand by design || يقلل الطلب على الطاقة والمياه بالتصميم
+=== planning-control
+group: delivery
+title: Planning and control || التخطيط والمتابعة
+summary: Plan scope, time and resources, and report real progress. || تخطيط النطاق والوقت والموارد وعرض التقدم الفعلي.
+behave: Breaks work into deliverables with owners || يقسم العمل إلى مخرجات لها مسؤولون
+behave: Knows which tasks drive the end date || يعرف المهام التي تحدد موعد الانتهاء
+behave: Reports facts, forecast and needed decisions || يعرض الحقائق والتوقعات والقرارات المطلوبة
+=== risk-change
+group: delivery
+title: Risk, scope and change || المخاطر والنطاق والتغيير
+summary: See trouble early and agree change before doing it. || رؤية المشكلات مبكرًا والاتفاق على التغيير قبل تنفيذه.
+behave: Keeps a short, current risk list with actions || يحافظ على قائمة مخاطر قصيرة ومحدثة بإجراءات
+behave: Shows the time, cost and quality effect of change || يوضح أثر التغيير على الوقت والتكلفة والجودة
+behave: Closes projects with lessons and records || يغلق المشروعات بدروس وسجلات
+=== security
+group: security
+title: Security awareness || الوعي الأمني
+summary: Protect accounts, devices, files and people from common attacks. || حماية الحسابات والأجهزة والملفات والأشخاص من الهجمات الشائعة.
+behave: Checks unusual requests through a second channel || يتحقق من الطلبات غير المعتادة عبر قناة ثانية
+behave: Shares files with the right people only || يشارك الملفات مع الأشخاص المناسبين فقط
+behave: Reports incidents at once || يبلغ عن الحوادث فورًا
+=== client-service
+group: business
+title: Client and service excellence || التميز في خدمة العميل
+summary: Understand client needs, set expectations and recover from problems. || فهم احتياجات العميل وضبط التوقعات ومعالجة المشكلات.
+behave: Agrees expectations before work starts || يتفق على التوقعات قبل بدء العمل
+behave: Answers complaints with facts and a remedy || يرد على الشكاوى بالحقائق والمعالجة
+behave: Treats internal teams as clients || يعامل الفرق الداخلية كعملاء
+=== commercial
+group: business
+title: Commercial awareness || الوعي التجاري
+summary: Understand fees, scope, proposals and value. || فهم الأتعاب والنطاق والعروض والقيمة.
+behave: Knows how unpaid extra work affects the project || يدرك أثر العمل الإضافي غير المدفوع على المشروع
+behave: Writes proposals around the client's decision || يكتب العروض حول قرار العميل
+behave: Builds professional contacts honestly || يبني علاقات مهنية بأمانة
+=== innovation
+group: business
+title: Innovation and improvement || الابتكار والتحسين
+summary: Find useful problems, test ideas cheaply and share what was learned. || إيجاد مشكلات مفيدة واختبار الأفكار بتكلفة قليلة ومشاركة الدروس.
+behave: Describes the current problem before the idea || يصف المشكلة الحالية قبل الفكرة
+behave: Tests with a small, reversible trial || يختبر بتجربة صغيرة قابلة للرجوع
+behave: Separates estimated from measured benefit || يفصل بين الفائدة المتوقعة والمقاسة

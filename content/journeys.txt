@@ -1,0 +1,119 @@
+// Onboarding journeys. Task kinds: self, mentor, manager, company. "company" marks information that KAD must supply.
+// "=> lesson" links a lesson.
+=== new-employee
+title: New employee || موظف جديد
+summary: The standard journey for anyone who joins the office. || الرحلة الأساسية لكل من ينضم إلى المكتب.
+phase: First day || اليوم الأول
+task: company Receive access: email, shared folders and building || استلام الصلاحيات: البريد والمجلدات المشتركة والمبنى
+task: company Read the company's code of conduct and confidentiality rules || قراءة ميثاق السلوك وقواعد السرية الخاصة بالشركة
+task: manager Meet your manager and agree what success looks like in 30 days || مقابلة مديرك والاتفاق على معنى النجاح خلال 30 يومًا
+task: self Learn how a design consultancy works || تعرّف على طريقة عمل المكتب الاستشاري => onb-consultancy
+phase: First week || الأسبوع الأول
+task: mentor Walk through one current project with your mentor || مراجعة مشروع حالي مع مرشدك
+task: self Set up a simple first-weeks routine || تنظيم روتين بسيط للأسابيع الأولى => onb-first-weeks
+task: self Learn to recognize suspicious messages || تعلّم التعرف على الرسائل المشبوهة => sec-phishing
+task: company Learn the file naming and document procedure || معرفة إجراء تسمية الملفات وضبط المستندات
+task: manager Friday check-in: what is clear, what is missing || متابعة نهاية الأسبوع: ما الواضح وما الناقص
+phase: 30 days || 30 يومًا
+task: self Practice revision control on a real folder || تطبيق ضبط الإصدارات على مجلد حقيقي => craft-information
+task: self Learn the basics of responsible AI || تعلّم أساسيات الاستخدام المسؤول للذكاء الاصطناعي => adapt-responsible-ai
+task: mentor Deliver one checked task and review it together || تسليم مهمة مراجعة ومناقشتها معًا
+task: manager Review the first month and agree two priorities || مراجعة الشهر الأول والاتفاق على أولويتين
+phase: 60 days || 60 يومًا
+task: self Ask three colleagues what they need from your work || سؤال ثلاثة زملاء عما يحتاجونه من عملك => connect-listen
+task: self Build your development plan || بناء خطة تطويرك
+task: mentor Present one lesson from your first project || عرض درس من أول مشروع لك
+phase: 90 days || 90 يومًا
+task: manager Review results and set goals for the next quarter || مراجعة النتائج وتحديد أهداف الربع القادم
+task: self Suggest one improvement you noticed as a newcomer || اقتراح تحسين لاحظته كزميل جديد => inv-opportunity
+=== intern
+title: Intern || متدرب
+summary: Short, guided and focused on learning from real work. || رحلة قصيرة وموجهة تركز على التعلم من عمل حقيقي.
+phase: First day || اليوم الأول
+task: company Receive limited access and a workplace || استلام صلاحيات محدودة ومكان عمل
+task: mentor Agree three things to learn during the internship || الاتفاق على ثلاثة أشياء تتعلمها خلال التدريب
+task: self See how the disciplines work together || معرفة كيف تعمل التخصصات معًا => onb-consultancy
+phase: First week || الأسبوع الأول
+task: mentor Watch one coordination meeting and write its decisions || حضور اجتماع تنسيق وكتابة قراراته => connect-meetings
+task: self Learn to ask for help early || تعلّم طلب المساعدة مبكرًا => onb-mentor
+task: self Learn what must not leave the office || معرفة ما لا يجوز خروجه من المكتب => sec-sharing
+phase: 30 days || 30 يومًا
+task: mentor Complete one small checked task || إنجاز مهمة صغيرة مراجعة => craft-checking
+task: self Practice asking for feedback || التدرب على طلب الملاحظات => soft-receive-feedback
+phase: 60 days || 60 يومًا
+task: mentor Explain one drawing set to another intern || شرح مجموعة رسومات لمتدرب آخر
+task: self Write what you learned in one page || كتابة ما تعلمته في صفحة
+phase: 90 days || 90 يومًا
+task: manager Closing talk: strengths, next steps and a written summary || لقاء ختامي: نقاط القوة والخطوات التالية وملخص مكتوب
+=== junior-engineer
+title: Junior engineer || مهندس مبتدئ
+summary: From first checked task to owning a small package. || من أول مهمة مراجعة إلى تولي حزمة صغيرة.
+phase: First day || اليوم الأول
+task: company Receive software, templates and project access || استلام البرامج والقوالب وصلاحيات المشروع
+task: manager Agree your first task, its reviewer and its date || الاتفاق على أول مهمة ومراجعها وموعدها
+phase: First week || الأسبوع الأول
+task: self Know the design stage of your project || معرفة مرحلة التصميم في مشروعك => craft-stages
+task: self Use only current revisions || استخدام الإصدارات الحالية فقط => craft-information
+task: mentor Check one of your sheets together with a list || مراجعة لوحة من عملك معًا بقائمة => craft-checking
+phase: 30 days || 30 يومًا
+task: self Learn how disciplines share space || معرفة كيف تتقاسم التخصصات المساحة => craft-coordination
+task: mentor Join one site visit or review its report || حضور زيارة موقع أو مراجعة تقريرها => craft-site
+task: manager Review quality and speed of the first tasks || مراجعة جودة وسرعة المهام الأولى
+phase: 60 days || 60 يومًا
+task: self Write updates that lead to decisions || كتابة تحديثات تقود إلى قرارات => connect-updates
+task: mentor Prepare one RFI or reply with supervision || إعداد استفسار أو رد عليه تحت الإشراف
+phase: 90 days || 90 يومًا
+task: manager Take ownership of a small package || تولي حزمة صغيرة
+task: self Complete the module test in Engineering practice || اجتياز اختبار وحدة في الممارسة المهنية
+=== experienced-hire
+title: Experienced hire || موظف ذو خبرة
+summary: Use your experience quickly without missing how this office works. || الاستفادة من خبرتك بسرعة دون إغفال طريقة عمل هذا المكتب.
+phase: First day || اليوم الأول
+task: company Receive access, templates and authority limits || استلام الصلاحيات والقوالب وحدود الاعتماد
+task: manager Agree which decisions are yours now || الاتفاق على القرارات التي تملكها الآن
+phase: First week || الأسبوع الأول
+task: self Meet one person from each discipline you depend on || مقابلة شخص من كل تخصص تعتمد عليه
+task: company Learn how checking and issuing work here || معرفة طريقة المراجعة والإصدار هنا
+task: self Listen before you change || استمع قبل أن تغيّر => connect-listen
+phase: 30 days || 30 يومًا
+task: mentor Review one complex case with a KAD colleague || مراجعة حالة معقدة مع زميل من كاد => solve-judgment
+task: self Agree AI and data rules for your work || الاتفاق على قواعد الذكاء الاصطناعي والبيانات في عملك => ai-data-classes
+phase: 60 days || 60 يومًا
+task: self Coach one junior colleague on a real task || توجيه زميل مبتدئ في مهمة حقيقية => lead-coach
+task: manager Discuss what you would improve, with evidence || مناقشة ما تقترح تحسينه بدليل => solve-frame
+phase: 90 days || 90 يومًا
+task: manager Agree yearly goals and a development plan || الاتفاق على الأهداف السنوية وخطة التطوير
+=== new-manager
+title: New manager || مدير جديد
+summary: Move from doing the work to leading the people who do it. || الانتقال من تنفيذ العمل إلى قيادة من ينفذونه.
+phase: First day || اليوم الأول
+task: company Receive approval limits and people-management rules || استلام حدود الاعتماد وقواعد إدارة الأفراد
+task: manager Agree the three results your team must deliver || الاتفاق على ثلاث نتائج يجب أن يحققها فريقك
+phase: First week || الأسبوع الأول
+task: self Hold a one-to-one with each team member || إجراء لقاء فردي مع كل عضو في الفريق => ldr-first-lead
+task: self Learn who decides what || معرفة من يقرر ماذا => lead-delegate
+phase: 30 days || 30 يومًا
+task: self Make it safe to raise problems || جعل الإبلاغ عن المشكلات آمنًا => ldr-safety
+task: mentor Discuss one difficult situation with your mentor || مناقشة موقف صعب مع مرشدك
+phase: 60 days || 60 يومًا
+task: self Match commitments to capacity || مواءمة الالتزامات مع القدرات => ldr-capacity
+task: self Give specific feedback to each person || تقديم ملاحظة محددة لكل شخص => lead-feedback
+phase: 90 days || 90 يومًا
+task: manager Review team results, workload and one risk || مراجعة نتائج الفريق وعبء العمل وخطر واحد
+task: self Name a backup for the riskiest task || تحديد بديل لأخطر مهمة => lead-succession
+=== internal-transfer
+title: Internal transfer || انتقال داخلي
+summary: Close your old work cleanly and start the new role with clear expectations. || إغلاق عملك السابق بشكل سليم وبدء الدور الجديد بتوقعات واضحة.
+phase: First day || اليوم الأول
+task: self Hand over open work to your old team || تسليم العمل المفتوح لفريقك السابق => deliver-handover
+task: company Update access and reporting line || تحديث الصلاحيات وخط الإدارة
+phase: First week || الأسبوع الأول
+task: manager Agree what changes: tasks, decisions and contacts || الاتفاق على ما يتغير: المهام والقرارات وجهات الاتصال
+task: self Choose your new department in My plan || اختيار قسمك الجديد في «خطتي»
+phase: 30 days || 30 يومًا
+task: mentor Learn one tool or procedure used only in the new team || تعلّم أداة أو إجراء خاص بالفريق الجديد
+task: self Rate your skills for the new role || تقييم مهاراتك للدور الجديد
+phase: 60 days || 60 يومًا
+task: self Close the largest skill gap with one lesson and one task || إغلاق أكبر فجوة بدرس ومهمة
+phase: 90 days || 90 يومًا
+task: manager Review the move and set quarterly goals || مراجعة الانتقال وتحديد أهداف الربع

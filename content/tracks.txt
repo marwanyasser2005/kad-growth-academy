@@ -1,0 +1,37 @@
+// The six signature tracks of releases 2 and 3. They are collections: each lesson lives in one academy.
+=== lead
+code: LEAD
+icon: target
+title: Lead self and others || قيادة الذات والآخرين
+summary: Purpose, trust, feedback, delegation and change. || الهدف والثقة والملاحظات والتفويض والتغيير.
+lessons: lead-purpose lead-trust lead-feedback lead-delegate lead-coach lead-conflict lead-change lead-strategy lead-succession lead-scale
+=== connect
+code: CONNECT
+icon: messages-square
+title: Communicate and influence || التواصل والتأثير
+summary: Listening, updates, meetings, recommendations and negotiation. || الاستماع والتحديثات والاجتماعات والتوصيات والتفاوض.
+lessons: connect-listen connect-updates connect-meetings connect-recommend connect-negotiate
+=== solve
+code: SOLVE
+icon: search-check
+title: Solve and decide || حل المشكلات واتخاذ القرار
+summary: Problems, causes, options, judgment and review. || المشكلات والأسباب والبدائل والحكم المهني والمراجعة.
+lessons: solve-frame solve-root-cause solve-options solve-judgment solve-review
+=== deliver
+code: DELIVER
+icon: package-check
+title: Deliver dependable value || تسليم قيمة موثوقة
+summary: Priorities, scope, handover, internal service and follow-up. || الأولويات والنطاق والتسليم والخدمة الداخلية والمتابعة.
+lessons: deliver-priorities deliver-scope deliver-handover deliver-internal-service deliver-close-loop
+=== adapt
+code: ADAPT
+icon: refresh-cw
+title: Learn and adapt || التعلم والتكيف
+summary: Learning, pressure, adoption, experiments and responsible AI. || التعلم والضغط والتبني والتجارب والاستخدام المسؤول للذكاء الاصطناعي.
+lessons: adapt-learning adapt-pressure adapt-adoption adapt-experiments adapt-responsible-ai
+=== craft
+code: CRAFT
+icon: drafting-compass
+title: Professional design practice || الممارسة المهنية للتصميم
+summary: Brief, stages, coordination, checking, cost, tender and site. || الموجز والمراحل والتنسيق والمراجعة والتكلفة والطرح والموقع.
+lessons: craft-brief craft-stages craft-coordination craft-information craft-checking craft-cost craft-tender craft-site craft-sustainability craft-ethics

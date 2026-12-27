@@ -1,0 +1,638 @@
+=== aie-research
+title: Design research with AI || البحث التصميمي بمساعدة الذكاء الاصطناعي
+summary: Use AI to widen questions and precedents. Verify every project, number and image before it enters the design. || استخدم الأداة لتوسيع الأسئلة والأمثلة، وتحقق من كل مشروع ورقم وصورة قبل دخولها التصميم.
+level: L2
+skills: ai-engineering design-process
+pre: ai-research
+keys: precedent study concept research climate site analysis دراسة مشروعات مشابهة بحث الفكرة تحليل موقع مناخ
+goal: Prepare a research plan for a concept || إعداد خطة بحث للفكرة
+goal: Separate inspiration from evidence || الفصل بين الإلهام والدليل
+why: Early research shapes the whole design. An invented precedent can travel into the client presentation. || البحث المبكر يشكل التصميم كله. ومشروع مختلق قد يصل إلى عرض العميل.
+case: You start a training center on a hot, windy site. You need precedents and questions for the first workshop tomorrow. || تبدأ مركز تدريب في موقع حار ومعرض للرياح، وتحتاج أمثلة وأسئلة لأول ورشة غدًا.
+idea: Ask for types and strategies first, project names second. || اطلب الأنماط والاستراتيجيات أولًا ثم أسماء المشروعات.
+idea: Check each named project on the site of its architect, client or a trusted archive. || تحقق من كل مشروع في موقع مصممه أو عميله أو أرشيف موثوق.
+idea: Climate data comes from weather files and authorities, not from a chat. || البيانات المناخية تأتي من ملفات الطقس والجهات الرسمية وليس من دردشة.
+idea: Local habits, codes and materials decide whether an idea fits. || العادات المحلية والأكواد والمواد تحدد ملاءمة الفكرة.
+ai.inputs: Building type, users, site conditions in general words, the decision for the workshop || نوع المبنى والمستخدمون وظروف الموقع بشكل عام وقرار الورشة
+ai.outputs: Questions, strategies, search terms, possible precedents to verify || أسئلة واستراتيجيات وكلمات بحث وأمثلة محتملة للتحقق
+ai.use: First orientation and wider thinking before the concept || توجيه أولي وتوسيع التفكير قبل الفكرة
+ai.fail: Invented projects, wrong architects or areas, famous foreign examples only || مشروعات مختلقة أو مصممون ومساحات خاطئة أو أمثلة أجنبية مشهورة فقط
+ai.check: Open an original source for each project; take data from official files || فتح مصدر أصلي لكل مشروع وأخذ البيانات من ملفات رسمية
+ai.privacy: No client name, exact plot or unreleased programme || دون اسم العميل أو قطعة الأرض أو البرنامج غير المعلن
+ai.approve: The design lead decides what enters the concept || قائد التصميم يقرر ما يدخل الفكرة
+step: Write the three design questions of this week. || اكتب أسئلة التصميم الثلاثة لهذا الأسبوع.
+step: Ask for strategies and risks for each question. || اطلب استراتيجيات ومخاطر لكل سؤال.
+step: Verify named projects and record the source. || تحقق من المشروعات المذكورة وسجّل المصدر.
+step: Present findings as "verified", "to check" and "idea". || اعرض النتائج كـ«متحقق» و«للمراجعة» و«فكرة».
+weak: "Give me 10 famous training centers with areas." || «اديني 10 مراكز تدريب مشهورة بمساحاتها.»
+strong: "For a training center in a hot, windy desert climate, list eight strategies for shaded arrival and outdoor breaks. For each: the benefit, a risk and what I must verify locally. Name projects only if you mark them 'to verify'." || «لمركز تدريب في مناخ صحراوي حار ومعرض للرياح اكتب ثماني استراتيجيات للوصول المظلل والاستراحات الخارجية. لكل منها: الفائدة وخطر وما يجب التحقق منه محليًا. اذكر المشروعات فقط مع عبارة للتحقق.»
+diff: The weak prompt collects names and numbers that may be false. The strong one collects strategies and says openly what is unverified. || الأمر الضعيف يجمع أسماء وأرقامًا قد تكون خاطئة. أما القوي فيجمع استراتيجيات ويوضح ما لم يُتحقق منه.
+mistake: Showing AI images as if they were precedents || عرض صور الأداة كأنها مشروعات قائمة
+mistake: Copying a strategy from a cold climate || نسخ استراتيجية من مناخ بارد
+tip: Ask a colleague who has built in this climate. Ten minutes are worth a hundred images. || اسأل زميلًا نفّذ في هذا المناخ، فعشر دقائق أفضل من مئة صورة.
+tip: Keep the source link beside each picture on the board. || ضع رابط المصدر بجوار كل صورة في اللوحة.
+do sort: How do you label this in the workshop? || كيف تصنف هذا في الورشة؟
+[a] Verified || متحقق
+[b] To check || للمراجعة
+[c] Idea || فكرة
+a> Wind direction from the official weather station || اتجاه الرياح من محطة رسمية
+b> A project name given by an AI tool || اسم مشروع ذكرته الأداة
+c> A shaded walkway around the court || ممر مظلل حول الفناء
+b> "This glass cuts heat by half" || «هذا الزجاج يقلل الحرارة للنصف»
+a> The plot level from the survey || منسوب الأرض من الرفع المساحي
+q: An AI tool names a perfect precedent. You cannot find it anywhere else. What do you do? || ذكرت الأداة مشروعًا مثاليًا ولم تجده في أي مكان آخر. ماذا تفعل؟
++ Leave it out || تستبعده
+- Show it with the note "source: AI" || تعرضه مع ملاحظة «المصدر: الأداة»
+- Use only its area || تستخدم مساحته فقط
+- Ask the tool for a picture || تطلب من الأداة صورة
+? If no source exists, the project may not exist either. || إذا لم يوجد مصدر فقد لا يوجد المشروع أصلًا.
+q: Which input should stay out of a public tool? || أي مدخل لا يدخل أداة عامة؟
++ The client's unreleased space programme || برنامج المساحات غير المعلن للعميل
+- The words "hot, windy climate" || عبارة «مناخ حار ومعرض للرياح»
+- The building type || نوع المبنى
+- The number of seats in a typical classroom || عدد المقاعد في فصل معتاد
+? General conditions help the tool. The programme identifies the project. || الظروف العامة تساعد الأداة، أما البرنامج فيكشف المشروع.
+q: What is the best result of AI research before a workshop? || ما أفضل نتيجة للبحث بالأداة قبل الورشة؟
++ Better questions and a list to verify || أسئلة أفضل وقائمة للتحقق
+- A finished concept || فكرة مكتملة
+- A decision by the tool || قرار من الأداة
+- A long text for the report || نص طويل للتقرير
+? The workshop needs directions, and the team decides. || تحتاج الورشة اتجاهات والفريق يقرر.
+apply: Prepare one page of research for a design question: five strategies, their risks, and what you verified with a source. || جهّز صفحة بحث لسؤال تصميمي: خمس استراتيجيات ومخاطرها وما تحققت منه بمصدر.
+reflect: Which precedent does your office always repeat? Does it still fit? || أي مشروع مشابه يكرره مكتبك دائمًا؟ وهل ما زال مناسبًا؟
+take: Strategies before names. || الاستراتيجيات قبل الأسماء.
+take: Verified, to check, idea. || متحقق وللمراجعة وفكرة.
+
+=== aie-visuals
+title: Concept images and presentations || صور الأفكار والعروض
+summary: AI images are mood pictures. Label them, respect rights and never show them as the design. || صور الأداة للإلهام. وضّح ذلك واحترم الحقوق ولا تعرضها كتصميم.
+level: L2
+skills: ai-engineering presenting
+pre: ai-data-classes
+keys: concept images visualization rendering mood board صور الفكرة إظهار لوحة إلهام تصور
+goal: Use image tools early and honestly || استخدام أدوات الصور مبكرًا وبأمانة
+goal: Check an image for impossible or misleading parts || مراجعة الصورة بحثًا عن أجزاء مستحيلة أو مضللة
+why: Clients fall in love with pictures. If the picture cannot be built, the meeting after next will be hard. || يقع العميل في حب الصورة. وإذا لم يمكن تنفيذها فسيكون الاجتماع بعد القادم صعبًا.
+case: An AI image shows a 25-meter glass canopy without columns. The client says: "Exactly this!" || صورة من الأداة تعرض مظلة زجاجية 25 مترًا دون أعمدة، ويقول العميل: «هذا بالضبط!»
+idea: Good uses: mood, light, material direction, quick options for internal talk. || استخدامات جيدة: الأجواء والضوء واتجاه المواد وبدائل سريعة للنقاش الداخلي.
+idea: Weak uses: exact details, dimensions, real context, code or structure. || استخدامات ضعيفة: التفاصيل والأبعاد والسياق الفعلي والكود والإنشاء.
+idea: Label every image: "Mood image made with AI, not a design." || اكتب على كل صورة: «صورة إلهام بالذكاء الاصطناعي وليست تصميمًا».
+idea: Do not ask for the style of a living architect or use photos without rights. || لا تطلب أسلوب معماري معاصر ولا تستخدم صورًا دون حقوق.
+ai.inputs: A few words on mood, light, materials and view; your own sketch if permitted || كلمات عن الأجواء والضوء والمواد والمشهد، ورسمك إن كان مسموحًا
+ai.outputs: Mood images for discussion || صور إلهام للنقاش
+ai.use: First ideas inside the team and a clearly labeled mood board || أفكار أولى داخل الفريق ولوحة إلهام معنونة بوضوح
+ai.fail: Impossible structure, wrong scale, invented context, repeated clichés || إنشاء مستحيل أو مقياس خاطئ أو سياق مختلق أو أفكار مكررة
+ai.check: Compare with plan, section, structure and site photo || المقارنة بالمسقط والقطاع والإنشائي وصورة الموقع
+ai.privacy: No confidential models, plans or people's photos || دون نماذج أو مخططات سرية أو صور أشخاص
+ai.approve: The design lead before any client sees them || قائد التصميم قبل أن يراها أي عميل
+step: Decide what the image should answer. || حدد السؤال الذي تجيب عنه الصورة.
+step: Describe mood, light, material and eye height. || صف الأجواء والضوء والمادة ومستوى النظر.
+step: Check structure, scale, climate and access. || راجع الإنشاء والمقياس والمناخ والوصول.
+step: Label the image and show it beside a real sketch. || اكتب التوضيح واعرضها بجوار رسم حقيقي.
+weak: Placing the canopy image on the cover of the concept report. || وضع صورة المظلة على غلاف تقرير الفكرة.
+strong: "Three mood images, made with AI, for light and material only. The real canopy will need columns every 8 to 10 meters; see sketch S-02." || «ثلاث صور إلهام بالذكاء الاصطناعي للضوء والمادة فقط. المظلة الفعلية ستحتاج أعمدة كل 8 إلى 10 أمتار، انظر الرسم S-02.»
+diff: The weak use sells something that does not exist. The strong one uses the feeling and shows the real limits next to it. || الاستخدام الضعيف يبيع شيئًا غير موجود. أما القوي فيستفيد من الإحساس ويعرض الحدود الحقيقية بجواره.
+mistake: Removing the label because it "looks better" || إزالة التوضيح لأن الشكل «أجمل»
+mistake: Uploading a client's model to an unapproved image tool || رفع نموذج العميل إلى أداة صور غير معتمدة
+tip: Ask the structural engineer to look at an image for one minute. || اطلب من المهندس الإنشائي النظر إلى الصورة دقيقة.
+tip: Look for people, plants and shadows. They reveal wrong scale quickly. || انظر إلى الأشخاص والنباتات والظلال، فهي تكشف المقياس الخاطئ بسرعة.
+do spot: The team reviews an AI image of a school entrance. Select the problems. || يراجع الفريق صورة لمدخل مدرسة. اختر المشكلات.
+. Warm evening light on the wall || ضوء مسائي دافئ على الحائط
+* The stairs have steps of different heights || درجات السلم بارتفاعات مختلفة || It is dangerous and cannot be built like this. || خطر ولا يمكن تنفيذه هكذا.
+. Benches in the shade of trees || مقاعد في ظل الأشجار
+* The street in front is a lake || الشارع أمام المدخل بحيرة || The context is invented. || السياق مختلق.
+* There is no ramp or lift || لا يوجد منحدر أو مصعد || Access is missing, and the client may think that this is acceptable. || الوصول غائب وقد يظنه العميل مقبولًا.
+. Light-colored stone and wood || حجر فاتح وخشب
+q: How should an AI mood image appear in a client presentation? || كيف تظهر صورة الإلهام في عرض للعميل؟
++ With a clear label and next to real design information || مع توضيح واضح وبجوار معلومات تصميم حقيقية
+- As the main rendering || كصورة إظهار رئيسية
+- Without comment, unless somebody asks how it was made || دون تعليق إلا إذا سأل أحد كيف صُنعت
+- Only in a small size || بحجم صغير فقط
+? The client must know what is a mood and what is a design. || يجب أن يعرف العميل ما هو إلهام وما هو تصميم.
+q: What can an image tool judge? || ما الذي تستطيع أداة الصور الحكم عليه؟
++ Nothing technical; it only creates a picture || لا شيء فني؛ هي تنشئ صورة فقط
+- Whether the beam is strong enough || هل الكمرة قوية بما يكفي
+- Whether the ramp follows the code || هل المنحدر مطابق للكود
+- The cost of the façade || تكلفة الواجهة
+? Realistic is not the same as possible. || الواقعي بصريًا ليس بالضرورة ممكنًا.
+q: You want to use a photo of a finished building as input. What do you check? || تريد استخدام صورة مبنى قائم كمدخل. ماذا تراجع؟
++ Whether you have the right to use the photo || هل لديك حق استخدام الصورة
+- Whether it is large enough || هل حجمها كافٍ
+- Whether the sky is blue || هل السماء زرقاء
+- Whether the building is famous || هل المبنى مشهور
+? Photos belong to someone, even online. || الصور لها أصحاب حتى على الإنترنت.
+apply: Create or choose three mood images for a general theme. Label them, list two impossible points in each and show the page to a structural or MEP colleague. || أنشئ أو اختر ثلاث صور إلهام لموضوع عام. اكتب توضيحًا وسجّل نقطتين مستحيلتين في كل صورة واعرضها على زميل إنشائي أو MEP.
+reflect: When did an early picture create a promise that was hard to keep? || متى صنعت صورة مبكرة وعدًا يصعب الوفاء به؟
+take: Mood, not design. || إلهام وليس تصميمًا.
+take: Label it every time. || اكتب التوضيح كل مرة.
+take: Realistic does not mean possible. || الواقعية لا تعني إمكانية التنفيذ.
+
+=== aie-requirements
+title: Extract requirements from specifications || استخراج الاشتراطات من المواصفات
+summary: Let AI list clauses with their exact words. Engineers check every item and decide what it means. || دع الأداة تكتب البنود بنصها الحرفي، والمهندسون يراجعون كل بند ويحددون معناه.
+level: L3
+skills: ai-engineering quality
+pre: ai-prompt-steps ai-accountability
+review: specialist
+keys: specification requirements extraction tender document review مواصفات اشتراطات استخراج مستندات الطرح
+goal: Extract requirements that can be checked || استخراج اشتراطات قابلة للمراجعة
+goal: Test completeness before use || اختبار الاكتمال قبل الاستخدام
+why: A requirement that is missed in the specification comes back as a refused submittal or a claim. || الاشتراط الذي يفوت في المواصفات يعود كاعتماد مرفوض أو مطالبة.
+case: A 90-page specification arrives on Sunday. On Tuesday the team must say whether the lobby design fits. || وصلت مواصفات من 90 صفحة يوم الأحد، وعلى الفريق يوم الثلاثاء تحديد هل تصميم الردهة مطابق.
+idea: Extraction is copying with order. Interpretation is professional work. || الاستخراج نسخ منظم، والتفسير عمل مهني.
+idea: Every row needs a clause number and the original words. || كل صف يحتاج رقم البند والنص الأصلي.
+idea: Watch exceptions, references to other sections and "unless noted otherwise". || انتبه للاستثناءات والإحالات وعبارة «ما لم يُذكر خلاف ذلك».
+idea: Give the tool pages you know as a test. || أعطِ الأداة صفحات تعرفها كاختبار.
+ai.inputs: The relevant section of a document you may use; columns you want || القسم المرتبط من مستند يحق لك استخدامه والأعمدة المطلوبة
+ai.outputs: A table: clause, exact words, topic, value, unit, unclear yes/no || جدول: البند والنص والموضوع والقيمة والوحدة وغير واضح نعم/لا
+ai.use: A first complete list before the specialist review || قائمة أولى كاملة قبل مراجعة المتخصص
+ai.fail: Missed clauses in tables or footnotes, changed "shall" to "should", mixed units || بنود فائتة في الجداول أو الحواشي أو تحويل shall إلى should أو خلط الوحدات
+ai.check: Compare every safety item and a counted sample of the others with the document || مقارنة كل بنود السلامة وعينة محددة من غيرها بالمستند
+ai.privacy: Tender documents are confidential: approved tool only || مستندات الطرح سرية: الأداة المعتمدة فقط
+ai.approve: The discipline engineer, with name and date || مهندس التخصص بالاسم والتاريخ
+step: Choose one section and count its clauses yourself. || اختر قسمًا واحدًا وعُد بنوده بنفسك.
+step: Ask for the table with exact words, without judgment. || اطلب الجدول بالنص الحرفي دون حكم.
+step: Compare the count and check all safety rows. || قارن العدد وراجع كل صفوف السلامة.
+step: Add design value and status in your own columns. || أضف قيمة التصميم والحالة في أعمدتك.
+weak: "Does our lobby meet this specification?" || «هل الردهة بتاعتنا مطابقة للمواصفات؟»
+strong: "From section 09 30 only: list each requirement for floor tiles. Columns: clause, exact words, value, unit, refers to. Mark unclear sentences. Do not say whether anything complies." || «من القسم 09 30 فقط: اكتب كل اشتراط لبلاط الأرضيات. الأعمدة: البند، النص الحرفي، القيمة، الوحدة، الإحالة. حدد الجمل غير الواضحة. لا تقل هل هناك مطابقة.»
+diff: The weak question asks a tool for a compliance decision. The strong one asks for a list that an engineer can check. || السؤال الضعيف يطلب من الأداة قرار مطابقة. أما القوي فيطلب قائمة يستطيع المهندس مراجعتها.
+mistake: Forgetting the drawings and addenda, which may change a clause || نسيان الرسومات والملاحق التي قد تغيّر بندًا
+mistake: Deleting the clause numbers to make the table shorter || حذف أرقام البنود لتقصير الجدول
+tip: Search the document yourself for "shall" and compare the number of hits. || ابحث بنفسك عن كلمة shall وقارن عدد النتائج.
+tip: Note which edition and addenda were used. || سجّل الإصدار والملاحق المستخدمة.
+do sort: Tool or engineer? || الأداة أم المهندس؟
+[a] The tool may list it || تكتبه الأداة
+[b] The engineer decides || يقرره المهندس
+a> The exact words of clause 2.3 || النص الحرفي للبند 2.3
+b> Whether an alternative product is equal || هل المنتج البديل مكافئ
+a> All sentences that contain "slip resistance" || كل الجمل التي تذكر مقاومة الانزلاق
+b> Which of two contradicting clauses governs || أي البندين المتعارضين يُطبق
+b> Whether the lobby complies || هل الردهة مطابقة
+q: You counted 34 clauses, and the table has 31. What now? || عددت 34 بندًا والجدول به 31. ماذا الآن؟
++ Find the three missing ones before you continue || إيجاد البنود الثلاثة قبل المتابعة
+- Continue, because 31 of 34 is a very good result || المتابعة لأن 31 من 34 نتيجة ممتازة
+- Assume you counted wrongly || افتراض أنك أخطأت في العد
+- Ask for a nicer table || طلب جدول أجمل
+? The missing ones are often in tables and notes. || غالبًا ما تكون الناقصة في الجداول والملاحظات.
+q: The tool wrote "should" where the document says "shall". Why does it matter? || كتبت الأداة should حيث يقول المستند shall. لماذا يهم ذلك؟
++ An obligation became a recommendation || تحول الإلزام إلى توصية
+- It is only a spelling issue || مسألة إملائية فقط
+- "Should" is stronger || لأن should أقوى
+- It does not matter in technical texts || لا يهم في النصوص الفنية
+? The contractor may treat it as optional. || قد يعتبره المقاول اختياريًا.
+q: Who confirms compliance? || من يؤكد المطابقة؟
++ The responsible engineer after checking the source || المهندس المسؤول بعد مراجعة المصدر
+- The tool, if all the rows are complete and green || الأداة إذا كانت كل الصفوف مكتملة وخضراء
+- The newest employee || أحدث موظف
+- The supplier || المورد
+? Compliance is a professional judgment with responsibility. || المطابقة حكم مهني له مسؤولية.
+apply: Extract one small section of a general or permitted document. Record your own count, the tool's count, errors found and who checked. || استخرج قسمًا صغيرًا من مستند عام أو مسموح. سجّل عدّك وعدّ الأداة والأخطاء ومن راجع.
+reflect: Which part of specifications do people in your team skip? || أي جزء من المواصفات يتجاوزه فريقك؟
+take: Exact words with clause numbers. || النص الحرفي بأرقام البنود.
+take: Count before you trust. || عُدّ قبل أن تثق.
+take: Compliance belongs to the engineer. || المطابقة قرار المهندس.
+
+=== aie-revisions
+title: Compare document revisions || مقارنة إصدارات المستندات
+summary: Use a real comparison tool to find changes. Use AI to group and explain them. || استخدم أداة مقارنة حقيقية لإيجاد التغييرات، والذكاء الاصطناعي لتجميعها وشرحها.
+level: L3
+skills: ai-engineering coordination
+pre: craft-information ai-summarize
+keys: revision comparison changes drawings specification مقارنة إصدارات تغييرات لوحات مواصفات
+goal: Find changes reliably || إيجاد التغييرات بشكل موثوق
+goal: Turn a list of changes into actions || تحويل قائمة التغييرات إلى إجراءات
+why: Revision clouds are sometimes forgotten. The change you did not see is the one that costs. || تُنسى أحيانًا سحب التعديل، والتغيير الذي لم تره هو الذي يكلف.
+case: The client sends specification revision D. The letter mentions three changes. In reality there are eleven. || أرسل العميل الإصدار D من المواصفات. يذكر الخطاب ثلاثة تغييرات بينما هي في الواقع أحد عشر.
+idea: Text comparison and drawing overlay programs find differences by calculation. That is more reliable than asking a chat. || برامج مقارنة النصوص وتراكب اللوحات تجد الفروق حسابيًا، وهذا أوثق من سؤال الدردشة.
+idea: AI is useful afterwards: group the changes by discipline, explain effects, draft questions. || تفيد الأداة بعد ذلك: تجميع التغييرات حسب التخصص وشرح الأثر وصياغة الأسئلة.
+idea: Changes in numbers, references and "not" come first. || الأولوية لتغيّر الأرقام والإحالات والنفي.
+idea: A change without a cloud should be reported to the issuer. || التغيير دون سحابة يُبلغ به المُصدر.
+ai.inputs: The list of differences from a comparison tool; revision letters || قائمة الفروق من أداة مقارنة وحروف الإصدارات
+ai.outputs: Changes grouped by discipline, possible effect, questions || تغييرات مجمعة حسب التخصص والأثر المحتمل والأسئلة
+ai.use: Preparing the coordination talk after a new issue || التحضير لاجتماع التنسيق بعد إصدار جديد
+ai.fail: Differences missed when whole documents are pasted, or changes invented || فروق فائتة عند لصق المستندات كاملة أو تغييرات مختلقة
+ai.check: Open both revisions for each important change || فتح الإصدارين لكل تغيير مهم
+ai.privacy: Project documents only in approved tools || مستندات المشروع في الأدوات المعتمدة فقط
+ai.approve: Each discipline confirms the effect on its work || كل تخصص يؤكد الأثر على عمله
+step: Confirm that you have the right two revisions. || تأكد من الإصدارين الصحيحين.
+step: Run a text comparison or drawing overlay. || نفّذ مقارنة نصوص أو تراكب لوحات.
+step: Group the differences and mark cost, time, safety. || اجمع الفروق وحدد التكلفة والوقت والسلامة.
+step: Give each effect an owner and a date. || حدد لكل أثر مسؤولًا وموعدًا.
+weak: "What changed between these two PDFs?" and forwarding the answer. || «إيه اللي اتغير بين الملفين؟» ثم تحويل الإجابة كما هي.
+strong: "The comparison tool found 11 differences. AI grouped them: 4 architecture, 5 MEP, 2 general. I opened both revisions for each. Two affect the fire strategy. Nadine answers by Wednesday." || «وجدت أداة المقارنة 11 فرقًا. جمعتها الأداة: 4 عمارة و5 MEP و2 عام. فتحت الإصدارين لكل فرق. اثنان يؤثران في استراتيجية الحريق، ونادين ترد قبل الأربعاء.»
+diff: The weak way has no proof that all changes were found. The strong one uses calculation for finding, AI for sorting and people for the effect. || الطريقة الضعيفة بلا دليل على اكتمال التغييرات. أما القوية فتستخدم الحساب للإيجاد والأداة للفرز والأشخاص للأثر.
+mistake: Comparing with a file that was never issued || المقارنة بملف لم يصدر أصلًا
+mistake: Reading only the cover letter || قراءة الخطاب فقط
+tip: Compare the number of differences with the revision clouds. || قارن عدد الفروق بسحب التعديل.
+tip: Keep the comparison report with the issue record. || احفظ تقرير المقارنة مع سجل الإصدار.
+do order: Put the comparison work in order. || رتب عمل المقارنة.
+> Confirm both revision numbers || تأكيد رقمي الإصدارين
+> Run the comparison tool || تشغيل أداة المقارنة
+> Group the differences || تجميع الفروق
+> Check important ones in both files || مراجعة المهم في الملفين
+> Assign owners and dates || تحديد المسؤولين والمواعيد
+q: Which tool should find the differences between two texts? || أي أداة تجد الفروق بين نصين؟
++ A comparison function that checks every word || وظيفة مقارنة تراجع كل كلمة
+- A chat assistant from memory || مساعد دردشة من الذاكرة
+- A colleague who reads both texts very quickly || زميل يقرأ النصين بسرعة كبيرة
+- The cover letter || خطاب الإرسال
+? Comparison is a calculation. Leave it to software that calculates. || المقارنة عملية حسابية، فاتركها لبرنامج يحسب.
+q: You find a changed dimension without a revision cloud. What do you do? || وجدت بُعدًا تغيّر دون سحابة تعديل. ماذا تفعل؟
++ Ask the issuer to confirm it in writing || تطلب من المُصدر تأكيده كتابيًا
+- Use the older value || تستخدم القيمة القديمة
+- Use the new value, because it is the latest || تستخدم القيمة الجديدة لأنها الأحدث
+- Take the average || تأخذ المتوسط
+? It could be intended or an error. Only the issuer knows. || قد يكون مقصودًا أو خطأ، والمُصدر وحده يعرف.
+q: Which change is most urgent? || أي تغيير أكثر إلحاحًا؟
++ "Not" was added to a fire requirement || إضافة نفي إلى اشتراط حريق
+- A new font in the header || خط جديد في الترويسة
+- A corrected spelling mistake || تصحيح خطأ إملائي
+- A new page number || رقم صفحة جديد
+? One small word can turn a requirement around. || كلمة صغيرة قد تعكس الاشتراط.
+apply: Compare two revisions of a document you may use. Record how many changes were announced, how many you found and which discipline each affects. || قارن إصدارين من مستند يحق لك استخدامه. سجّل عدد التغييرات المعلنة والمكتشفة والتخصص المتأثر.
+reflect: How do you make sure that others notice your own changes? || كيف تتأكد أن الآخرين يلاحظون تغييراتك؟
+take: Calculate to find, AI to sort, people to judge. || الحساب للإيجاد والأداة للفرز والإنسان للحكم.
+take: Report unclouded changes. || أبلغ عن التغييرات دون سحابة.
+
+=== aie-rfi
+title: Draft RFIs and replies || صياغة الاستفسارات والردود
+summary: AI improves the wording. The technical decision and its references come from the engineer. || الأداة تحسن الصياغة، والقرار الفني ومراجعه من المهندس.
+level: L2
+skills: ai-engineering site-support
+pre: craft-site ai-writing
+keys: RFI reply correspondence draft استفسار رد مراسلات صياغة
+goal: Turn site notes into a clear RFI or reply || تحويل ملاحظات الموقع إلى استفسار أو رد واضح
+goal: Keep the decision and the wording apart || الفصل بين القرار والصياغة
+why: Contractors act on the words. A smooth but vague reply produces a second RFI. || المقاول ينفذ ما يُكتب. والرد السلس الغامض ينتج استفسارًا ثانيًا.
+case: Site note: "stair 3, level wrong?? contractor waiting, structure says ok, tell him go". You have ten minutes. || ملاحظة الموقع: «سلم 3 المنسوب غلط؟؟ المقاول مستني، الإنشائي قال تمام، قوله يمشي». ولديك عشر دقائق.
+idea: Decide first: what is the answer, who confirmed it, which sheet? || قرر أولًا: ما الإجابة ومن أكدها وأي لوحة؟
+idea: Then let AI put it in order: question, decision, reference, effect. || ثم دع الأداة ترتبها: السؤال والقرار والمرجع والأثر.
+idea: If a reference is missing, the draft must say so. || إذا نقص المرجع فيجب أن تقول المسودة ذلك.
+idea: Obligations in the contract stay in the original words. || التزامات العقد تبقى بنصها الأصلي.
+ai.inputs: Cleaned notes, the decision, sheet numbers, tone, length || ملاحظات منظفة والقرار وأرقام اللوحات والنبرة والطول
+ai.outputs: A short draft with question, decision, reference, effect || مسودة قصيرة بالسؤال والقرار والمرجع والأثر
+ai.use: Wording, order, translation, missing-information list || الصياغة والترتيب والترجمة وقائمة النواقص
+ai.fail: Invented sheet numbers, a stronger promise than intended, lost conditions || أرقام لوحات مختلقة أو وعد أقوى من المقصود أو شروط ضائعة
+ai.check: Open each sheet; read the reply as the contractor would || فتح كل لوحة وقراءة الرد كأنك المقاول
+ai.privacy: Remove names and amounts, or use the approved tool || حذف الأسماء والمبالغ أو استخدام الأداة المعتمدة
+ai.approve: The discipline engineer sends it, not the tool || مهندس التخصص يرسله وليس الأداة
+step: Write the decision in one line yourself. || اكتب القرار بنفسك في سطر.
+step: Add references and conditions. || أضف المراجع والشروط.
+step: Ask for a draft of at most 100 words. || اطلب مسودة 100 كلمة بحد أقصى.
+step: Check, sign and record it in the log. || راجع ووقّع وسجّله في السجل.
+weak: "Answer this RFI professionally." || «رد على الـRFI ده بشكل احترافي.»
+strong: "Write a reply in max. 100 words. Decision: keep landing level +4.20 as on S-311 rev B; the note on A-305 is wrong and will be corrected. Condition: handrail height unchanged. Effect: none on cost. Use only these facts. Mark anything missing." || «اكتب ردًا بحد أقصى 100 كلمة. القرار: يبقى منسوب البسطة +4.20 حسب S-311 إصدار B، والملاحظة في A-305 خاطئة وستُصحح. الشرط: ارتفاع الدرابزين دون تغيير. الأثر: لا أثر على التكلفة. استخدم هذه الحقائق فقط وحدد أي نقص.»
+diff: The weak prompt lets the tool decide a stair level. The strong one gives the decision and asks only for clear words. || الأمر الضعيف يترك للأداة تحديد منسوب السلم. أما القوي فيعطي القرار ويطلب كلمات واضحة فقط.
+mistake: Writing "structure confirmed" without a name or date || كتابة «الإنشائي أكد» دون اسم أو تاريخ
+mistake: Sending the draft from a phone without opening the sheet || إرسال المسودة من الهاتف دون فتح اللوحة
+tip: Ask the tool: "What could a contractor misunderstand here?" || اسأل الأداة: «ما الذي قد يسيء المقاول فهمه هنا؟»
+tip: Keep approved replies as anonymous examples of style. || احتفظ بردود معتمدة مجهولة كأمثلة للأسلوب.
+do spot: Draft reply. Select what must be corrected before it is sent. || مسودة رد. اختر ما يجب تصحيحه قبل الإرسال.
+. "Landing level +4.20 remains as shown on S-311 rev B." || «يبقى منسوب البسطة +4.20 كما في S-311 إصدار B.»
+* "Please refer to sheet S-999 for more details." || «يرجى الرجوع إلى اللوحة S-999 لمزيد من التفاصيل.» || Nobody gave this number. It is probably invented. || لم يذكر أحد هذا الرقم، وغالبًا هو مختلق.
+. "The handrail height does not change." || «ارتفاع الدرابزين لا يتغير.»
+* "We guarantee that no delay will occur." || «نضمن عدم حدوث أي تأخير.» || The engineer never promised this. || لم يعد المهندس بذلك.
+. "The note on A-305 will be corrected in the next issue." || «ستُصحح الملاحظة في A-305 في الإصدار القادم.»
+q: What must exist before AI drafts a reply? || ما الذي يجب أن يوجد قبل أن تصوغ الأداة ردًا؟
++ The engineer's decision and its reference || قرار المهندس ومرجعه
+- A polite greeting || تحية مهذبة
+- The contractor's phone number || رقم هاتف المقاول
+- A similar reply from another project || رد مشابه من مشروع آخر
+? Wording comes after the decision, never instead of it. || الصياغة بعد القرار وليست بديلًا عنه.
+q: The draft sounds more certain than your notes. What do you do? || تبدو المسودة أكثر يقينًا من ملاحظاتك. ماذا تفعل؟
++ Put the condition back || تعيد الشرط
+- Leave it, it sounds professional || تتركها لأنها تبدو مهنية
+- Add "I think" to each sentence || تضيف «أظن» لكل جملة
+- Send it and explain by phone || ترسلها وتشرح هاتفيًا
+? A lost condition can become a contractual promise. || الشرط الضائع قد يصبح وعدًا تعاقديًا.
+q: Who sends the reply? || من يرسل الرد؟
++ The responsible engineer after checking || المهندس المسؤول بعد المراجعة
+- The AI tool, as soon as the draft is ready || الأداة بمجرد جاهزية المسودة
+- Whoever is on site || أي شخص في الموقع
+- The client || العميل
+? The person who answers for the content releases it. || من يتحمل مسؤولية المحتوى هو من يصدره.
+apply: Turn three general or anonymous site notes into RFI drafts. Count the invented or missing facts and note who checked them. || حوّل ثلاث ملاحظات عامة أو مجهولة إلى مسودات استفسار. احسب الحقائق المختلقة أو الناقصة وسجّل من راجعها.
+reflect: Which of your replies caused a second question? What was missing? || أي رد لك تسبب في سؤال ثانٍ؟ وما الذي كان ناقصًا؟
+take: Decide, then draft. || قرر ثم صغ.
+take: No invented sheet numbers. || لا أرقام لوحات مختلقة.
+take: The engineer sends it. || المهندس هو من يرسل.
+
+=== aie-minutes
+title: Site reports and coordination minutes || تقارير الموقع ومحاضر التنسيق
+summary: Record facts on site yourself. Let AI order them into a report that shows evidence. || سجّل الحقائق في الموقع بنفسك ودع الأداة ترتبها في تقرير يعرض الدليل.
+level: L2
+skills: ai-engineering site-support
+pre: ai-summarize
+keys: site report daily report coordination minutes photos تقرير موقع يومي محضر تنسيق صور
+goal: Take notes that AI can use || كتابة ملاحظات تستطيع الأداة استخدامها
+goal: Check a report against photos and notes || مراجعة التقرير مقابل الصور والملاحظات
+why: Reports written at 9 pm from memory miss exactly the points that matter in a dispute. || التقارير المكتوبة 9 مساءً من الذاكرة تفقد بالضبط النقاط المهمة عند الخلاف.
+case: After a visit you have 24 photos, nine voice notes and one sentence in your head: "waterproofing looked bad". || بعد الزيارة لديك 24 صورة وتسع رسائل صوتية وجملة في ذهنك: «العزل كان شكله سيئ».
+idea: Good note = place + what you saw + number or photo + time. || الملاحظة الجيدة = المكان + ما شاهدته + رقم أو صورة + الوقت.
+idea: Write what you saw, not what you think. "Crack 0.4 mm", not "bad work". || اكتب ما رأيته وليس رأيك: «شرخ 0.4 مم» وليس «شغل سيئ».
+idea: AI can order, shorten and translate. It cannot see what you did not record. || الأداة ترتب وتختصر وتترجم لكنها لا ترى ما لم تسجله.
+idea: Image tools can miss or invent defects. Never use them as an inspection. || أدوات الصور قد تفوّت عيوبًا أو تختلقها، فلا تستخدمها كفحص.
+ai.inputs: Numbered notes with place, fact, time and photo number || ملاحظات مرقمة بالمكان والحقيقة والوقت ورقم الصورة
+ai.outputs: A report with observations, actions, owners and open questions || تقرير بالملاحظات والإجراءات والمسؤولين والأسئلة المفتوحة
+ai.use: Order, consistent wording, two languages || الترتيب وتوحيد الصياغة واللغتان
+ai.fail: Conclusions you did not write, exchanged locations, softened defects || استنتاجات لم تكتبها أو تبديل أماكن أو تخفيف عيوب
+ai.check: Compare each line with its note and photo || مقارنة كل سطر بملاحظته وصورته
+ai.privacy: No faces, names or number plates without permission || دون وجوه أو أسماء أو لوحات سيارات بغير إذن
+ai.approve: The person who was on site signs || من كان في الموقع هو من يوقّع
+step: Number your notes and photos on site. || رقّم الملاحظات والصور في الموقع.
+step: Separate observation, requirement and action. || افصل بين الملاحظة والاشتراط والإجراء.
+step: Ask for a report without new conclusions. || اطلب تقريرًا دون استنتاجات جديدة.
+step: Compare, correct and issue it the same day. || قارن وصحح وأصدره في اليوم نفسه.
+weak: "Write a professional site report about bad waterproofing." || «اكتب تقرير موقع احترافي عن عزل سيئ.»
+strong: "Order these nine notes into a site report. Keep note numbers and photo numbers. Do not judge quality and do not add causes. List missing information at the end." || «رتب هذه الملاحظات التسع في تقرير موقع. احتفظ بأرقام الملاحظات والصور. لا تحكم على الجودة ولا تضف أسبابًا. واكتب المعلومات الناقصة في النهاية.»
+diff: The weak request starts with a judgment, so the tool writes a story around it. The strong one keeps facts and their numbers. || الطلب الضعيف يبدأ بحكم فتكتب الأداة قصة حوله. أما القوي فيحافظ على الحقائق وأرقامها.
+mistake: Sending voice recordings of other people to a tool without permission || إرسال تسجيلات صوتية لآخرين إلى أداة دون إذن
+mistake: Writing "all good" when you did not look || كتابة «كله تمام» دون أن تنظر
+tip: Take one wide photo and one close photo with a scale. || التقط صورة عامة وأخرى قريبة مع مقياس.
+tip: Say date, level and axis at the start of each voice note. || اذكر التاريخ والدور والمحور في بداية كل رسالة صوتية.
+do sort: Observation or opinion? || ملاحظة أم رأي؟
+[a] Observation || ملاحظة
+[b] Opinion || رأي
+a> "Level 2, axis D/4: membrane ends 6 cm below the drain." || «الدور 2، محور D/4: العزل ينتهي أسفل الجرجوري بـ6 سم.»
+b> "The workers do not care." || «العمال غير مهتمين.»
+a> "Photo 14 shows two open joints." || «الصورة 14 توضح فاصلين مفتوحين.»
+b> "It will surely leak." || «سيسرب بالتأكيد.»
+a> "Flood test started at 10:20." || «بدأ اختبار الغمر الساعة 10:20.»
+q: Which note gives AI the best input? || أي ملاحظة أفضل مدخل للأداة؟
++ "Note 5, 11:15, level 1, room 104: tile hollow at 6 points, photos 9–11" || «ملاحظة 5، 11:15، الدور 1، غرفة 104: البلاط مُطبّل في 6 نقاط، صور 9–11»
+- "The tiles in room 104 are a disaster again, somebody must do something" || «البلاط في غرفة 104 كارثة مرة أخرى، لازم حد يتصرف»
+- "See photos" || «انظر الصور»
+- "Room 104 again!" || «غرفة 104 تاني!»
+? Place, time, fact and photo can all be checked. || يمكن مراجعة المكان والوقت والحقيقة والصورة.
+q: The draft report says "caused by poor workmanship". You did not write a cause. What do you do? || يقول التقرير «بسبب سوء التنفيذ» ولم تكتب أنت سببًا. ماذا تفعل؟
++ Delete it, and add the cause only after investigation || تحذفها ولا تضيف سببًا إلا بعد الدراسة
+- Keep it, it is probably true || تبقيها لأنها صحيحة غالبًا
+- Make it softer || تخففها
+- Ask the contractor to confirm it before the report is sent || تطلب من المقاول تأكيدها قبل إرسال التقرير
+? An unproven cause in an official report creates a dispute. || السبب غير المثبت في تقرير رسمي يخلق نزاعًا.
+q: Can an image tool replace your inspection? || هل تغني أداة الصور عن فحصك؟
++ No. It can miss defects and does not know the requirement || لا، قد تفوتها عيوب ولا تعرف الاشتراط
+- Yes, if the photo is sharp and taken in good daylight || نعم إذا كانت الصورة واضحة وملتقطة في ضوء نهار جيد
+- Yes, for small rooms || نعم في الغرف الصغيرة
+- Only at night || في الليل فقط
+? Inspection means a responsible person, a requirement and the real place. || الفحص يعني شخصًا مسؤولًا واشتراطًا والمكان الفعلي.
+apply: Write your next site or meeting notes with number, place, fact and time. Let AI order them, then count the corrections. || اكتب ملاحظات زيارتك أو اجتماعك القادم برقم ومكان وحقيقة ووقت. دع الأداة ترتبها ثم احسب التصحيحات.
+reflect: Would your last site report still be clear after two years? || هل سيبقى آخر تقرير موقع لك واضحًا بعد عامين؟
+take: Place, fact, photo, time. || المكان والحقيقة والصورة والوقت.
+take: No causes without proof. || لا أسباب دون إثبات.
+take: The visitor signs. || من زار الموقع يوقّع.
+
+=== aie-knowledge
+title: Find project knowledge again || استرجاع معرفة المشروعات
+summary: Prepare lessons, decisions and references so people and AI tools can find them. || جهّز الدروس والقرارات والمراجع حتى يجدها الناس والأدوات.
+level: L3
+skills: ai-engineering innovation
+pre: solve-review
+keys: knowledge retrieval lessons learned project memory معرفة المشروعات دروس مستفادة بحث استرجاع
+goal: Write a lesson that can be found and trusted || كتابة درس يمكن إيجاده والثقة به
+goal: Ask a knowledge search good questions || طرح أسئلة جيدة على بحث المعرفة
+why: The office has solved your problem before. The person who solved it is on another project. || لقد حل المكتب مشكلتك من قبل، ومن حلها يعمل في مشروع آخر.
+case: A leaking expansion joint appears on three projects in five years. Each team starts from zero. || يظهر فاصل تمدد مسرب في ثلاثة مشروعات خلال خمس سنوات، وكل فريق يبدأ من الصفر.
+idea: One lesson per note: problem, cause, solution, evidence, where it applies. || درس واحد لكل ملاحظة: المشكلة والسبب والحل والدليل ومجال التطبيق.
+idea: Add the words others would search, in both languages. || أضف الكلمات التي سيبحث بها الآخرون باللغتين.
+idea: Approval and review date tell readers whether they may rely on it. || الاعتماد وتاريخ المراجعة يخبران القارئ هل يعتمد عليه.
+idea: An assistant should show the note it used. || على المساعد أن يعرض الملاحظة التي استخدمها.
+ai.inputs: Approved notes you are allowed to read; a precise question || ملاحظات معتمدة يحق لك قراءتها وسؤال محدد
+ai.outputs: Matching notes, a short answer with citations, or "not found" || ملاحظات مطابقة وإجابة قصيرة بمصادر أو «لم أجد»
+ai.use: Finding earlier solutions and the people behind them || إيجاد حلول سابقة ومن يقف خلفها
+ai.fail: Old notes, a solution from another climate or system, answers without a source || ملاحظات قديمة أو حل من مناخ أو نظام آخر أو إجابة دون مصدر
+ai.check: Read the note, its date and conditions; call its author || قراءة الملاحظة وتاريخها وشروطها والاتصال بكاتبها
+ai.privacy: Client names and claims are removed before publishing || تُحذف أسماء العملاء والمطالبات قبل النشر
+ai.approve: The knowledge owner approves notes; the engineer approves their use || مسؤول المعرفة يعتمد الملاحظات والمهندس يعتمد استخدامها
+step: Write the lesson within a week of the event. || اكتب الدرس خلال أسبوع من الحدث.
+step: Add conditions: climate, system, date. || أضف الشروط: المناخ والنظام والتاريخ.
+step: Let a specialist review it. || دع متخصصًا يراجعه.
+step: Search before you design a repeated detail. || ابحث قبل تصميم تفصيلة متكررة.
+weak: "Lesson: take care with expansion joints." || «الدرس: خلوا بالكم من فواصل التمدد.»
+strong: "Problem: leak at podium joint after the first rain. Cause: cover fixed on both sides. Solution: fixed on one side, water test before finishes. Evidence: test of 12 March. Applies to: open podiums, joints up to 50 mm. Reviewed by: façade specialist." || «المشكلة: تسريب عند فاصل البوديوم بعد أول مطر. السبب: تثبيت الغطاء من الجهتين. الحل: التثبيت من جهة واحدة واختبار مياه قبل التشطيب. الدليل: اختبار 12 مارس. ينطبق على: البوديوم المكشوف وفواصل حتى 50 مم. المراجع: متخصص الواجهات.»
+diff: The weak note is only a wish. The strong one can be found, judged and reused, and it says where it does not apply. || الملاحظة الضعيفة أمنية. أما القوية فيمكن إيجادها وتقييمها وإعادة استخدامها وتوضح أين لا تنطبق.
+mistake: Copying an old detail without its conditions || نسخ تفصيلة قديمة دون شروطها
+mistake: Hiding lessons because they show an error || إخفاء الدروس لأنها تكشف خطأ
+tip: Search with the symptom ("water stain at joint") as well as the technical name. || ابحث بالعَرَض («بقعة مياه عند الفاصل») وبالاسم الفني أيضًا.
+tip: Thank people for sharing failures. || اشكر من يشاركون الإخفاقات.
+do match: Match the part of a lesson with its purpose. || وصّل جزء الدرس بغرضه.
+= Cause || السبب || Shows what to change || يوضح ما يجب تغييره
+= Evidence || الدليل || Shows why to believe it || يوضح لماذا نصدقه
+= Applies to || ينطبق على || Prevents use in the wrong case || يمنع استخدامه في الحالة الخاطئة
+= Review date || تاريخ المراجعة || Shows whether it is still current || يوضح هل ما زال حاليًا
+q: Search finds a perfect detail from 2016. What do you check? || وجد البحث تفصيلة مثالية من 2016. ماذا تراجع؟
++ Conditions, current code and products, and whether it worked || الشروط والكود والمنتجات الحالية وهل نجحت
+- Only the drawing scale || مقياس الرسم فقط
+- Nothing, because it was checked and approved at that time || لا شيء لأنها روجعت واعتُمدت في ذلك الوقت
+- The name of the client || اسم العميل
+? A good detail can be wrong for another date or place. || التفصيلة الجيدة قد تكون خاطئة في وقت أو مكان آخر.
+q: What makes a lesson easy to find? || ما الذي يجعل الدرس سهل الإيجاد؟
++ Words for the symptom and the technical term in both languages || كلمات العَرَض والمصطلح الفني باللغتين
+- A creative title || عنوان مبتكر
+- A long introduction || مقدمة طويلة
+- A place in the main folder with the number 1 in the file name || مكان في المجلد الرئيسي مع الرقم 1 في اسم الملف
+? People search for what they see, before they know the name. || يبحث الناس عما يرونه قبل أن يعرفوا الاسم.
+q: The assistant answers without showing a note. What do you do? || أجاب المساعد دون عرض ملاحظة. ماذا تفعل؟
++ Treat it as unverified and look for the source || تعتبره غير متحقق وتبحث عن المصدر
+- Use it for a small project first, to see if it works || تستخدمه في مشروع صغير أولًا لترى هل ينجح
+- Rate the answer highly || تعطيه تقييمًا عاليًا
+- Forward it to the site || تحوّله للموقع
+? Knowledge without a source cannot be judged. || المعرفة دون مصدر لا يمكن تقييمها.
+apply: Write one lesson from your project in the format above, without client names. Send it for review in the Knowledge Hub or to your lead. || اكتب درسًا من مشروعك بالشكل السابق دون أسماء عملاء. أرسله للمراجعة في مركز المعرفة أو لقائدك.
+reflect: What do you know that would be lost if you left tomorrow? || ما الذي تعرفه وسيضيع إذا غادرت غدًا؟
+take: Problem, cause, solution, evidence, limits. || المشكلة والسبب والحل والدليل والحدود.
+take: Always open the source note. || افتح الملاحظة الأصلية دائمًا.
+
+=== aie-boq
+title: Quantities and BOQ extraction || استخراج الكميات وجداولها
+summary: AI can sort descriptions and find gaps. Quantities come from measured drawings or models and are checked twice. || تستطيع الأداة فرز الأوصاف واكتشاف النواقص. أما الكميات فمن رسومات أو نماذج مقاسة وتُراجع مرتين.
+level: L3
+skills: ai-engineering cost-tender
+pre: ai-spreadsheets epp-boq
+review: specialist
+keys: BOQ quantity takeoff extraction inconsistencies حصر كميات جدول الكميات استخراج تعارضات
+goal: Use AI for descriptions and comparisons || استخدام الأداة في الأوصاف والمقارنات
+goal: Protect quantities from silent errors || حماية الكميات من الأخطاء الصامتة
+why: One wrong unit in a BOQ can move a tender by a large amount, and nobody sees it in a clean table. || وحدة خاطئة واحدة في جدول الكميات قد تغيّر الطرح كثيرًا ولا يراها أحد في جدول أنيق.
+case: AI turned a PDF schedule into a spreadsheet. Row 48 now reads 1,250 m² instead of 125.0 m². || حوّلت الأداة جدول PDF إلى Excel، وأصبح الصف 48 يقرأ 1,250 م² بدل 125.0 م².
+idea: Good uses: group similar items, find missing descriptions, compare BOQ with specification. || استخدامات جيدة: تجميع البنود المتشابهة وإيجاد الأوصاف الناقصة ومقارنة الجدول بالمواصفات.
+idea: Dangerous use: reading dimensions from an image and multiplying them. || استخدام خطر: قراءة الأبعاد من صورة وضربها.
+idea: Every quantity keeps its source: sheet, model filter, date. || كل كمية تحتفظ بمصدرها: لوحة أو مرشح نموذج وتاريخ.
+idea: Use control totals: floor area, wall length, number of rooms. || استخدم إجماليات للمراجعة: مساحة الدور وطول الحوائط وعدد الغرف.
+ai.inputs: BOQ descriptions and headings without prices || أوصاف البنود وعناوينها دون أسعار
+ai.outputs: Groups, possible duplicates, items without specification || مجموعات وتكرار محتمل وبنود دون مواصفة
+ai.use: Preparing the check by the quantity surveyor || تجهيز مراجعة مهندس الكميات
+ai.fail: Moved decimals, joined rows, mixed units, invented items || تحريك العلامة العشرية أو دمج صفوف أو خلط وحدات أو بنود مختلقة
+ai.check: Control totals, unit list, second person for the ten largest items || إجماليات مراجعة وقائمة وحدات وشخص ثانٍ لأكبر عشرة بنود
+ai.privacy: Prices and bidder data never leave approved systems || الأسعار وبيانات المتقدمين لا تخرج من الأنظمة المعتمدة
+ai.approve: The quantity surveyor signs the BOQ || مهندس الكميات يوقّع الجدول
+step: Agree units and rounding before import. || اتفقوا على الوحدات والتقريب قبل الاستيراد.
+step: Compare the number of rows and the totals with the original. || قارن عدد الصفوف والإجماليات بالأصل.
+step: Check the ten largest items by hand. || راجع أكبر عشرة بنود يدويًا.
+step: List differences between drawings, specification and BOQ. || اكتب الفروق بين الرسومات والمواصفات والجدول.
+weak: "Calculate the quantities from this plan image." || «احسب الكميات من صورة المسقط دي.»
+strong: "Here are 120 item descriptions without prices. Group items that may be duplicates and list items without a specification reference. Do not change numbers. Keep the row number." || «هذه أوصاف 120 بندًا دون أسعار. اجمع البنود التي قد تكون مكررة واكتب البنود بلا إحالة للمواصفات. لا تغيّر الأرقام واحتفظ برقم الصف.»
+diff: The weak request asks for measuring, which the tool cannot do reliably. The strong one asks for sorting and keeps the numbers untouched. || الطلب الضعيف يطلب القياس وهو غير موثوق في الأداة. أما القوي فيطلب الفرز ويترك الأرقام كما هي.
+mistake: Checking only the total, when two errors cancel each other || مراجعة الإجمالي فقط بينما خطآن يلغي أحدهما الآخر
+mistake: Forgetting waste, laps or openings, which follow the agreed method || نسيان الهالك أو الركوب أو الفتحات حسب الطريقة المتفق عليها
+tip: Sort by size and look at the ten largest numbers. Extra zeros become visible. || رتب حسب الحجم وانظر إلى أكبر عشرة أرقام، فتظهر الأصفار الزائدة.
+tip: Write decimals in one way in the whole file. || اكتب الكسور بطريقة واحدة في الملف كله.
+do sort: Suitable for AI help? || هل يناسب مساعدة الأداة؟
+[a] Suitable, with a check || مناسب مع مراجعة
+[b] Not suitable || غير مناسب
+a> Finding two descriptions of the same door || إيجاد وصفين للباب نفسه
+b> Measuring wall length from a photo || قياس طول حائط من صورة
+a> Listing items without a clause number || كتابة البنود دون رقم مواصفة
+b> Deciding the price of an item || تحديد سعر بند
+a> Suggesting clearer wording for an item || اقتراح صياغة أوضح لبند
+b> Approving the final quantities || اعتماد الكميات النهائية
+q: Row 48 shows 1,250 m². The whole floor is 900 m². What does this tell you? || الصف 48 يعرض 1,250 م² بينما الدور كله 900 م². ماذا يعني؟
++ The value is impossible; check the decimal in the original || القيمة مستحيلة؛ راجع العلامة العشرية في الأصل
+- The floor area is wrong and must be updated to 1,250 m² || مساحة الدور خاطئة ويجب تحديثها إلى 1,250 م²
+- The tool found a hidden area || وجدت الأداة مساحة مخفية
+- It includes waste || تشمل الهالك
+? A control number catches errors that look normal in the row. || رقم المراجعة يكشف أخطاء تبدو عادية في الصف.
+q: Which data stays out of an unapproved tool? || أي بيانات لا تدخل أداة غير معتمدة؟
++ Prices of the bidders || أسعار المتقدمين
+- The word "porcelain" || كلمة «بورسلين»
+- A list of general units || قائمة وحدات عامة
+- An invented example item || بند مثال مبتكر
+? Leaked prices damage the fairness of the tender. || تسرب الأسعار يضر عدالة الطرح.
+q: What is the most reliable source of a quantity? || ما أوثق مصدر للكمية؟
++ A measured drawing or checked model with revision and date || رسم مقاس أو نموذج مراجع بإصدار وتاريخ
+- An AI estimate from an image that was scanned at high quality || تقدير الأداة من صورة ممسوحة بجودة عالية
+- The BOQ of a similar project || جدول مشروع مشابه
+- The contractor's guess || تخمين المقاول
+? Others can repeat the measurement and reach the same number. || يستطيع غيرك تكرار القياس والوصول للرقم نفسه.
+apply: Take 30 item descriptions without prices. Use AI to find duplicates and missing references. Record how many findings were right. || خذ 30 وصف بند دون أسعار. استخدم الأداة لإيجاد التكرار والإحالات الناقصة. سجّل عدد النتائج الصحيحة.
+reflect: Which control number would have caught your last quantity error? || أي رقم مراجعة كان سيكشف آخر خطأ كميات لديك؟
+take: AI sorts, people measure. || الأداة تفرز والناس يقيسون.
+take: Control totals catch silent errors. || إجماليات المراجعة تكشف الأخطاء الصامتة.
+take: Prices stay inside. || الأسعار تبقى بالداخل.
+
+=== aie-bim
+title: AI and scripts for BIM work || الذكاء الاصطناعي والسكربتات في أعمال BIM
+summary: Ask for small, explained scripts, test on a copy and keep model responsibility with people. || اطلب سكربتات صغيرة مشروحة واختبرها على نسخة وتبقى مسؤولية النموذج على الأشخاص.
+level: L4
+skills: ai-engineering digital-engineering
+pre: dig-bim ai-prompt-steps
+tool: Autodesk Revit, Dynamo
+keys: Revit Dynamo script automation BIM ريفيت دينامو سكربت أتمتة النمذجة
+goal: Describe a modeling task for a script || وصف مهمة نمذجة لسكربت
+goal: Test safely before touching the live model || الاختبار بأمان قبل النموذج الفعلي
+why: A script can rename 2,000 rooms in a minute. It can also rename them wrongly in a minute. || يستطيع السكربت إعادة تسمية 2000 غرفة في دقيقة، ويستطيع تسميتها خطأ في دقيقة أيضًا.
+case: AI wrote a Dynamo script that fills in door fire ratings. It works on your test file. In the live model 40 doors are now empty. || كتبت الأداة سكربت Dynamo لتعبئة تصنيف حريق الأبواب. نجح في ملف الاختبار، وفي النموذج الفعلي أصبح 40 بابًا فارغًا.
+idea: Good tasks: rename, number, list, check parameters, find empty values. || مهام جيدة: التسمية والترقيم والحصر وفحص المعاملات وإيجاد القيم الفارغة.
+idea: Start with a script that only reads and reports. || ابدأ بسكربت يقرأ ويعرض فقط.
+idea: Program versions differ. Say which version you use. || تختلف الإصدارات، فحدد الإصدار الذي تستخدمه.
+idea: AI can invent functions that do not exist. An error message is useful information. || قد تختلق الأداة وظائف غير موجودة، ورسالة الخطأ معلومة مفيدة.
+ai.inputs: Program and version, parameter names, one invented example, the rule || البرنامج والإصدار وأسماء المعاملات ومثال مبتكر والقاعدة
+ai.outputs: A commented script or a list of steps || سكربت مشروح أو قائمة خطوات
+ai.use: Repeated checks and data tasks in a test copy || فحوص ومهام بيانات متكررة على نسخة اختبار
+ai.fail: Invented functions, wrong units, empty values overwritten, slow scripts || وظائف مختلقة أو وحدات خاطئة أو مسح قيم أو بطء
+ai.check: Count before and after; compare ten elements by hand || العد قبل وبعد ومقارنة عشرة عناصر يدويًا
+ai.privacy: No client models in unapproved services || دون نماذج العملاء في خدمات غير معتمدة
+ai.approve: The BIM lead before use in a shared model || مسؤول الـBIM قبل الاستخدام في نموذج مشترك
+step: Write the rule in plain words with exceptions. || اكتب القاعدة بكلمات بسيطة مع الاستثناءات.
+step: Ask for a read-only version first. || اطلب أولًا نسخة للقراءة فقط.
+step: Test on a copy: count, compare, look for empty values. || اختبر على نسخة: عد وقارن وابحث عن الفراغات.
+step: Get approval, save a version, then run it. || احصل على اعتماد واحفظ نسخة ثم شغّله.
+weak: "Write a Dynamo script to fix all door data." || «اكتب سكربت Dynamo يصلح كل بيانات الأبواب.»
+strong: "Revit 2024, Dynamo 2.x. Read all doors on level 1. List mark, type and fire rating. Show doors with an empty rating. Change nothing. Explain each node in one line." || «Revit 2024 وDynamo 2.x. اقرأ كل أبواب الدور 1. اعرض الرقم والنوع وتصنيف الحريق وأظهر الأبواب دون تصنيف. لا تغيّر شيئًا. واشرح كل node في سطر.»
+diff: The weak request changes everything at once. The strong one looks first, so you see the 40 empty doors before you write anything. || الطلب الضعيف يغيّر كل شيء دفعة واحدة. أما القوي فينظر أولًا فترى الأبواب الفارغة قبل أي كتابة.
+mistake: Running a script from the internet in a shared model || تشغيل سكربت من الإنترنت في نموذج مشترك
+mistake: Letting a script set fire ratings from the door name || تحديد تصنيف الحريق من اسم الباب بسكربت
+tip: Add a filter: test on ten doors, then on one level, then on all. || أضف مرشحًا: عشرة أبواب ثم دور ثم الكل.
+tip: Put purpose, author, date and version at the top of the script. || اكتب الغرض والمُعد والتاريخ والإصدار أعلى السكربت.
+do order: Put the safe use of a script in order. || رتب الاستخدام الآمن للسكربت.
+> Write the rule and its exceptions || كتابة القاعدة واستثناءاتها
+> Run a read-only version || تشغيل نسخة للقراءة فقط
+> Test the change on a copy || اختبار التغيير على نسخة
+> Compare counts and ten elements || مقارنة الأعداد وعشرة عناصر
+> BIM lead approves || اعتماد مسؤول الـBIM
+> Run in the shared model and record it || التشغيل في النموذج المشترك وتسجيله
+q: What should the first version of a script do? || ماذا يجب أن تفعل النسخة الأولى من السكربت؟
++ Read and report only || تقرأ وتعرض فقط
+- Change the live model || تغيّر النموذج الفعلي
+- Delete unused types || تحذف الأنواع غير المستخدمة
+- Send the model to the client || ترسل النموذج للعميل
+? You learn about the data before you change it. || تتعرف على البيانات قبل تغييرها.
+q: The script gives the error "function not found". What is likely? || أعطى السكربت خطأ «الوظيفة غير موجودة». ما الأرجح؟
++ The AI used a function that does not exist in your version || استخدمت الأداة وظيفة غير موجودة في إصدارك
+- Your model is damaged || نموذجك تالف
+- The doors in the model have no size or no level || الأبواب في النموذج بلا مقاس أو دور
+- The internet is slow || الإنترنت بطيء
+? Give the tool the message and your version, or check the official help. || أعطِ الأداة الرسالة والإصدار أو راجع المساعدة الرسمية.
+q: Who decides the fire rating of a door? || من يحدد تصنيف حريق الباب؟
++ The fire strategy and the responsible specialist || استراتيجية الحريق والمتخصص المسؤول
+- The script || السكربت
+- The door name || اسم الباب
+- The BIM coordinator, when the model is checked || منسق الـBIM عند مراجعة النموذج
+? The script may copy an approved value. It must not decide it. || يجوز للسكربت نسخ قيمة معتمدة ولا يجوز له تحديدها.
+apply: Describe one repeated model or data check in plain words, including two exceptions. Test it as a read-only script or a manual filter and record the count. || صف فحصًا متكررًا في النموذج أو البيانات بكلمات بسيطة مع استثناءين. اختبره كسكربت للقراءة أو كمرشح يدوي وسجّل العدد.
+reflect: Which model data would you never let a script change? || أي بيانات في النموذج لن تسمح لسكربت بتغييرها؟
+take: Read, test, approve, run. || اقرأ ثم اختبر ثم اعتمد ثم شغّل.
+take: Scripts copy decisions. They do not make them. || السكربت ينقل القرار ولا يتخذه.
+
+=== aie-risk
+title: Risk and progress support || دعم المخاطر ومتابعة التقدم
+summary: AI can suggest risks and spot unusual entries. The team chooses, ranks and acts. || تستطيع الأداة اقتراح مخاطر وملاحظة قيود غير معتادة، والفريق يختار ويرتب ويتصرف.
+level: L3
+skills: ai-engineering risk-change
+pre: pm-risk ai-reports
+keys: risk identification progress report delay AI مخاطر تقدم تأخير توقع
+goal: Get a wider list of risks and cut it down with evidence || الحصول على قائمة مخاطر أوسع ثم اختصارها بالدليل
+goal: Read AI progress texts critically || قراءة نصوص التقدم بنقد
+why: Teams write the same ten risks in every register. A fresh question can show the eleventh, which matters here. || تكتب الفرق المخاطر العشرة نفسها في كل سجل. وسؤال جديد قد يُظهر الحادي عشر المهم هنا.
+case: The register of a hotel project lists "delay" and "cost increase". Two weeks later, the kitchen consultant is still missing. || سجل مخاطر مشروع فندق يذكر «تأخير» و«زيادة تكلفة». وبعد أسبوعين ما زال استشاري المطابخ غير موجود.
+idea: Ask by phase, party and interface: "What can go wrong between kitchen and MEP at tender?" || اسأل حسب المرحلة والطرف والتداخل: «ما الذي قد يتعثر بين المطبخ وMEP عند الطرح؟»
+idea: A useful risk has cause, event and effect. || الخطر المفيد له سبب وحدث وأثر.
+idea: The tool knows typical projects. You know this one. || الأداة تعرف المشروعات المعتادة وأنت تعرف هذا المشروع.
+idea: Predictions of dates from a chat are guesses, not schedules. || توقع المواعيد من دردشة تخمين وليس برنامجًا زمنيًا.
+ai.inputs: Project type, phase, interfaces, general facts || نوع المشروع والمرحلة والتداخلات وحقائق عامة
+ai.outputs: Possible risks with cause, event, effect and a question || مخاطر محتملة بالسبب والحدث والأثر وسؤال
+ai.use: Preparing a risk workshop or checking a register for gaps || التحضير لورشة مخاطر أو فحص نواقص السجل
+ai.fail: Generic lists, invented probabilities, missed local conditions || قوائم عامة أو احتمالات مختلقة أو إغفال الظروف المحلية
+ai.check: Ask for evidence in this project; delete the rest || اطلب دليلًا من هذا المشروع واحذف الباقي
+ai.privacy: No claims, disputes or client finances || دون مطالبات أو نزاعات أو مالية العميل
+ai.approve: The project manager owns the register || مدير المشروع مسؤول عن السجل
+step: Write your own five risks first. || اكتب مخاطرك الخمسة أولًا.
+step: Ask the tool for ten others by interface. || اطلب من الأداة عشرة أخرى حسب التداخل.
+step: Keep only those with a sign in this project. || احتفظ فقط بما له إشارة في هذا المشروع.
+step: Add owner, action and review date. || أضف المسؤول والإجراء وموعد المراجعة.
+weak: "Give me the risks of a hotel project with percentages." || «اديني مخاطر مشروع فندق بالنسب.»
+strong: "Hotel, end of schematic design. Interfaces: kitchen, laundry, MEP, operator. List ten risks as cause – event – effect and one question to test each. No probabilities. I will delete those that do not fit." || «فندق في نهاية التصميم المبدئي. التداخلات: المطبخ والمغسلة وMEP والمشغل. اكتب عشرة مخاطر بصيغة سبب – حدث – أثر مع سؤال لاختبار كل منها. دون نسب. وسأحذف ما لا يناسب.»
+diff: Percentages from a chat look scientific but have no basis. Questions can be answered by the team. || النسب من الدردشة تبدو علمية لكنها بلا أساس. أما الأسئلة فيستطيع الفريق الإجابة عنها.
+mistake: Copying thirty risks into the register, so that nobody reads it || نسخ ثلاثين خطرًا في السجل فلا يقرؤه أحد
+mistake: Letting AI write "on track" from an old report || ترك الأداة تكتب «ضمن الخطة» من تقرير قديم
+tip: Ask the site team what worries them. Their list is usually shorter and better. || اسأل فريق الموقع عما يقلقه، فقائمته غالبًا أقصر وأفضل.
+tip: Compare this month's text with this month's data. || قارن نص هذا الشهر ببيانات هذا الشهر.
+do rewrite: Turn this vague risk into a useful one. || حوّل هذا الخطر الغامض إلى خطر مفيد.
+* "Risk: delay in the project." || «خطر: تأخير المشروع.»
+# It names a cause || يذكر سببًا
+# It names an event and an effect || يذكر حدثًا وأثرًا
+# It suggests an action or owner || يقترح إجراءً أو مسؤولًا
+! "Because the kitchen consultant has not been appointed, shaft sizes may change after structure is fixed, which would cost two weeks of redesign. Salma asks the operator for a name by Sunday." || «لأن استشاري المطبخ لم يُعيّن قد تتغير أبعاد المناور بعد تثبيت الإنشائي، مما يكلف أسبوعين إعادة تصميم. سلمى تطلب الاسم من المشغل قبل الأحد.»
+q: AI suggests "earthquake, 12% probability". How do you treat the number? || تقترح الأداة «زلزال، احتمال 12%». كيف تتعامل مع الرقم؟
++ Delete it; seismic design follows code and specialists || تحذفه؛ التصميم الزلزالي يتبع الكود والمتخصصين
+- Enter it in the register || تدخله في السجل
+- Round it to 10% || تقرّبه إلى 10%
+- Ask the client whether they agree with this percentage || تسأل العميل هل يوافق على هذه النسبة
+? The probability has no source. || الاحتمال بلا مصدر.
+q: Which AI risk do you keep? || أي خطر من الأداة تحتفظ به؟
++ The one for which you find a sign in your project || الذي تجد له إشارة في مشروعك
+- The most dramatic one || الأكثر إثارة
+- All of them, to be safe if something happens || كلها للأمان إذا حدث شيء
+- The first five || الخمسة الأولى
+? A register helps when every line can lead to an action. || السجل يفيد عندما يقود كل سطر إلى إجراء.
+q: An AI text says the project will finish on 14 August. What is that? || يقول نص الأداة إن المشروع سينتهي في 14 أغسطس. ما هذا؟
++ A guess; dates come from the schedule || تخمين؛ المواعيد تأتي من البرنامج الزمني
+- A contractual date || موعد تعاقدي
+- A reliable forecast based on many projects || توقع موثوق مبني على مشروعات كثيرة
+- A milestone || محطة رئيسية
+? Only a schedule with logic and progress data can support a date. || لا يدعم الموعد إلا برنامج بعلاقات وبيانات تقدم.
+apply: Write five risks of your project, then ask AI for ten more by interface. Keep those with evidence and record how many you deleted and why. || اكتب خمسة مخاطر لمشروعك ثم اطلب عشرة أخرى حسب التداخل. احتفظ بما له دليل وسجّل عدد المحذوف وسببه.
+reflect: Which risk is everyone aware of but nobody has written down? || أي خطر يعرفه الجميع ولم يكتبه أحد؟
+take: Cause, event, effect, owner. || سبب وحدث وأثر ومسؤول.
+take: AI widens, evidence selects. || الأداة توسّع والدليل يختار.

@@ -1,0 +1,294 @@
+// Fillable templates. Field order is saved in people’s records: add new fields at the end only.
+=== manual
+group: people
+title: Leadership operating manual || دليل أسلوبي القيادي
+purpose: Help your team understand how you lead and decide. || ساعد فريقك على فهم طريقتك في القيادة واتخاذ القرار.
+field: What I stand for || ما ألتزم به
+field: How I communicate || كيف أتواصل
+field: My decision boundaries || حدود قراراتي
+field: How to raise a concern with me || كيف تطرح قلقًا معي
+field: One behavior I am developing || سلوك أعمل على تطويره
+
+=== reflection
+group: people
+title: Reflection journal || مذكرة التأمل
+purpose: Learn from one situation while it is still fresh. || تعلّم من موقف واحد وهو ما زال حاضرًا.
+field: Situation || الموقف
+field: Observable behavior || السلوك المرئي
+field: Intention versus impact || النية مقابل الأثر
+field: One experiment || تجربة واحدة
+field: Feedback checkpoint || نقطة التحقق
+
+=== pause
+group: people
+title: Pause and respond || توقف واستجب
+purpose: Think before you answer under pressure. || فكّر قبل الرد تحت الضغط.
+field: Trigger || المحفز
+field: What I feel || ما أشعر به
+field: Facts I know || الحقائق التي أعرفها
+field: Assumptions to test || افتراضات تحتاج اختبارًا
+field: Respectful next response || الاستجابة التالية المحترمة
+
+=== meeting
+group: people
+title: Decision and meeting log || سجل الاجتماع والقرار
+purpose: Plan a meeting that ends with a decision. || خطط لاجتماع ينتهي بقرار.
+field: Meeting purpose || هدف الاجتماع
+field: Decision and rationale || القرار ومبرراته
+field: Owner and deadline || المسؤول والموعد
+field: Dependencies and open questions || الاعتماديات والأسئلة المفتوحة
+field: Confirmation and follow-up || التأكيد والمتابعة
+
+=== speak-up
+group: people
+title: Speak-up and learning check || فحص الإبلاغ والتعلم
+purpose: Prepare to raise a concern clearly and respectfully. || استعد لطرح قلق بوضوح واحترام.
+field: Concern raised || القلق المطروح
+field: First response || الاستجابة الأولى
+field: Verification owner || مسؤول التحقق
+field: Quality or escalation action || إجراء الجودة أو التصعيد
+field: Process improvement || تحسين العملية
+
+=== delegation
+group: people
+title: Delegation canvas || نموذج التفويض
+purpose: Agree the result, limits and checkpoints of a delegated task. || اتفق على نتيجة المهمة المفوضة وحدودها ونقاط متابعتها.
+field: Outcome and acceptance criteria || النتيجة ومعايير القبول
+field: Owner and agreed scope || المسؤول والنطاق المتفق عليه
+field: Authority and boundaries || الصلاحية والحدود
+field: Resources and support || الموارد والدعم
+field: Due date and checkpoints || الموعد ونقاط المتابعة
+field: Escalation trigger || محفز التصعيد
+
+=== feedback
+group: people
+title: Feedback conversation || محادثة الملاحظات
+purpose: Prepare feedback with a fact, an effect and a next step. || جهّز ملاحظة بحقيقة وأثر وخطوة تالية.
+field: Context || السياق
+field: Observed behavior || السلوك المرئي
+field: Work impact || الأثر على العمل
+field: Their perspective || وجهة نظر الطرف الآخر
+field: Agreed next action and support || الإجراء التالي والدعم
+field: Review date || تاريخ المراجعة
+
+=== decision
+group: people
+title: Conflict decision card || بطاقة قرار الخلاف
+purpose: Record why a decision was made. || سجّل سبب اتخاذ القرار.
+field: Shared objective || الهدف المشترك
+field: Facts and constraints || الحقائق والقيود
+field: Options and trade-offs || الخيارات والمفاضلات
+field: Recommendation and uncertainty || التوصية وعدم اليقين
+field: Decision owner and due date || صاحب القرار والموعد
+field: Record and escalation || التوثيق والتصعيد
+
+=== agreement
+group: people
+title: Team working agreement || اتفاق عمل الفريق
+purpose: Agree how a team works together. || اتفقوا على طريقة عمل الفريق معًا.
+field: Purpose and roles || الهدف والأدوار
+field: Channels and response expectations || القنوات وتوقعات الرد
+field: Handoff and revision rules || قواعد التسليم والإصدارات
+field: Decision and escalation rights || صلاحيات القرار والتصعيد
+field: Quality checkpoints || نقاط الجودة
+field: Review rhythm || دورية المراجعة
+
+=== meeting-minutes
+group: delivery
+title: Meeting minutes || محضر اجتماع
+purpose: Record decisions and actions so that nobody has to remember them. || توثيق القرارات والإجراءات حتى لا يعتمد أحد على ذاكرته.
+field: Subject, date and participants || الموضوع والتاريخ والحضور
+field: Decisions made || القرارات المتخذة
+field: Actions with owner and date || الإجراءات مع المسؤول والموعد
+field: Open points and who will answer || النقاط المفتوحة ومن سيجيب عنها
+field: Next meeting and its question || الاجتماع القادم وسؤاله
+tip: Send it the same day and ask for corrections within two days. || أرسله في اليوم نفسه واطلب التصحيح خلال يومين.
+
+=== rfi
+group: engineering
+title: Request for information (RFI) || طلب استفسار (RFI)
+purpose: Ask one clear technical question that can be answered without a call. || طرح سؤال فني واضح يمكن الرد عليه دون مكالمة.
+field: Project, location and sheet or clause || المشروع والموقع واللوحة أو البند
+field: What the documents say now || ما تقوله المستندات الآن
+field: The question || السؤال
+field: Your proposed answer, if any || الإجابة المقترحة إن وجدت
+field: Date needed and what waits for it || الموعد المطلوب وما يتوقف عليه
+field: Effect on time or cost, if known || الأثر على الوقت أو التكلفة إن عُرف
+tip: One question per RFI. Attach a marked sketch. || سؤال واحد في كل استفسار، وأرفق رسمًا مؤشرًا عليه.
+
+=== rfi-reply
+group: engineering
+title: RFI reply || الرد على استفسار
+purpose: Give a decision that the contractor can act on. || تقديم قرار يستطيع المقاول التنفيذ بناءً عليه.
+field: RFI number and question || رقم الاستفسار والسؤال
+field: Decision || القرار
+field: Reference: sheet, detail or clause || المرجع: اللوحة أو التفصيلة أو البند
+field: Disciplines consulted || التخصصات التي تمت استشارتها
+field: Effect on time and cost || الأثر على الوقت والتكلفة
+field: Answered by and date || المجيب والتاريخ
+tip: Avoid "as per drawings" when the drawing is the question. || تجنب «حسب الرسومات» عندما يكون السؤال عن الرسم نفسه.
+
+=== submittal-review
+group: engineering
+title: Submittal review || مراجعة اعتماد مادة أو معدة
+purpose: Compare a proposed product with the contract requirement. || مقارنة المنتج المقترح باشتراط العقد.
+field: Item, supplier and submittal number || البند والمورد ورقم الاعتماد
+field: Requirement and clause || الاشتراط ورقم البند
+field: What was submitted || ما تم تقديمه
+field: Differences found || الاختلافات
+field: Status and conditions || الحالة والشروط
+field: Reviewed by and date || المراجع والتاريخ
+tip: Judge against the requirement, not against taste. || قارن بالاشتراط وليس بالذوق.
+
+=== site-observation
+group: engineering
+title: Site observation || ملاحظة موقع
+purpose: Record what was seen, where and what must happen. || توثيق ما شوهد ومكانه وما يجب أن يحدث.
+field: Date, time and exact location || التاريخ والوقت والمكان بدقة
+field: What was observed || ما تمت ملاحظته
+field: Requirement or reference || الاشتراط أو المرجع
+field: Risk to safety, quality or time || الخطر على السلامة أو الجودة أو الوقت
+field: Action, owner and date || الإجراء والمسؤول والموعد
+field: Photos and their numbers || الصور وأرقامها
+tip: If safety is at risk, stop the work through the right route first. Write afterwards. || إذا كانت السلامة مهددة فأوقف العمل عبر المسار الصحيح أولًا ثم اكتب.
+
+=== handover-check
+group: engineering
+title: Handover checklist || قائمة فحص التسليم
+purpose: Let the next team start without asking you. || تمكين الفريق التالي من البدء دون الرجوع إليك.
+field: Files and current revisions || الملفات والإصدارات الحالية
+field: What is fixed || ما هو ثابت
+field: What may still change || ما قد يتغير
+field: Open questions and owners || الأسئلة المفتوحة ومسؤولوها
+field: Key decisions and reasons || القرارات الرئيسية وأسبابها
+field: Receiver confirmed on || تأكيد المستلم بتاريخ
+
+=== change-request
+group: delivery
+title: Change request || طلب تغيير
+purpose: Show the full effect of a change before it is approved. || توضيح الأثر الكامل للتغيير قبل اعتماده.
+field: Requested change and who asked || التغيير المطلوب ومن طلبه
+field: Reason || السبب
+field: Affected drawings and disciplines || الرسومات والتخصصات المتأثرة
+field: Effect on time || الأثر على الوقت
+field: Effect on fee or construction cost || الأثر على الأتعاب أو تكلفة التنفيذ
+field: Options || البدائل
+field: Decision, name and date || القرار والاسم والتاريخ
+
+=== project-charter
+group: delivery
+title: Project start sheet || ورقة بدء المشروع
+purpose: Agree the essentials before the team starts drawing. || الاتفاق على الأساسيات قبل بدء الرسم.
+field: Client need and measure of success || حاجة العميل ومقياس النجاح
+field: Scope and exclusions || النطاق والاستثناءات
+field: Milestones || المحطات الرئيسية
+field: Decision makers and contacts || أصحاب القرار وجهات الاتصال
+field: Team, owners and backups || الفريق والمسؤولون والبدلاء
+field: Main risks || المخاطر الرئيسية
+field: Budgeted hours || الساعات المخططة
+
+=== risk-register
+group: delivery
+title: Risk entry || بند في سجل المخاطر
+purpose: Turn a worry into an action with an owner. || تحويل القلق إلى إجراء له مسؤول.
+field: Because of (cause) || بسبب (السبب)
+field: This may happen (event) || قد يحدث (الحدث)
+field: Leading to (effect) || ويؤدي إلى (الأثر)
+field: Likelihood and impact || الاحتمال والأثر
+field: Response and owner || الاستجابة والمسؤول
+field: Next review date || موعد المراجعة القادم
+
+=== decision-log
+group: delivery
+title: Decision log entry || بند في سجل القرارات
+purpose: Stop old questions from coming back. || منع عودة الأسئلة القديمة.
+field: Decision and date || القرار والتاريخ
+field: Options considered || البدائل التي دُرست
+field: Reason || السبب
+field: Decided by || صاحب القرار
+field: What it affects || ما يؤثر فيه
+
+=== weekly-update
+group: delivery
+title: Weekly project update || تحديث أسبوعي للمشروع
+purpose: Tell a busy reader the state of the project in one minute. || إخبار قارئ مشغول بحالة المشروع في دقيقة.
+field: Status: on plan, at risk or late || الحالة: ضمن الخطة أو معرض للخطر أو متأخر
+field: Evidence: finished against planned || الدليل: المنجز مقابل المخطط
+field: Main risk || الخطر الرئيسي
+field: Decision needed, from whom and by when || القرار المطلوب وممن ومتى
+field: Next step and owner || الخطوة التالية والمسؤول
+
+=== lessons-learned
+group: improvement
+title: Lesson learned || درس مستفاد
+purpose: Change a method, not only a memory. || تغيير الطريقة وليس الذاكرة فقط.
+field: What we expected || ما توقعناه
+field: What happened || ما حدث
+field: Why || لماذا
+field: What we changed: template, list or habit || ما غيّرناه: نموذج أو قائمة أو عادة
+field: Owner and date || المسؤول والتاريخ
+
+=== process-map
+group: improvement
+title: Process map notes || ملاحظات رسم العملية
+purpose: See the real steps, waits and returns of one process. || رؤية الخطوات الفعلية والانتظار والإعادة في عملية واحدة.
+field: Process, start and end || العملية وبدايتها ونهايتها
+field: Steps as they really happen || الخطوات كما تحدث فعلًا
+field: Where work waits and how long || أين ينتظر العمل وكم المدة
+field: Where work comes back || أين يعود العمل للتصحيح
+field: Step to improve first || الخطوة التي تُحسَّن أولًا
+field: Measure before the change || القياس قبل التغيير
+
+=== automation-check
+group: improvement
+title: Automation readiness || جاهزية الأتمتة
+purpose: Decide whether a task should be automated now. || تحديد ما إذا كانت المهمة جاهزة للأتمتة الآن.
+field: Task and how often it repeats || المهمة وعدد مرات تكرارها
+field: Are the rules clear and stable? || هل القواعد واضحة ومستقرة؟
+field: Data used and its sensitivity || البيانات المستخدمة وحساسيتها
+field: Where a person must approve || أين يجب أن يوافق شخص
+field: What happens if it fails || ما الذي يحدث عند الفشل
+field: Owner after launch || المسؤول بعد التشغيل
+
+=== ai-use-record
+group: ai
+title: AI use record || سجل استخدام الذكاء الاصطناعي
+purpose: Show what AI did, what was checked and who approved. || توضيح ما أنجزه الذكاء الاصطناعي وما روجع ومن اعتمد.
+field: Task and tool || المهمة والأداة
+field: Data entered and its class || البيانات المُدخلة وتصنيفها
+field: How the output was used || كيف استُخدم المخرج
+field: What was checked, and against which source || ما روجع ومقابل أي مصدر
+field: Errors found || الأخطاء المكتشفة
+field: Reviewed and approved by || من راجع واعتمد
+
+=== business-case
+group: improvement
+title: One-page business case || مبرر عمل في صفحة
+purpose: Ask for a decision with honest numbers. || طلب قرار بأرقام صادقة.
+field: Problem and evidence || المشكلة والدليل
+field: Proposed change || التغيير المقترح
+field: Expected benefit and how it was estimated || الفائدة المتوقعة وكيف قُدرت
+field: Cost and effort || التكلفة والمجهود
+field: Risks || المخاطر
+field: Small trial and its measure || التجربة الصغيرة ومقياسها
+field: Decision needed || القرار المطلوب
+
+=== one-to-one
+group: people
+title: One-to-one meeting || اجتماع فردي
+purpose: Give a regular talk between manager and team member a clear use. || إعطاء اللقاء المنتظم بين المدير وعضو الفريق فائدة واضحة.
+field: What went well, and why || ما نجح ولماذا
+field: What is difficult now || ما الصعب الآن
+field: Support needed || الدعم المطلوب
+field: One development step || خطوة تطوير واحدة
+field: Agreed actions and dates || الإجراءات والمواعيد المتفق عليها
+
+=== onboarding-checkin
+group: people
+title: New colleague check-in || متابعة زميل جديد
+purpose: Find small problems in the first weeks before they grow. || اكتشاف المشكلات الصغيرة في الأسابيع الأولى قبل أن تكبر.
+field: What is clear now || ما أصبح واضحًا
+field: What is still confusing || ما زال مربكًا
+field: People still to meet || أشخاص لم يلتقِ بهم بعد
+field: Access or tools missing || صلاحيات أو أدوات ناقصة
+field: Next task and its reviewer || المهمة التالية ومراجعها

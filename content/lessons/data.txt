@@ -1,0 +1,446 @@
+=== dat-basics
+title: What a number really tells you || ماذا يخبرك الرقم فعلًا
+summary: Ask what was counted, by whom, when and in which unit before you use a number. || اسأل ما الذي عُدّ ومن عدّه ومتى وبأي وحدة قبل استخدام أي رقم.
+level: L1
+skills: data-literacy
+keys: data types collection units percentage أنواع البيانات جمع البيانات نسب وحدات
+goal: Recognize common types of data || التعرف على أنواع البيانات الشائعة
+goal: Ask five questions about any number || طرح خمسة أسئلة عن أي رقم
+why: "The cost is 12,000" can start an argument or end it. It depends on what stands behind it. || «التكلفة 12,000» قد تبدأ خلافًا أو تنهيه، حسب ما وراءها.
+case: One report says that the project has 18,400 m², another says 21,000 m². Both are right. || تقرير يقول إن المشروع 18,400 م² وآخر يقول 21,000 م²، وكلاهما صحيح.
+learn: Numbers can be measured (area, days), counted (doors, comments) or chosen from a scale (satisfaction 1 to 5). Names and categories (discipline, status) are data, too. In the example one report used net area, the other gross area. The definition decides the meaning. || قد تكون الأرقام مقاسة (مساحة وأيام) أو معدودة (أبواب وملاحظات) أو مختارة من مقياس (رضا من 1 إلى 5). والأسماء والفئات (التخصص والحالة) بيانات أيضًا. في المثال استخدم تقرير المساحة الصافية والآخر الإجمالية، والتعريف هو الذي يحدد المعنى.
+idea: Five questions: what, how many, who, when, unit. || خمسة أسئلة: ماذا وكم ومن ومتى والوحدة.
+idea: A percentage needs its base: 50% of what? || النسبة تحتاج أساسها: 50% من ماذا؟
+idea: You cannot average categories or phone numbers. || لا يمكن حساب متوسط الفئات أو أرقام الهواتف.
+idea: Missing data is not zero. || البيانات الناقصة ليست صفرًا.
+step: Find the definition of the number. || ابحث عن تعريف الرقم.
+step: Check date, source and unit. || راجع التاريخ والمصدر والوحدة.
+step: Ask how many cases it is based on. || اسأل كم حالة بُني عليها.
+step: Write the definition next to the number when you use it. || اكتب التعريف بجوار الرقم عند استخدامه.
+weak: "Errors rose by 100%!" || «الأخطاء زادت 100%!»
+strong: "Errors rose from 1 to 2 sheets in April. That is too few to see a trend. We count for three more months." || «زادت الأخطاء من لوحة إلى لوحتين في أبريل، وهذا قليل جدًا لرؤية اتجاه. سنستمر في العد ثلاثة أشهر.»
+diff: The percentage sounds dramatic. The real count shows that almost nothing is known yet. || النسبة تبدو مثيرة، والعدد الفعلي يوضح أننا لا نعرف الكثير بعد.
+mistake: Mixing net and gross, with and without tax || خلط الصافي بالإجمالي أو بضريبة ودونها
+mistake: Treating an empty cell as zero || اعتبار الخلية الفارغة صفرًا
+tip: Write the base next to each percentage: "40% (8 of 20)". || اكتب الأساس بجوار كل نسبة: «40% (8 من 20)».
+tip: If nobody knows the definition, do not use the number. || إذا لم يعرف أحد التعريف فلا تستخدم الرقم.
+do sort: What kind of data is it? || ما نوع هذه البيانات؟
+[a] Measured or counted || مقاسة أو معدودة
+[b] Scale || مقياس
+[c] Category || فئة
+a> Days until a reply || أيام حتى الرد
+b> Satisfaction from 1 to 5 || الرضا من 1 إلى 5
+c> Status: open or closed || الحالة: مفتوح أو مغلق
+a> Number of sheets issued || عدد اللوحات الصادرة
+c> Discipline || التخصص
+b> Confidence: low, medium, high || الثقة: منخفضة أو متوسطة أو عالية
+q: Two reports show different areas for one building. What do you ask first? || تقريران بمساحتين مختلفتين لمبنى واحد. ما أول سؤال؟
++ Which definition of area each one uses || أي تعريف للمساحة يستخدمه كل منهما
+- Which of the two reports is the newer one || أي التقريرين أحدث
+- Who is more senior || من الأقدم
+- What the average is || ما المتوسط
+? Net and gross can both be right. || قد يكون الصافي والإجمالي صحيحين معًا.
+q: "80% of clients are satisfied." What is missing? || «80% من العملاء راضون». ما الناقص؟
++ How many were asked, and how || كم عميلًا سُئل وكيف
+- The color of the chart || لون الرسم
+- The name of the program || اسم البرنامج
+- Nothing || لا شيء
+? 4 of 5 is something different from 400 of 500. || 4 من 5 تختلف عن 400 من 500.
+q: Three of ten sites sent no accident report. What do you write? || ثلاثة من عشرة مواقع لم ترسل تقرير الحوادث. ماذا تكتب؟
++ "No data from three sites" || «لا توجد بيانات من ثلاثة مواقع»
+- "Zero accidents at three sites" || «صفر حوادث في ثلاثة مواقع»
+- The average of the other seven || متوسط السبعة الباقية
+- Nothing, to avoid questions || لا شيء لتجنب الأسئلة
+? No report is not the same as no accident. || غياب التقرير لا يعني غياب الحوادث.
+apply: Choose one number that your team uses often. Write its definition, source, date, unit and base. Correct one place where it is used wrongly. || اختر رقمًا يستخدمه فريقك كثيرًا. اكتب تعريفه ومصدره وتاريخه ووحدته وأساسه. وصحح مكانًا استُخدم فيه خطأ.
+reflect: Which number do you repeat without knowing where it comes from? || أي رقم تكرره دون معرفة مصدره؟
+take: What, how many, who, when, unit. || ماذا وكم ومن ومتى والوحدة.
+take: Percent needs a base. || النسبة تحتاج أساسًا.
+take: Missing is not zero. || الناقص ليس صفرًا.
+
+=== dat-quality
+title: Collect clean data || اجمع بيانات نظيفة
+summary: Good data is planned at the form, not repaired in the report. || البيانات الجيدة تُخطط في النموذج ولا تُصلح في التقرير.
+level: L2
+skills: data-literacy spreadsheets
+pre: dat-basics dig-excel
+keys: data quality cleaning validation duplicates جودة البيانات تنظيف تحقق تكرار
+goal: Name five data problems || تسمية خمس مشكلات في البيانات
+goal: Design a form that prevents them || تصميم نموذج يمنعها
+why: One hour of thinking about a form can save every colleague an hour each month. || ساعة تفكير في النموذج قد توفر ساعة شهريًا لكل زميل.
+case: In a list of 300 comments, "Structure" appears as Str, STR, structural, إنشائي and S. || في قائمة 300 ملاحظة يظهر «الإنشائي» كـStr وSTR وstructural وإنشائي وS.
+idea: Common problems: missing, duplicate, different spelling, wrong unit, out of date. || مشكلات شائعة: ناقص ومكرر وكتابة مختلفة ووحدة خاطئة وقديم.
+idea: Use choice lists, required fields and date pickers. || استخدم قوائم اختيار وحقولًا إلزامية ومنتقي تاريخ.
+idea: Collect only what you will use. Personal data needs a reason. || اجمع فقط ما ستستخدمه، والبيانات الشخصية تحتاج سببًا.
+idea: Clean a copy and keep the original. || نظّف نسخة واحتفظ بالأصل.
+step: Write the question that the data must answer. || اكتب السؤال الذي تجيب عنه البيانات.
+step: Choose the fewest fields that answer it. || اختر أقل حقول تجيب عنه.
+step: Add lists, limits and one filled example. || أضف قوائم وحدودًا ومثالًا معبأ.
+step: Check the first 20 entries and improve the form. || راجع أول 20 إدخالًا وحسّن النموذج.
+weak: A free text field: "Comments / details / anything else". || حقل نص حر: «ملاحظات / تفاصيل / أي شيء آخر».
+strong: "Discipline (list of 8), priority (3 choices), sheet number (format A-000), problem (max. 200 characters), date (calendar)." || «التخصص (قائمة من 8) والأولوية (3 اختيارات) ورقم اللوحة (بصيغة A-000) والمشكلة (200 حرف بحد أقصى) والتاريخ (تقويم).»
+diff: Free text cannot be counted. The strong form gives data that can be sorted on the same day. || النص الحر لا يمكن عدّه. أما النموذج القوي فيعطي بيانات يمكن فرزها في اليوم نفسه.
+mistake: Correcting data without noting what you changed || تصحيح البيانات دون تسجيل ما تغيّر
+mistake: Making every field required, so that people type "x" || جعل كل الحقول إلزامية فيكتب الناس «x»
+tip: Count unique values in a column. You will see the spelling variants. || احسب القيم الفريدة في العمود وسترى اختلافات الكتابة.
+tip: Tell people what happens with their entries. Quality rises. || أخبر الناس بما يحدث لإدخالاتهم، فترتفع الجودة.
+do spot: Select the data problems in this table extract. || اختر مشكلات البيانات في هذا الجزء من الجدول.
+. 2026-04-02 · Architecture · A-201 · open || 2026-04-02 · العمارة · A-201 · مفتوح
+* 02/04 · Arch. · A201 · Open? || 02/04 · Arch. · A201 · Open؟ || Different date, name and number formats. || صيغ مختلفة للتاريخ والاسم والرقم.
+. 2026-04-03 · MEP · M-110 · closed || 2026-04-03 · MEP · M-110 · مغلق
+* 2026-04-03 · MEP · M-110 · closed (second time) || 2026-04-03 · MEP · M-110 · مغلق (مرة ثانية) || The row is a duplicate. || الصف مكرر.
+* 2062-04-05 · Structure · S-300 · open || 2062-04-05 · الإنشائي · S-300 · مفتوح || The year is impossible. || السنة مستحيلة.
+q: Five spellings of one discipline exist. What is the lasting solution? || خمس طرق لكتابة تخصص واحد. ما الحل الدائم؟
++ A fixed list in the form || قائمة ثابتة في النموذج
+- A monthly correction by hand || تصحيح يدوي شهري
+- A warning email || بريد تحذيري
+- Deleting unusual names || حذف الأسماء غير المعتادة
+? Prevention costs once. Correction costs every month. || المنع يكلف مرة والتصحيح يكلف كل شهر.
+q: You want to add "date of birth" to a workshop form. What do you ask? || تريد إضافة «تاريخ الميلاد» لنموذج ورشة عمل. ماذا تسأل؟
++ "Do we really need it, and for what?" || «هل نحتاجه فعلًا؟ ولماذا؟»
+- "Should it be required?" || «هل يكون إلزاميًا؟»
+- "Which format is nicer?" || «أي صيغة أجمل؟»
+- Nothing, more data is better || لا شيء، البيانات الأكثر أفضل
+? Data you do not collect cannot leak. || البيانات التي لا تجمعها لا يمكن أن تتسرب.
+q: Before cleaning a data file you should… || قبل تنظيف ملف بيانات يجب أن…
++ Keep an unchanged original || تحتفظ بأصل دون تغيير
+- Delete rows with gaps || تحذف الصفوف الناقصة
+- Print it || تطبعه
+- Rename all columns || تعيد تسمية كل الأعمدة
+? You can always go back and show what you changed. || تستطيع دائمًا الرجوع وتوضيح ما غيّرته.
+apply: Look at a list your team fills in. Count spelling variants, gaps and duplicates in one column. Change one field to prevent the biggest problem. || انظر إلى قائمة يملؤها فريقك. احسب اختلافات الكتابة والفراغات والتكرار في عمود. وغيّر حقلًا لمنع أكبر مشكلة.
+reflect: Which form in your office asks for data that nobody uses? || أي نموذج في مكتبك يطلب بيانات لا يستخدمها أحد؟
+take: Prevent at the form. || امنع المشكلة في النموذج.
+take: Few fields, clear lists. || حقول قليلة وقوائم واضحة.
+take: Keep the original. || احتفظ بالأصل.
+
+=== dat-statistics
+title: Averages, spread and trends || المتوسطات والتشتت والاتجاهات
+summary: One average hides a lot. Look at the middle, the range and the number of cases. || المتوسط الواحد يخفي الكثير. انظر إلى الوسيط والمدى وعدد الحالات.
+level: L2
+skills: data-literacy
+pre: dat-basics
+keys: average median range trend statistics متوسط وسيط مدى اتجاه إحصاء
+goal: Choose between average and median || الاختيار بين المتوسط والوسيط
+goal: Tell a trend from normal ups and downs || التمييز بين الاتجاه والتذبذب الطبيعي
+why: "Average reply time: 5 days" can mean that everybody waits five days, or that half wait one day and half wait nine. || «متوسط زمن الرد 5 أيام» قد يعني أن الجميع ينتظر خمسة أيام، أو أن النصف ينتظر يومًا والنصف تسعة.
+case: Reply times in days: 1, 2, 2, 3, 27. The average is 7. Nobody waited seven days. || أزمنة الرد بالأيام: 1 و2 و2 و3 و27. المتوسط 7، ولم ينتظر أحد سبعة أيام.
+learn: The average (mean) adds all values and divides by their number. The median is the value in the middle when you sort them. The range shows the distance from the smallest to the largest. Extreme values pull the average, but hardly move the median. || المتوسط الحسابي يجمع القيم ويقسمها على عددها. والوسيط هو القيمة الوسطى بعد الترتيب. والمدى يوضح المسافة بين أصغر وأكبر قيمة. القيم المتطرفة تسحب المتوسط ولا تغيّر الوسيط كثيرًا.
+idea: Show median and range together: "2 days, from 1 to 27". || اعرض الوسيط والمدى معًا: «يومان، من 1 إلى 27».
+idea: Look at the extreme case. It often tells the best story. || انظر إلى الحالة المتطرفة، فهي غالبًا أفضل درس.
+idea: A trend needs several points in one direction, not two. || الاتجاه يحتاج نقاطًا كثيرة في جهة واحدة وليس نقطتين.
+idea: Few cases mean little certainty. || الحالات القليلة تعني يقينًا قليلًا.
+step: Sort the values and look at them. || رتب القيم وانظر إليها.
+step: Calculate median, average and range. || احسب الوسيط والمتوسط والمدى.
+step: Ask what the extreme values mean. || اسأل ماذا تعني القيم المتطرفة.
+step: Draw the values over time before you speak of a trend. || ارسم القيم عبر الزمن قبل الحديث عن اتجاه.
+weak: "Average 7 days, the team is slow." || «المتوسط 7 أيام، الفريق بطيء.»
+strong: "Half of the replies took two days or less. One reply took 27 days, because the owner was on leave without a deputy. We need a deputy, not a faster team." || «نصف الردود استغرق يومين أو أقل. رد واحد استغرق 27 يومًا لأن المسؤول كان في إجازة دون بديل. نحتاج بديلًا وليس فريقًا أسرع.»
+diff: The average blames everybody. Looking at the values shows one case and its real cause. || المتوسط يلوم الجميع. أما النظر إلى القيم فيُظهر حالة واحدة وسببها الحقيقي.
+mistake: Deleting an extreme value because it spoils the chart || حذف قيمة متطرفة لأنها تفسد الرسم
+mistake: Averaging averages of groups with different sizes || حساب متوسط المتوسطات لمجموعات مختلفة الحجم
+tip: Write n (the number of cases) next to every average. || اكتب عدد الحالات n بجوار كل متوسط.
+tip: Compare the same months of two years when work is seasonal. || قارن الشهور نفسها في عامين عندما يكون العمل موسميًا.
+do match: Values: 2, 3, 3, 4, 8. Match each word with its result. || القيم: 2 و3 و3 و4 و8. وصّل كل كلمة بنتيجتها.
+= Average || المتوسط || 4 || 4
+= Median || الوسيط || 3 || 3
+= Range || المدى || 6 || 6
+= Number of cases || عدد الحالات || 5 || 5
+q: Values: 1, 2, 2, 3, 27. Which number describes a usual case best? || القيم: 1 و2 و2 و3 و27. أي رقم يصف الحالة المعتادة؟
++ The median, 2 || الوسيط 2
+- The average, 7 || المتوسط 7
+- The maximum, 27 || الحد الأقصى 27
+- The sum, 35 || المجموع 35
+? Four of the five values lie close to 2. || أربع من خمس قيم قريبة من 2.
+q: Errors: March 4, April 6. What can you conclude? || الأخطاء: مارس 4 وأبريل 6. ماذا تستنتج؟
++ Not much yet; collect more months || القليل حتى الآن؛ اجمع شهورًا أكثر
+- Quality is falling by 50% || الجودة تنخفض 50%
+- The team needs new people || الفريق يحتاج أشخاصًا جددًا
+- May will have 8 errors || مايو سيكون به 8 أخطاء
+? Two points always form a line. That is not a trend. || نقطتان تصنعان خطًا دائمًا، وهذا ليس اتجاهًا.
+q: Team A: average 80 from 2 tests. Team B: average 60 from 18 tests. What is the average of all tests? || الفريق A متوسطه 80 من اختبارين، والفريق B متوسطه 60 من 18 اختبارًا. ما متوسط كل الاختبارات؟
++ 62 || 62
+- 70 || 70
+- 80 || 80
+- 65 || 65
+? (80×2 + 60×18) / 20 = 1,240 / 20 = 62. || (80×2 + 60×18) ÷ 20 = 1240 ÷ 20 = 62.
+apply: Take one list of times, costs or counts. Find median, average, range and number of cases. Write one sentence that the average alone would have hidden. || خذ قائمة أزمنة أو تكاليف أو أعداد. احسب الوسيط والمتوسط والمدى وعدد الحالات. واكتب جملة كان المتوسط وحده سيخفيها.
+reflect: Which average in your reports deserves a second look? || أي متوسط في تقاريرك يستحق نظرة ثانية؟
+take: Median, range, number of cases. || الوسيط والمدى وعدد الحالات.
+take: Study the extreme case. || ادرس الحالة المتطرفة.
+take: Two points are not a trend. || نقطتان ليستا اتجاهًا.
+
+=== dat-cause
+title: Correlation is not cause || الارتباط ليس سببًا
+summary: Two things that move together may share a third reason. Look for it before you act. || قد يتحرك شيئان معًا لسبب ثالث. ابحث عنه قبل التصرف.
+level: L3
+skills: data-literacy problem-solving
+pre: dat-statistics
+keys: correlation causation confounder ارتباط سببية متغير خفي
+goal: Find other explanations for a pattern || إيجاد تفسيرات أخرى لنمط
+goal: Plan a simple comparison || تخطيط مقارنة بسيطة
+why: Wrong causes lead to expensive cures that change nothing. || الأسباب الخاطئة تقود إلى علاج مكلف لا يغير شيئًا.
+case: Projects with more meetings have more delays. A manager wants to cut all meetings. || المشروعات ذات الاجتماعات الأكثر بها تأخير أكثر، ويريد مدير إلغاء كل الاجتماعات.
+learn: When two numbers move together we speak of correlation. There are four possible reasons: A causes B; B causes A; something else causes both; or it is chance. Large, difficult projects have more meetings and more delays. Fewer meetings would not make them small. || عندما يتحرك رقمان معًا نتحدث عن ارتباط. وهناك أربعة احتمالات: A يسبب B، أو B يسبب A، أو شيء آخر يسبب الاثنين، أو مصادفة. المشروعات الكبيرة الصعبة بها اجتماعات وتأخير أكثر، وتقليل الاجتماعات لن يجعلها صغيرة.
+idea: Ask: "What else is different between the groups?" || اسأل: «ما المختلف أيضًا بين المجموعتين؟»
+idea: Compare like with like: only large projects, only one client type. || قارن المتشابه: المشروعات الكبيرة فقط أو نوع عميل واحد.
+idea: A cause comes before its effect and has a believable path. || السبب يسبق أثره وله مسار مقنع.
+idea: The best check is a small trial with a comparison group. || أفضل اختبار تجربة صغيرة مع مجموعة مقارنة.
+step: Write the claimed cause as "A leads to B because…". || اكتب السبب المدعى بصيغة «A يؤدي إلى B لأن…».
+step: Write two other explanations. || اكتب تفسيرين آخرين.
+step: Compare similar cases. || قارن حالات متشابهة.
+step: Try the change in a small group and watch both groups. || جرّب التغيير في مجموعة صغيرة وراقب المجموعتين.
+weak: "Teams with the new software have fewer errors. The software works." || «الفرق اللي معاها البرنامج الجديد أخطاؤها أقل. يبقى البرنامج شغال.»
+strong: "The software went first to our most experienced teams. We now compare two similar teams for two months: one with it, one without." || «ذهب البرنامج أولًا إلى أكثر فرقنا خبرة. لذلك نقارن الآن فريقين متشابهين لشهرين: أحدهما به والآخر دونه.»
+diff: Experience may explain the difference. The strong plan separates the software from the people. || قد تفسر الخبرة الفرق. والخطة القوية تفصل أثر البرنامج عن الأشخاص.
+mistake: Using one success story as proof || استخدام قصة نجاح واحدة كدليل
+mistake: Stopping at the first explanation you like || التوقف عند أول تفسير يعجبك
+tip: Say "is connected with" until you know more than that. || قل «يرتبط بـ» حتى تعرف أكثر.
+tip: Ask someone who disagrees with you to explain the pattern. || اطلب ممن يخالفك تفسير النمط.
+do cards: Read the pattern, find a third reason, then compare. || اقرأ النمط وابحث عن سبب ثالث ثم قارن.
+= People who attend training get better reviews. || من يحضرون التدريب يحصلون على تقييم أفضل. || Motivated people may choose training and also work better. || قد يختار المتحمسون التدريب ويعملون أفضل أيضًا.
+= Sites with more safety reports have more accidents. || المواقع ذات تقارير السلامة الأكثر بها حوادث أكثر. || Large sites have more of both, and some sites do not report. || المواقع الكبيرة بها أكثر من الاثنين وبعض المواقع لا تبلغ.
+= Drawings printed on Thursday contain more errors. || اللوحات المطبوعة يوم الخميس بها أخطاء أكثر. || Deadlines fall on Thursday, so checking is shorter. || المواعيد تقع يوم الخميس فتقصر المراجعة.
+q: Delays and meetings rise together. What is the most useful next step? || يزيد التأخير والاجتماعات معًا. ما الخطوة الأكثر فائدة؟
++ Compare projects of similar size || مقارنة مشروعات متقاربة الحجم
+- Cancel all meetings || إلغاء كل الاجتماعات
+- Add meetings to the fast projects || إضافة اجتماعات للمشروعات السريعة
+- Stop measuring || إيقاف القياس
+? Size may explain both. || قد يفسر الحجم الاثنين.
+q: Which finding is closest to a cause? || أي نتيجة أقرب إلى سبب؟
++ Two similar teams, one change, different result || فريقان متشابهان وتغيير واحد ونتيجة مختلفة
+- One team improved last year || فريق تحسّن العام الماضي
+- A chart in which both lines rise together || رسم يرتفع فيه الخطان معًا
+- The opinion of an expert || رأي خبير
+? Only the change differs, so it is the best explanation. || الاختلاف الوحيد هو التغيير، فهو أفضل تفسير.
+q: How do you write a pattern whose cause you do not know? || كيف تكتب نمطًا لا تعرف سببه؟
++ "A is connected with B in our 24 projects" || «يرتبط A بـB في 24 مشروعًا لدينا»
+- "A causes B" || «A يسبب B»
+- "B proves A" || «B يثبت A»
+- "Many experts agree that A leads to B" || «يتفق خبراء كثيرون أن A يؤدي إلى B»
+? The wording is honest and shows the number of cases. || الصياغة صادقة وتوضح عدد الحالات.
+apply: Choose one "because" that your team repeats. Write two other explanations and the comparison that would test them. || اختر جملة «لأن» يكررها فريقك. اكتب تفسيرين آخرين والمقارنة التي تختبرهما.
+reflect: Which decision was based on a pattern without a cause? || أي قرار بُني على نمط دون سبب؟
+take: A, B, a third reason or chance. || A أو B أو سبب ثالث أو مصادفة.
+take: Compare like with like. || قارن المتشابه.
+
+=== dat-kpi
+title: Choose measures that matter || اختر مقاييس مهمة
+summary: A good KPI answers a question, has a definition and leads to an action. || المؤشر الجيد يجيب عن سؤال وله تعريف ويقود إلى إجراء.
+level: L3
+skills: data-literacy strategy-change
+pre: dat-basics
+keys: KPI indicator target measurement مؤشر أداء هدف قياس
+goal: Turn a goal into one or two KPIs || تحويل الهدف إلى مؤشر أو اثنين
+goal: Recognize measures that cause bad behavior || التعرف على المقاييس التي تسبب سلوكًا سيئًا
+why: People improve what is measured, even when it is the wrong thing. || يحسّن الناس ما يُقاس حتى لو كان الشيء الخطأ.
+case: A team is measured by the number of sheets issued. The number rises, and so does the number of revisions. || يُقاس فريق بعدد اللوحات الصادرة. يرتفع العدد وترتفع معه الإصدارات المعدلة.
+idea: Start with the question: "Are we answering the site quickly enough?" || ابدأ بالسؤال: «هل نرد على الموقع بسرعة كافية؟»
+idea: Define formula, source, period, owner and limits. || حدد المعادلة والمصدر والفترة والمسؤول والحدود.
+idea: Pair speed with quality. || اقرن السرعة بالجودة.
+idea: Measure processes, not people. Small teams make individuals visible. || قِس العمليات وليس الأشخاص، فالفرق الصغيرة تكشف الأفراد.
+step: Write the goal and the decision that the KPI supports. || اكتب الهدف والقرار الذي يخدمه المؤشر.
+step: Choose one main and one guard measure. || اختر مقياسًا رئيسيًا ومقياسًا حارسًا.
+step: Fill in the definition card. || املأ بطاقة التعريف.
+step: After three months ask: did it change any decision? || بعد ثلاثة أشهر اسأل: هل غيّر أي قرار؟
+weak: "KPI: 100% professionalism." || «مؤشر: 100% احترافية.»
+strong: "RFI reply time: median work days from received to answered. Source: RFI log. Monthly. Owner: Hatem. Target: 4 days. Guard: share of replies returned as unclear. Limit: excludes RFIs waiting for the client." || «زمن الرد على الاستفسارات: وسيط أيام العمل من الاستلام إلى الرد. المصدر: سجل الاستفسارات. شهري. المسؤول: حاتم. الهدف: 4 أيام. الحارس: نسبة الردود المعادة لعدم الوضوح. الحد: يستثني ما ينتظر العميل.»
+diff: Professionalism cannot be counted. The strong card lets two people calculate the same number. || الاحترافية لا تُعد. أما البطاقة القوية فتجعل شخصين يصلان إلى الرقم نفسه.
+mistake: Twenty KPIs on one page || عشرون مؤشرًا في صفحة واحدة
+mistake: Setting a target without knowing today's value || وضع هدف دون معرفة القيمة الحالية
+tip: Ask: "How could someone reach this target and still do harm?" || اسأل: «كيف يمكن تحقيق هذا الهدف مع إحداث ضرر؟»
+tip: Stop a KPI that nobody has used for three months. || أوقف أي مؤشر لم يستخدمه أحد لثلاثة أشهر.
+do match: Match the measure with the guard that protects it. || وصّل المقياس بالحارس الذي يحميه.
+= Sheets issued per week || اللوحات الصادرة أسبوعيًا || Sheets revised because of errors || اللوحات المعدلة بسبب أخطاء
+= RFI reply time || زمن الرد على الاستفسارات || Replies returned as unclear || الردود المعادة لعدم الوضوح
+= Training hours || ساعات التدريب || Skills used at work || المهارات المستخدمة في العمل
+= Cost saved || التكلفة الموفرة || Complaints from users || شكاوى المستخدمين
+q: A team is measured only by speed. What will probably happen? || يُقاس فريق بالسرعة فقط. ماذا يحدث غالبًا؟
++ Checking gets shorter and errors rise || تقصر المراجعة وتزيد الأخطاء
+- Quality improves by itself || تتحسن الجودة وحدها
+- The team works fewer hours || يعمل الفريق ساعات أقل
+- Nothing || لا شيء
+? People protect the number they are judged by. || يحمي الناس الرقم الذي يُحكم عليهم به.
+q: Which KPI has a complete idea behind it? || أي مؤشر وراءه فكرة مكتملة؟
++ Median days to answer an RFI, monthly, from the log || وسيط أيام الرد على الاستفسار شهريًا من السجل
+- Better coordination between all of the disciplines || تنسيق أفضل بين كل التخصصات
+- Happy clients || عملاء سعداء
+- Many innovations || ابتكارات كثيرة
+? It says what, how often and from where. || يوضح ماذا وكم مرة ومن أين.
+q: A team has three people. You publish "errors per person". What is the problem? || فريق من ثلاثة أشخاص ونشرت «الأخطاء لكل شخص». ما المشكلة؟
++ It exposes individuals and stops honest reporting || يكشف الأفراد ويوقف الإبلاغ الصادق
+- The numbers are too small to print || الأرقام أصغر من أن تُطبع
+- It needs a pie chart || يحتاج رسمًا دائريًا
+- There is no problem || لا توجد مشكلة
+? Next month the errors will be hidden, not solved. || الشهر القادم ستُخفى الأخطاء ولن تُحل.
+apply: Write a definition card for one KPI you use or need: question, formula, source, period, owner, guard, limits. || اكتب بطاقة تعريف لمؤشر تستخدمه أو تحتاجه: السؤال والمعادلة والمصدر والفترة والمسؤول والحارس والحدود.
+reflect: Which number makes your team behave strangely? || أي رقم يجعل فريقك يتصرف بشكل غريب؟
+take: Question, definition, action. || سؤال وتعريف وإجراء.
+take: Every speed needs a guard. || كل سرعة تحتاج حارسًا.
+
+=== dat-charts
+title: Choose and draw honest charts || اختر رسومًا بيانية صادقة
+summary: Pick the chart that matches the question and never let the axis tell a lie. || اختر الرسم المناسب للسؤال ولا تدع المحور يكذب.
+level: L2
+skills: data-storytelling
+pre: dat-basics
+keys: chart graph axis visualization misleading رسم بياني محور تصور البيانات رسوم مضللة
+goal: Match a question with a chart type || مواءمة السؤال مع نوع الرسم
+goal: Find misleading parts of a chart || اكتشاف الأجزاء المضللة في رسم
+why: People believe a picture faster than a table. That is a responsibility. || يصدق الناس الصورة أسرع من الجدول، وهذه مسؤولية.
+case: A bar chart shows a "huge" jump from 96 to 98 days. The axis starts at 95. || رسم أعمدة يعرض قفزة «ضخمة» من 96 إلى 98 يومًا، والمحور يبدأ من 95.
+idea: Compare groups: bars. Over time: line. Parts of a whole: a few bars or one stacked bar. Relationship: points. || للمقارنة: أعمدة. عبر الزمن: خط. أجزاء من كل: أعمدة قليلة أو عمود مقسم. للعلاقة: نقاط.
+idea: Bars start at zero. Lines may start elsewhere if you say so. || الأعمدة تبدأ من الصفر، والخط قد يبدأ من غيره إذا وضّحت ذلك.
+idea: One message per chart, written in the title. || رسالة واحدة لكل رسم مكتوبة في العنوان.
+idea: Color should not be the only difference. Use labels, too. || لا يكون اللون الفرق الوحيد. استخدم التسميات أيضًا.
+step: Write the question in words. || اكتب السؤال بالكلمات.
+step: Choose the simplest chart that answers it. || اختر أبسط رسم يجيب عنه.
+step: Remove everything that does not help: 3D, shadows, extra lines. || احذف كل ما لا يفيد: ثلاثي الأبعاد والظلال والخطوط الزائدة.
+step: Add unit, source and number of cases. || أضف الوحدة والمصدر وعدد الحالات.
+weak: A 3D pie chart with nine colors and the title "Data". || رسم دائري ثلاثي الأبعاد بتسعة ألوان وعنوان «بيانات».
+strong: Four horizontal bars from zero, sorted. Title: "MEP waits longest for replies: 9 days". Source: RFI log, May, n = 62. || أربعة أعمدة أفقية من الصفر ومرتبة. العنوان: «فريق MEP ينتظر أطول مدة للرد: 9 أيام». المصدر: سجل الاستفسارات، مايو، n = 62.
+diff: The weak chart needs an explanation. The strong one can be understood in five seconds and checked. || الرسم الضعيف يحتاج شرحًا. أما القوي فيُفهم في خمس ثوانٍ ويمكن مراجعته.
+mistake: Two different axes that make lines cross "by magic" || محوران مختلفان يجعلان الخطوط تتقاطع «بالسحر»
+mistake: Showing only the months that look good || عرض الشهور الجيدة فقط
+tip: Cover the title. Can a colleague still see the message? || غطِّ العنوان. هل ما زال الزميل يرى الرسالة؟
+tip: Print it in gray. If it still works, color is not the only signal. || اطبعه بالرمادي. إذا ظل واضحًا فاللون ليس الإشارة الوحيدة.
+do match: Match the question with the chart. || وصّل السؤال بالرسم.
+= How did reply time develop this year? || كيف تطور زمن الرد هذا العام؟ || Line || خط
+= Which discipline has most open comments? || أي تخصص لديه أكثر ملاحظات مفتوحة؟ || Sorted bars || أعمدة مرتبة
+= Is a larger area linked with more RFIs? || هل ترتبط المساحة الأكبر باستفسارات أكثر؟ || Points || نقاط
+= What are the exact values for 6 rooms? || ما القيم الدقيقة لست غرف؟ || Table || جدول
+q: The bars show 96 and 98, and the axis starts at 95. What is wrong? || الأعمدة تعرض 96 و98 والمحور يبدأ من 95. ما الخطأ؟
++ The difference looks far larger than it is || يبدو الفرق أكبر كثيرًا من حقيقته
+- The bars should be 3D || يجب أن تكون الأعمدة ثلاثية الأبعاد
+- The values are too close to be shown in bars || القيم متقاربة جدًا فلا تُعرض بأعمدة
+- Nothing || لا شيء
+? We read the length of bars. Cutting the axis changes the length ratio. || نحن نقرأ طول الأعمدة، وقص المحور يغيّر النسبة.
+q: Which title carries a message? || أي عنوان يحمل رسالة؟
++ "Half of all returns lack a sheet number" || «نصف الطلبات المعادة ينقصها رقم اللوحة»
+- "Returns 2026" || «الطلبات المعادة 2026»
+- "Chart 4" || «رسم 4»
+- "Overview of returns by reason and month" || «نظرة عامة على الإعادة حسب السبب والشهر»
+? The reader knows at once what to see and what to do. || يعرف القارئ فورًا ما يراه وما يفعله.
+m: What belongs on every chart? || ما الذي يجب أن يوجد في كل رسم؟
++ Unit || الوحدة
++ Source and period || المصدر والفترة
+- A company slogan || شعار دعائي
+- A 3D effect || تأثير ثلاثي الأبعاد
+? Readers can then judge and repeat the result. || عندها يستطيع القارئ الحكم وتكرار النتيجة.
+apply: Redraw one chart from a report: question, simplest form, message title, zero line, source. Show both versions to a colleague and note what they understood. || أعد رسم مخطط من تقرير: السؤال وأبسط شكل وعنوان برسالة وخط الصفر والمصدر. اعرض النسختين على زميل وسجّل ما فهمه.
+reflect: Which chart in your reports is there only because it looks good? || أي رسم في تقاريرك موجود لأنه جميل فقط؟
+take: Question first, chart second. || السؤال أولًا ثم الرسم.
+take: Bars start at zero. || الأعمدة تبدأ من الصفر.
+take: The title is the message. || العنوان هو الرسالة.
+
+=== dat-dashboards
+title: Dashboards and Power BI basics || لوحات المتابعة وأساسيات Power BI
+summary: A dashboard answers a few questions for one group of people, from data that updates. || لوحة المتابعة تجيب عن أسئلة قليلة لمجموعة واحدة من بيانات تتحدث.
+level: L3
+skills: data-storytelling spreadsheets
+pre: dat-kpi dat-charts
+tool: Microsoft Power BI
+keys: dashboard Power BI report filter refresh لوحة متابعة باور بي آي تصفية تحديث
+goal: Plan a dashboard on paper || تخطيط لوحة متابعة على الورق
+goal: Know the main parts of a BI tool || معرفة الأجزاء الرئيسية لأداة تحليل
+why: Many dashboards are opened once. The useful ones are open in every Monday meeting. || لوحات كثيرة تُفتح مرة واحدة، والمفيدة تُفتح في اجتماع كل أسبوع.
+case: A dashboard has 28 charts. In the meeting people ask for "the simple Excel table" again. || لوحة متابعة بها 28 رسمًا، وفي الاجتماع يطلب الناس «جدول Excel البسيط» مرة أخرى.
+learn: A BI tool such as Power BI has four jobs: connect to data, clean it, define relations and measures, and show it with filters. The visible page is the last step. If definitions are unclear, the tool only shows confusion faster. || أداة التحليل مثل Power BI لها أربع وظائف: الاتصال بالبيانات وتنظيفها وتعريف العلاقات والمقاييس ثم عرضها مع مرشحات. والصفحة الظاهرة هي آخر خطوة. وإذا كانت التعريفات غامضة تعرض الأداة الارتباك أسرع فقط.
+idea: One audience, three to five questions, one page. || جمهور واحد ومن ثلاثة إلى خمسة أسئلة وصفحة واحدة.
+idea: Most important number top right in Arabic, top left in English. || أهم رقم أعلى اليمين في العربية وأعلى اليسار في الإنجليزية.
+idea: Show the date of the last refresh. || اعرض تاريخ آخر تحديث.
+idea: Access follows need. Salaries and personal data are not for everyone. || الصلاحية حسب الحاجة. الرواتب والبيانات الشخصية ليست للجميع.
+step: Ask the users which decision they take with it. || اسأل المستخدمين أي قرار يتخذونه بها.
+step: Draw it on paper, and let them use the paper once. || ارسمها على ورقة ودعهم يستخدمونها مرة.
+step: Prepare one clean table for each kind of data. || جهّز جدولًا نظيفًا لكل نوع بيانات.
+step: Build, compare with a manual count, then publish. || ابنِ وقارن بعد يدوي ثم انشر.
+weak: "Put everything on it. They can filter." || «حط كل حاجة، وهم يفلتروا.»
+strong: "For discipline leads, every Monday: open comments by age, RFIs over four days, sheets due this week. Updated at 7:00. A click shows the list." || «لقادة التخصصات كل اثنين: الملاحظات المفتوحة حسب العمر والاستفسارات فوق أربعة أيام واللوحات المستحقة هذا الأسبوع. تتحدث الساعة 7:00 والضغط يعرض القائمة.»
+diff: "Everything" leaves the work to the reader. The strong plan has a user, a moment and three questions. || «كل حاجة» تترك العمل للقارئ. أما الخطة القوية فلها مستخدم ووقت وثلاثة أسئلة.
+mistake: Showing green lights without explaining the rule || عرض أضواء خضراء دون توضيح القاعدة
+mistake: Building before the definitions are agreed || البناء قبل الاتفاق على التعريفات
+tip: Watch someone use it in silence for two minutes. || راقب شخصًا يستخدمها بصمت لدقيقتين.
+tip: If you have no BI tool, a clean pivot table does most of this. || إذا لم تتوفر أداة تحليل فالجدول المحوري النظيف يؤدي معظم هذا.
+do order: Put the dashboard work in order. || رتب عمل لوحة المتابعة.
+> Agree the decision and the questions || الاتفاق على القرار والأسئلة
+> Agree the definitions || الاتفاق على التعريفات
+> Prepare clean tables || تجهيز جداول نظيفة
+> Test a paper sketch with users || اختبار رسم ورقي مع المستخدمين
+> Build and compare with a manual count || البناء والمقارنة بعد يدوي
+> Publish with the right access || النشر بالصلاحيات المناسبة
+q: People do not use the dashboard. What do you do first? || لا يستخدم الناس لوحة المتابعة. ما أول خطوة؟
++ Ask which decision they need to take, and when || تسأل أي قرار يحتاجون إلى اتخاذه ومتى
+- Add more charts || تضيف رسومًا أكثر
+- Change the colors || تغيّر الألوان
+- Send a reminder with the link every morning || ترسل تذكيرًا بالرابط كل صباح
+? A dashboard lives only if it helps a real decision. || لا تعيش اللوحة إلا إذا خدمت قرارًا حقيقيًا.
+q: A number differs from the monthly report. What is the likely reason? || رقم يختلف عن التقرير الشهري. ما السبب المرجح؟
++ Different definition or refresh date || تعريف أو تاريخ تحديث مختلف
+- The computer is wrong || الجهاز مخطئ
+- The report uses another font || التقرير بخط آخر
+- Dashboards always differ || اللوحات تختلف دائمًا
+? Show definition and date, and most disputes end. || اعرض التعريف والتاريخ وستنتهي معظم الخلافات.
+q: The dashboard contains sick days by name. Who should see it? || تحتوي اللوحة على أيام المرض بالأسماء. من يراها؟
++ Only the people whose job requires it || من يتطلب عمله ذلك فقط
+- Everyone, for transparency || الجميع للشفافية
+- All managers || كل المديرين
+- Anyone who has the link || أي شخص لديه الرابط
+? Health data is personal and needs strict access. || البيانات الصحية شخصية وتحتاج صلاحيات صارمة.
+apply: Sketch a one-page dashboard for one meeting: user, decision, three questions, definitions. Test the paper version in the meeting and record what was used. || ارسم لوحة في صفحة لاجتماع واحد: المستخدم والقرار وثلاثة أسئلة والتعريفات. اختبر النسخة الورقية وسجّل ما استُخدم.
+reflect: Which chart would nobody miss tomorrow? || أي رسم لن يفتقده أحد غدًا؟
+take: One audience, one page, one decision. || جمهور واحد وصفحة واحدة وقرار واحد.
+take: Definitions before design. || التعريفات قبل التصميم.
+
+=== dat-story
+title: Tell the story in the numbers || اروِ قصة الأرقام
+summary: Say what happened, why it matters and what to do, with one chart as evidence. || قل ما حدث ولماذا يهم وما العمل، مع رسم واحد كدليل.
+level: L3
+skills: data-storytelling presenting
+pre: dat-charts dat-cause
+keys: data storytelling presentation decision insight قصة البيانات عرض قرار استنتاج
+goal: Build a three-part data story || بناء قصة بيانات من ثلاثة أجزاء
+goal: Present limits and uncertainty honestly || عرض الحدود وعدم اليقين بأمانة
+why: Decision makers do not lack data. They lack a sentence that begins with "So we should…". || لا يفتقد أصحاب القرار البيانات، بل جملة تبدأ بـ«لذلك علينا…».
+case: You have 12 minutes with management. You brought 19 tables about rework. || لديك 12 دقيقة مع الإدارة وأحضرت 19 جدولًا عن إعادة العمل.
+idea: Three parts: what, so what, now what. || ثلاثة أجزاء: ماذا حدث؟ ولماذا يهم؟ وما العمل الآن؟
+idea: One surprising fact opens the ears. || حقيقة واحدة مفاجئة تفتح الآذان.
+idea: Say how sure you are and what you do not know. || قل ما مدى تأكدك وما لا تعرفه.
+idea: Keep details ready, but do not show them first. || جهّز التفاصيل ولا تعرضها أولًا.
+step: Write the recommendation in one sentence. || اكتب التوصية في جملة.
+step: Choose the one chart that supports it. || اختر الرسم الواحد الذي يدعمها.
+step: Add effect in hours, money or risk, with its basis. || أضف الأثر بالساعات أو المال أو الخطر مع أساسه.
+step: Name the limit and the next check. || اذكر الحد والمراجعة القادمة.
+weak: "Here are the tables. As you can see, there is a lot of rework." || «دي الجداول، وزي ما انتوا شايفين فيه إعادة شغل كتير.»
+strong: "A third of our rework in May came from one cause: late lift data. That was about 60 hours. We suggest asking for lift data at concept stage and checking the result in September. Basis: 41 records from three projects." || «ثلث إعادة العمل في مايو جاء من سبب واحد: تأخر بيانات المصاعد، أي نحو 60 ساعة. نقترح طلبها في مرحلة الفكرة ومراجعة النتيجة في سبتمبر. الأساس: 41 سجلًا من ثلاثة مشروعات.»
+diff: The weak version asks the audience to find the point. The strong one gives fact, effect, action, check and basis. || النسخة الضعيفة تطلب من الجمهور إيجاد النقطة. أما القوية فتعطي الحقيقة والأثر والإجراء والمراجعة والأساس.
+mistake: Starting with the method || البدء بالمنهجية
+mistake: Hiding data that does not fit || إخفاء بيانات لا تناسب القصة
+tip: Practice the one-minute version. You may only get one minute. || تدرّب على نسخة الدقيقة الواحدة، فقد لا تحصل على أكثر.
+tip: Ask a colleague for the hardest question before the meeting. || اطلب من زميل أصعب سؤال قبل الاجتماع.
+do order: Put the data story in order. || رتب قصة البيانات.
+> One fact that matters to the audience || حقيقة تهم الجمهور
+> Its effect in hours, money or risk || أثرها بالساعات أو المال أو الخطر
+> The recommended action || الإجراء المقترح
+> Limits and next check || الحدود والمراجعة القادمة
+q: You have one minute. What do you say? || لديك دقيقة واحدة. ماذا تقول؟
++ Fact, effect and recommendation || الحقيقة والأثر والتوصية
+- The history of the project || تاريخ المشروع
+- The way you collected the data || طريقة جمع البيانات
+- An overview of all charts || نظرة عامة على كل الرسوم
+? Method and details follow if people ask. || المنهجية والتفاصيل تأتي عند السؤال.
+q: One project does not fit your story. What do you do? || مشروع واحد لا يناسب قصتك. ماذا تفعل؟
++ Mention it and explain what is different || تذكره وتوضح المختلف فيه
+- Leave it out, because it confuses the audience || تتركه لأنه يربك الجمهور
+- Change its numbers || تغيّر أرقامه
+- Cancel the talk || تلغي العرض
+? An honest exception makes the rest more believable. || الاستثناء الصادق يجعل الباقي أكثر مصداقية.
+q: Which sentence shows honest uncertainty? || أي جملة توضح عدم اليقين بأمانة؟
++ "Three projects show this; we will check again after ten." || «يظهر ذلك في ثلاثة مشروعات، وسنراجع بعد عشرة.»
+- "This is proven." || «هذا مثبت.»
+- "It is proven, because all three projects agree with it." || «هذا مثبت لأن المشروعات الثلاثة تتفق معه.»
+- "Trust me." || «ثقوا بي.»
+? It gives the basis and the next step. || تعطي الأساس والخطوة التالية.
+apply: Turn one table into a one-minute story with fact, effect, action, limit. Tell it to someone and record the question they asked. || حوّل جدولًا إلى قصة من دقيقة: حقيقة وأثر وإجراء وحد. احكها لشخص وسجّل سؤاله.
+reflect: Which important number do you know that has never led to action? || أي رقم مهم تعرفه ولم يؤدِّ إلى إجراء؟
+take: What, so what, now what. || ماذا ولماذا يهم وما العمل.
+take: Show the limits yourself. || اعرض الحدود بنفسك.

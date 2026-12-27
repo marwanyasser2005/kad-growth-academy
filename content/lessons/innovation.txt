@@ -1,0 +1,428 @@
+=== solve-root-cause
+title: Find contributing causes || تحديد الأسباب المساهمة
+summary: Root-cause work tests a chain of evidence and avoids blaming the nearest person. || يختبر تحليل السبب الجذري سلسلة أدلة ويتجنب لوم أقرب شخص.
+level: L2
+skills: problem-solving quality
+pre: solve-frame
+keys: root cause five whys analysis السبب الجذري لماذا تحليل
+goal: Build a timeline of facts || بناء تسلسل زمني من الحقائق
+goal: Ask "why" until you reach something you can change || السؤال «لماذا» حتى الوصول إلى شيء يمكن تغييره
+goal: Test a cause before you pay to fix it || اختبار السبب قبل الدفع لإصلاحه
+why: Fixing the visible error repairs one sheet. Fixing its cause protects every project after it. || إصلاح الخطأ الظاهر يصحح لوحة واحدة. أما إصلاح سببه فيحمي كل المشروعات التالية.
+case: Repeated rework is attributed to carelessness without reviewing inputs or controls. || نُسب تكرار إعادة العمل إلى الإهمال دون مراجعة المدخلات أو الضوابط.
+idea: Most failures have several contributing causes. Look for a system, not a culprit. || معظم الإخفاقات لها عدة أسباب مساهمة. ابحث عن النظام لا عن مذنب.
+idea: Ask “why” until you reach something you can change, then check it with evidence. || اسأل «لماذا» حتى تصل إلى شيء يمكنك تغييره ثم تحقق منه بالدليل.
+idea: “Human error” is where the question starts, not where it ends. || «الخطأ البشري» بداية السؤال وليس نهايته.
+idea: Compare a case that failed with one that worked. || قارن حالة فشلت بحالة نجحت.
+step: Draw the timeline with facts only. || ارسم التسلسل الزمني بالحقائق فقط.
+step: Ask why at each point where it could have been stopped. || اسأل لماذا عند كل نقطة كان يمكن إيقاف الخطأ فيها.
+step: Find evidence for each cause. || ابحث عن دليل لكل سبب.
+step: Fix the cause that would stop the most repeats. || أصلح السبب الذي يمنع أكبر قدر من التكرار.
+weak: “The error happened because Ahmed did not concentrate.” || «حدث الخطأ لأن أحمد لم يكن مركزًا.»
+strong: “The old level was used because the plan was sent by chat, the shared folder was not updated, and the checklist has no level check.” || «استُخدم المنسوب القديم لأن المخطط أُرسل عبر الدردشة، والمجلد المشترك لم يُحدَّث، وقائمة الفحص لا تتضمن المناسيب.»
+diff: The weak sentence ends with a name. The strong one finds three gaps in the system that could catch anyone. || الجملة الضعيفة تنتهي باسم. أما القوية فتكشف ثلاث فجوات في النظام قد يقع فيها أي شخص.
+mistake: Stopping at the first plausible why. || التوقف عند أول سبب محتمل.
+mistake: Stopping at "human error" || التوقف عند «خطأ بشري»
+tip: Invite the person who did the work. They know the real steps. || ادعُ الشخص الذي نفذ العمل، فهو يعرف الخطوات الفعلية.
+tip: Compare with a case that went well. || قارن بحالة نجحت.
+do order: Put the why-chain in order, from the event to the cause. || رتب سلسلة «لماذا» من الحدث إلى السبب.
+> The site built from an old plan || نفذ الموقع من مخطط قديم
+> The old plan was in the chat group || كان المخطط القديم في مجموعة الدردشة
+> The shared folder was updated a day later || حُدث المجلد المشترك بعد يوم
+> No one owns the update on issue day || لا يوجد مسؤول عن التحديث يوم الإصدار
+q: A wrong revision reached the site. Which cause is most useful to fix? || وصل إصدار خاطئ إلى الموقع. أي سبب إصلاحه أنفع؟
++ There is no single place showing the current revision || لا يوجد مكان واحد يوضح الإصدار الحالي
+- The site engineer did not concentrate when opening the attached files || مهندس الموقع لم يركز عند فتح الملفات المرفقة
+- The project is very complex || المشروع معقد جدًا
+- Emails are easy to miss || من السهل ألا ينتبه أحد للبريد
+? Changing the system prevents repeats with any person. || تغيير النظام يمنع التكرار مهما كان الشخص.
+q: “Why?” was answered with “she forgot.” What is the next question? || كانت إجابة «لماذا؟» هي «لأنها نسيت». ما السؤال التالي؟
++ “What in the process relied only on memory?” || «ما الذي اعتمد على الذاكرة وحدها في الإجراء؟»
+- “How can we make sure she does not forget again?” || «كيف نضمن ألا تنسى مرة أخرى؟»
+- “Has she forgotten things before?” || «هل نسيت أشياء من قبل؟»
+- “Should she still work on this project?” || «هل تستمر في هذا المشروع؟»
+? Look for the missing support, such as a checklist or reminder. || ابحث عن الدعم الناقص مثل قائمة فحص أو تذكير.
+q: Water leaks appeared in 3 of 10 villas. What analysis step helps most? || ظهر تسرب مياه في 3 من 10 فلل. ما خطوة التحليل الأنفع؟
++ Compare what differs between the three and the seven: crew, detail, date, exposure || قارن ما يختلف بين الثلاث والسبع: الطاقم والتفصيلة والتاريخ والتعرض
+- Replace the waterproofing in all ten villas, so that nobody can complain again || استبدال العزل في كل الفيلات العشر حتى لا يشتكي أحد مرة أخرى
+- Ask the supplier for a new guarantee || اطلب من المورد ضمانًا جديدًا
+- Study only the worst villa in detail || ادرس الفيلا الأسوأ فقط بالتفصيل
+? Differences between failed and sound cases point to causes. || الفروق بين الحالات الفاشلة والسليمة تشير إلى الأسباب.
+q: You have a likely cause. What must happen before spending money on it? || لديك سبب محتمل. ماذا يجب قبل إنفاق المال عليه؟
++ Test it with a small check or existing data || اختبره بفحص صغير أو ببيانات متاحة
+- Get the agreement of everyone who attended the analysis meeting || احصل على موافقة كل من حضر اجتماع التحليل
+- Write it in the final report || اكتبه في التقرير النهائي
+- Nothing, if the team is experienced || لا شيء إذا كان الفريق خبيرًا
+? Agreement is not evidence. || الاتفاق ليس دليلًا.
+q: In a review people look for who made the mistake. How do you redirect? || في مراجعة بدأ الناس يبحثون عمن أخطأ. كيف تعيد التوجيه؟
++ “Where could any of us have caught this?” || «أين كان يمكن لأي منا اكتشاف هذا؟»
+- “Let’s first agree who was responsible, then we can talk about the process.” || «لنتفق أولًا على المسؤول ثم نتحدث عن الإجراء.»
+- “It does not matter, let’s forget it.” || «لا يهم، لننسَ الأمر.»
+- “Management will decide who is at fault.” || «الإدارة ستقرر من المخطئ.»
+? Safety to speak brings out the facts you need. || الأمان في الحديث يُظهر الحقائق التي تحتاجها.
+apply: Run five whys and mark every step that still needs evidence. || نفذ أسئلة لماذا الخمسة وحدد كل خطوة ما زالت تحتاج دليلًا.
+reflect: Which error returns in your work under a different name? || أي خطأ يعود في عملك باسم مختلف؟
+take: Look for the system, not the culprit. || ابحث عن النظام لا عن المذنب.
+take: Agreement is not evidence. || الاتفاق ليس دليلًا.
+refs: asq-rca
+
+=== solve-review
+title: Review the decision || مراجعة القرار
+summary: A decision review separates outcome luck from process quality and converts surprise into learning. || تفصل مراجعة القرار حظ النتيجة عن جودة العملية وتحول المفاجأة إلى تعلم.
+level: L4
+skills: problem-solving risk-change
+keys: lessons learned review decision دروس مستفادة مراجعة قرار
+goal: Judge a decision by its process and its result || تقييم القرار بطريقته ونتيجته
+goal: Run a 20-minute review || إجراء مراجعة في 20 دقيقة
+goal: Turn a lesson into a changed template || تحويل الدرس إلى نموذج معدل
+why: Most offices repeat errors because the lesson stayed in a meeting. A changed checklist remembers for everyone. || تكرر معظم المكاتب الأخطاء لأن الدرس بقي في اجتماع. أما قائمة الفحص المعدلة فتتذكر عن الجميع.
+case: A successful outcome prevents the team from examining risky assumptions. || منعت نتيجة ناجحة الفريق من فحص افتراضات خطرة.
+idea: Judge a decision by its process as well as its result. Luck hides both ways. || قيّم القرار بطريقته وبنتيجته، فالحظ قد يخفي الاثنين.
+idea: Write down what you expect when you decide. Memory rewrites history. || اكتب توقعك عند اتخاذ القرار، فالذاكرة تعيد كتابة التاريخ.
+idea: Four questions: what did we expect, what happened, why, what will we change? || أربعة أسئلة: ماذا توقعنا؟ ماذا حدث؟ لماذا؟ ماذا سنغيّر؟
+idea: A lesson counts only when a template, checklist or habit changes. || الدرس يُحتسب فقط عندما يتغير نموذج أو قائمة فحص أو عادة.
+step: Record the decision, reason and expected result. || سجل القرار والسبب والنتيجة المتوقعة.
+step: Set a review date now. || حدد موعد المراجعة الآن.
+step: Compare the expectation with the facts. || قارن التوقع بالحقائق.
+step: Change one template or habit and share it. || غيّر نموذجًا أو عادة واحدة وشاركها.
+weak: “The project is finished, let’s move on.” || «انتهى المشروع، لننتقل إلى غيره.»
+strong: “We expected 20 tender questions and got 55. Most were about unclear finishes. We added a finishes check to the tender checklist.” || «توقعنا 20 استفسارًا في الطرح ووصلنا 55. أغلبها عن تشطيبات غير واضحة. أضفنا فحص التشطيبات إلى قائمة الطرح.»
+diff: Moving on loses the lesson. Comparing 20 expected questions with 55 real ones shows what to change. || الانتقال إلى غيره يضيع الدرس. أما مقارنة 20 استفسارًا متوقعًا بـ55 فعليًا فتوضح ما يجب تغييره.
+mistake: Reviewing only failed decisions. || مراجعة القرارات الفاشلة فقط.
+mistake: Writing ten lessons and changing nothing || كتابة عشرة دروس دون تغيير شيء
+tip: Start the review with your own missed signal. || ابدأ المراجعة بإشارة فاتتك أنت.
+tip: Put the review date in the calendar on decision day. || ضع موعد المراجعة في التقويم يوم اتخاذ القرار.
+do sort: Lesson learned, or only a comment? || درس مستفاد أم مجرد تعليق؟
+[a] Real lesson || درس حقيقي
+[b] Comment || تعليق
+a> "Finishes check added to the tender list; Mona owns it" || «أُضيف فحص التشطيبات إلى قائمة الطرح ومنى مسؤولة عنه»
+b> "We must communicate better" || «يجب أن نتواصل أفضل»
+a> "Lift data is now requested at concept stage" || «تُطلب بيانات المصاعد الآن في مرحلة الفكرة»
+b> "It was a tough project" || «كان مشروعًا صعبًا»
+a> "Template updated with a level table" || «حُدث القالب بجدول مناسيب»
+q: A risky shortcut worked this time. What should the review say? || نجح اختصار محفوف بالمخاطر هذه المرة. ماذا تقول المراجعة؟
++ The result was good, the decision was still risky || النتيجة جيدة لكن القرار كان محفوفًا بالمخاطر
+- The shortcut is proven, and it should become the office standard || أثبت الاختصار نجاحه ويجب أن يصبح معيار المكتب
+- There is nothing to review, since it worked || لا شيء للمراجعة ما دام نجح
+- The team was simply talented || كان الفريق موهوبًا ببساطة
+? Good luck should not become a method. || الحظ الجيد لا ينبغي أن يصبح منهجًا.
+q: When should you write the expected result? || متى تكتب النتيجة المتوقعة؟
++ When you decide, before you know what happens || عند اتخاذ القرار وقبل معرفة ما سيحدث
+- At the project closing meeting || في اجتماع إغلاق المشروع
+- When someone asks for a report || عندما يطلب أحدهم تقريرًا
+- After the first results appear || بعد ظهور النتائج الأولى
+? Written expectations keep the later comparison honest. || التوقع المكتوب يحافظ على صدق المقارنة لاحقًا.
+q: Which is a real lesson learned? || أي مما يلي درس مستفاد حقيقي؟
++ “Tender checklist now includes a finishes check; Mona owns it.” || «قائمة الطرح تتضمن الآن فحص التشطيبات، ومنى مسؤولة عنه.»
+- “We should communicate better in future projects.” || «ينبغي أن نتواصل أفضل في المشروعات القادمة.»
+- “The contractor asked too many questions.” || «طرح المقاول أسئلة كثيرة جدًا.»
+- “It was a difficult but very useful experience for the whole team.” || «كانت تجربة صعبة لكنها مفيدة جدًا للفريق كله.»
+? Something specific changed, with an owner. || تغيّر شيء محدد وله مسؤول.
+q: The review meeting becomes defensive. What helps? || تحول اجتماع المراجعة إلى دفاع عن النفس. ما الذي يساعد؟
++ Start with the timeline and your own missed signal || ابدأ بالتسلسل الزمني وبإشارة فاتتك أنت
+- Remind people that the results will be reported to the management || ذكّر الحاضرين بأن النتائج سترفع إلى الإدارة
+- Cancel the review || ألغِ المراجعة
+- Ask each person to defend their work || اطلب من كل شخص أن يدافع عن عمله
+? Facts and a leader’s example make honesty safer. || الحقائق وقدوة القائد تجعل الصدق أكثر أمانًا.
+q: How soon should a completed submission be reviewed? || متى تُراجع تجربة تسليم مكتمل؟
++ Within about a week, for 20 minutes, while details are fresh || خلال أسبوع تقريبًا ولمدة 20 دقيقة والتفاصيل ما زالت حاضرة
+- At the end of the year with all projects || في نهاية العام مع كل المشروعات
+- Only if the client complained || فقط إذا اشتكى العميل
+- When the team has a free day || عندما يكون لدى الفريق يوم فارغ
+? Short and soon beats long and late. || القصير والقريب أفضل من الطويل والمتأخر.
+apply: Schedule a review with expected signals, actual signals and one process change. || حدد مراجعة تتضمن الإشارات المتوقعة والفعلية وتغييرًا واحدًا للعملية.
+reflect: Which decision from last month deserves a short review? || أي قرار من الشهر الماضي يستحق مراجعة قصيرة؟
+take: Expected, happened, why, change. || المتوقع ثم ما حدث ثم لماذا ثم التغيير.
+take: A lesson counts when something changes. || الدرس يُحتسب عندما يتغير شيء.
+
+=== adapt-experiments
+title: Run safe experiments || إجراء تجارب آمنة
+summary: A useful experiment has a hypothesis, bounded risk, signal, owner and stop rule. || للتجربة المفيدة فرضية ومخاطر محدودة وإشارة ومسؤول وقاعدة توقف.
+level: L4
+skills: innovation process-improvement
+keys: experiment pilot measure تجربة قياس فرضية
+goal: Write a testable expectation || كتابة توقع قابل للاختبار
+goal: Set a measure and a stop rule first || تحديد المقياس وقاعدة الإيقاف أولًا
+goal: Know what must never be tested || معرفة ما لا يجوز تجربته
+why: Small trials let an office improve without betting a project on an opinion. || التجارب الصغيرة تتيح للمكتب التحسن دون المراهنة بمشروع على رأي.
+case: A pilot expands before the team agrees what success or harm looks like. || توسعت تجربة قبل اتفاق الفريق على شكل النجاح أو الضرر.
+idea: An experiment starts with a guess that could be wrong. || تبدأ التجربة بتوقع يمكن أن يكون خاطئًا.
+idea: Make it small, short and reversible. || اجعلها صغيرة وقصيرة ويمكن الرجوع عنها.
+idea: Decide the measure and the stop rule before you begin. || حدد المقياس وقاعدة الإيقاف قبل البدء.
+idea: Never experiment with safety, code compliance or a client promise. || لا تجرّب أبدًا في السلامة أو الالتزام بالكود أو وعود العميل.
+step: Write “we believe that... we will know if...”. || اكتب «نعتقد أن... وسنعرف إذا...».
+step: Choose the smallest useful test. || اختر أصغر اختبار مفيد.
+step: Record the starting number. || سجل الرقم قبل البدء.
+step: Stop, compare and decide: adopt, adjust or drop. || توقف وقارن وقرر: اعتماد أو تعديل أو إلغاء.
+weak: “Let’s try working differently and see.” || «لنجرب العمل بطريقة مختلفة ونرى.»
+strong: “For two weeks, one team does a 15-minute clash check daily. We expect weekly clashes to fall from 30 to 15. If the check takes over 20 minutes, we stop.” || «لمدة أسبوعين يجري فريق واحد فحص تعارضات يوميًا 15 دقيقة. نتوقع انخفاض التعارضات الأسبوعية من 30 إلى 15. إذا تجاوز الفحص 20 دقيقة نتوقف.»
+diff: "Let's see" cannot fail or succeed. The strong version has a team, a time, a number and a point to stop. || «لنرَ ما يحدث» لا تنجح ولا تفشل. أما النسخة القوية فلها فريق ومدة ورقم ونقطة توقف.
+mistake: Calling an irreversible rollout an experiment. || وصف تعميم غير قابل للعكس بأنه تجربة.
+mistake: Changing two things at once || تغيير شيئين في وقت واحد
+tip: Write the starting number before you tell the team. || سجل الرقم قبل إبلاغ الفريق.
+tip: Share failed trials too. They save others time. || شارك التجارب الفاشلة أيضًا، فهي توفر وقت الآخرين.
+do sort: Safe to test, or never test? || يمكن تجربته أم لا يُجرب أبدًا؟
+[a] Safe to test || يمكن تجربته
+[b] Never test || لا يُجرب
+a> A shorter weekly meeting || اجتماع أسبوعي أقصر
+b> Skipping a fire-strategy check || تجاوز فحص استراتيجية الحريق
+a> A new comment log layout || شكل جديد لسجل الملاحظات
+b> Sharing client files through a personal account || مشاركة ملفات العميل عبر حساب شخصي
+a> Checking drawings in the morning || مراجعة الرسومات صباحًا
+q: Which is a proper experiment? || أي مما يلي تجربة سليمة؟
++ One project, two weeks, target: half the late comments || مشروع واحد، أسبوعان، الهدف: نصف الملاحظات المتأخرة
+- All projects adopt the new method from today, and we collect opinions later || كل المشروعات تعتمد الطريقة الجديدة من اليوم ونجمع الآراء لاحقًا
+- A team discussion about improvement || نقاش الفريق حول التحسين
+- Trying a new tool when there is time || تجربة أداة جديدة عند توفر الوقت
+? It is limited, timed and measurable. || محدودة وموقوتة وقابلة للقياس.
+q: Which idea is not suitable for a trial? || أي فكرة لا تصلح للتجربة؟
++ Skipping the fire-strategy check on one building || تجاوز فحص استراتيجية الحريق في مبنى واحد
+- Shorter coordination meetings for two weeks in one of the project teams || اجتماعات تنسيق أقصر لأسبوعين في أحد فرق المشروعات
+- A new comment log format || تنسيق جديد لسجل الملاحظات
+- Reviewing drawings in the morning || مراجعة الرسومات صباحًا
+? Safety controls are not a test variable. || ضوابط السلامة ليست متغيرًا للتجربة.
+q: The trial result is worse than expected. What is the best conclusion? || جاءت نتيجة التجربة أسوأ من المتوقع. ما أفضل استنتاج؟
++ We learned cheaply; now adjust or drop it || تعلمنا بتكلفة قليلة، والآن نعدّل أو نلغي
+- The team did not try hard enough, so extend the trial until it works || لم يبذل الفريق جهدًا كافيًا، فلنمدد التجربة حتى تنجح
+- Hide it to protect future trials || نخفيها لحماية التجارب القادمة
+- Experiments do not suit our office || التجارب لا تناسب مكتبنا
+? A clear negative result is useful information. || النتيجة السلبية الواضحة معلومة مفيدة.
+q: Why record the number before starting? || لماذا نسجل الرقم قبل البدء؟
++ Without it, you cannot tell whether anything changed || دونه لا يمكنك معرفة هل تغير شيء
+- The report needs a table || لأن التقرير يحتاج جدولًا
+- To compare people || للمقارنة بين الأشخاص
+- Small trials are too short for numbers to be useful || التجارب الصغيرة أقصر من أن تفيد فيها الأرقام
+? A baseline makes the comparison honest. || خط الأساس يجعل المقارنة صادقة.
+q: Two changes were tested at the same time and results improved. What do you know? || جُرب تغييران في وقت واحد وتحسنت النتائج. ماذا تعرف؟
++ Something helped, but not which one || شيء ما ساعد لكن لا نعرف أيهما
+- Both of the changes work, and they should be applied together from now on || كلا التغييرين ناجح ويجب تطبيقهما معًا من الآن
+- The first change was the cause || التغيير الأول هو السبب
+- The result is worthless || النتيجة بلا قيمة
+? Change one thing at a time when the cause matters. || غيّر شيئًا واحدًا كل مرة عندما يهمك معرفة السبب.
+apply: Design a two-week test with hypothesis, guardrails, signal and review. || صمم اختبارًا لأسبوعين بفرضية وضوابط وإشارة ومراجعة.
+reflect: Which habit in your team could you test for two weeks? || أي عادة في فريقك يمكنك اختبارها لأسبوعين؟
+take: Small, short, reversible. || صغير وقصير وقابل للرجوع.
+take: Number first, then trial. || الرقم أولًا ثم التجربة.
+take: Safety and promises are not test material. || السلامة والوعود ليست مادة للتجربة.
+
+=== inv-opportunity
+title: Find a problem worth solving || ابحث عن مشكلة تستحق الحل
+summary: Look for work that is repeated, slow or often wrong, and measure it before you propose anything. || ابحث عن عمل متكرر أو بطيء أو كثير الأخطاء وقِسه قبل أي اقتراح.
+level: L2
+skills: innovation process-improvement
+keys: innovation opportunity problem idea ابتكار فرصة تحسين مشكلة فكرة
+goal: Spot improvement opportunities in daily work || اكتشاف فرص التحسين في العمل اليومي
+goal: Compare ideas by value and effort || مقارنة الأفكار بالقيمة والجهد
+why: Useful innovation in an office is rarely a big invention. It is the form that no longer comes back. || الابتكار المفيد في المكتب نادرًا ما يكون اختراعًا كبيرًا، بل نموذج لم يعد يرجع للتصحيح.
+case: The suggestion box contains 60 ideas: from "better coffee" to "our own AI". Nobody knows where to begin. || صندوق الاقتراحات به 60 فكرة من «قهوة أفضل» إلى «ذكاء اصطناعي خاص بنا»، ولا أحد يعرف من أين يبدأ.
+idea: Watch for sentences like "every time…", "again…", "I always have to…". || انتبه لجمل مثل «كل مرة…» و«تاني…» و«لازم دايمًا…».
+idea: Describe the problem without the solution. || صف المشكلة دون الحل.
+idea: Value = people affected × how often × how much it hurts. || القيمة = عدد المتأثرين × التكرار × حجم الألم.
+idea: Quick wins build trust for larger ideas. || المكاسب السريعة تبني الثقة للأفكار الأكبر.
+step: Keep a list of annoyances for one week. || احتفظ بقائمة إزعاجات لمدة أسبوع.
+step: Choose one and measure it five times. || اختر واحدة وقِسها خمس مرات.
+step: Ask three people if they have it, too. || اسأل ثلاثة أشخاص هل يواجهونها أيضًا.
+step: Write it as: who, what, how often, cost. || اكتبها: من وماذا وكم مرة والتكلفة.
+weak: "We need an app." || «محتاجين تطبيق.»
+strong: "Site engineers type the same photo notes twice, about 25 minutes a day for 6 people. That is roughly 50 hours a month." || «يكتب مهندسو الموقع ملاحظات الصور مرتين، نحو 25 دقيقة يوميًا لـ6 أشخاص، أي حوالي 50 ساعة شهريًا.»
+diff: "An app" is a solution that looks for a problem. The strong statement shows who loses how much, and leaves the solution open. || «تطبيق» حل يبحث عن مشكلة. أما العبارة القوية فتوضح من يخسر وكم وتترك الحل مفتوحًا.
+mistake: Falling in love with the first idea || التعلق بأول فكرة
+mistake: Collecting ideas and never answering their authors || جمع الأفكار دون الرد على أصحابها
+tip: New colleagues notice what others no longer see. Ask them in week two. || الزملاء الجدد يلاحظون ما لم يعد غيرهم يراه، فاسألهم في الأسبوع الثاني.
+tip: Numbers in this lesson are examples. Measure your own. || الأرقام في هذا الدرس أمثلة، فقِس أرقامك.
+do sort: Problem or solution? || مشكلة أم حل؟
+[a] Problem || مشكلة
+[b] Solution || حل
+b> "Buy tablets" || «شراء أجهزة لوحية»
+a> "Photo notes are typed twice" || «ملاحظات الصور تُكتب مرتين»
+b> "Create a chatbot" || «إنشاء روبوت محادثة»
+a> "One in three forms comes back" || «نموذج من كل ثلاثة يعود»
+a> "Nobody finds the latest door list" || «لا أحد يجد أحدث قائمة أبواب»
+b> "Hold a weekly meeting" || «عقد اجتماع أسبوعي»
+q: 25 minutes a day, 6 people, 20 work days. About how many hours a month? || 25 دقيقة يوميًا لـ6 أشخاص و20 يوم عمل. كم ساعة شهريًا تقريبًا؟
++ 50 || 50
+- 25 || 25
+- 150 || 150
+- 300 || 300
+? 25 × 6 × 20 = 3,000 minutes = 50 hours. || 25 × 6 × 20 = 3000 دقيقة = 50 ساعة.
+q: Which idea is a good first step? || أي فكرة خطوة أولى جيدة؟
++ One that affects many people and can be tried in a week || فكرة تمس كثيرين ويمكن تجربتها في أسبوع
+- One that needs new laws || فكرة تحتاج قوانين جديدة
+- The most expensive one || الأغلى
+- The one that the director mentioned in the last meeting || الفكرة التي ذكرها المدير في آخر اجتماع
+? Early visible help brings support for harder ideas. || الفائدة المبكرة الظاهرة تجلب الدعم لأفكار أصعب.
+q: What makes a problem statement strong? || ما الذي يجعل وصف المشكلة قويًا؟
++ It says who is affected, how often and at what cost || يوضح من المتأثر وكم مرة وبأي تكلفة
+- It names the modern technology that would solve it || يذكر التقنية الحديثة التي ستحلها
+- It sounds urgent || يبدو عاجلًا
+- It is short || قصير
+? Others can then judge whether it is worth solving. || يستطيع الآخرون الحكم هل يستحق الحل.
+apply: Keep the list for one week, choose one problem and measure it five times. Send it to the Innovation Hub or to your lead. || احتفظ بالقائمة أسبوعًا واختر مشكلة وقِسها خمس مرات. أرسلها إلى مركز الابتكار أو قائدك.
+reflect: What do you repair every week without asking why? || ما الذي تصلحه كل أسبوع دون سؤال عن السبب؟
+take: Problem before solution. || المشكلة قبل الحل.
+take: Who, how often, what cost. || من وكم مرة وما التكلفة.
+
+=== inv-design-thinking
+title: Design thinking for office problems || التفكير التصميمي لمشكلات العمل
+summary: Watch users, define their need, create many options, build something simple and test it. || راقب المستخدمين وحدد حاجتهم وأنتج بدائل كثيرة وابنِ شيئًا بسيطًا واختبره.
+level: L3
+skills: innovation problem-solving
+pre: inv-opportunity
+keys: design thinking user empathy brainstorming تفكير تصميمي مستخدم عصف ذهني
+goal: Use five steps on an internal problem || استخدام خمس خطوات على مشكلة داخلية
+goal: Lead a short idea session || إدارة جلسة أفكار قصيرة
+why: Designers use this way for buildings every day, and forget it when they design a form. || يستخدم المصممون هذه الطريقة للمباني كل يوم وينسونها عند تصميم نموذج.
+case: The new leave form follows every rule. Employees call HR to ask how to fill it in. || يتبع نموذج الإجازة الجديد كل القواعد، ويتصل الموظفون بالموارد البشرية ليسألوا كيف يُملأ.
+idea: Five steps: understand, define, create, build, test. You may go back at any time. || خمس خطوات: افهم وحدد وابتكر وابنِ واختبر، ويمكنك الرجوع في أي وقت.
+idea: Watch what people do. It differs from what they say. || راقب ما يفعله الناس، فهو يختلف عما يقولونه.
+idea: First many ideas without judgment, then choose. || أفكار كثيرة أولًا دون حكم ثم اختيار.
+idea: The first model may be paper. || قد يكون النموذج الأول ورقيًا.
+step: Watch three users doing the real task. || راقب ثلاثة مستخدمين ينفذون المهمة الحقيقية.
+step: Write the need: "… needs … because …". || اكتب الحاجة: «… يحتاج … لأن …».
+step: Collect 15 ideas in ten minutes, choose two. || اجمع 15 فكرة في عشر دقائق واختر اثنتين.
+step: Build a rough version and test it with new users. || ابنِ نسخة أولية واختبرها مع مستخدمين جدد.
+weak: Three managers design the form in a closed room and announce it by email. || ثلاثة مديرين يصممون النموذج في غرفة مغلقة ويعلنونه بالبريد.
+strong: "We watched four people. All of them searched for the remaining days. A paper version now shows this number at the top. Three of three new users finished without a question." || «راقبنا أربعة أشخاص، وكلهم بحثوا عن الأيام المتبقية. النسخة الورقية تعرض الرقم في الأعلى. ثلاثة من ثلاثة مستخدمين جدد أنهوه دون سؤال.»
+diff: The weak way tests the form on everybody after launch. The strong one tests on seven people before. || الطريقة الضعيفة تختبر النموذج على الجميع بعد الإطلاق. أما القوية فتختبره على سبعة قبله.
+mistake: Asking "Do you like it?" instead of watching || سؤال «هل يعجبك؟» بدل المراقبة
+mistake: Explaining the model during the test || شرح النموذج أثناء الاختبار
+tip: In idea sessions let everyone write alone for three minutes first. || في جلسات الأفكار دع الجميع يكتب منفردًا ثلاث دقائق أولًا.
+tip: Invite someone from another department. || ادعُ شخصًا من قسم آخر.
+do order: Put the five steps in order. || رتب الخطوات الخمس.
+> Understand: watch users || افهم: راقب المستخدمين
+> Define the need || حدد الحاجة
+> Create many ideas || ابتكر أفكارًا كثيرة
+> Build a simple version || ابنِ نسخة بسيطة
+> Test with users || اختبر مع المستخدمين
+q: Users say the form is fine, but they stop at field 4. What do you trust? || يقول المستخدمون إن النموذج جيد لكنهم يتوقفون عند الحقل 4. بماذا تثق؟
++ What you see them do || بما تراهم يفعلونه
+- What they say || بما يقولونه
+- What the manager thinks || بما يعتقده المدير
+- The number of fields || بعدد الحقول
+? Polite answers hide problems. Behavior shows them. || الإجابات المهذبة تخفي المشكلات والسلوك يُظهرها.
+q: Which need statement is best? || أي صياغة للحاجة أفضل؟
++ "New staff need to see their remaining days, because they plan with them." || «الموظف الجديد يحتاج رؤية أيامه المتبقية لأنه يخطط بها.»
+- "We need a better form." || «نحتاج نموذجًا أفضل.»
+- "HR needs a new app." || «الموارد البشرية تحتاج تطبيقًا.»
+- "People should read the rules on the first page before they fill it in." || «على الناس قراءة القواعد في الصفحة الأولى قبل التعبئة.»
+? It names the user, the need and the reason, without a solution. || تذكر المستخدم والحاجة والسبب دون حل.
+q: During the test a user gets lost. What do you do? || أثناء الاختبار تاه المستخدم. ماذا تفعل؟
++ Stay quiet and note where || تصمت وتسجل المكان
+- Show the right field || تشير إلى الحقل الصحيح
+- Say that it is easy || تقول إنه سهل
+- End the test || تنهي الاختبار
+? The place where they get lost is your next improvement. || المكان الذي تاه فيه هو تحسينك التالي.
+apply: Watch three people doing one office task. Write the need, sketch a simple change and test it with one new person. || راقب ثلاثة أشخاص ينفذون مهمة مكتبية. اكتب الحاجة وارسم تغييرًا بسيطًا واختبره مع شخص جديد.
+reflect: When did you last watch someone use your drawing or document? || متى راقبت آخر مرة شخصًا يستخدم لوحتك أو مستندك؟
+take: Watch, define, create, build, test. || راقب وحدد وابتكر وابنِ واختبر.
+take: Test early with few people. || اختبر مبكرًا مع عدد قليل.
+
+=== inv-prototype
+title: Prototype and check feasibility || النموذج الأولي ودراسة الإمكانية
+summary: Build the smallest thing that answers your biggest doubt. || ابنِ أصغر شيء يجيب عن أكبر شك لديك.
+level: L3
+skills: innovation
+pre: inv-design-thinking
+keys: prototype feasibility test pilot learning from failure نموذج أولي جدوى اختبار فشل
+goal: Name the riskiest assumption || تحديد أكثر الافتراضات خطورة
+goal: Choose a prototype that tests it cheaply || اختيار نموذج يختبره بتكلفة قليلة
+why: Teams spend months on a perfect version of something nobody wanted. || تقضي الفرق شهورًا في نسخة مثالية من شيء لم يرده أحد.
+case: Two engineers want to program a library of details. Before that, nobody has asked whether colleagues would share their details at all. || يريد مهندسان برمجة مكتبة تفاصيل، ولم يسأل أحد أولًا هل سيشارك الزملاء تفاصيلهم أصلًا.
+idea: Three doubts: do people want it, can we build it, is it worth it? || ثلاثة شكوك: هل يريده الناس؟ هل نستطيع بناءه؟ هل يستحق؟
+idea: Test the biggest doubt first, not the easiest. || اختبر أكبر شك أولًا وليس الأسهل.
+idea: Prototypes can be a drawing, a shared folder, a person who plays the system. || قد يكون النموذج رسمًا أو مجلدًا مشتركًا أو شخصًا يلعب دور النظام.
+idea: A failed test that costs two days is a good result. || الاختبار الفاشل الذي كلف يومين نتيجة جيدة.
+step: Write your assumptions and circle the riskiest. || اكتب افتراضاتك وحدد أخطرها.
+step: Choose the cheapest test for it. || اختر أرخص اختبار له.
+step: Set the number that means yes. || حدد الرقم الذي يعني «نعم».
+step: Test, then continue, change or stop. || اختبر ثم استمر أو عدّل أو توقف.
+weak: "First we program it, and then we show it to people." || «نبرمجها الأول وبعدين نوريها للناس.»
+strong: "Riskiest assumption: colleagues will share details. Test: a shared folder for two weeks. Yes means at least 15 details from 6 people. We got 4 from 2 people, so we first ask why." || «أخطر افتراض: الزملاء سيشاركون التفاصيل. الاختبار: مجلد مشترك لأسبوعين. نعم تعني 15 تفصيلة من 6 أشخاص على الأقل. حصلنا على 4 من شخصين، لذلك نسأل أولًا عن السبب.»
+diff: The weak plan learns after the money is spent. The strong one learns in two weeks with a folder. || الخطة الضعيفة تتعلم بعد إنفاق المال. أما القوية فتتعلم خلال أسبوعين بمجلد.
+mistake: Testing with friends who want to be nice || الاختبار مع أصدقاء يجاملون
+mistake: Changing the number after the test || تغيير الرقم بعد الاختبار
+tip: Ask: "What would have to be true for this to work?" || اسأل: «ما الذي يجب أن يكون صحيحًا لينجح هذا؟»
+tip: Do not test safety-critical ideas on live projects. || لا تختبر أفكارًا تمس السلامة في مشروعات فعلية.
+do match: Match the doubt with a cheap test. || وصّل الشك باختبار رخيص.
+= Will people use it? || هل سيستخدمه الناس؟ || Offer it by hand to five people || قدّمه يدويًا لخمسة أشخاص
+= Can we build it? || هل نستطيع بناءه؟ || Build only the hardest part || ابنِ أصعب جزء فقط
+= Is it worth it? || هل يستحق؟ || Measure the time lost today || قِس الوقت الضائع اليوم
+= Will it be allowed? || هل سيُسمح به؟ || Ask IT and the project manager || اسأل تقنية المعلومات ومدير المشروع
+q: Which assumption do you test first? || أي افتراض تختبره أولًا؟
++ The one that would end the idea if it is false || الافتراض الذي ينهي الفكرة إذا كان خاطئًا
+- The easiest one || الأسهل
+- The one that the team finds most interesting || الافتراض الذي يراه الفريق أكثر إثارة
+- The last one on the list || آخر واحد في القائمة
+? If it fails, you save all other work. || إذا فشل فأنت توفر كل العمل الباقي.
+q: The target was 15 details, and you got 4. What is honest? || كان الهدف 15 تفصيلة وحصلت على 4. ما الصادق؟
++ The assumption is not confirmed; find out why || لم يتأكد الافتراض؛ اعرف السبب
+- 4 is a good start, let us program it || 4 بداية جيدة، لنبدأ البرمجة
+- Change the target to 4 || تغيير الهدف إلى 4
+- Hide the result || إخفاء النتيجة
+? The result saved you from building the wrong thing. || النتيجة أنقذتك من بناء الشيء الخطأ.
+q: What is a good prototype for an automatic report? || ما النموذج الأولي الجيد لتقرير آلي؟
++ Two reports made by hand and used in a real meeting || تقريران أُعدّا يدويًا واستُخدما في اجتماع حقيقي
+- A finished program || برنامج مكتمل
+- A logo || شعار
+- A presentation that explains the finished report || عرض يشرح التقرير النهائي
+? You see whether the report helps before you automate it. || ترى هل يفيد التقرير قبل أتمتته.
+apply: Take one idea. Write three assumptions, choose the riskiest, set your "yes" number and run a test of at most two days. || خذ فكرة. اكتب ثلاثة افتراضات واختر الأخطر وحدد رقم «نعم» ونفّذ اختبارًا ليومين بحد أقصى.
+reflect: Which project would a two-day test have saved you? || أي مشروع كان اختبار يومين سيوفره عليك؟
+take: Biggest doubt first. || أكبر شك أولًا.
+take: Set the number before the test. || حدد الرقم قبل الاختبار.
+take: Cheap failure is learning. || الفشل الرخيص تعلم.
+
+=== inv-pitch
+title: Pitch an improvement || اعرض فكرة تحسين
+summary: Problem, proof, proposal, price and the small step you ask for, in three minutes. || المشكلة والدليل والاقتراح والتكلفة والخطوة الصغيرة المطلوبة في ثلاث دقائق.
+level: L3
+skills: innovation presenting
+pre: inv-prototype soft-present
+keys: pitch idea business case management عرض الفكرة إقناع الإدارة مبرر
+goal: Present an idea in three minutes || عرض فكرة في ثلاث دقائق
+goal: Answer the usual objections with facts || الرد على الاعتراضات المعتادة بالحقائق
+why: Good ideas die in long explanations. Decision makers need to know what they should say yes to. || تموت الأفكار الجيدة في الشروح الطويلة. ويحتاج صاحب القرار أن يعرف على ماذا يوافق.
+case: You get three minutes at the end of a management meeting. Everyone is tired. || لديك ثلاث دقائق في نهاية اجتماع إدارة والجميع متعب.
+idea: Open with the pain and one number. || ابدأ بالألم ورقم واحد.
+idea: Show what you have tried already, even if it was small. || اعرض ما جربته بالفعل حتى لو كان صغيرًا.
+idea: Say estimated and measured clearly. || فرّق بوضوح بين المقدّر والمُقاس.
+idea: Ask for a small, clear yes: time, people, date. || اطلب موافقة صغيرة وواضحة: وقت وأشخاص وموعد.
+step: Write five sentences: problem, proof, proposal, cost, request. || اكتب خمس جمل: المشكلة والدليل والاقتراح والتكلفة والطلب.
+step: Prepare answers for "too expensive", "no time", "we tried that". || جهّز ردودًا على «مكلف» و«لا وقت» و«جربناه من قبل».
+step: Practice with a colleague who likes to say no. || تدرّب مع زميل يحب الرفض.
+step: After the decision, report the result, good or bad. || بعد القرار اعرض النتيجة سواء كانت جيدة أو سيئة.
+weak: "I have a great idea that will change the company…" (12 slides, no request) || «عندي فكرة هتغيّر الشركة…» (12 شريحة دون طلب)
+strong: "Six engineers type photo notes twice, about 50 hours a month. In a one-week test with two people this fell by half. I ask for four weeks with all six and two hours of IT time. On 30 June I will show the numbers." || «يكتب ستة مهندسين ملاحظات الصور مرتين، نحو 50 ساعة شهريًا. وفي تجربة أسبوع مع شخصين انخفضت إلى النصف. أطلب أربعة أسابيع مع الستة وساعتين من تقنية المعلومات. وأعرض الأرقام يوم 30 يونيو.»
+diff: The weak pitch asks for admiration. The strong one asks for four weeks and two hours. || العرض الضعيف يطلب الإعجاب. أما القوي فيطلب أربعة أسابيع وساعتين.
+mistake: Presenting an estimate as a saving that has been reached || عرض التقدير كأنه توفير محقق
+mistake: Forgetting to name those who helped || نسيان ذكر من ساعد
+tip: If the answer is no, ask: "What would I need to show?" || إذا كان الرد «لا» فاسأل: «ما الذي أحتاج إلى إثباته؟»
+tip: Send one page after the meeting. || أرسل صفحة واحدة بعد الاجتماع.
+do order: Put the three-minute pitch in order. || رتب العرض القصير.
+> The problem with one number || المشكلة برقم واحد
+> What we have tried || ما جربناه
+> What we propose || ما نقترحه
+> Cost and risk || التكلفة والخطر
+> The small yes we ask for || الموافقة الصغيرة المطلوبة
+q: How should you describe the 50% from your one-week test? || كيف تصف نسبة 50% من تجربة الأسبوع؟
++ "Measured with two people for one week" || «مُقاسة مع شخصين لمدة أسبوع»
+- "Proven saving for the company" || «توفير مثبت للشركة»
+- "Around half, maybe more" || «حوالي النصف أو أكثر»
+- "A 50% cost reduction" || «خفض التكلفة 50%»
+? The size of the test belongs to the number. || حجم الاختبار جزء من الرقم.
+q: The director says: "We tried that years ago." What is a good reply? || يقول المدير: «جربنا هذا منذ سنوات.» ما الرد الجيد؟
++ "What stopped it then? I would like to check whether it is still true." || «ما الذي أوقفه وقتها؟ أود التأكد هل ما زال قائمًا.»
+- "This time it is different, because the technology is much better now." || «هذه المرة مختلفة لأن التقنية أصبحت أفضل كثيرًا.»
+- "That was before my time." || «كان ذلك قبل وجودي.»
+- "Then forget it." || «إذن لا داعي.»
+? The old reason is the most useful information in the room. || السبب القديم أهم معلومة في الغرفة.
+q: What do you ask for at the end? || ماذا تطلب في النهاية؟
++ A small step with time, people and a date || خطوة صغيرة بوقت وأشخاص وموعد
+- General support || دعمًا عامًا
+- The full budget for three years || الميزانية الكاملة لثلاث سنوات
+- Applause || التصفيق
+? A small yes is easy to give and easy to check. || الموافقة الصغيرة سهلة ويسهل مراجعتها.
+apply: Write your five sentences and present them to a colleague in three minutes. Record their hardest question and your improved answer. || اكتب جملك الخمس واعرضها على زميل في ثلاث دقائق. سجّل أصعب سؤال وإجابتك المحسنة.
+reflect: Which idea of yours never got an answer? What was missing in the request? || أي فكرة لك لم تحصل على رد؟ وما الذي كان ناقصًا في الطلب؟
+take: Problem, proof, proposal, price, small yes. || المشكلة والدليل والاقتراح والتكلفة وموافقة صغيرة.
+take: Report the result either way. || اعرض النتيجة في الحالتين.

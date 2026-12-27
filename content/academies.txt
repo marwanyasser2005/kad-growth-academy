@@ -1,0 +1,190 @@
+// Twelve academies. Each lesson belongs to one module. The order here is the learning order.
+=== soft
+code: SOFT
+icon: messages-square
+title: Soft skills essentials || أساسيات المهارات الشخصية
+summary: Communicate, influence, collaborate and manage yourself in a multidisciplinary office. || التواصل والتأثير والتعاون وإدارة الذات في مكتب متعدد التخصصات.
+audience: Everyone || الجميع
+outcome: Write and speak so that people can act || الكتابة والحديث بحيث يستطيع الناس التصرف
+outcome: Turn disagreement into a better decision || تحويل الخلاف إلى قرار أفضل
+outcome: Manage time, pressure and learning || إدارة الوقت والضغط والتعلم
+-- communicate: Communicate clearly || التواصل بوضوح
+lessons: connect-listen soft-speaking soft-email connect-updates connect-meetings soft-remote
+-- influence: Present and influence || العرض والتأثير
+lessons: connect-recommend soft-present soft-story soft-influence connect-negotiate
+-- relationships: Work well with others || العمل الجيد مع الآخرين
+lessons: lead-trust soft-empathy lead-feedback soft-receive-feedback soft-assertive lead-conflict soft-conduct
+-- self: Manage yourself || إدارة الذات
+lessons: soft-emotions deliver-priorities soft-focus soft-ownership adapt-pressure adapt-learning
+-- thinking: Think and decide || التفكير واتخاذ القرار
+lessons: solve-frame soft-critical solve-options solve-judgment
+=== lead
+code: LDR
+icon: flag
+title: Leadership and management || القيادة والإدارة
+summary: Lead yourself, develop people and set direction, from first team to senior management. || قيادة الذات وتطوير الأفراد وتحديد الاتجاه، من أول فريق إلى الإدارة العليا.
+audience: Emerging leaders, team leaders, heads and directors || القادة الجدد وقادة الفرق ورؤساء الأقسام والمديرون
+outcome: Delegate results with clear limits || تفويض النتائج بحدود واضحة
+outcome: Hold fair performance and coaching talks || إجراء محادثات أداء وتوجيه عادلة
+outcome: Choose priorities and lead change || اختيار الأولويات وقيادة التغيير
+-- self: Become a leader || التحول إلى قائد
+lessons: lead-purpose ldr-first-lead ldr-styles
+-- people: Develop people || تطوير الأفراد
+lessons: lead-delegate lead-coach ldr-motivation ldr-safety ldr-performance
+-- direction: Set direction || تحديد الاتجاه
+lessons: lead-strategy ldr-capacity lead-change ldr-uncertainty
+-- future: Build the future || بناء المستقبل
+lessons: lead-succession lead-scale ldr-ai-adoption
+=== digital
+code: DIG
+icon: workflow
+title: Digital transformation || التحول الرقمي
+summary: Work digitally, improve processes, automate safely and plan change that lasts. || العمل رقميًا وتحسين العمليات والأتمتة الآمنة وتخطيط تغيير يدوم.
+audience: Everyone. The strategy module is for leads and managers || الجميع. وحدة الاستراتيجية للقادة والمديرين
+outcome: Store, share and find work without confusion || حفظ العمل ومشاركته والوصول إليه دون ارتباك
+outcome: Map a process and remove waste || رسم عملية وإزالة الهدر
+outcome: Decide what to automate, and what not to || تحديد ما يُؤتمت وما لا يُؤتمت
+-- foundations: Digital foundations || الأسس الرقمية
+lessons: dig-meaning dig-maturity dig-cloud
+-- productivity: Digital productivity || الإنتاجية الرقمية
+lessons: dig-files dig-teamwork dig-inbox dig-excel dig-query
+-- process: Process improvement || تحسين العمليات
+lessons: dig-process-map dig-waste dig-measure
+-- automation: Automation || الأتمتة
+lessons: dig-automation dig-approval dig-api dig-monitoring
+-- engineering: Digital engineering || الهندسة الرقمية
+lessons: dig-bim dig-exchange dig-review
+-- strategy: Transformation strategy || استراتيجية التحول
+lessons: dig-roadmap dig-case adapt-adoption
+=== ai
+code: AI
+icon: brain-circuit
+title: AI essentials || أساسيات الذكاء الاصطناعي
+summary: Understand AI, use it for daily work, write better prompts and protect data. No technical background needed. || فهم الذكاء الاصطناعي واستخدامه يوميًا وصياغة أوامر أفضل وحماية البيانات. لا يحتاج خلفية تقنية.
+audience: Everyone. The advanced module is optional || الجميع. الوحدة المتقدمة اختيارية
+outcome: Explain what AI can and cannot do || شرح ما يستطيعه الذكاء الاصطناعي وما لا يستطيعه
+outcome: Get useful, checkable results from AI tools || الحصول على نتائج مفيدة وقابلة للمراجعة
+outcome: Decide what data may be used where || تحديد أي بيانات يمكن استخدامها وأين
+-- understand: Understand AI || فهم الذكاء الاصطناعي
+lessons: ai-what ai-language-models ai-limits ai-choose
+-- productivity: AI at work || الذكاء الاصطناعي في العمل
+lessons: ai-writing ai-summarize ai-research ai-spreadsheets ai-bilingual ai-reports
+-- prompting: Prompt engineering || هندسة الأوامر
+lessons: ai-prompt-parts ai-prompt-examples ai-prompt-steps ai-prompt-compare
+-- responsible: Responsible AI || الاستخدام المسؤول
+lessons: adapt-responsible-ai ai-data-classes ai-injection ai-accountability
+-- advanced: Advanced concepts || مفاهيم متقدمة
+lessons: ai-agents ai-rag ai-documents ai-feasibility
+=== aieng
+code: AIE
+icon: drafting-compass
+title: AI for engineering and architecture || الذكاء الاصطناعي للهندسة والعمارة
+summary: Use AI for research, documents and drafts while engineers keep every decision. || استخدام الذكاء الاصطناعي في البحث والمستندات والمسودات مع بقاء كل قرار للمهندس.
+audience: Design, engineering, site and project staff || فرق التصميم والهندسة والموقع والمشروعات
+outcome: Choose tasks where AI helps safely || اختيار المهام التي يساعد فيها الذكاء الاصطناعي بأمان
+outcome: Check technical output against the source || مراجعة المخرجات الفنية مقابل المصدر
+outcome: Record who reviewed and approved || توثيق من راجع ومن اعتمد
+-- design: Research and design || البحث والتصميم
+lessons: aie-research aie-visuals aie-requirements
+-- documents: Documents and correspondence || المستندات والمراسلات
+lessons: aie-revisions aie-rfi aie-minutes aie-knowledge
+-- delivery: Quantities, models and risk || الكميات والنماذج والمخاطر
+lessons: aie-boq aie-bim aie-risk
+=== practice
+code: EPP
+icon: ruler
+title: Engineering professional practice || الممارسة المهنية الهندسية
+summary: From brief to handover: stages, coordination, checking, cost, tender, site and ethics. || من الموجز إلى التسليم: المراحل والتنسيق والمراجعة والتكلفة والطرح والموقع والأخلاقيات.
+audience: Architects, engineers, designers and supervisors || المعماريون والمهندسون والمصممون والمشرفون
+outcome: Deliver the right detail at the right stage || تقديم التفصيل المناسب في المرحلة المناسبة
+outcome: Issue coordinated, checked information || إصدار معلومات منسقة ومراجعة
+outcome: Support construction with clear records || دعم التنفيذ بسجلات واضحة
+-- brief: Brief, stages and change || الموجز والمراحل والتغيير
+lessons: craft-brief craft-stages epp-design-review epp-change
+-- coordination: Coordination and checking || التنسيق والمراجعة
+lessons: craft-coordination craft-information craft-checking
+-- cost: Cost and tender || التكلفة والطرح
+lessons: craft-cost epp-boq craft-tender
+-- construction: Construction and handover || التنفيذ والتسليم
+lessons: craft-site epp-submittals epp-ncr epp-handover
+-- responsibility: Responsibility || المسؤولية
+lessons: craft-sustainability craft-ethics
+=== pm
+code: PMD
+icon: calendar-range
+title: Project management and delivery || إدارة المشروعات والتسليم
+summary: Start, plan, control and close projects with facts, not hope. || بدء المشروعات وتخطيطها ومتابعتها وإغلاقها بالحقائق وليس بالأمل.
+audience: Project managers, coordinators and discipline leads || مديرو المشروعات والمنسقون وقادة التخصصات
+outcome: Build a plan with owners and dependencies || بناء خطة بمسؤولين وعلاقات اعتماد
+outcome: See risk early and control change || رؤية المخاطر مبكرًا وضبط التغيير
+outcome: Report progress that leads to decisions || عرض تقدم يقود إلى قرارات
+-- start: Start well || بداية سليمة
+lessons: pm-initiate pm-wbs deliver-scope
+-- plan: Plan the work || تخطيط العمل
+lessons: pm-schedule pm-resources pm-risk pm-quality
+-- control: Control and deliver || المتابعة والتسليم
+lessons: pm-progress pm-delay deliver-handover deliver-close-loop
+-- methods: Tools and methods || الأدوات والأساليب
+lessons: pm-tools pm-agile
+=== data
+code: DAT
+icon: chart-column
+title: Data literacy and analytics || الثقافة في البيانات والتحليل
+summary: Read numbers correctly, choose useful measures and tell a clear story. || قراءة الأرقام بشكل صحيح واختيار مقاييس مفيدة وعرض قصة واضحة.
+audience: Anyone who reports or decides with numbers || كل من يعرض الأرقام أو يقرر بها
+outcome: Question the source and quality of data || مساءلة مصدر البيانات وجودتها
+outcome: Choose measures that lead to action || اختيار مقاييس تقود إلى إجراء
+outcome: Build honest charts and dashboards || إعداد رسوم ولوحات صادقة
+-- read: Read data || قراءة البيانات
+lessons: dat-basics dat-quality dat-statistics dat-cause
+-- show: Measure and show || القياس والعرض
+lessons: dat-kpi dat-charts dat-dashboards dat-story
+=== security
+code: SEC
+icon: shield-check
+title: Cybersecurity and digital responsibility || الأمن السيبراني والمسؤولية الرقمية
+summary: Protect accounts, devices, client files and colleagues with simple habits. || حماية الحسابات والأجهزة وملفات العملاء والزملاء بعادات بسيطة.
+audience: Everyone || الجميع
+outcome: Recognize and report suspicious messages || التعرف على الرسائل المشبوهة والإبلاغ عنها
+outcome: Share files with the right people only || مشاركة الملفات مع الأشخاص المناسبين فقط
+outcome: Act fast when something goes wrong || التصرف بسرعة عند حدوث مشكلة
+-- accounts: Accounts and messages || الحسابات والرسائل
+lessons: sec-phishing sec-passwords sec-requests
+-- information: Information and devices || المعلومات والأجهزة
+lessons: sec-sharing sec-devices sec-incidents
+=== business
+code: BIZ
+icon: handshake
+title: Business and client excellence || التميز في الأعمال وخدمة العميل
+summary: Understand clients, write proposals, protect fees and recover from complaints. || فهم العملاء وكتابة العروض وحماية الأتعاب ومعالجة الشكاوى.
+audience: Project leads, business development and support teams || قادة المشروعات وتطوير الأعمال والفرق المساندة
+outcome: Agree expectations before work starts || الاتفاق على التوقعات قبل بدء العمل
+outcome: Write proposals that answer the client's decision || كتابة عروض تجيب عن قرار العميل
+outcome: Turn a complaint into trust || تحويل الشكوى إلى ثقة
+-- clients: Clients and service || العملاء والخدمة
+lessons: biz-needs biz-complaints deliver-internal-service
+-- growth: Proposals and growth || العروض والنمو
+lessons: biz-proposals biz-commercial biz-network
+=== innovation
+code: INV
+icon: lightbulb
+title: Innovation and continuous improvement || الابتكار والتحسين المستمر
+summary: Find useful problems, test ideas cheaply and share what you learn. || إيجاد مشكلات مفيدة واختبار الأفكار بتكلفة قليلة ومشاركة ما تتعلمه.
+audience: Everyone || الجميع
+outcome: Describe a problem worth solving || وصف مشكلة تستحق الحل
+outcome: Test an idea before asking for budget || اختبار الفكرة قبل طلب ميزانية
+outcome: Present an improvement with honest numbers || عرض التحسين بأرقام صادقة
+-- discover: Discover || الاكتشاف
+lessons: inv-opportunity solve-root-cause inv-design-thinking
+-- test: Test and share || الاختبار والمشاركة
+lessons: inv-prototype adapt-experiments inv-pitch solve-review
+=== onboarding
+code: ONB
+icon: map
+title: Employee onboarding || تأهيل الموظفين الجدد
+summary: Understand a design consultancy, settle in fast and use your mentor well. || فهم المكتب الاستشاري والاندماج بسرعة والاستفادة من المرشد.
+audience: New employees, interns and internal transfers || الموظفون الجدد والمتدربون والمنتقلون داخليًا
+outcome: Know how the disciplines work together || معرفة كيف تعمل التخصصات معًا
+outcome: Ask for help early and clearly || طلب المساعدة مبكرًا وبوضوح
+-- start: Start here || ابدأ هنا
+lessons: onb-consultancy onb-first-weeks onb-mentor

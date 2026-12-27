@@ -1,0 +1,48 @@
+=== start
+group: start
+title: How do I start? || كيف أبدأ؟
+answer: Choose your department, career stage and weekly time once. Home then shows one lesson to do next. Each lesson takes about 15 to 20 minutes. || اختر قسمك ومرحلتك المهنية ووقتك الأسبوعي مرة واحدة. بعدها تعرض الرئيسية درسًا واحدًا تبدأ به. يستغرق الدرس من 15 إلى 20 دقيقة تقريبًا.
+=== all-academies
+group: start
+title: Do I have to finish every academy? || هل يجب أن أنهي كل الأكاديميات؟
+answer: No. Your plan mixes what your role needs, what your manager assigned and what you choose. The rest is optional. || لا. تجمع خطتك بين ما يحتاجه دورك وما كلفك به مديرك وما تختاره. والباقي اختياري.
+=== complete
+group: learning
+title: When is a lesson complete? || متى يكتمل الدرس؟
+answer: When you confirm the reading, score 80% or more in the check, and save a real application. You can do them in any order. || عند تأكيد القراءة والحصول على 80% أو أكثر في الاختبار وحفظ تطبيق حقيقي، وبأي ترتيب.
+=== wrong-answers
+group: learning
+title: Why are the correct answers hidden after a wrong attempt? || لماذا تُخفى الإجابات الصحيحة بعد محاولة خاطئة؟
+answer: You first see which answers were wrong and a short note, so you can think again. The correct answers appear after you pass or after the third attempt. || ترى أولًا الإجابات الخاطئة مع ملاحظة قصيرة لتفكر من جديد. وتظهر الإجابات الصحيحة بعد الاجتياز أو بعد المحاولة الثالثة.
+=== review-checks
+group: learning
+title: What are review checks? || ما هي اختبارات المراجعة؟
+answer: Short checks 7 and 30 days after a lesson. Remembering something after a gap makes it last. They never remove a completed lesson. || اختبارات قصيرة بعد 7 و30 يومًا من الدرس. تذكر المعلومة بعد فترة يثبتها. ولا تلغي أبدًا درسًا مكتملًا.
+=== skill-levels
+group: skills
+title: What is the difference between self-rated and verified skill? || ما الفرق بين المهارة المقيّمة ذاتيًا والمتحقق منها؟
+answer: Your own rating is an opinion that only you see. A verified level needs a manager's assessment, reviewed work or an approved certificate. The academy never turns one into the other. || تقييمك الذاتي رأي لا يراه سواك. أما المستوى المتحقق منه فيحتاج تقييم المدير أو عملًا مراجعًا أو شهادة معتمدة. ولا تحوّل الأكاديمية أحدهما إلى الآخر.
+=== privacy
+group: privacy
+title: What can my manager see? || ماذا يستطيع مديري أن يرى؟
+answer: In Team mode: completed lessons, best scores, assignments, verified skills and the evidence you share. Private notes, drafts, reflections and self-ratings stay hidden. || في وضع الفريق: الدروس المكتملة وأفضل الدرجات والتكليفات والمهارات المتحقق منها والأدلة التي تشاركها. وتبقى الملاحظات والمسودات والتأملات والتقييم الذاتي مخفية.
+=== storage
+group: privacy
+title: Where is my work saved? || أين يُحفظ عملي؟
+answer: In Personal mode, only in this browser. Export a backup in Settings before you change device. In Team mode, progress is also saved on the company server. || في الوضع الشخصي داخل هذا المتصفح فقط. صدّر نسخة من الإعدادات قبل تغيير الجهاز. وفي وضع الفريق يُحفظ التقدم أيضًا على خادم الشركة.
+=== ai-data
+group: ai
+title: Does the academy send my text to an AI service? || هل ترسل الأكاديمية نصوصي إلى خدمة ذكاء اصطناعي؟
+answer: No, unless your company connects an approved provider in Team mode and you press Send in the AI workspace. The prompt checker and simulations work without any AI service. || لا، إلا إذا ربطت شركتك مزودًا معتمدًا في وضع الفريق وضغطت أنت «إرسال» في مساحة الذكاء الاصطناعي. مدقق الأوامر والمحاكاة يعملان دون أي خدمة ذكاء اصطناعي.
+=== certificate
+group: learning
+title: Is the certificate accredited? || هل الشهادة معتمدة؟
+answer: No. It records completion inside this academy. It is not a professional license or an external accreditation. || لا. هي توثق الإتمام داخل هذه الأكاديمية، وليست ترخيصًا مهنيًا أو اعتمادًا خارجيًا.
+=== video
+group: help
+title: A video does not play. What can I do? || الفيديو لا يعمل. ماذا أفعل؟
+answer: Videos come from YouTube and may be blocked by a network or by the publisher. Use "Open on YouTube", or skip it. Videos never affect progress. || الفيديوهات من يوتيوب وقد تمنعها الشبكة أو الناشر. استخدم «افتح على يوتيوب» أو تجاوزها، فهي لا تؤثر في التقدم.
+=== shortcuts
+group: help
+title: Are there keyboard shortcuts? || هل توجد اختصارات للوحة المفاتيح؟
+answer: Press Ctrl+K (or Cmd+K) to search and jump anywhere. Use Tab to move and Enter to open. Esc closes a window. || اضغط Ctrl+K (أو Cmd+K) للبحث والانتقال إلى أي مكان. استخدم Tab للتنقل وEnter للفتح وEsc للإغلاق.

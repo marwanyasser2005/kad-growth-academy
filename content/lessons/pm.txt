@@ -1,0 +1,785 @@
+=== deliver-scope
+title: Align client and scope || مواءمة العميل والنطاق
+summary: Healthy scope makes outcomes, exclusions, assumptions and change decisions visible. || يجعل النطاق السليم النتائج والاستبعادات والافتراضات وقرارات التغيير واضحة.
+level: L2
+skills: risk-change commercial
+keys: scope change request extras نطاق طلب تغيير إضافات
+goal: Write scope with quantities, rounds and exclusions || كتابة النطاق بالكميات والجولات والاستثناءات
+goal: Show the effect of a change before agreeing || توضيح أثر التغيير قبل الموافقة
+why: Projects rarely lose money in one big change. They lose it in twenty small ones that nobody recorded. || نادرًا ما تخسر المشروعات في تغيير كبير واحد، بل في عشرين تغييرًا صغيرًا لم يسجلها أحد.
+case: A client request is accepted informally and later treated as part of the baseline. || قُبل طلب عميل بصورة غير رسمية ثم اعتبر جزءًا من خط الأساس.
+idea: Scope is what you deliver, to what detail, in how many rounds, and what is excluded. || النطاق هو ما تسلمه، وبأي تفصيل، وكم جولة مراجعة، وما هو مستثنى.
+idea: Small extras add up. Record each one, even when you agree to do it. || الإضافات الصغيرة تتراكم. سجل كل إضافة حتى لو وافقت عليها.
+idea: A change needs three answers: impact on time, on cost and on other disciplines. || أي تغيير يحتاج ثلاث إجابات: أثره على الوقت والتكلفة والتخصصات الأخرى.
+idea: Say yes to the need and be clear about the route: inside scope or as a change. || وافق على الحاجة ووضّح المسار: ضمن النطاق أو كتغيير.
+step: Compare the request with the signed scope. || قارن الطلب بالنطاق الموقع.
+step: Ask each affected discipline for the impact. || اسأل كل تخصص متأثر عن الأثر.
+step: Offer choices: include, replace or postpone. || قدّم اختيارات: إضافة أو استبدال أو تأجيل.
+step: Get the decision in writing before you start. || احصل على القرار مكتوبًا قبل البدء.
+weak: “Sure, we will add the roof garden, no problem.” || «بالتأكيد سنضيف حديقة السطح، لا مشكلة.»
+strong: “The roof garden is a good idea. It is outside the approved concept and adds load and drainage work: two weeks and a fee. Shall I send the change request?” || «حديقة السطح فكرة جيدة. هي خارج الفكرة المعتمدة وتضيف أحمالًا وأعمال صرف: أسبوعان وأتعاب. هل أرسل طلب التغيير؟»
+diff: The weak answer accepts hidden work. The strong one supports the idea, names the effect and offers a route to approve it. || الإجابة الضعيفة تقبل عملًا خفيًا. أما القوية فتدعم الفكرة وتذكر الأثر وتقدم مسارًا لاعتمادها.
+mistake: Using a document signature as a substitute for continuing alignment. || استخدام توقيع الوثيقة بديلًا عن استمرار المواءمة.
+mistake: Starting the extra work while the approval is pending || بدء العمل الإضافي والاعتماد ما زال معلقًا
+tip: Keep the signed scope open during client calls. || أبقِ النطاق الموقع مفتوحًا أثناء مكالمات العميل.
+tip: Record free extras too, with the word "goodwill". || سجل الإضافات المجانية أيضًا بعبارة «حسن نية».
+do sort: Inside the scope, or a change? || ضمن النطاق أم تغيير؟
+[a] Inside: two options, one revision || ضمن النطاق: بديلان وتعديل واحد
+[b] Change || تغيير
+a> Correct a wrong dimension in option 1 || تصحيح بُعد خاطئ في البديل 1
+b> A third option after approval || بديل ثالث بعد الاعتماد
+b> Add a roof garden || إضافة حديقة سطح
+a> The agreed revision round || جولة التعديل المتفق عليها
+b> New renderings for marketing || صور جديدة للتسويق
+q: A client asks for “just one more” layout after approval. What do you do first? || يطلب العميل «مخططًا إضافيًا واحدًا فقط» بعد الاعتماد. ماذا تفعل أولًا؟
++ Check the agreed number of rounds and state the effect || راجع عدد الجولات المتفق عليه ووضّح الأثر
+- Do it quickly, because refusing would harm a good relationship || نفذه بسرعة لأن الرفض يضر علاقة جيدة
+- Refuse, because the stage is closed || ارفض لأن المرحلة أُغلقت
+- Ask a junior to do it quietly || اطلب من مبتدئ تنفيذه بهدوء
+? You can still help, but with a visible agreement. || ما زال بإمكانك المساعدة ولكن باتفاق واضح.
+q: Which scope line prevents most disputes? || أي بند نطاق يمنع معظم الخلافات؟
++ “Two concept options, one revision round, furniture selection excluded” || «بديلان للفكرة، جولة تعديل واحدة، دون اختيار الأثاث»
+- “Full design services as needed” || «خدمات تصميم كاملة حسب الحاجة»
+- “All drawings required to complete the project successfully” || «كل الرسومات اللازمة لإتمام المشروع بنجاح»
+- “Concept design to the client’s satisfaction” || «تصميم الفكرة حتى رضا العميل»
+? Quantities, rounds and exclusions are measurable. || الكميات والجولات والاستثناءات قابلة للقياس.
+q: The client moves the kitchen after the MEP drawings are finished. What do you send? || نقل العميل المطبخ بعد انتهاء رسومات الـMEP. ماذا ترسل؟
++ The effect on MEP, structure, time and fee, with a decision date || الأثر على الـMEP والإنشائي والوقت والأتعاب مع موعد للقرار
+- The revised architectural plan only || المخطط المعماري المعدل فقط
+- A complaint about late changes || شكوى من التغييرات المتأخرة
+- Nothing until all of the drawings are updated || لا شيء حتى تُحدَّث كل الرسومات
+? The client should decide knowing the whole effect. || يجب أن يقرر العميل وهو يعرف الأثر الكامل.
+q: You decide to do a small extra for free. What should you still do? || قررت تنفيذ إضافة صغيرة مجانًا. ما الذي يجب أن تفعله رغم ذلك؟
++ Record it as an agreed extra || سجلها كإضافة متفق عليها
+- Keep it between you and the client, as a personal favor || أبقها بينك وبين العميل كخدمة شخصية
+- Nothing, since it is free || لا شيء ما دامت مجانية
+- Ask for a future project in return || اطلب مشروعًا مستقبليًا في المقابل
+? A record shows good will and keeps the limit clear. || التسجيل يُظهر حسن النية ويحافظ على وضوح الحد.
+q: A discipline lead agrees to a client’s verbal change in a corridor. What is the risk? || وافق قائد تخصص شفهيًا على تغيير طلبه العميل في الممر. ما الخطر؟
++ Other disciplines continue on the old basis || أن تستمر التخصصات الأخرى على الأساس القديم
+- The client may think that the consultancy is not formal enough in its communication || قد يظن العميل أن المكتب غير رسمي بما يكفي في تواصله
+- The minutes will be longer || أن يصبح المحضر أطول
+- There is no risk if the change is small || لا خطر إذا كان التغيير صغيرًا
+? Unrecorded change becomes uncoordinated drawings. || التغيير غير المسجل يتحول إلى رسومات غير منسقة.
+apply: Write a scope note with outcome, included, excluded, assumptions and change path. || اكتب مذكرة نطاق تتضمن النتيجة والمشمول والمستبعد والافتراضات ومسار التغيير.
+reflect: Which small extra on your project has grown without a record? || أي إضافة صغيرة في مشروعك كبرت دون تسجيل؟
+take: Scope needs numbers and exclusions. || النطاق يحتاج أرقامًا واستثناءات.
+take: Effect first, agreement second, work third. || الأثر أولًا ثم الاتفاق ثم العمل.
+
+=== deliver-handover
+title: Design the handover || تصميم التسليم
+summary: A handover transfers context, current state, decisions, risks, owners and acceptance criteria. || ينقل التسليم السياق والحالة الحالية والقرارات والمخاطر والمسؤولين ومعايير القبول.
+level: L3
+skills: coordination planning-control
+keys: handover package status تسليم حزمة حالة
+goal: Prepare files, status, open points and decisions || تجهيز الملفات والحالة والنقاط المفتوحة والقرارات
+goal: Test whether the receiver can start || اختبار قدرة المستلم على البدء
+why: Work changes hands many times between concept and site. Each unclear handover adds questions and rework. || ينتقل العمل بين أيدٍ كثيرة من الفكرة إلى الموقع. وكل تسليم غامض يضيف أسئلة وإعادة عمل.
+case: Files are shared at the deadline without explaining unresolved decisions. || تمت مشاركة الملفات عند الموعد دون شرح القرارات غير المحسومة.
+idea: A handover is complete when the receiver can start without asking you. || يكتمل التسليم عندما يستطيع المستلم البدء دون الرجوع إليك.
+idea: Send four things: current files, status, open issues and key decisions. || أرسل أربعة أشياء: الملفات الحالية والحالة والنقاط المفتوحة والقرارات الرئيسية.
+idea: Say what is reliable and what is still moving. || وضّح ما هو نهائي وما زال قابلًا للتغير.
+idea: Ask the receiver to confirm in their own words. || اطلب من المستلم التأكيد بكلماته.
+step: Ask the receiver what they need to start. || اسأل المستلم عما يحتاجه للبدء.
+step: Send files, status, open issues and decisions together. || أرسل الملفات والحالة والنقاط المفتوحة والقرارات معًا.
+step: Mark what may still change. || حدد ما قد يتغير.
+step: Confirm understanding and stay available for a day. || تأكد من الفهم وابقَ متاحًا ليوم.
+weak: “The files are on the server, good luck.” || «الملفات على السيرفر، بالتوفيق.»
+strong: “Revision C is in the Shared folder. Grids and levels are fixed; the west stair may move. Three open points are in the log. Please tell me which one affects you first.” || «الإصدار C في مجلد المشاركة. المحاور والمناسيب ثابتة، والسلم الغربي قد يتحرك. ثلاث نقاط مفتوحة في السجل. أخبرني أيها يؤثر عليك أولًا.»
+diff: "On the server" gives a place. The strong note says what is fixed, what may move and what needs an answer. || «على السيرفر» تعطي مكانًا فقط. أما الملاحظة القوية فتوضح ما ثُبت وما قد يتغير وما يحتاج إجابة.
+mistake: Treating file transfer as knowledge transfer. || اعتبار نقل الملفات نقلًا للمعرفة.
+mistake: Assuming that silence means the package is clear || افتراض أن الصمت يعني وضوح الحزمة
+tip: Ask the receiver for their first step. || اسأل المستلم عن خطوته الأولى.
+tip: List what is not ready in the same message. || اذكر ما هو غير جاهز في الرسالة نفسها.
+do sort: Fixed, may change, or missing? || ثابت أم قد يتغير أم ناقص؟
+[a] Fixed || ثابت
+[b] May change || قد يتغير
+[c] Missing || ناقص
+a> Approved grid and levels || المحاور والمناسيب المعتمدة
+b> West stair under review || السلم الغربي قيد المراجعة
+c> Kitchen equipment list || قائمة معدات المطبخ
+a> Signed floor count || عدد الأدوار الموقع
+b> Lobby finish options || بدائل تشطيب الردهة
+q: Architecture hands over plans to Structure. Which note is most useful? || يسلم المعماري المخططات إلى الإنشائي. أي ملاحظة هي الأنفع؟
++ “Grids are fixed, the west stair may move, answer by Tuesday.” || «المحاور ثابتة، السلم الغربي قد يتحرك، والتأكيد الثلاثاء.»
+- “Please find attached the latest drawings for your kind action and coordination.” || «مرفق أحدث الرسومات للتكرم بالاطلاع والتنسيق اللازم.»
+- “Same as before with small changes.” || «كما سبق مع تعديلات بسيطة.»
+- “Everything is final, I think.” || «كل شيء نهائي على ما أعتقد.»
+? It says what can be relied on and what cannot. || توضح ما يمكن الاعتماد عليه وما لا يمكن.
+q: How do you test that a handover worked? || كيف تختبر نجاح التسليم؟
++ Ask the receiver to explain the status and their first step || اطلب من المستلم شرح الحالة وخطوته الأولى
+- Check that the email was opened || تحقق من فتح البريد
+- Ask “is everything clear?” || اسأل «هل كل شيء واضح؟»
+- Wait to see whether there are complaints || انتظر لترى هل توجد شكاوى
+? Explaining back exposes gaps that “yes” hides. || إعادة الشرح تكشف الفجوات التي تخفيها كلمة «نعم».
+q: A colleague leaves for two weeks tomorrow. What matters most in the handover? || سيغادر زميل غدًا لأسبوعين. ما الأهم في التسليم؟
++ Open commitments with dates and contacts || الالتزامات المفتوحة بمواعيدها وجهات اتصالها
+- A complete history of the project from its first meeting until now || تاريخ كامل للمشروع من أول اجتماع حتى الآن
+- Access to all of their emails || الوصول إلى كل رسائله
+- Their personal phone number || رقم هاتفه الشخصي
+? Promises due soon are what fail first. || الوعود القريبة هي أول ما يتعثر.
+q: You receive an incomplete package. What is the best action? || استلمت حزمة غير مكتملة. ما أفضل تصرف؟
++ List what is missing and agree what you can start safely || اذكر الناقص واتفق على ما يمكن البدء فيه بأمان
+- Start everything using your own assumptions || ابدأ كل شيء بافتراضاتك
+- Return it without comment || أعدها دون تعليق
+- Wait silently until the rest arrives || انتظر بصمت حتى يصل الباقي
+? A clear gap list keeps work moving without hidden risk. || قائمة النواقص الواضحة تبقي العمل مستمرًا دون مخاطر خفية.
+q: Design hands over to the site supervision team. What is often forgotten? || يسلم فريق التصميم إلى فريق الإشراف. ما الذي يُنسى غالبًا؟
++ The reasons behind critical details, so they are not changed on site || أسباب التفاصيل الحرجة حتى لا تتغير في الموقع
+- The project logo || شعار المشروع
+- The complete list of design team members and their phone numbers || القائمة الكاملة لأعضاء فريق التصميم وأرقام هواتفهم
+- The original concept sketches || الاسكتشات الأولى للفكرة
+? Site teams protect a detail better when they know why it exists. || فريق الموقع يحمي التفصيلة أفضل عندما يعرف سببها.
+apply: Create a handover checklist and ask the receiver to demonstrate readiness. || أنشئ قائمة تسليم واطلب من المستلم إظهار جاهزيته.
+reflect: What question do people always ask after your handovers? || ما السؤال الذي يطرحه الناس دائمًا بعد تسليماتك؟
+take: Files, status, open points, decisions. || الملفات والحالة والنقاط المفتوحة والقرارات.
+take: Say what can still move. || وضّح ما قد يتغير.
+take: Confirm the first step. || أكد الخطوة الأولى.
+
+=== deliver-close-loop
+title: Close the feedback loop || إغلاق دائرة الملاحظات
+summary: Feedback creates value when it is acknowledged, decided, acted on and communicated back. || تخلق الملاحظات قيمة عندما تُستلم ويُتخذ قرار بشأنها ويُنفذ ويُعاد التواصل.
+level: L4
+skills: coordination client-service
+keys: comments log response follow-up سجل ملاحظات متابعة إغلاق
+goal: Close comments with evidence || إغلاق الملاحظات بدليل
+goal: Explain comments you did not adopt || شرح الملاحظات التي لم تعتمدها
+goal: Find patterns in repeated comments || اكتشاف الأنماط في الملاحظات المتكررة
+why: Clients forgive a disagreement. They do not forgive a comment that disappeared. || يتقبل العملاء الاختلاف، لكنهم لا يتقبلون ملاحظة اختفت.
+case: Customers keep reporting the same issue but never hear what changed. || يواصل العملاء الإبلاغ عن المشكلة نفسها دون معرفة ما تغير.
+idea: A comment is closed when the person who raised it can see the result. || تُغلق الملاحظة عندما يرى صاحبها النتيجة.
+idea: Use a comment log: number, action, owner, status, reason if not done. || استخدم سجل ملاحظات: رقم وإجراء ومسؤول وحالة وسبب عدم التنفيذ إن وجد.
+idea: “Noted” is not an answer. Say done, will do by a date, or not done because. || كلمة «عُلم» ليست إجابة. قل تم، أو سيتم في موعد، أو لم يتم بسبب.
+idea: Look for patterns in the log. Repeated comments show a process to fix. || ابحث عن الأنماط في السجل، فالملاحظات المتكررة تكشف إجراءً يحتاج إصلاحًا.
+step: Number every comment. || رقّم كل ملاحظة.
+step: Give each an owner and a status. || حدد لكل واحدة مسؤولًا وحالة.
+step: Explain the ones you did not adopt. || اشرح ما لم تعتمده.
+step: Send the log with the drawings and ask for confirmation. || أرسل السجل مع الرسومات واطلب التأكيد.
+weak: “All comments were taken into consideration.” || «تم أخذ كل الملاحظات في الاعتبار.»
+strong: “32 comments: 27 done, 3 by Sunday, 2 not adopted because of fire code. The log is attached with sheet references.” || «32 ملاحظة: نُفذت 27، و3 بحلول الأحد، و2 لم تُعتمدا بسبب كود الحريق. السجل مرفق بأرقام اللوحات.»
+diff: "Taken into consideration" cannot be checked. Counts, reasons and sheet numbers can. || «تم أخذها في الاعتبار» لا يمكن التحقق منها. أما الأعداد والأسباب وأرقام اللوحات فيمكن.
+mistake: Collecting more feedback than the team can review. || جمع ملاحظات أكثر مما يستطيع الفريق مراجعته.
+mistake: Closing a row because the owner says it is finished || إغلاق الصف لأن المسؤول قال إنه انتهى
+tip: Let a second person open each sheet before you send the log. || دع شخصًا ثانيًا يفتح كل لوحة قبل إرسال السجل.
+tip: Tag each comment by cause. Patterns appear in a month. || صنّف كل ملاحظة حسب السبب، وستظهر الأنماط خلال شهر.
+do match: Match the reply with its status. || وصّل الرد بحالته.
+= "Door D-12 widened, A-104 rev C" || «توسيع الباب D-12، A-104 إصدار C» || Done, can be checked || تم ويمكن التحقق منه
+= "Issued Sunday with the stair update" || «يصدر الأحد مع تحديث السلم» || Planned with a date || مخطط بموعد
+= "Not adopted: reduces escape width" || «غير معتمد: يقلل عرض الهروب» || Declined with a reason || مرفوض بسبب
+= "Noted with thanks" || «عُلم مع الشكر» || Not an answer || ليس إجابة
+q: Which reply closes a client comment properly? || أي رد يغلق ملاحظة العميل بشكل صحيح؟
++ “Done: door D-12 widened to 1.2 m, sheet A-104 rev C.” || «تم: توسيع الباب D-12 إلى 1.2 م، اللوحة A-104 إصدار C.»
+- “Noted with thanks.” || «عُلم مع الشكر.»
+- “The team is looking into it and it will be reflected in the coming submission.” || «الفريق يدرس الأمر وسينعكس في التسليم القادم.»
+- “Please see the drawings.” || «يرجى مراجعة الرسومات.»
+? The client can verify it in seconds. || يستطيع العميل التحقق منه في ثوانٍ.
+q: You disagree with a client comment for safety reasons. How do you respond? || تختلف مع ملاحظة عميل لأسباب تتعلق بالسلامة. كيف ترد؟
++ Mark it not adopted, give the reason, and offer an alternative || سجلها غير معتمدة مع السبب واقترح بديلًا
+- Leave it out of the log and hope that it is forgotten || احذفها من السجل على أمل أن تُنسى
+- Do it anyway, since the client asked || نفذها على أي حال لأن العميل طلبها
+- Say “noted” to avoid an argument || اكتب «عُلم» لتجنب الجدل
+? An open reason protects people and trust. || السبب الواضح يحمي الناس والثقة.
+q: The same comment appears in four projects. What is the right level of action? || تكررت الملاحظة نفسها في أربعة مشروعات. ما مستوى الإجراء الصحيح؟
++ Change the shared checklist or template || تعديل قائمة الفحص أو القالب المشترك
+- Ask each of the four project leaders to pay more attention to it || مطالبة قادة المشروعات الأربعة بمزيد من الانتباه
+- Correct it in each project separately || تصحيحها في كل مشروع على حدة
+- Tell the client it is common || إخبار العميل بأنها شائعة
+? A pattern belongs to the process, not the person. || النمط يخص الإجراء وليس الشخص.
+q: A colleague raised a risk last week and heard nothing. What is the effect? || أبلغ زميل عن خطر الأسبوع الماضي ولم يتلق أي رد. ما الأثر؟
++ They are less likely to speak up next time || يقل احتمال أن يتحدث في المرة القادمة
+- They will understand that everybody in the office is very busy || سيتفهم أن الجميع في المكتب مشغول جدًا
+- None, if the risk was solved || لا أثر إذا حُل الخطر
+- They will solve it alone || سيحله بمفرده
+? Silence teaches people that reporting is useless. || الصمت يعلّم الناس أن الإبلاغ بلا فائدة.
+q: Before resubmission, what is the best last check of the comment log? || قبل إعادة التسليم، ما أفضل فحص أخير لسجل الملاحظات؟
++ Someone else opens each referenced sheet and confirms the change is there || شخص آخر يفتح كل لوحة مشار إليها ويتأكد من وجود التعديل
+- Count that the number of rows is right and that every row has a green status || التأكد من صحة عدد الصفوف وأن كل صف حالته خضراء
+- Make sure that all rows are green || التأكد من أن كل الصفوف خضراء
+- Ask each owner whether it is finished || سؤال كل مسؤول إن كان قد انتهى
+? Verify the result, not the status. || تحقق من النتيجة وليس من الحالة.
+apply: Choose one feedback source and publish owner, decision cadence and response rule. || اختر مصدر ملاحظات وحدد المسؤول وإيقاع القرار وقاعدة الرد.
+reflect: Who gave you a comment last month and never heard the result? || من قدم لك ملاحظة الشهر الماضي ولم يعرف النتيجة؟
+take: Done, dated, or declined with a reason. || تم، أو بموعد، أو مرفوض بسبب.
+take: Repeated comments belong to the process. || الملاحظات المتكررة تخص الإجراء.
+
+=== pm-initiate
+title: Start a project well || بداية مشروع سليمة
+summary: Agree purpose, scope, people, dates and risks on one page before anyone draws. || اتفقوا على الهدف والنطاق والأشخاص والمواعيد والمخاطر في صفحة قبل أن يرسم أحد.
+level: L2
+skills: planning-control client-service
+keys: project lifecycle initiation charter kick-off دورة حياة المشروع بدء المشروع ميثاق اجتماع افتتاحي
+goal: Describe the five phases of a project || وصف المراحل الخمس للمشروع
+goal: Write a one-page project start sheet || كتابة ورقة بدء في صفحة واحدة
+why: Most late arguments begin with a question nobody asked in the first week. || معظم الخلافات المتأخرة تبدأ بسؤال لم يطرحه أحد في الأسبوع الأول.
+case: On the first day five people open their software. After three weeks it turns out that the client expected site supervision, too. || في اليوم الأول فتح خمسة أشخاص برامجهم. وبعد ثلاثة أسابيع اتضح أن العميل كان يتوقع الإشراف أيضًا.
+learn: Projects usually pass through five phases: start, plan, do, control and close. Planning and control run together with the work. The start phase is short but expensive to skip. It answers: why are we doing this, what is included, who decides, by when, and what could stop us? || تمر المشروعات عادة بخمس مراحل: بدء وتخطيط وتنفيذ ومتابعة وإغلاق. ويسير التخطيط والمتابعة مع التنفيذ. مرحلة البدء قصيرة لكن تجاوزها مكلف، وتجيب عن: لماذا ننفذ هذا؟ وما المشمول؟ ومن يقرر؟ ومتى؟ وما الذي قد يوقفنا؟
+idea: Read the contract before the kick-off. It is the real scope. || اقرأ العقد قبل الاجتماع الافتتاحي، فهو النطاق الحقيقي.
+idea: Name one decision maker on each side. || حدد صاحب قرار واحدًا في كل طرف.
+idea: List what is not included. || اكتب ما هو غير مشمول.
+idea: Hours are limited. Plan them for each stage before you promise. || الساعات محدودة، فخطط لها لكل مرحلة قبل أن تعد.
+step: Read contract, brief and earlier emails. || اقرأ العقد والموجز والمراسلات السابقة.
+step: Fill in the start sheet with the client. || املأ ورقة البدء مع العميل.
+step: Hold a 45-minute kick-off with all disciplines. || اعقد اجتماعًا افتتاحيًا 45 دقيقة مع كل التخصصات.
+step: Send the sheet, and ask for corrections within three days. || أرسل الورقة واطلب التصحيح خلال ثلاثة أيام.
+weak: "We all know this type of project. Let us start." || «كلنا عارفين النوع ده من المشاريع، نبدأ على طول.»
+strong: "School extension: 12 classrooms open by September. Included: design to tender. Not included: supervision, furniture. Decision maker: Ms Amal. First risk: the survey of the old building is missing." || «توسعة مدرسة: 12 فصلًا تفتح في سبتمبر. مشمول: التصميم حتى الطرح. غير مشمول: الإشراف والأثاث. صاحبة القرار: أ. أمل. أول خطر: الرفع المساحي للمبنى القديم غير موجود.»
+diff: Experience hides differences between projects. The sheet makes them visible while it is still cheap. || الخبرة تخفي الفروق بين المشروعات. أما الورقة فتظهرها بينما ما زال الأمر رخيصًا.
+mistake: Inviting only architects to the kick-off || دعوة المعماريين فقط للاجتماع الافتتاحي
+mistake: Writing success as "a satisfied client" || كتابة النجاح كـ«عميل راضٍ»
+tip: Ask the client: "What would make you say in two years that this was a success?" || اسأل العميل: «ما الذي سيجعلك تقول بعد عامين إن هذا نجاح؟»
+tip: Put the start sheet on page one of the project folder. || ضع ورقة البدء في أول مجلد المشروع.
+do order: Put the project phases in order. || رتب مراحل المشروع.
+> Start: purpose, scope, people || البدء: الهدف والنطاق والأشخاص
+> Plan: tasks, dates, risks || التخطيط: المهام والمواعيد والمخاطر
+> Do: design and produce || التنفيذ: التصميم والإنتاج
+> Control: compare and correct || المتابعة: المقارنة والتصحيح
+> Close: hand over and learn || الإغلاق: التسليم والتعلم
+q: Which document defines the scope if people disagree? || أي مستند يحدد النطاق عند الاختلاف؟
++ The signed contract and its appendices || العقد الموقع وملاحقه
+- The first sketch || أول رسم
+- The kick-off minutes, even if unsigned || محضر الاجتماع الافتتاحي حتى لو لم يُوقع
+- The largest email || أطول بريد
+? Memory changes. The signed text does not. || الذاكرة تتغير والنص الموقع لا يتغير.
+q: Which measure of success can be checked? || أي مقياس نجاح يمكن التحقق منه؟
++ 12 classrooms in use on 15 September || 12 فصلًا قيد الاستخدام يوم 15 سبتمبر
+- A modern learning environment || بيئة تعلم حديثة
+- A happy client || عميل سعيد
+- A strong design || تصميم قوي
+? Number, use and date make it testable. || العدد والاستخدام والموعد تجعله قابلًا للاختبار.
+m: What belongs on a project start sheet? || ما الذي يُكتب في ورقة بدء المشروع؟
++ What is not included || ما هو غير مشمول
++ Who decides on the client's side || من يقرر من جهة العميل
+- The final door schedule || جدول الأبواب النهائي
+- The biography of the team || السير الذاتية للفريق
+? Limits and decision makers prevent most early misunderstandings. || الحدود وأصحاب القرار يمنعون معظم سوء الفهم المبكر.
+apply: Fill in the "Project start sheet" template for a current or past project. Mark two answers that nobody could give you. || املأ نموذج «ورقة بدء المشروع» لمشروع حالي أو سابق. وحدد إجابتين لم يستطع أحد تقديمهما.
+reflect: Which question would have changed your last project if it had been asked on day one? || أي سؤال كان سيغيّر آخر مشروع لك لو طُرح في اليوم الأول؟
+take: Why, what, who, when, risk. || لماذا وماذا ومن ومتى والخطر.
+take: Write what is not included. || اكتب ما هو غير مشمول.
+
+=== pm-wbs
+title: Break the work down || تقسيم العمل
+summary: A work breakdown structure lists deliverables, not activities, until each one has an owner. || هيكل تقسيم العمل يعرض المخرجات وليس الأنشطة حتى يصبح لكل منها مسؤول.
+level: L2
+skills: planning-control
+pre: pm-initiate
+keys: WBS work breakdown deliverables هيكل تقسيم العمل مخرجات حزم العمل
+goal: Build a WBS for a design stage || بناء هيكل تقسيم لمرحلة تصميم
+goal: Stop at the right level of detail || التوقف عند المستوى المناسب من التفصيل
+why: Work that is missing from the list is also missing from the plan, the hours and the fee. || العمل الغائب عن القائمة غائب أيضًا عن الخطة والساعات والأتعاب.
+case: The plan says "Architecture: 6 weeks". In week five someone asks who writes the specification. || تقول الخطة «العمارة: 6 أسابيع». وفي الأسبوع الخامس يسأل أحدهم من يكتب المواصفات.
+idea: Use nouns: "Door schedule", not "work on doors". || استخدم أسماء: «جدول الأبواب» وليس «العمل على الأبواب».
+idea: All parts together equal the whole. Nothing more, nothing missing. || مجموع الأجزاء يساوي الكل دون زيادة أو نقص.
+idea: Stop when one person can own it and finish it in one to two weeks. || توقف عندما يستطيع شخص واحد توليه وإنهاءه خلال أسبوع إلى أسبوعين.
+idea: Add the invisible work: coordination, checking, client rounds, issue. || أضف العمل غير المرئي: التنسيق والمراجعة وجولات العميل والإصدار.
+step: Write the final deliverables from the contract. || اكتب المخرجات النهائية من العقد.
+step: Divide by building part or discipline, and choose one logic per level. || قسّم حسب جزء المبنى أو التخصص واختر منطقًا واحدًا لكل مستوى.
+step: Continue until each package has one owner. || استمر حتى يصبح لكل حزمة مسؤول واحد.
+step: Read it with another discipline to find gaps. || اقرأه مع تخصص آخر لاكتشاف النواقص.
+weak: "1. Design 2. More design 3. Finish drawings" || «1. تصميم 2. تصميم أكتر 3. تخليص اللوحات»
+strong: "Tender package → Architecture → Drawings: plans, sections, details, door schedule → Specification: finishes, doors → Coordination: two rounds → Check and issue." || «حزمة الطرح ← العمارة ← الرسومات: مساقط وقطاعات وتفاصيل وجدول أبواب ← المواصفات: تشطيبات وأبواب ← التنسيق: جولتان ← مراجعة وإصدار.»
+diff: The weak list cannot be measured. In the strong one every line can be given to someone and ticked off. || القائمة الضعيفة لا يمكن قياسها. أما القوية فكل سطر يمكن إسناده وإغلاقه.
+mistake: Mixing disciplines and phases on the same level || خلط التخصصات والمراحل في المستوى نفسه
+mistake: Going down to tasks of ten minutes || النزول إلى مهام من عشر دقائق
+tip: Compare with the sheet list of a finished similar project. || قارن بقائمة لوحات مشروع مشابه منتهٍ.
+tip: Give each package a short code. It helps in schedule, hours and files. || أعطِ كل حزمة كودًا قصيرًا، فهو يفيد في البرنامج والساعات والملفات.
+do sort: Deliverable or activity? || مخرج أم نشاط؟
+[a] Deliverable || مخرج
+[b] Activity || نشاط
+a> Reflected ceiling plans || مساقط الأسقف
+b> Talking to the kitchen supplier || التحدث مع مورد المطبخ
+a> Finishes specification || مواصفات التشطيبات
+b> Checking emails || مراجعة البريد
+a> Coordinated section through the core || قطاع منسق في النواة
+q: How far do you break work down? || إلى أي حد تقسم العمل؟
++ Until one person can own and finish each package in a short time || حتى يستطيع شخص تولي كل حزمة وإنهاءها في وقت قصير
+- Until there are exactly 100 lines || حتى يصبح هناك 100 سطر بالضبط
+- Until every hour has its own line || حتى يصبح لكل ساعة سطر
+- Only to the name of the department, so that the plan stays short || إلى اسم القسم فقط حتى تبقى الخطة قصيرة
+? Too rough hides gaps; too fine costs more than it helps. || التقسيم الخشن يخفي النواقص والدقيق جدًا يكلف أكثر مما يفيد.
+q: What is most often missing in design plans? || ما الذي يغيب غالبًا عن خطط التصميم؟
++ Coordination and checking || التنسيق والمراجعة
+- Plans and sections || المساقط والقطاعات
+- The project name || اسم المشروع
+- The logo || الشعار
+? They take real hours and appear only when they are late. || تأخذ ساعات حقيقية ولا تظهر إلا عند التأخر.
+q: Two people are written as owners of one package. What do you do? || شخصان مكتوبان كمسؤولين عن حزمة واحدة. ماذا تفعل؟
++ Split the package or name one owner || تقسم الحزمة أو تحدد مسؤولًا واحدًا
+- Leave it, because two people are safer || تتركها لأن وجود شخصين أكثر أمانًا
+- Add a third person || تضيف ثالثًا
+- Remove both || تحذف الاثنين
+? With two owners each one waits for the other. || مع مسؤولَين ينتظر كل منهما الآخر.
+apply: Break one stage or package of your project into deliverables with owners. Show it to another discipline and record what was missing. || قسّم مرحلة أو حزمة إلى مخرجات بمسؤولين. اعرضها على تخصص آخر وسجّل الناقص.
+reflect: Which work do you do every week that is in no plan? || أي عمل تنفذه أسبوعيًا وليس في أي خطة؟
+take: Nouns, owners, nothing missing. || أسماء ومسؤولون دون نقص.
+take: Include the invisible work. || أدخل العمل غير المرئي.
+
+=== pm-schedule
+title: Schedule and critical path || البرنامج الزمني والمسار الحرج
+summary: Link tasks by real dependencies. The longest chain decides the finish date. || اربط المهام بعلاقات حقيقية، وأطول سلسلة تحدد موعد الانتهاء.
+level: L3
+skills: planning-control
+pre: pm-wbs
+keys: schedule critical path float dependencies milestone Gantt برنامج زمني مسار حرج فائض علاقات محطات
+goal: Find the critical path in a small example || إيجاد المسار الحرج في مثال صغير
+goal: Explain float and milestones || شرح الفائض الزمني والمحطات
+why: If you do not know the critical path, you may push the wrong task and lose the date anyway. || إذا لم تعرف المسار الحرج فقد تضغط على المهمة الخاطئة وتخسر الموعد على أي حال.
+case: The team works a weekend to finish the landscape plan. The date still moves, because the soil report decides everything. || عمل الفريق في الإجازة لإنهاء مخطط اللاندسكيب، وتأخر الموعد رغم ذلك لأن تقرير التربة هو الذي يحدد كل شيء.
+learn: A dependency says what must be finished before something else can start. Follow all chains from start to end and add up the days. The longest chain is the critical path. A one-day delay on it moves the end by one day. Tasks on shorter chains have float: spare days before they hurt the end date. || العلاقة تحدد ما يجب أن ينتهي قبل بدء غيره. تتبع كل السلاسل من البداية للنهاية واجمع الأيام. أطول سلسلة هي المسار الحرج، وتأخير يوم عليها يؤخر النهاية يومًا. أما مهام السلاسل الأقصر فلها فائض: أيام احتياطية قبل أن تؤثر في الموعد.
+idea: Ask for each task: what do I really need before I start? || اسأل عن كل مهمة: ماذا أحتاج فعلًا قبل البدء؟
+idea: Milestones have no duration. They mark a decision or an issue. || المحطات بلا مدة، وتحدد قرارًا أو إصدارًا.
+idea: The critical path changes when tasks slip. Check it every week. || يتغير المسار الحرج عند تأخر المهام، فراجعه أسبوعيًا.
+idea: Client reviews and authority time belong in the schedule. || مراجعات العميل ووقت الجهات جزء من البرنامج.
+step: List packages with duration from the people who do them. || اكتب الحزم بمدد يقدرها من ينفذها.
+step: Draw the dependencies. || ارسم العلاقات.
+step: Add up each chain and mark the longest. || اجمع كل سلسلة وحدد الأطول.
+step: Watch the critical tasks first in every meeting. || تابع المهام الحرجة أولًا في كل اجتماع.
+weak: A colorful bar chart without a single link between the bars. || رسم أشرطة ملون دون أي علاقة بين الأشرطة.
+strong: "Soil report 10 days → foundation design 8 → coordination 4 → issue 1. That is 23 days and critical. Landscape has 6 days of float. We call the laboratory today." || «تقرير التربة 10 أيام ← تصميم الأساسات 8 ← تنسيق 4 ← إصدار 1، أي 23 يومًا وهو المسار الحرج. لدى اللاندسكيب فائض 6 أيام. نتصل بالمعمل اليوم.»
+diff: The bar chart shows when we hope. The linked chain shows why, and where an hour of effort really helps. || رسم الأشرطة يعرض الأمل. أما السلسلة المترابطة فتوضح السبب وأين تفيد ساعة العمل فعلًا.
+mistake: Using float as extra time for everybody || اعتبار الفائض وقتًا إضافيًا للجميع
+mistake: Planning backwards from the wish date and cutting the checking || التخطيط العكسي من موعد مرغوب وحذف المراجعة
+tip: Ask "What happens to the end date if this is three days late?" || اسأل: «ماذا يحدث للموعد النهائي إذا تأخر هذا ثلاثة أيام؟»
+tip: Keep a small reserve at the end, visible and with an owner. || احتفظ باحتياطي صغير ظاهر في النهاية وله مسؤول.
+do sort: A(5) → B(4) → D(2) and A(5) → C(1) → D(2). Which tasks are critical? || A(5) ← B(4) ← D(2) وA(5) ← C(1) ← D(2). أي المهام حرجة؟
+[a] Critical || حرجة
+[b] Has float || لها فائض
+a> Task A || المهمة A
+a> Task B || المهمة B
+b> Task C || المهمة C
+a> Task D || المهمة D
+q: Chain 1 takes 5+4+2 days, chain 2 takes 5+1+2. When does the project end? || السلسلة 1 تستغرق 5+4+2 يومًا والسلسلة 2 تستغرق 5+1+2. متى ينتهي المشروع؟
++ After 11 days || بعد 11 يومًا
+- After 8 days || بعد 8 أيام
+- After 19 days || بعد 19 يومًا
+- After 14 days || بعد 14 يومًا
+? The longest chain decides: 5 + 4 + 2 = 11. || أطول سلسلة تحدد: 5 + 4 + 2 = 11.
+q: In the same example, how much float does the one-day task have? || في المثال نفسه كم فائض المهمة ذات اليوم الواحد؟
++ 3 days || 3 أيام
+- 1 day || يوم واحد
+- 0 days || لا فائض
+- 11 days || 11 يومًا
+? 11 − 8 = 3. It can slip three days without moving the end. || 11 − 8 = 3. يمكن أن تتأخر ثلاثة أيام دون تأثير.
+q: Which delay moves the end date? || أي تأخير يغيّر موعد النهاية؟
++ One day on a critical task || يوم على مهمة حرجة
+- Two days on a task with five days of float || يومان على مهمة لها فائض خمسة أيام
+- A longer lunch || استراحة أطول
+- A new color in the chart || لون جديد في الرسم
+? Critical tasks have no spare days. || المهام الحرجة بلا أيام احتياطية.
+apply: Draw 8 to 12 tasks of your current stage with durations and links. Mark the longest chain and tell the team which task needs help first. || ارسم من 8 إلى 12 مهمة من مرحلتك بالمدد والعلاقات. حدد أطول سلسلة وأخبر الفريق أي مهمة تحتاج دعمًا أولًا.
+reflect: Which task did you hurry last month that was not critical? || أي مهمة استعجلتها الشهر الماضي ولم تكن حرجة؟
+take: Longest chain, zero float. || أطول سلسلة بفائض صفر.
+take: Dependencies before dates. || العلاقات قبل المواعيد.
+take: Check it weekly. || راجعه أسبوعيًا.
+refs: p6
+
+=== pm-resources
+title: Hours, fees and budget || الساعات والأتعاب والميزانية
+summary: Turn the plan into hours, compare spent with finished work, and act early. || حوّل الخطة إلى ساعات وقارن المستهلك بالعمل المنجز وتصرف مبكرًا.
+level: L3
+skills: planning-control commercial
+pre: pm-wbs
+keys: budget hours fee cost control resources ميزانية ساعات أتعاب ضبط التكلفة موارد
+goal: Plan hours for each package || تخطيط الساعات لكل حزمة
+goal: See overspending before the budget is gone || رؤية التجاوز قبل نفاد الميزانية
+why: Design offices sell time. A project can be loved by the client and still lose money every week. || يبيع المكتب الوقت. وقد يحب العميل المشروع ويخسر المكتب كل أسبوع.
+case: 60% of the hours are used. The project manager says: "We are at about 60%, so it is fine." Only 40% of the drawings are finished. || استُهلك 60% من الساعات، ويقول مدير المشروع «نحن عند 60% تقريبًا، تمام». والمنجز من اللوحات 40% فقط.
+learn: Compare three numbers for each package: planned hours, spent hours and finished work. If 100 hours were planned for 20 sheets and you have finished 8 sheets, you have earned 40 hours. If you have spent 60, you are 20 hours over for this work. The forecast changes now, not at the end. || قارن ثلاثة أرقام لكل حزمة: الساعات المخططة والمستهلكة والعمل المنجز. إذا خُططت 100 ساعة لعشرين لوحة وأنهيت 8 لوحات فقد أنجزت ما قيمته 40 ساعة. وإذا استهلكت 60 فأنت متجاوز 20 ساعة لهذا العمل. والتوقع يتغير الآن وليس في النهاية.
+idea: Finished means checked and usable, not "almost". || المنجز يعني مراجعًا وصالحًا للاستخدام وليس «تقريبًا».
+idea: Record hours weekly and by package. || سجّل الساعات أسبوعيًا ولكل حزمة.
+idea: Ask why before you cut: unclear scope, rework, late input, wrong estimate? || اسأل لماذا قبل التقليص: نطاق غامض أم إعادة عمل أم مدخلات متأخرة أم تقدير خاطئ؟
+idea: Keep fee information confidential. || حافظ على سرية معلومات الأتعاب.
+step: Divide the hours over the packages. || وزّع الساعات على الحزم.
+step: Each week note spent hours and finished units. || سجّل أسبوعيًا الساعات والوحدات المنجزة.
+step: Calculate earned hours and the difference. || احسب الساعات المكتسبة والفرق.
+step: Choose: correct the cause, change the plan or claim a change. || اختر: إصلاح السبب أو تعديل الخطة أو المطالبة بتغيير.
+weak: "We have used 60% of the hours, so we are 60% done." || «استهلكنا 60% من الساعات يعني خلصنا 60%.»
+strong: "Sheets: 8 of 20 finished = 40 earned hours. Spent: 60. If this continues we need 150 hours instead of 100. Cause: two late brief changes. I am sending a change request today." || «اللوحات: 8 من 20 = 40 ساعة مكتسبة. المستهلك: 60. إذا استمر الأمر نحتاج 150 ساعة بدل 100. السبب: تغييران متأخران في الموجز. سأرسل طلب تغيير اليوم.»
+diff: Spending is not progress. The strong version compares with finished work, forecasts and acts. || الإنفاق ليس تقدمًا. أما النسخة القوية فتقارن بالمنجز وتتوقع وتتصرف.
+mistake: Looking at the budget only at the end of the stage || مراجعة الميزانية في نهاية المرحلة فقط
+mistake: Hiding extra hours to look efficient || إخفاء الساعات الإضافية للظهور بكفاءة
+tip: Three categories are enough: not started 0%, started 50%, checked 100%. || ثلاث حالات تكفي: لم تبدأ 0%، بدأت 50%، روجعت 100%.
+tip: Numbers here are examples for training. || الأرقام هنا أمثلة للتدريب.
+do match: Match the question with the number that answers it. || وصّل السؤال بالرقم الذي يجيب عنه.
+= How much did we expect to use? || كم توقعنا أن نستهلك؟ || Planned hours || الساعات المخططة
+= How much did we really use? || كم استهلكنا فعلًا؟ || Spent hours || الساعات المستهلكة
+= What is the finished work worth? || ما قيمة العمل المنجز؟ || Earned hours || الساعات المكتسبة
+= What will the end look like? || كيف ستكون النهاية؟ || Forecast || التوقع
+q: Planned: 200 hours for 10 details. Finished: 5. Spent: 130. What is true? || المخطط: 200 ساعة لعشر تفاصيل. المنجز: 5. المستهلك: 130. ما الصحيح؟
++ 30 hours over for the finished work || تجاوز 30 ساعة للعمل المنجز
+- 70 hours are saved || توفير 70 ساعة
+- Exactly on plan || ضمن الخطة تمامًا
+- 130 hours are earned, 70 remain || 130 ساعة مكتسبة والمتبقي 70
+? Five details are worth 100 hours. 130 − 100 = 30. || خمس تفاصيل تساوي 100 ساعة. 130 − 100 = 30.
+q: What do you do first when a package is over its hours? || ما أول ما تفعله عند تجاوز ساعات حزمة؟
++ Find out why || معرفة السبب
+- Stop recording hours || إيقاف تسجيل الساعات
+- Remove the checking || حذف المراجعة
+- Move hours to another project || نقل الساعات لمشروع آخر
+? The answer to rework is different from the answer to a wrong estimate. || علاج إعادة العمل يختلف عن علاج التقدير الخاطئ.
+q: A sheet is drawn but not checked. How do you count it? || لوحة مرسومة ولم تُراجع. كيف تحسبها؟
++ As started, not as finished || كبدأت وليس كمنجزة
+- As 100%, because the drawing is ready || 100% لأن الرسم جاهز
+- As 0% || 0%
+- As 99% || 99%
+? Unchecked work often returns. || العمل غير المراجع يعود غالبًا.
+apply: Take one package. Write planned hours, finished units and spent hours. Calculate earned hours and one action. Do not publish confidential fees. || خذ حزمة واحدة. اكتب الساعات المخططة والوحدات المنجزة والساعات المستهلكة. احسب المكتسب وإجراءً واحدًا. لا تنشر أتعابًا سرية.
+reflect: Which work always takes longer than you estimate? By how much? || أي عمل يستغرق دائمًا أكثر من تقديرك؟ وبكم؟
+take: Spent is not finished. || المستهلك ليس المنجز.
+take: Forecast every week. || توقّع كل أسبوع.
+take: Find the cause before you cut. || اعرف السبب قبل التقليص.
+
+=== pm-risk
+title: Risks and issues || المخاطر والمشكلات
+summary: A risk may happen, an issue already has. Both need an owner, an action and a date. || الخطر قد يحدث والمشكلة حدثت بالفعل، وكلاهما يحتاج مسؤولًا وإجراءً وموعدًا.
+level: L2
+skills: risk-change
+pre: pm-initiate
+keys: risk register issue log mitigation إدارة المخاطر سجل المشكلات استجابة احتمال أثر
+goal: Write a risk as cause, event and effect || كتابة الخطر كسبب وحدث وأثر
+goal: Choose one of four responses || اختيار واحدة من أربع استجابات
+why: Surprises are often old risks that nobody wrote down. || المفاجآت غالبًا مخاطر قديمة لم يكتبها أحد.
+case: Everyone in the team knows that the authority changed its fire form. Nobody told the project manager. The permit comes back. || يعلم كل الفريق أن الجهة غيّرت نموذج الحريق، ولم يخبر أحد مدير المشروع، فعاد الترخيص.
+idea: Rank by two questions: how likely, how bad? Three levels are enough. || رتب بسؤالين: ما الاحتمال؟ وما الأثر؟ ثلاثة مستويات تكفي.
+idea: Four responses: avoid, reduce, transfer, accept. || أربع استجابات: تجنب أو تقليل أو نقل أو قبول.
+idea: Accepting is a decision, too. Write who made it. || القبول قرار أيضًا، فاكتب من اتخذه.
+idea: Opportunities belong in the talk: what could go better than planned? || الفرص جزء من الحديث: ما الذي قد يسير أفضل من المخطط؟
+step: Ask each discipline for its two biggest worries. || اسأل كل تخصص عن أكبر قلقين لديه.
+step: Write cause – event – effect. || اكتب سبب – حدث – أثر.
+step: Rank, and choose a response for the top five. || رتب واختر استجابة لأهم خمسة.
+step: Review them every two weeks. Close old ones, add new ones. || راجعها كل أسبوعين وأغلق القديم وأضف الجديد.
+weak: "Risk: authorities. Action: follow up." || «خطر: الجهات. الإجراء: متابعة.»
+strong: "Because the fire form changed in May, our submission may be refused, which costs three weeks. Reduce: Yara checks the new form with the authority by 10 May. High likelihood, high impact." || «لأن نموذج الحريق تغيّر في مايو فقد يُرفض تقديمنا ويكلف ثلاثة أسابيع. تقليل: يارا تراجع النموذج الجديد مع الجهة قبل 10 مايو. احتمال مرتفع وأثر مرتفع.»
+diff: "Authorities" is a word, not a risk. The strong entry shows the chain and a step that lowers it. || «الجهات» كلمة وليست خطرًا. أما البند القوي فيوضح السلسلة وخطوة تقللها.
+mistake: Filling in the register once, for the client || تعبئة السجل مرة واحدة لأجل العميل
+mistake: Marking every risk as red || وضع كل المخاطر باللون الأحمر
+tip: Start meetings with "What changed in our top five?" || ابدأ الاجتماع بسؤال: «ما الذي تغيّر في أهم خمسة؟»
+tip: Thank people who bring uncomfortable risks. || اشكر من يطرح مخاطر غير مريحة.
+do sort: Risk or issue? || خطر أم مشكلة؟
+[a] Risk: may happen || خطر: قد يحدث
+[b] Issue: has happened || مشكلة: حدثت
+a> The client may change the operator || قد يغيّر العميل المشغل
+b> The survey file is damaged || ملف الرفع المساحي تالف
+a> The supplier may stop this product || قد يوقف المورد هذا المنتج
+b> The permit was refused yesterday || رُفض الترخيص أمس
+b> Two sheets were issued with wrong levels || صدرت لوحتان بمناسيب خاطئة
+p: Match the response with its example. || وصّل الاستجابة بمثالها.
+= Avoid || تجنب || Choose a system that needs no special permit || اختيار نظام لا يحتاج تصريحًا خاصًا
+= Reduce || تقليل || Test the detail before ordering || اختبار التفصيلة قبل الطلب
+= Transfer || نقل || Insure or agree it in a contract || التأمين أو الاتفاق عليه في العقد
+= Accept || قبول || Keep a small reserve and watch it || الاحتفاظ باحتياطي صغير ومتابعته
+? Avoid removes the cause, reduce lowers it, transfer shares the cost, accept is a conscious choice. || التجنب يزيل السبب والتقليل يخفضه والنقل يشارك التكلفة والقبول اختيار واعٍ.
+q: Which is a well-written risk? || أي خطر مكتوب جيدًا؟
++ "Because the survey is old, levels may differ, which could change the ramp" || «لأن الرفع قديم قد تختلف المناسيب مما قد يغيّر المنحدر»
+- "Survey!!" || «الرفع المساحي!!»
+- "The surveyor is not good" || «المسّاح غير جيد»
+- "We must all be very careful with the levels and the ramp in this project" || «يجب أن نحذر جميعًا من المناسيب والمنحدر في هذا المشروع»
+? Cause, event and effect show where to act. || السبب والحدث والأثر توضح أين نتصرف.
+q: A risk has happened. What changes? || وقع الخطر. ما الذي يتغير؟
++ It becomes an issue with an immediate action || يصبح مشكلة بإجراء فوري
+- It is deleted || يُحذف
+- Its likelihood in the register becomes high || يصبح احتماله في السجل مرتفعًا
+- Nothing || لا شيء
+? Now you manage the effect, not the probability. || الآن تدير الأثر وليس الاحتمال.
+apply: Collect two worries from three disciplines. Write the top three as cause – event – effect with response, owner and date. || اجمع قلقين من كل من ثلاثة تخصصات. اكتب أهم ثلاثة كسبب – حدث – أثر مع الاستجابة والمسؤول والموعد.
+reflect: Which risk are you quietly accepting right now? || أي خطر تقبله بصمت الآن؟
+take: Cause, event, effect. || سبب وحدث وأثر.
+take: Avoid, reduce, transfer, accept. || تجنب وتقليل ونقل وقبول.
+take: Risk may, issue has. || الخطر قد يحدث والمشكلة حدثت.
+
+=== pm-quality
+title: Plan quality into the project || تخطيط الجودة داخل المشروع
+summary: Decide what good means, when it is checked and who may release it, before the work starts. || حدد معنى الجودة ومتى تُراجع ومن يصدر قبل بدء العمل.
+level: L3
+skills: quality planning-control
+pre: pm-wbs craft-checking
+keys: quality plan acceptance criteria checking release خطة الجودة معايير القبول مراجعة إصدار
+goal: Write acceptance criteria for a package || كتابة معايير قبول لحزمة
+goal: Put checks into the schedule || وضع المراجعات في البرنامج
+why: Quality that starts on the last day is only the search for errors. || الجودة التي تبدأ في آخر يوم مجرد بحث عن الأخطاء.
+case: The schedule has 30 days for drawing and "0.5 day QA". On day 30 there are 90 sheets. || في البرنامج 30 يومًا للرسم و«نصف يوم QA». وفي اليوم 30 هناك 90 لوحة.
+idea: Acceptance criteria say when a package is good enough: complete, coordinated, checked, readable. || معايير القبول تحدد متى تكفي الحزمة: مكتملة ومنسقة ومراجعة ومقروءة.
+idea: Check at 30%, 60% and 90%, with a different question each time. || راجع عند 30% و60% و90% وبسؤال مختلف كل مرة.
+idea: The checker is not the author and has booked hours. || المراجع ليس المُعد وله ساعات محجوزة.
+idea: Measure errors found after issue. They are the real test. || قِس الأخطاء المكتشفة بعد الإصدار، فهي الاختبار الحقيقي.
+step: Write three to six criteria for each main package. || اكتب من ثلاثة إلى ستة معايير لكل حزمة.
+step: Book checks and correction time in the schedule. || احجز المراجعات ووقت التصحيح في البرنامج.
+step: Name who may release and what happens if they say no. || حدد من يصدر وماذا يحدث إذا رفض.
+step: After issue, count errors and improve the list. || بعد الإصدار احسب الأخطاء وحسّن القائمة.
+weak: "Please check everything carefully before sending." || «راجعوا كل حاجة كويس قبل ما تبعتوا.»
+strong: "At 60%: do plans, sections and structure use the same levels? Checker: Sameh, 6 hours on Tuesday. Two days for corrections. Release: discipline lead." || «عند 60%: هل تستخدم المساقط والقطاعات والإنشائي المناسيب نفسها؟ المراجع: سامح، 6 ساعات الثلاثاء. يومان للتصحيح. الإصدار: قائد التخصص.»
+diff: "Carefully" cannot be planned. A question, a person, hours and correction time can. || «كويس» لا يمكن تخطيطها. أما السؤال والشخص والساعات ووقت التصحيح فيمكن.
+mistake: Cutting the correction time and keeping the check || حذف وقت التصحيح مع الإبقاء على المراجعة
+mistake: Using one list for every type of project || استخدام قائمة واحدة لكل أنواع المشروعات
+tip: Three excellent questions beat a list of eighty. || ثلاثة أسئلة ممتازة أفضل من قائمة من ثمانين.
+tip: Let the site team add one question to the 90% check. || دع فريق الموقع يضيف سؤالًا لمراجعة 90%.
+do match: Match the moment with its best question. || وصّل التوقيت بأفضل سؤال.
+= 30% || 30% || Does the solution meet the brief? || هل الحل يحقق الموجز؟
+= 60% || 60% || Do the disciplines fit together? || هل تتوافق التخصصات؟
+= 90% || 90% || Is it complete and clear to build from? || هل هو مكتمل وواضح للتنفيذ؟
+= After issue || بعد الإصدار || Which errors came back? || أي أخطاء عادت؟
+q: Which is an acceptance criterion? || أي عبارة معيار قبول؟
++ Every door in the plan has a row in the schedule || لكل باب في المسقط صف في الجدول
+- The sheets look professional and use the template || اللوحات تبدو مهنية وتستخدم القالب
+- The team did its best || بذل الفريق جهده
+- The client likes blue || العميل يحب الأزرق
+? It can be answered with yes or no. || يمكن الإجابة عنه بنعم أو لا.
+q: The check found 40 errors and issue is tomorrow. What was planned badly? || كشفت المراجعة 40 خطأ والإصدار غدًا. ما الذي خُطط له بشكل سيئ؟
++ The time to correct what the check finds || وقت تصحيح ما تكشفه المراجعة
+- The number of sheets || عدد اللوحات
+- The name of the checker || اسم المراجع
+- The size of the title block || حجم خانة العنوان
+? A check without time to correct only documents the problem. || المراجعة دون وقت للتصحيح توثق المشكلة فقط.
+q: Why check levels at 60% and not at 90%? || لماذا تُراجع المناسيب عند 60% وليس 90%؟
++ A wrong level at 60% changes few sheets || لأن المنسوب الخاطئ عند 60% يغيّر لوحات قليلة
+- Levels are not visible at 90% || لأن المناسيب لا تظهر عند 90%
+- The software requires it || لأن البرنامج يطلب ذلك
+- Clients prefer 60% || لأن العملاء يفضلون 60%
+? The later the error is found, the more drawings depend on it. || كلما تأخر اكتشاف الخطأ زاد عدد اللوحات المعتمدة عليه.
+apply: Write acceptance criteria and three planned checks for one package, with checker, hours and correction time. || اكتب معايير قبول وثلاث مراجعات مخططة لحزمة مع المراجع والساعات ووقت التصحيح.
+reflect: What does "finished" mean in your team? Would everyone answer the same? || ماذا تعني «انتهى» في فريقك؟ وهل يجيب الجميع بالإجابة نفسها؟
+take: Criteria first, checks in the schedule. || المعايير أولًا والمراجعات في البرنامج.
+take: Book correction time. || احجز وقت التصحيح.
+
+=== pm-progress
+title: Report progress that leads to decisions || تقرير تقدم يقود إلى قرار
+summary: Show plan, actual, forecast and one decision. Leave the rest in the appendix. || اعرض المخطط والفعلي والتوقع وقرارًا واحدًا واترك الباقي للملحق.
+level: L3
+skills: planning-control data-storytelling
+pre: pm-schedule pm-resources
+keys: progress report status forecast dashboard تقرير تقدم حالة المشروع توقع متابعة
+goal: Describe status with evidence || وصف الحالة بالدليل
+goal: Turn a problem into a decision request || تحويل المشكلة إلى طلب قرار
+why: Directors read ten reports on one evening. The one with a clear decision gets an answer. || يقرأ المدير عشرة تقارير في مساء واحد، وصاحب القرار الواضح هو الذي يحصل على رد.
+case: The report says "75% complete" for the third month in a row. || يقول التقرير «75% مكتمل» للشهر الثالث على التوالي.
+idea: Percent of what? Count finished things: sheets, rooms, approvals. || نسبة من ماذا؟ عدّ الأشياء المنجزة: لوحات وغرف واعتمادات.
+idea: Three colors need rules. Green, amber and red must mean the same for all projects. || الألوان الثلاثة تحتاج قواعد. يجب أن يعني الأخضر والأصفر والأحمر الشيء نفسه في كل المشروعات.
+idea: Forecast is more useful than history. || التوقع أكثر فائدة من التاريخ.
+idea: Bad news belongs on page one. || الخبر السيئ مكانه الصفحة الأولى.
+step: Compare planned and finished for the main packages. || قارن المخطط بالمنجز للحزم الرئيسية.
+step: Say what changed since the last report. || اذكر ما تغيّر منذ التقرير السابق.
+step: Give the forecast with its reason. || اعرض التوقع مع سببه.
+step: Ask for one decision with a date and options. || اطلب قرارًا واحدًا بموعد وبدائل.
+weak: "Works are progressing well. Some challenges are being addressed by the team." || «الأعمال تسير بشكل جيد، وهناك بعض التحديات يتعامل معها الفريق.»
+strong: "Issued: 44 of 60 sheets (plan: 52). Forecast: tender on 21 June instead of 14, because the elevator data came late. Decision by Thursday: accept one week, or tender without the lift package." || «الصادر: 44 من 60 لوحة (المخطط 52). التوقع: الطرح 21 يونيو بدل 14 لتأخر بيانات المصاعد. القرار قبل الخميس: قبول أسبوع أو الطرح دون حزمة المصاعد.»
+diff: The weak text could describe any project in any month. The strong one shows the gap, the reason and a choice. || النص الضعيف يصف أي مشروع في أي شهر. أما القوي فيعرض الفجوة والسبب والاختيار.
+mistake: Keeping a project green until it turns red overnight || إبقاء المشروع أخضر حتى يصبح أحمر فجأة
+mistake: Attaching 40 photos and no conclusion || إرفاق 40 صورة دون خلاصة
+tip: Write the first page last, and read it aloud in one minute. || اكتب الصفحة الأولى في النهاية واقرأها بصوتك في دقيقة.
+tip: Tell the person concerned before you mark their work red. || أخبر صاحب العمل قبل وضع عمله بالأحمر.
+do rewrite: Improve this status line. || حسّن سطر الحالة هذا.
+* "MEP design is almost finished." || «تصميم MEP خلص تقريبًا.»
+# It counts finished work against the plan || يعد المنجز مقابل المخطط
+# It names what is open || يذكر المفتوح
+# It gives a forecast date || يعطي موعدًا متوقعًا
+! "MEP: 27 of 32 sheets checked (plan 30). Open: smoke extraction on level 4. Forecast: 6 June, two days late." || «MEP: روجعت 27 من 32 لوحة (المخطط 30). المفتوح: سحب الدخان في الدور 4. التوقع: 6 يونيو بتأخير يومين.»
+q: "75% complete" has not changed for three months. What do you ask? || «75% مكتمل» لم تتغير منذ ثلاثة أشهر. ماذا تسأل؟
++ "Which items are finished, and which are not?" || «ما البنود المنتهية وما غير المنتهية؟»
+- "Can you write 80% next month?" || «هل يمكن كتابة 80% الشهر القادم؟»
+- "Who prepared the report?" || «من أعد التقرير؟»
+- "Is the font correct?" || «هل الخط صحيح؟»
+? A count of finished things cannot hide a standstill. || عدّ الأشياء المنتهية لا يخفي التوقف.
+q: When should a status change to amber? || متى تتحول الحالة إلى الأصفر؟
++ When the agreed rule says so, for example a forecast of 5+ days late || عندما تقول القاعدة المتفق عليها ذلك، مثل توقع تأخير 5 أيام أو أكثر
+- When the client is angry || عندما يغضب العميل
+- When the manager feels unsure about the team or the client complains || عندما يشعر المدير بالقلق من الفريق أو يشتكي العميل
+- Never before the end || لا تتغير قبل النهاية
+? Rules make projects comparable and remove emotions. || القواعد تجعل المشروعات قابلة للمقارنة وتبعد الانفعال.
+q: What helps a director most? || ما الأكثر فائدة للمدير؟
++ One decision with options and a date || قرار واحد ببدائل وموعد
+- All emails of the month || كل رسائل الشهر
+- A list of everyone's tasks || قائمة مهام الجميع
+- Ten different charts || عشرة رسوم مختلفة
+? A decision can be taken in minutes if it is prepared. || يمكن اتخاذ القرار في دقائق إذا كان مُجهزًا.
+apply: Write the first page of your next report: finished against plan, change, forecast, one decision. Time how long a colleague needs to understand it. || اكتب الصفحة الأولى من تقريرك القادم: المنجز مقابل المخطط والتغيير والتوقع وقرار واحد. وقِس وقت فهم زميل لها.
+reflect: Which bad news did you put on the last page? || أي خبر سيئ وضعته في الصفحة الأخيرة؟
+take: Count finished things. || عدّ المنجز.
+take: Forecast, reason, decision. || التوقع والسبب والقرار.
+
+=== pm-delay
+title: Handle delays || التعامل مع التأخير
+summary: Find the real cause and effect, notify early, recover the critical work and record everything. || اعرف السبب والأثر الحقيقيين وأبلغ مبكرًا وعوّض العمل الحرج ووثّق كل شيء.
+level: L3
+skills: risk-change planning-control
+pre: pm-schedule
+keys: delay recovery plan notice extension of time تأخير خطة تعويض إشعار تمديد
+goal: Decide whether a delay is critical || تحديد هل التأخير حرج
+goal: Prepare a realistic recovery plan || إعداد خطة تعويض واقعية
+why: A late notice can cost more than the late work. || الإشعار المتأخر قد يكلف أكثر من العمل المتأخر.
+case: The soil report is nine days late. The team says: "We will catch up." Nobody changes the plan or informs the client. || تأخر تقرير التربة تسعة أيام. يقول الفريق «هنعوّض»، ولم يعدّل أحد الخطة أو يبلغ العميل.
+idea: Four questions: what happened, is it critical, who is affected, what does the contract require? || أربعة أسئلة: ماذا حدث؟ هل هو حرج؟ من المتأثر؟ وماذا يتطلب العقد؟
+idea: Recovery tools: change the order, split packages, add people, reduce scope, move the date. || أدوات التعويض: تغيير الترتيب أو تقسيم الحزم أو إضافة أشخاص أو تقليل النطاق أو نقل الموعد.
+idea: Adding people late costs time first. They must learn the project. || إضافة أشخاص متأخرًا تستهلك وقتًا أولًا لأن عليهم تعلم المشروع.
+idea: Never recover by skipping safety, code or coordination checks. || لا تعوّض بتجاوز مراجعات السلامة أو الكود أو التنسيق.
+step: Record the event, date and evidence on the same day. || سجّل الحدث والتاريخ والدليل في اليوم نفسه.
+step: Show the effect on the critical path. || أظهر الأثر على المسار الحرج.
+step: Inform the right parties in the form the contract requires. || أبلغ الأطراف بالشكل الذي يتطلبه العقد.
+step: Agree a recovery plan and check it weekly. || اتفقوا على خطة تعويض وراجعوها أسبوعيًا.
+weak: "We will work harder and catch up." || «هنشد شوية ونعوّض.»
+strong: "Soil report nine days late, five of them critical. Plan: start the frame design with assumed values and check them on arrival; deliver foundations separately on 12 June. Forecast: two days late instead of five. The client was informed on 3 May." || «تأخر تقرير التربة تسعة أيام، منها خمسة حرجة. الخطة: بدء تصميم الهيكل بقيم مفترضة ومراجعتها عند الوصول وتسليم الأساسات منفصلة 12 يونيو. التوقع: تأخير يومين بدل خمسة. أُبلغ العميل في 3 مايو.»
+diff: "Harder" is not a plan. The strong answer separates critical days, changes the order and says what is assumed. || «هنشد شوية» ليست خطة. أما القوية فتفصل الأيام الحرجة وتغيّر الترتيب وتوضح الافتراضات.
+mistake: Hiding the delay until the milestone || إخفاء التأخير حتى المحطة الرئيسية
+mistake: Looking for a guilty person before looking for a solution || البحث عن مذنب قبل البحث عن حل
+tip: Mark every assumption that you use to recover time. || حدد كل افتراض تستخدمه للتعويض.
+tip: Entitlement to time or cost is a contract question. Ask the specialist early. || الاستحقاق في الوقت أو التكلفة مسألة تعاقدية، فاسأل المتخصص مبكرًا.
+do sort: Sound recovery or dangerous shortcut? || تعويض سليم أم اختصار خطر؟
+[a] Sound || سليم
+[b] Dangerous || خطر
+a> Issue foundations before finishes || إصدار الأساسات قبل التشطيبات
+b> Leave out the fire coordination round || حذف جولة تنسيق الحريق
+a> Reduce the options from three to one with the client || تقليل البدائل من ثلاثة إلى واحد مع العميل
+b> Copy details from another project without a check || نسخ تفاصيل من مشروع آخر دون مراجعة
+a> Move an experienced checker to the critical package || نقل مراجع خبير إلى الحزمة الحرجة
+q: A task with six days of float is four days late. What do you do? || مهمة لها فائض ستة أيام تأخرت أربعة. ماذا تفعل؟
++ Watch it closely; the end date is not affected yet || تتابعها عن قرب؛ الموعد النهائي لم يتأثر بعد
+- Announce to the client that the project is four days late || تعلن للعميل أن المشروع متأخر أربعة أيام
+- Add five people || تضيف خمسة أشخاص
+- Ignore it completely || تتجاهلها تمامًا
+? Two days of float remain. One more slip makes it critical. || بقي يومان من الفائض، وتأخير آخر يجعلها حرجة.
+q: Why inform the client early, even if you hope to recover? || لماذا تبلغ العميل مبكرًا حتى لو تأمل في التعويض؟
++ The client can adjust, and your notice stays valid || لأن العميل يستطيع التكيف ويبقى إشعارك صالحًا
+- To move the blame || لنقل اللوم
+- So that the delay is no longer your responsibility || حتى لا يعود التأخير مسؤوليتك
+- To stop the work || لإيقاف العمل
+? Late information removes options for everyone. || المعلومات المتأخرة تلغي الخيارات للجميع.
+q: You continue with assumed values to save time. What is essential? || تكمل بقيم مفترضة لتوفير الوقت. ما الأساسي هنا؟
++ Mark them and check them when the real values arrive || تحديدها ومراجعتها عند وصول القيم الفعلية
+- Hide them in the calculation || إخفاؤها في الحسابات
+- Keep them, if the difference to the real values is small || الإبقاء عليها إذا كان الفرق عن القيم الفعلية صغيرًا
+- Remove the soil report || إلغاء تقرير التربة
+? An unmarked assumption becomes a fact by accident. || الافتراض غير المحدد يصبح حقيقة بالخطأ.
+apply: Take one real or possible delay. Write event, evidence, critical days, options and the message you would send today. || خذ تأخيرًا حقيقيًا أو محتملًا. اكتب الحدث والدليل والأيام الحرجة والبدائل والرسالة التي سترسلها اليوم.
+reflect: What did your last delay teach you about asking earlier? || ماذا علّمك آخر تأخير عن السؤال المبكر؟
+take: Event, effect, notice, recovery. || حدث وأثر وإشعار وتعويض.
+take: Recover with order, not with shortcuts. || عوّض بالترتيب وليس بالاختصارات.
+
+=== pm-tools
+title: Planning tools: from list to Primavera || أدوات التخطيط: من القائمة إلى Primavera
+summary: Choose the smallest tool that shows owners, dependencies and progress. || اختر أبسط أداة تعرض المسؤولين والعلاقات والتقدم.
+level: L2
+skills: planning-control digital-collaboration
+pre: pm-schedule
+tool: Oracle Primavera P6, Microsoft Project, Excel
+keys: Primavera P6 MS Project Gantt baseline بريمافيرا مايكروسوفت بروجكت خط أساس أدوات تخطيط
+goal: Match the tool to the size of the project || مواءمة الأداة مع حجم المشروع
+goal: Read a schedule from P6 or MS Project || قراءة برنامج من P6 أو MS Project
+why: You will receive schedules from contractors even if you never build one. || ستستلم برامج زمنية من المقاولين حتى لو لم تُعد واحدًا أبدًا.
+case: The contractor sends a P6 schedule of 1,400 activities as a PDF. The manager asks you: "Is it OK?" || أرسل المقاول برنامج P6 من 1400 نشاط كملف PDF، ويسألك المدير: «هل هو سليم؟»
+learn: A task list is enough for a week. A spreadsheet works for a small package. Microsoft Project and Primavera P6 calculate dates from durations and links, show float and compare with a baseline. A baseline is a saved copy of the agreed plan. The programs calculate exactly what you enter, including nonsense. || قائمة المهام تكفي لأسبوع، وملف Excel يناسب حزمة صغيرة. أما Microsoft Project وPrimavera P6 فيحسبان المواعيد من المدد والعلاقات ويعرضان الفائض ويقارنان بخط الأساس، وهو نسخة محفوظة من الخطة المتفق عليها. وتحسب البرامج ما تدخله بالضبط حتى لو كان غير منطقي.
+idea: First questions: What is the data date? Which baseline? Which calendar? || أول الأسئلة: ما تاريخ البيانات؟ وأي خط أساس؟ وأي تقويم؟
+idea: Look at the critical path. Does it make sense in real life? || انظر إلى المسار الحرج. هل هو منطقي في الواقع؟
+idea: Open ends are a warning: activities without a predecessor or successor. || النهايات المفتوحة تحذير: أنشطة بلا سابق أو لاحق.
+idea: Fixed dates can hide a delay. || المواعيد المثبتة قد تخفي التأخير.
+step: Read the summary: start, end, milestones, data date. || اقرأ الملخص: البداية والنهاية والمحطات وتاريخ البيانات.
+step: Check the critical path and the next six weeks. || راجع المسار الحرج والأسابيع الستة القادمة.
+step: Compare with the baseline: what moved, and by how much? || قارن بخط الأساس: ما الذي تحرك وبكم؟
+step: Ask three precise questions instead of saying "OK". || اطرح ثلاثة أسئلة محددة بدل قول «تمام».
+weak: "Very detailed schedule, approved." || «برنامج مفصل جدًا، معتمد.»
+strong: "Data date 1 May. The finish moved by 12 days against baseline 2. The critical path runs through tiles, not through the façade. Please explain. 46 activities have no successor." || «تاريخ البيانات 1 مايو. تحركت النهاية 12 يومًا عن خط الأساس 2. المسار الحرج يمر بالبلاط وليس بالواجهة، يرجى التوضيح. وهناك 46 نشاطًا بلا لاحق.»
+diff: Detail is not quality. The strong reply uses four facts that anyone can check. || التفصيل ليس جودة. أما الرد القوي فيستخدم أربع حقائق يمكن لأي شخص مراجعتها.
+mistake: Buying a large tool for a three-person project || شراء أداة كبيرة لمشروع من ثلاثة أشخاص
+mistake: Overwriting the baseline when things are late || استبدال خط الأساس عند التأخر
+tip: Ask for the native file as well as the PDF. || اطلب الملف الأصلي مع PDF.
+tip: Your company decides which software is available. The questions stay the same. || شركتك تحدد البرامج المتاحة، والأسئلة تبقى نفسها.
+do sort: Which tool is enough? || أي أداة تكفي؟
+[a] Simple list or board || قائمة أو لوحة بسيطة
+[b] Spreadsheet || ملف Excel
+[c] Scheduling program || برنامج جدولة
+a> Tasks of four people this week || مهام أربعة أشخاص هذا الأسبوع
+b> 25 drawings with owner and date || 25 لوحة بمسؤول وموعد
+c> A hospital with 1,000 linked activities || مستشفى بألف نشاط مترابط
+c> Showing the effect of a delay on many parties || إظهار أثر تأخير على أطراف كثيرة
+a> Actions from a meeting || إجراءات اجتماع
+q: What is a baseline? || ما هو خط الأساس؟
++ A saved copy of the agreed plan, for comparison || نسخة محفوظة من الخطة المتفق عليها للمقارنة
+- The first activity || أول نشاط
+- The line at the bottom of the chart || الخط أسفل الرسم
+- The newest update || أحدث تحديث
+? Without it nobody can say what has moved. || دونه لا يستطيع أحد تحديد ما الذي تحرك.
+q: Why are activities without a successor a warning? || لماذا يعد النشاط دون لاحق تحذيرًا؟
++ Their delay is not passed on to anything || لأن تأخيرها لا ينتقل إلى أي شيء
+- They cost more || لأنها أغلى
+- They cannot be printed || لأنها لا تُطبع
+- They need more people than the other tasks || لأنها تحتاج أشخاصًا أكثر من غيرها
+? The end date then looks better than it is. || فيبدو الموعد النهائي أفضل من الواقع.
+m: Which facts do you read first in a contractor's schedule? || ما أول ما تقرؤه في البرنامج الزمني للمقاول؟
++ The finish date compared with the baseline || موعد النهاية مقارنة بخط الأساس
++ The critical path || المسار الحرج
+- The number of pages || عدد الصفحات
+- The colors of the bars || ألوان الأشرطة
+? These two show whether the project will be late and why. || يوضحان هل سيتأخر المشروع ولماذا.
+q: What does the data date tell you? || ماذا يخبرك تاريخ البيانات؟
++ Up to which day the progress is recorded || حتى أي يوم سُجل التقدم
+- When the file was printed || متى طُبع الملف
+- The end of the project || نهاية المشروع
+- The birthday of the planner || عيد ميلاد المخطط
+? An old data date means that you are reading history. || تاريخ البيانات القديم يعني أنك تقرأ الماضي.
+apply: Open or ask for one schedule. Record data date, finish against baseline, critical path and three questions for its author. || افتح أو اطلب برنامجًا زمنيًا. سجّل تاريخ البيانات والنهاية مقابل خط الأساس والمسار الحرج وثلاثة أسئلة لمُعده.
+reflect: Which plan do you maintain only because someone asked for it? || أي خطة تحدّثها فقط لأن أحدًا طلبها؟
+take: Smallest tool that shows the logic. || أبسط أداة تعرض العلاقات.
+take: Data date, baseline, critical path. || تاريخ البيانات وخط الأساس والمسار الحرج.
+refs: p6
+
+=== pm-agile
+title: Short cycles and hybrid planning || دورات قصيرة وتخطيط هجين
+summary: Keep the stage plan fixed and plan the daily work in short, visible cycles. || ثبّت خطة المراحل وخطط العمل اليومي في دورات قصيرة وواضحة.
+level: L3
+skills: planning-control collaboration
+pre: pm-wbs
+keys: agile hybrid sprint kanban board أجايل هجين دورات قصيرة لوحة مهام
+goal: Know where short cycles help in design || معرفة أين تفيد الدورات القصيرة في التصميم
+goal: Run a weekly cycle with a board || إدارة دورة أسبوعية بلوحة مهام
+why: Design work is uncertain, but permits and tenders have fixed dates. Teams need both freedom and a frame. || عمل التصميم فيه غموض، بينما للتراخيص والطروحات مواعيد ثابتة. والفرق تحتاج حرية وإطارًا.
+case: A façade team changes direction every three days. The stage deadline does not move. || فريق الواجهة يغيّر اتجاهه كل ثلاثة أيام، وموعد المرحلة لا يتحرك.
+learn: Agile methods come from software. They work in short cycles, show results early and adjust. Concrete cannot be poured in versions, so construction needs a fixed sequence. A hybrid way fits design offices: fixed milestones outside, weekly cycles inside. || جاءت أساليب Agile من البرمجيات. تعمل في دورات قصيرة وتعرض النتائج مبكرًا وتتكيف. لكن الخرسانة لا تُصب على نسخ، لذلك يحتاج التنفيذ تسلسلًا ثابتًا. والطريقة الهجينة تناسب مكاتب التصميم: محطات ثابتة في الخارج ودورات أسبوعية في الداخل.
+idea: A board with three columns is enough: to do, doing, checked. || لوحة بثلاثة أعمدة تكفي: مطلوب وجارٍ ومراجع.
+idea: Limit work in progress. Two open tasks per person. || حدد العمل الجاري: مهمتان مفتوحتان لكل شخص.
+idea: Show something real every week, even a rough section. || اعرض شيئًا حقيقيًا كل أسبوع حتى لو قطاعًا مبدئيًا.
+idea: End each cycle with one improvement. || اختم كل دورة بتحسين واحد.
+step: Write the milestone and what must be true on that day. || اكتب المحطة وما يجب أن يتحقق يومها.
+step: Choose the tasks for one week with the team. || اختر مهام أسبوع مع الفريق.
+step: Meet for ten minutes a day: done, next, blocked. || لقاء عشر دقائق يوميًا: تم والتالي والمتوقف.
+step: On Thursday show results and choose one change. || يوم الخميس اعرض النتائج واختر تغييرًا واحدًا.
+weak: "We are agile, so we do not need a plan." || «إحنا agile، مش محتاجين خطة.»
+strong: "Concept freeze is on 30 June. This week: three façade studies with shade at 3 pm, each on one sheet. Thursday: choose one. Limit: two open studies per person." || «تثبيت الفكرة 30 يونيو. هذا الأسبوع: ثلاث دراسات للواجهة مع الظل الساعة 3، كل منها في لوحة. الخميس: اختيار واحدة. الحد: دراستان مفتوحتان للشخص.»
+diff: The weak sentence uses a method as an excuse. The strong one has a fixed frame, a small goal and a decision day. || الجملة الضعيفة تستخدم الأسلوب عذرًا. أما القوية فلها إطار ثابت وهدف صغير ويوم قرار.
+mistake: Daily meetings that last 45 minutes || اجتماعات يومية تستغرق 45 دقيقة
+mistake: Moving tasks on the board without finishing them || تحريك المهام على اللوحة دون إنهائها
+tip: Write "blocked by…" on the card. The lead solves blocks first. || اكتب «متوقف بسبب…» على البطاقة، والقائد يحل العوائق أولًا.
+tip: If a task stays for two weeks in "doing", split it. || إذا بقيت مهمة أسبوعين في «جارٍ» فقسّمها.
+do sort: Fixed sequence or short cycles? || تسلسل ثابت أم دورات قصيرة؟
+[a] Fixed sequence || تسلسل ثابت
+[b] Short cycles || دورات قصيرة
+a> Foundations, columns, slabs || الأساسات ثم الأعمدة ثم البلاطات
+b> Exploring façade ideas || استكشاف أفكار الواجهة
+a> Permit submission || تقديم الترخيص
+b> Improving a report template with users || تحسين قالب تقرير مع المستخدمين
+a> Ordering lifts || طلب المصاعد
+q: What does a hybrid approach mean? || ماذا يعني النهج الهجين؟
++ Fixed milestones with flexible weekly work inside || محطات ثابتة وعمل أسبوعي مرن داخلها
+- Half of the team works from home, half in the office || نصف الفريق يعمل من المنزل ونصفه في المكتب
+- No milestones at all || دون أي محطات
+- Two project managers || مديرا مشروع
+? The frame protects others; the cycles help the team to learn. || الإطار يحمي الآخرين والدورات تساعد الفريق على التعلم.
+q: Everybody has seven open tasks, and nothing is finished. What helps? || لدى كل شخص سبع مهام مفتوحة ولا شيء ينتهي. ما الذي يساعد؟
++ A limit for work in progress || حد للعمل الجاري
+- More tasks || مهام أكثر
+- A longer meeting || اجتماع أطول
+- A new color for the board || لون جديد للوحة
+? Finishing two things brings more than starting seven. || إنهاء شيئين أفضل من بدء سبعة.
+q: Which design work suits short cycles best? || أي عمل تصميمي يناسب الدورات القصيرة أكثر؟
++ Exploring options that are cheap to change || استكشاف بدائل تغييرها رخيص
+- Pouring the foundations of the building || صب أساسات المبنى
+- Submitting the permit file to the authority || تقديم ملف الترخيص للجهة
+- Ordering the lifts from the manufacturer || طلب المصاعد من المصنع
+? Early options can be tried and dropped. The others are expensive to repeat. || يمكن تجربة البدائل المبكرة وتركها، أما الباقي فتكراره مكلف.
+q: What is the purpose of the ten-minute daily talk? || ما الغرض من لقاء العشر دقائق اليومي؟
++ To see blocks early and agree who helps || رؤية العوائق مبكرًا والاتفاق على من يساعد
+- To report all finished tasks to the director || تقديم تقرير بكل المهام المنتهية للمدير
+- To design together || التصميم معًا
+- To check attendance || مراجعة الحضور
+? Problems are solved after it, by the people concerned. || تُحل المشكلات بعده مع المعنيين.
+apply: Run one weekly cycle with a small team or alone: goal, board, limit of two, result on Thursday. Record what was finished and one improvement. || نفّذ دورة أسبوعية مع فريق صغير أو وحدك: هدف ولوحة وحد مهمتين ونتيجة يوم الخميس. سجّل المنجز وتحسينًا واحدًا.
+reflect: How many tasks have you started and not finished today? || كم مهمة بدأتها ولم تنهها اليوم؟
+take: Fixed frame, flexible inside. || إطار ثابت ومرونة بالداخل.
+take: Finish before you start. || أنهِ قبل أن تبدأ.

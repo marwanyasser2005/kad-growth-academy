@@ -1,0 +1,288 @@
+// status "published": a service that KADesigns lists on its website. status "proposed": a common function in a
+// consultancy, added so that every employee has a path. Neither is an official KAD organization chart.
+=== architecture
+status: published
+family: design
+icon: building-2
+title: Architecture || العمارة
+focus: Lead the design idea from brief to site and hold the disciplines together. || قيادة فكرة التصميم من الموجز إلى الموقع وربط التخصصات معًا.
+interfaces: Structure, MEP, Interiors, Landscape, Site Supervision || الإنشائي، MEP، الديكور، اللاندسكيب، الإشراف
+skills: design-process coordination presenting quality
+technical: craft-brief craft-stages craft-coordination craft-checking epp-design-review craft-sustainability
+digital: dig-files dig-bim dig-review
+ai: aie-research aie-visuals aie-requirements
+=== interior
+status: published
+family: design
+icon: sofa
+title: Interior Design || التصميم الداخلي
+focus: Shape how people experience a space with materials that can be bought, built and maintained. || تشكيل تجربة المكان بمواد يمكن شراؤها وتنفيذها وصيانتها.
+interfaces: Architecture, MEP, suppliers, client brand team || العمارة، MEP، الموردون، فريق العلامة لدى العميل
+skills: design-process coordination cost-tender client-service
+technical: craft-brief craft-coordination epp-submittals craft-tender craft-cost epp-change
+digital: dig-files dig-teamwork dig-excel
+ai: aie-visuals aie-research ai-writing
+=== urban
+status: published
+family: design
+icon: map
+title: Urban & Master Planning || التخطيط العمراني والمخطط العام
+focus: Balance land use, movement, phasing and value, with care for views, tourism and heritage. || موازنة الاستخدامات والحركة والمراحل والقيمة مع مراعاة الإطلالات والسياحة والتراث.
+interfaces: Infrastructure, Landscape, Real Estate, authorities, developers || البنية التحتية، اللاندسكيب، التطوير العقاري، الجهات، المطورون
+skills: design-process problem-solving data-literacy presenting
+technical: craft-brief craft-stages craft-sustainability solve-options craft-information epp-change
+digital: dig-exchange dig-bim dat-basics
+ai: aie-research aie-requirements ai-research
+=== landscape
+status: published
+family: design
+icon: trees
+title: Landscape || تنسيق الحدائق (اللاندسكيب)
+focus: Create outdoor places that people use, with planting and water choices that suit the climate. || ابتكار أماكن خارجية يستخدمها الناس باختيارات زراعة ومياه تناسب المناخ.
+interfaces: Architecture, Infrastructure, MEP, Structure over podiums || العمارة، البنية التحتية، MEP، الإنشائي فوق الأسقف
+skills: design-process ethics-sustainability coordination site-support
+technical: craft-sustainability craft-coordination craft-cost craft-site epp-ncr craft-information
+digital: dig-files dig-exchange dig-excel
+ai: aie-research aie-minutes aie-visuals
+=== structure
+status: published
+family: engineering
+icon: layers
+title: Structural Engineering || الهندسة الإنشائية
+focus: Protect safety while supporting the architectural idea and an efficient build. || حماية السلامة مع دعم الفكرة المعمارية وكفاءة التنفيذ.
+interfaces: Architecture, MEP, Infrastructure, Site Supervision, contractor || العمارة، MEP، البنية التحتية، الإشراف، المقاول
+skills: quality ethics-sustainability coordination problem-solving
+technical: craft-checking craft-ethics craft-coordination epp-design-review craft-site craft-cost
+digital: dig-bim dig-excel dig-review
+ai: aie-requirements aie-revisions aie-bim
+=== mep
+status: published
+family: engineering
+icon: fan
+title: MEP Engineering || الهندسة الكهروميكانيكية MEP
+focus: Deliver comfort, safety and efficiency inside spaces that others also need. || توفير الراحة والسلامة والكفاءة داخل مساحات يحتاجها الآخرون أيضًا.
+interfaces: Architecture, Structure, Interiors, Infrastructure, authorities || العمارة، الإنشائي، الديكور، البنية التحتية، الجهات
+skills: coordination quality ethics-sustainability digital-engineering
+technical: craft-coordination craft-checking epp-submittals craft-sustainability craft-site craft-cost
+digital: dig-bim dig-exchange dig-excel
+ai: aie-requirements aie-boq aie-bim
+=== mechanical
+status: proposed
+family: engineering
+icon: thermometer
+title: Mechanical Engineering || الهندسة الميكانيكية
+focus: Design cooling, ventilation, plumbing and fire systems that can be operated and maintained. || تصميم أنظمة التكييف والتهوية والسباكة والحريق القابلة للتشغيل والصيانة.
+interfaces: Architecture, Structure, Electrical, authorities || العمارة، الإنشائي، الكهرباء، الجهات
+skills: coordination quality ethics-sustainability cost-tender
+technical: craft-coordination craft-sustainability epp-submittals craft-checking craft-cost craft-site
+digital: dig-bim dig-exchange dig-excel
+ai: aie-requirements aie-boq aie-revisions
+=== electrical
+status: proposed
+family: engineering
+icon: zap
+title: Electrical Engineering || الهندسة الكهربائية
+focus: Provide safe power, lighting and low-current systems with space for the future. || توفير قوى وإنارة وأنظمة تيار خفيف آمنة مع مساحة للمستقبل.
+interfaces: Architecture, Mechanical, Infrastructure, utilities || العمارة، الميكانيكا، البنية التحتية، جهات المرافق
+skills: coordination quality ethics-sustainability cost-tender
+technical: craft-coordination craft-checking epp-submittals craft-sustainability epp-boq craft-site
+digital: dig-bim dig-exchange dig-excel
+ai: aie-requirements aie-boq aie-revisions
+=== bim
+status: proposed
+family: engineering
+icon: box
+title: BIM & Digital Engineering || نمذجة معلومات البناء والهندسة الرقمية
+focus: Keep models, data and standards useful to every discipline. || الحفاظ على فائدة النماذج والبيانات والمعايير لكل التخصصات.
+interfaces: All design disciplines, IT, contractor || كل تخصصات التصميم، تقنية المعلومات، المقاول
+skills: digital-engineering coordination automation quality
+technical: craft-information craft-coordination dig-bim dig-exchange dig-review craft-checking
+digital: dig-automation dig-api dig-monitoring
+ai: aie-bim ai-documents ai-agents
+=== infrastructure
+status: published
+family: engineering
+icon: route
+title: Infrastructure || البنية التحتية
+focus: Connect sites to roads, water, drainage, power and telecom in the right order. || ربط المواقع بالطرق والمياه والصرف والكهرباء والاتصالات بالترتيب الصحيح.
+interfaces: Urban Planning, Landscape, MEP, utility authorities || التخطيط العمراني، اللاندسكيب، MEP، جهات المرافق
+skills: coordination digital-engineering quality risk-change
+technical: craft-information craft-coordination epp-boq craft-tender craft-site epp-change
+digital: dig-exchange dig-excel dig-bim
+ai: aie-requirements aie-revisions aie-boq
+=== supervision
+status: published
+family: site
+icon: hard-hat
+title: Site Supervision || الإشراف على التنفيذ
+focus: Protect design intent, quality and safety where the building is made. || حماية هدف التصميم والجودة والسلامة حيث يُبنى المشروع.
+interfaces: Contractor, design disciplines, client, Project Management || المقاول، تخصصات التصميم، العميل، إدارة المشروعات
+skills: site-support quality communication ethics-sustainability
+technical: craft-site epp-ncr epp-submittals craft-ethics epp-handover craft-information
+digital: dig-files dig-teamwork dig-review
+ai: aie-minutes aie-rfi aie-revisions
+=== pm
+status: published
+family: delivery
+icon: calendar-range
+title: Project Management || إدارة المشروعات
+focus: Keep scope, time, cost, quality and people moving toward one result. || توجيه النطاق والوقت والتكلفة والجودة والأشخاص نحو نتيجة واحدة.
+interfaces: Client, all disciplines, finance, contractor || العميل، كل التخصصات، المالية، المقاول
+skills: planning-control risk-change communication client-service
+technical: pm-initiate pm-wbs pm-schedule pm-risk deliver-scope pm-progress
+digital: dig-teamwork dig-approval dat-dashboards
+ai: aie-risk ai-summarize aie-minutes
+=== planning
+status: proposed
+family: delivery
+icon: gantt-chart
+title: Planning & Scheduling || التخطيط والجدولة
+focus: Build schedules that people use to decide, not only to report. || بناء برامج زمنية يستخدمها الناس في القرار وليس في التقارير فقط.
+interfaces: Project Management, disciplines, cost, contractor || إدارة المشروعات، التخصصات، التكلفة، المقاول
+skills: planning-control risk-change data-storytelling spreadsheets
+technical: pm-wbs pm-schedule pm-resources pm-progress pm-delay pm-tools
+digital: dig-excel dig-query dat-charts
+ai: aie-risk ai-spreadsheets ai-reports
+=== cost
+status: proposed
+family: delivery
+icon: calculator
+title: Quantity Surveying & Cost || حصر الكميات وإدارة التكلفة
+focus: Give the team reliable quantities and early cost warnings. || تزويد الفريق بكميات موثوقة وتنبيهات مبكرة للتكلفة.
+interfaces: Design disciplines, tendering, contracts, client || تخصصات التصميم، الطرح، العقود، العميل
+skills: cost-tender spreadsheets data-literacy quality
+technical: epp-boq craft-cost craft-tender epp-change pm-resources biz-commercial
+digital: dig-excel dig-query dat-quality
+ai: aie-boq ai-spreadsheets aie-revisions
+=== contracts
+status: proposed
+family: delivery
+icon: scroll-text
+title: Contracts || العقود
+focus: Keep agreements clear, changes recorded and notices on time. || الحفاظ على وضوح الاتفاقات وتوثيق التغييرات وإرسال الإشعارات في وقتها.
+interfaces: Project Management, legal adviser, finance, client || إدارة المشروعات، المستشار القانوني، المالية، العميل
+skills: risk-change commercial communication negotiation
+technical: deliver-scope epp-change biz-commercial pm-delay connect-negotiate craft-tender
+digital: dig-files dig-approval dig-teamwork
+ai: aie-requirements ai-accountability aie-revisions
+=== tendering
+status: proposed
+family: delivery
+icon: gavel
+title: Tendering & Procurement || الطرح والمشتريات
+focus: Run fair tenders with documents that bidders can price. || إدارة طرح عادل بمستندات يستطيع المتقدمون تسعيرها.
+interfaces: Cost, design disciplines, contracts, bidders || التكلفة، تخصصات التصميم، العقود، المتقدمون
+skills: cost-tender quality communication ethics-sustainability
+technical: craft-tender epp-boq craft-ethics craft-cost biz-proposals epp-submittals
+digital: dig-files dig-excel dig-approval
+ai: aie-knowledge aie-boq aie-requirements
+=== quality
+status: proposed
+family: delivery
+icon: badge-check
+title: Quality Assurance & Control || ضمان الجودة وضبطها
+focus: Make good work repeatable and find errors early. || جعل العمل الجيد قابلًا للتكرار واكتشاف الأخطاء مبكرًا.
+interfaces: All disciplines, site, document control || كل التخصصات، الموقع، ضبط المستندات
+skills: quality process-improvement coordination data-literacy
+technical: craft-checking pm-quality epp-ncr epp-design-review solve-root-cause solve-review
+digital: dig-process-map dig-measure dig-review
+ai: ai-accountability aie-revisions ai-prompt-compare
+=== document-control
+status: proposed
+family: delivery
+icon: folder-check
+title: Document Control || ضبط المستندات
+focus: Make sure everyone uses the current, approved information. || التأكد من أن الجميع يستخدم المعلومات الحالية المعتمدة.
+interfaces: All disciplines, site, client, contractor || كل التخصصات، الموقع، العميل، المقاول
+skills: coordination digital-collaboration quality security
+technical: craft-information deliver-close-loop epp-submittals deliver-handover craft-checking epp-handover
+digital: dig-files dig-teamwork dig-approval
+ai: aie-revisions ai-documents ai-data-classes
+=== realestate
+status: published
+family: business
+icon: landmark
+title: Real Estate & Urban Economics || الاستشارات العقارية والاقتصاد الحضري
+focus: Connect design decisions with demand, value and long-term feasibility. || ربط قرارات التصميم بالطلب والقيمة والجدوى طويلة المدى.
+interfaces: Urban Planning, Architecture, Project Management, investors || التخطيط العمراني، العمارة، إدارة المشروعات، المستثمرون
+skills: data-literacy data-storytelling commercial presenting
+technical: dat-basics dat-statistics dat-cause dat-story biz-commercial connect-recommend
+digital: dig-excel dig-query dat-dashboards
+ai: ai-research ai-spreadsheets ai-reports
+=== business-development
+status: proposed
+family: business
+icon: handshake
+title: Business Development & Marketing || تطوير الأعمال والتسويق
+focus: Bring in the right work and tell KAD's story honestly. || جلب الأعمال المناسبة وعرض قصة كاد بأمانة.
+interfaces: Management, project leads, clients, media || الإدارة، قادة المشروعات، العملاء، الإعلام
+skills: commercial presenting client-service communication
+technical: biz-needs biz-proposals biz-network soft-story connect-negotiate biz-commercial
+digital: dig-teamwork dat-charts dig-inbox
+ai: ai-writing ai-reports ai-bilingual
+=== hr
+status: proposed
+family: support
+icon: users
+title: Human Resources || الموارد البشرية
+focus: Help people join, grow and stay. || مساعدة الناس على الانضمام والنمو والبقاء.
+interfaces: All managers, finance, IT || كل المديرين، المالية، تقنية المعلومات
+skills: coaching client-service security communication
+technical: deliver-internal-service lead-coach ldr-performance onb-mentor sec-sharing ldr-motivation
+digital: dig-approval dig-files dat-kpi
+ai: ai-data-classes ai-writing ai-accountability
+=== finance
+status: proposed
+family: support
+icon: wallet
+title: Finance & Accounting || المالية والمحاسبة
+focus: Give timely, correct numbers and protect payments. || تقديم أرقام صحيحة في وقتها وحماية المدفوعات.
+interfaces: Project Management, contracts, HR, suppliers || إدارة المشروعات، العقود، الموارد البشرية، الموردون
+skills: spreadsheets data-literacy security client-service
+technical: sec-requests deliver-internal-service dat-quality dat-kpi biz-commercial pm-resources
+digital: dig-excel dig-query dig-approval
+ai: ai-spreadsheets ai-data-classes ai-reports
+=== support
+status: published
+family: support
+icon: briefcase
+title: Administration & Business Support || الإدارة والخدمات المساندة
+focus: Remove obstacles so that project teams can deliver. || إزالة العوائق حتى تستطيع فرق المشروعات الإنجاز.
+interfaces: Every department, suppliers, visitors || كل الأقسام، الموردون، الزوار
+skills: client-service digital-collaboration communication self-management
+technical: deliver-internal-service soft-email connect-listen deliver-priorities sec-requests soft-conduct
+digital: dig-inbox dig-files dig-approval
+ai: ai-writing ai-summarize ai-bilingual
+=== it
+status: proposed
+family: support
+icon: server
+title: Information Technology || تقنية المعلومات
+focus: Keep systems reliable, secure and easy to use. || الحفاظ على أنظمة موثوقة وآمنة وسهلة الاستخدام.
+interfaces: Every department, vendors, management || كل الأقسام، الموردون، الإدارة
+skills: security automation client-service transformation
+technical: sec-incidents sec-devices sec-sharing deliver-internal-service adapt-adoption dig-cloud
+digital: dig-api dig-monitoring dig-automation
+ai: ai-agents ai-injection ai-feasibility
+=== ai-digital
+status: proposed
+family: support
+icon: cpu
+title: AI & Digital Transformation || الذكاء الاصطناعي والتحول الرقمي
+focus: Choose digital and AI projects that solve real work problems. || اختيار مشروعات رقمية وذكاء اصطناعي تحل مشكلات عمل حقيقية.
+interfaces: IT, management, every department || تقنية المعلومات، الإدارة، كل الأقسام
+skills: transformation automation responsible-ai process-improvement
+technical: dig-process-map dig-measure dig-roadmap dig-case adapt-adoption inv-opportunity
+digital: dig-automation dig-api dig-monitoring
+ai: ai-agents ai-rag ai-feasibility
+=== executive
+status: proposed
+family: business
+icon: compass
+title: Executive Management || الإدارة التنفيذية
+focus: Set direction, protect the company's name and prepare future leaders. || تحديد الاتجاه وحماية اسم الشركة وإعداد قادة المستقبل.
+interfaces: Department managers, clients, partners || مديرو الأقسام، العملاء، الشركاء
+skills: strategy-change commercial transformation leading-people
+technical: lead-strategy lead-scale lead-succession ldr-uncertainty biz-commercial dat-story
+digital: dig-roadmap dig-case dig-maturity
+ai: ai-feasibility ai-accountability ldr-ai-adoption

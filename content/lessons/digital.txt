@@ -1,0 +1,1229 @@
+=== adapt-adoption
+title: Lead adoption || قيادة التبني
+summary: Adoption is behavior change supported by usefulness, ability, prompts and reinforcement. || التبني تغيير سلوكي تدعمه الفائدة والقدرة والمحفزات والتعزيز.
+level: L3
+skills: transformation strategy-change
+keys: adoption training tool rollout تبني تدريب أداة
+goal: Describe adoption as a behavior you can see || وصف التبني كسلوك يمكن رؤيته
+goal: Support people in the first real use || دعم الناس في أول استخدام حقيقي
+goal: Measure use after 30 days || قياس الاستخدام بعد 30 يومًا
+why: A license is a cost. Value starts when people use the tool in daily work without being reminded. || الترخيص تكلفة. وتبدأ القيمة عندما يستخدم الناس الأداة يوميًا دون تذكير.
+case: A new system launches after a demonstration but daily work stays unchanged. || أُطلق نظام جديد بعد عرض توضيحي لكن العمل اليومي لم يتغير.
+idea: A tool is adopted when people use it without being reminded. || يُعتمد أي نظام عندما يستخدمه الناس دون تذكير.
+idea: Show each role its own benefit. The modeler and the manager gain different things. || وضّح لكل دور فائدته، فما يكسبه المصمم غير ما يكسبه المدير.
+idea: Train on real project files, then support people at their desk in week one. || درّب على ملفات مشروع حقيقي ثم ادعم الناس في مكاتبهم في الأسبوع الأول.
+idea: Remove the old route, but only when the new one works. || أغلق الطريق القديم ولكن بعد أن يعمل الجديد.
+step: Choose one behavior you want to see. || اختر سلوكًا واحدًا تريد رؤيته.
+step: Find two respected early users. || حدد مستخدمَين مبكرين يثق بهما الفريق.
+step: Support the first real use. || ادعم أول استخدام حقيقي.
+step: Measure use after 30 days and fix the main obstacle. || قِس الاستخدام بعد 30 يومًا وأصلح العائق الأكبر.
+weak: One long training day, then no support. || يوم تدريب طويل واحد ثم لا دعم.
+strong: “90-minute session on your own project, a one-page guide, and Youssef sits with the team for the first week.” || «جلسة 90 دقيقة على مشروعكم، ودليل من صفحة واحدة، ويوسف يجلس مع الفريق طوال الأسبوع الأول.»
+diff: One long course gives information. Practice on their own project plus help in week one builds a habit. || الدورة الطويلة تعطي معلومات. أما التدريب على مشروعهم مع المساعدة في الأسبوع الأول فيبني عادة.
+mistake: Measuring logins as proof of useful adoption. || قياس تسجيلات الدخول كدليل على تبنٍ مفيد.
+mistake: Counting trained people instead of real use || عدّ المتدربين بدل الاستخدام الفعلي
+tip: Watch one person use it before you change the training. || راقب شخصًا يستخدمها قبل تعديل التدريب.
+tip: Remove one old form for every new one. || احذف نموذجًا قديمًا مقابل كل نموذج جديد.
+do sort: Evidence of use, or only of an event? || دليل على الاستخدام أم على حدث فقط؟
+[a] Real use || استخدام فعلي
+[b] Event only || حدث فقط
+b> 40 people attended the session || حضر 40 شخصًا الجلسة
+a> 18 of 20 site reports came through the app || وصل 18 من 20 تقرير موقع عبر التطبيق
+b> The licenses arrived || وصلت التراخيص
+a> Issues are opened and closed in the platform every week || تُفتح الملاحظات وتُغلق في المنصة أسبوعيًا
+b> The launch email was sent || أُرسل بريد الإطلاق
+q: Which measure shows real adoption of a shared model platform? || أي مقياس يوضح الاعتماد الحقيقي لمنصة النماذج المشتركة؟
++ The share of issues raised and closed in it each week || نسبة الملاحظات المفتوحة والمغلقة داخلها أسبوعيًا
+- The number of people who attended the training || عدد من حضروا التدريب
+- The number of licenses purchased || عدد التراخيص المشتراة
+- Positive comments at the launch || التعليقات الإيجابية يوم الإطلاق
+? Use in daily work is the evidence. || الاستخدام في العمل اليومي هو الدليل.
+q: Site engineers ignore the new reporting app. What do you do first? || يتجاهل مهندسو الموقع تطبيق التقارير الجديد. ماذا تفعل أولًا؟
++ Watch one engineer use it on site || راقب مهندسًا يستخدمه في الموقع
+- Send the full user manual again, with a reminder from the management || أعد إرسال دليل الاستخدام كاملًا مع تذكير من الإدارة
+- Make it compulsory from tomorrow || اجعله إلزاميًا من الغد
+- Go back to paper || عد إلى الورق
+? You will see the real obstacle, such as signal or too many fields. || سترى العائق الحقيقي مثل ضعف الشبكة أو كثرة الحقول.
+q: Who are the best first users of a new checklist? || من أفضل أول مستخدمين لقائمة فحص جديدة؟
++ Respected people who do the work and speak honestly || أشخاص موثوقون ينفذون العمل ويتحدثون بصدق
+- Only the people who designed it || من صمموها فقط
+- New employees, because they cannot object || الموظفون الجدد لأنهم لا يعترضون
+- Senior managers only || كبار المديرين فقط
+? Credible users improve the tool and influence others. || المستخدم الموثوق يحسّن الأداة ويؤثر في غيره.
+q: When should the old process be switched off? || متى يُوقف الإجراء القديم؟
++ When the new one handles real cases || عندما ينجح الجديد في حالات حقيقية
+- On the launch day, so that people have no other choice available || يوم الإطلاق حتى لا يبقى أمام الناس خيار آخر
+- Never, to keep everyone happy || أبدًا، لإرضاء الجميع
+- When the license ends || عند انتهاء الترخيص
+? Too early breaks work; never means two systems forever. || الإيقاف المبكر يعطل العمل، وعدم الإيقاف يعني نظامين للأبد.
+q: How do you present the benefit to a designer? || كيف توضح الفائدة لمصمم؟
++ “You will stop re-entering room areas by hand.” || «لن تعيد إدخال مساحات الغرف يدويًا بعد الآن.»
+- “The company will have better reports and higher overall efficiency.” || «ستحصل الشركة على تقارير أفضل وكفاءة أعلى بشكل عام.»
+- “Other companies already use it.” || «شركات أخرى تستخدمه بالفعل.»
+- “It is the future of our industry.” || «هو مستقبل صناعتنا.»
+? Personal and concrete beats general. || الفائدة الشخصية والملموسة أقوى من العامة.
+apply: Define the target behavior, friction, support and an outcome measure. || حدد السلوك المستهدف والعائق والدعم ومقياس نتيجة.
+reflect: Which tool does your team own but avoid? What gets in the way? || أي أداة يملكها فريقك ويتجنبها؟ وما العائق؟
+take: Adoption is behavior, not attendance. || التبني سلوك وليس حضورًا.
+take: Help the first real use. || ساعد في أول استخدام حقيقي.
+take: Close the old route when the new one works. || أغلق الطريق القديم عندما ينجح الجديد.
+
+=== dig-meaning
+title: What digital transformation really means || المعنى الحقيقي للتحول الرقمي
+summary: It is a better way of working, supported by technology. Buying software is not transformation. || هو طريقة عمل أفضل تدعمها التقنية، وشراء البرامج ليس تحولًا.
+level: L1
+skills: transformation
+keys: digital transformation digitization digitalization التحول الرقمي رقمنة
+goal: Tell digitization, digitalization and transformation apart || التمييز بين الرقمنة ورقمنة العمليات والتحول الرقمي
+goal: Find one example of each in a design office || إيجاد مثال لكل منها في المكتب
+why: Offices often pay for tools and keep the old habits. The cost grows and the work stays the same. || تدفع المكاتب غالبًا ثمن الأدوات وتحتفظ بالعادات القديمة، فتزيد التكلفة ويبقى العمل كما هو.
+case: The office scans all paper forms to PDF. Requests still wait two weeks for three signatures. || حوّل المكتب كل النماذج الورقية إلى PDF، وما زالت الطلبات تنتظر أسبوعين لثلاثة توقيعات.
+learn: Digitization turns paper into a file. Digitalization uses digital tools to run a process. Transformation changes how people decide, share and deliver value. Each step may be useful, but they are not the same. || الرقمنة تحول الورق إلى ملف. ورقمنة العمليات تستخدم أدوات رقمية لتشغيل الإجراء. أما التحول فيغير طريقة اتخاذ القرار والمشاركة وتقديم القيمة. قد تفيد كل خطوة لكنها ليست الشيء نفسه.
+idea: Begin with a work problem, not with a product. || ابدأ بمشكلة عمل وليس بمنتج.
+idea: A bad process on a screen is still a bad process. || الإجراء السيئ على الشاشة يبقى إجراءً سيئًا.
+idea: People and data decide success more than software. || الناس والبيانات يحددون النجاح أكثر من البرامج.
+idea: Small changes used every day beat big systems used once. || التغييرات الصغيرة المستخدمة يوميًا أفضل من أنظمة كبيرة تُستخدم مرة.
+step: Describe the current way of working in three lines. || صف طريقة العمل الحالية في ثلاثة أسطر.
+step: Name what hurts: waiting, errors, repeated typing. || حدد ما يؤلم: الانتظار أو الأخطاء أو الكتابة المتكررة.
+step: Remove what nobody needs. || احذف ما لا يحتاجه أحد.
+step: Only then ask which tool can help. || بعدها فقط اسأل أي أداة تساعد.
+weak: "We bought a new platform, so we are digital now." || «اشترينا منصة جديدة، إذن أصبحنا رقميين.»
+strong: "Site photos now go straight into the observation log. We stopped the weekly Word report, and the design team sees problems the same day." || «تدخل صور الموقع الآن مباشرة في سجل الملاحظات. ألغينا تقرير Word الأسبوعي، ويرى فريق التصميم المشكلات في اليوم نفسه.»
+diff: The weak sentence names a purchase. The strong one names an old step that stopped and a result that people feel. || الجملة الضعيفة تذكر شراءً. أما القوية فتذكر خطوة قديمة توقفت ونتيجة يشعر بها الناس.
+mistake: Keeping the paper route next to the digital one forever || الإبقاء على المسار الورقي بجوار الرقمي دائمًا
+mistake: Calling every new app "transformation" || تسمية كل تطبيق جديد «تحولًا»
+tip: Ask: "What did we stop doing because of this tool?" || اسأل: «ما الذي توقفنا عن فعله بسبب هذه الأداة؟»
+do sort: Which one is it? || أي نوع هذا؟
+[a] Digitization || رقمنة
+[b] Digitalization || رقمنة عملية
+[c] Transformation || تحول
+a> Scanning old contracts to PDF || مسح العقود القديمة ضوئيًا إلى PDF
+b> Leave requests through an online form || طلبات الإجازة عبر نموذج إلكتروني
+c> Site and design solve issues in one live model each day || حل الموقع والتصميم للمشكلات يوميًا في نموذج واحد
+a> Photographing a signed drawing || تصوير لوحة موقعة
+b> Automatic reminders for overdue replies || تذكير آلي بالردود المتأخرة
+q: A form moved from paper to PDF, and approval still takes two weeks. What happened? || انتقل نموذج من الورق إلى PDF وما زال الاعتماد يستغرق أسبوعين. ماذا حدث؟
++ Only the format changed || تغيّر الشكل فقط
+- The process was transformed || تحوّل الإجراء
+- The tool needs an upgrade || الأداة تحتاج ترقية
+- Two weeks is now normal || أصبح الأسبوعان أمرًا طبيعيًا
+? The waiting is in the steps, not in the paper. || الانتظار في الخطوات وليس في الورق.
+q: What should come first? || ما الذي يأتي أولًا؟
++ A clear work problem and who suffers from it || مشكلة عمل واضحة ومن يعاني منها
+- A comparison of ten software products || مقارنة عشرة برامج
+- A new department || قسم جديد
+- A launch event || حفل إطلاق
+? The problem tells you whether you need software at all. || المشكلة توضح إن كنت تحتاج برنامجًا أصلًا.
+q: Which sign shows real change? || أي علامة تدل على تغيير حقيقي؟
++ An old step disappeared and nobody misses it || اختفت خطوة قديمة ولا يفتقدها أحد
+- Many licenses were bought || شُريت تراخيص كثيرة
+- The new logo of the platform is everywhere || شعار المنصة الجديد في كل مكان
+- Training certificates were printed || طُبعت شهادات التدريب
+? Transformation is visible in daily work. || التحول يظهر في العمل اليومي.
+apply: Choose one digital tool in your office. Write what it replaced, what old step still exists next to it, and one step that could stop. || اختر أداة رقمية في مكتبك. اكتب ما حلت محله وأي خطوة قديمة ما زالت بجوارها وخطوة يمكن أن تتوقف.
+reflect: Which old habit survived your last new system? || أي عادة قديمة بقيت بعد آخر نظام جديد؟
+take: Problem first, tool last. || المشكلة أولًا والأداة أخيرًا.
+take: Something old must stop. || يجب أن يتوقف شيء قديم.
+
+=== dig-maturity
+title: How digital are we today? || ما مستوى نضجنا الرقمي اليوم؟
+summary: A simple maturity check shows where to improve first, department by department. || فحص نضج بسيط يوضح أين نبدأ التحسين، قسمًا بعد قسم.
+level: L2
+skills: transformation process-improvement
+pre: dig-meaning
+keys: digital maturity assessment readiness نضج رقمي تقييم جاهزية
+goal: Describe five maturity levels in simple words || وصف خمسة مستويات نضج بكلمات بسيطة
+goal: Judge one process with evidence || تقييم إجراء واحد بالدليل
+why: "We need AI" is a wish. "Our RFI log is still in three spreadsheets" is a starting point. || «نحتاج ذكاءً اصطناعيًا» أمنية. أما «سجل الاستفسارات ما زال في ثلاثة ملفات Excel» فهي نقطة بداية.
+case: Management asks each department for its digital level. Everybody answers "advanced". || تسأل الإدارة كل قسم عن مستواه الرقمي، والجميع يجيب «متقدم».
+learn: Use one simple scale for one process at a time. 1 Personal: everyone has their own way. 2 Shared: files and templates are common. 3 Defined: steps and owners are written. 4 Measured: numbers show time and errors. 5 Improving: the team changes the process from the numbers. This scale is a learning aid, not an official standard. || استخدم مقياسًا بسيطًا لإجراء واحد في كل مرة. 1 فردي: لكل شخص طريقته. 2 مشترك: الملفات والقوالب موحدة. 3 محدد: الخطوات والمسؤولون مكتوبون. 4 مُقاس: الأرقام توضح الوقت والأخطاء. 5 متحسن: يغيّر الفريق الإجراء بناءً على الأرقام. هذا المقياس للتعلم وليس معيارًا رسميًا.
+idea: Judge processes, not whole companies. || قيّم الإجراءات وليس الشركة كلها.
+idea: Ask for proof: show me the log, the template, the number. || اطلب الدليل: أرني السجل والقالب والرقم.
+idea: Moving from 1 to 3 usually brings more than from 4 to 5. || الانتقال من 1 إلى 3 يفيد غالبًا أكثر من 4 إلى 5.
+idea: Automating at level 1 spreads confusion faster. || الأتمتة عند المستوى 1 تنشر الارتباك أسرع.
+step: Pick one process that many people use. || اختر إجراءً يستخدمه كثيرون.
+step: Ask three people how they do it. || اسأل ثلاثة أشخاص كيف ينفذونه.
+step: Find the level that the evidence supports. || حدد المستوى الذي يدعمه الدليل.
+step: Write the one step that would raise it by one level. || اكتب الخطوة التي ترفعه مستوى واحدًا.
+weak: "Our department is at 90% digital maturity." || «قسمنا وصل إلى 90% من النضج الرقمي.»
+strong: "Submittal review is at level 2. We share one folder, but nobody can say how long a review takes. Next step: one log with received and returned dates." || «مراجعة الاعتمادات في المستوى 2. لدينا مجلد مشترك لكن لا أحد يعرف زمن المراجعة. الخطوة التالية: سجل واحد بتاريخي الاستلام والرد.»
+diff: The percentage cannot be checked. The strong statement names one process, its evidence and a next step. || النسبة لا يمكن التحقق منها. أما العبارة القوية فتذكر إجراءً ودليله والخطوة التالية.
+mistake: Scoring the tool instead of the way people work || تقييم الأداة بدل طريقة العمل
+mistake: Aiming for level 5 everywhere || استهداف المستوى 5 في كل شيء
+tip: Ask the newest colleague. They see the gaps. || اسأل أحدث زميل، فهو يرى الفجوات.
+do order: Put the five levels in order. || رتب المستويات الخمسة.
+> Everyone works in a personal way || لكل شخص طريقته
+> Files and templates are shared || الملفات والقوالب مشتركة
+> Steps and owners are written || الخطوات والمسؤولون مكتوبون
+> Time and errors are measured || يُقاس الوقت والأخطاء
+> The team improves from the numbers || يتحسن الفريق بناءً على الأرقام
+q: Three people describe the same process in three ways. Which level is likely? || ثلاثة أشخاص يصفون الإجراء نفسه بثلاث طرق. ما المستوى المرجح؟
++ 1, personal || 1، فردي
+- 3, defined || 3، محدد
+- 4, measured || 4، مُقاس
+- 5, improving || 5، متحسن
+? If the steps differ by person, they are not yet shared or defined. || إذا اختلفت الخطوات بين الأشخاص فهي ليست مشتركة أو محددة بعد.
+q: Which is the best evidence for level 4? || ما أفضل دليل على المستوى 4؟
++ A chart of review days per month || رسم بعدد أيام المراجعة شهريًا
+- A new software license || ترخيص برنامج جديد
+- A manager's opinion || رأي المدير
+- A long procedure document || مستند إجراء طويل
+? Level 4 means that time and errors are measured. || المستوى 4 يعني قياس الوقت والأخطاء.
+q: A process is at level 1. A team wants to automate it. What do you advise? || إجراء في المستوى 1 ويريد فريق أتمتته. بماذا تنصح؟
++ Agree one way of working first || الاتفاق على طريقة عمل واحدة أولًا
+- Automate it quickly, then adjust || أتمتته بسرعة ثم التعديل
+- Buy a larger platform || شراء منصة أكبر
+- Wait until everything is at level 5 || الانتظار حتى يصل كل شيء إلى المستوى 5
+? Automation repeats what exists, including the confusion. || الأتمتة تكرر الموجود بما فيه الارتباك.
+apply: Rate one process with the five levels. Write the evidence you saw and the one step that would raise it. || قيّم إجراءً واحدًا بالمستويات الخمسة. اكتب الدليل الذي رأيته والخطوة التي ترفعه.
+reflect: Where do you say "advanced" but have no number to show? || أين تقول «متقدم» دون رقم تعرضه؟
+take: One process, one level, one proof. || إجراء واحد ومستوى واحد ودليل واحد.
+take: Raise by one level at a time. || ارفع مستوى واحدًا في كل مرة.
+
+=== dig-cloud
+title: Cloud, sync and access || السحابة والمزامنة والصلاحيات
+summary: Know where a file lives, who can open it and what happens when two people edit it. || اعرف أين يوجد الملف ومن يستطيع فتحه وماذا يحدث عندما يعدله شخصان.
+level: L1
+skills: digital-collaboration security
+tool: Microsoft OneDrive, SharePoint
+keys: cloud OneDrive SharePoint sync permission سحابة مزامنة صلاحيات وان درايف شيربوينت
+goal: Explain cloud, sync and local copy || شرح السحابة والمزامنة والنسخة المحلية
+goal: Share a link with the right permission || مشاركة رابط بالصلاحية المناسبة
+why: Lost work and open client folders usually come from one misunderstanding: people do not know which copy they are using. || فقدان العمل وفتح مجلدات العملاء للجميع يأتيان غالبًا من سوء فهم واحد: لا يعرف الناس أي نسخة يستخدمون.
+case: You edited a report on the train. In the office your colleague sees the old version and sends it to the client. || عدّلت تقريرًا في القطار، وفي المكتب رأى زميلك النسخة القديمة وأرسلها للعميل.
+learn: "Cloud" means that the file is stored on a provider's servers and you reach it through the internet. Sync keeps a copy on your device and updates it when you are online. If you were offline, your changes may still be waiting. || «السحابة» تعني أن الملف محفوظ على خوادم مزود الخدمة وتصل إليه عبر الإنترنت. والمزامنة تحتفظ بنسخة على جهازك وتحدثها عند الاتصال. إذا كنت دون اتصال فقد تكون تعديلاتك ما زالت تنتظر.
+idea: Personal space is for drafts. A team space is for work others need. || المساحة الشخصية للمسودات، ومساحة الفريق للعمل الذي يحتاجه الآخرون.
+idea: "Anyone with the link" really means anyone. || «أي شخص لديه الرابط» تعني أي شخص فعلًا.
+idea: View first. Give edit rights only to people who must change the file. || العرض أولًا، والتعديل فقط لمن يجب أن يغيّر الملف.
+idea: Version history can save you. Learn to open it before you need it. || سجل الإصدارات قد ينقذك، فتعلّم فتحه قبل الحاجة إليه.
+step: Save team work in the team space, not on the desktop. || احفظ عمل الفريق في مساحة الفريق وليس على سطح المكتب.
+step: Check the sync mark before you close the laptop. || راجع علامة المزامنة قبل إغلاق الجهاز.
+step: Share a link with named people and an end date. || شارك رابطًا لأشخاص محددين وبتاريخ انتهاء.
+step: Remove access when the task ends. || أزل الصلاحية عند انتهاء المهمة.
+weak: Emailing "report_v3_final.docx" to six people, who then edit six copies. || إرسال «report_v3_final.docx» إلى ستة أشخاص يعدلون ست نسخ.
+strong: One link: "Edit: Dina and Karim. View: client team, until 30 June." || رابط واحد: «تعديل: دينا وكريم. عرض: فريق العميل حتى 30 يونيو».
+diff: Six attachments create six truths. One link keeps one file and shows who may change it. || ستة مرفقات تصنع ست نسخ من الحقيقة. أما الرابط الواحد فيبقي ملفًا واحدًا ويوضح من يعدله.
+mistake: Using a private account for company files || استخدام حساب شخصي لملفات الشركة
+mistake: Deleting a synced folder to free space, without knowing it is deleted for everyone || حذف مجلد متزامن لتوفير المساحة دون معرفة أنه يُحذف عند الجميع
+tip: Ask IT which spaces your company provides. Names and rules differ. || اسأل تقنية المعلومات عن المساحات التي توفرها شركتك، فالأسماء والقواعد تختلف.
+tip: Test a shared link in a private browser window. || اختبر الرابط المشترك في نافذة تصفح خاصة.
+do sort: Where should this live? || أين يجب حفظ هذا؟
+[a] Personal space || المساحة الشخصية
+[b] Team space || مساحة الفريق
+[c] Neither: ask first || لا هذا ولا ذاك: اسأل أولًا
+a> Your own rough notes || ملاحظاتك المبدئية
+b> The current door schedule || جدول الأبواب الحالي
+c> Passport copies of visitors || صور جوازات سفر الزوار
+b> Minutes of the coordination meeting || محضر اجتماع التنسيق
+a> A draft you want to finish before sharing || مسودة تريد إنهاءها قبل المشاركة
+q: Your laptop was offline while you edited a synced file. What do you check first? || كان جهازك دون اتصال أثناء تعديل ملف متزامن. ما أول ما تراجعه؟
++ That sync has finished || اكتمال المزامنة
+- That the file name is short || أن اسم الملف قصير
+- That the screen is bright || أن الشاشة مضيئة
+- That the client has replied || أن العميل رد
+? Until sync finishes, others see the old version. || حتى تكتمل المزامنة يرى الآخرون النسخة القديمة.
+q: A supplier needs to read one drawing for a week. Which link is right? || يحتاج مورد قراءة لوحة واحدة لمدة أسبوع. أي رابط مناسب؟
++ View only, for that person, ending in seven days || عرض فقط لهذا الشخص وينتهي بعد سبعة أيام
+- Edit rights to the whole project folder || صلاحية تعديل لمجلد المشروع كله
+- Anyone with the link, without an end date || أي شخص لديه الرابط دون تاريخ انتهاء
+- Your own user name and password || اسم المستخدم وكلمة المرور الخاصان بك
+? Give the least access that does the job, for the shortest time. || أعطِ أقل صلاحية تكفي للمهمة ولأقصر وقت.
+q: Two people changed the same file and one part is lost. Where do you look? || عدّل شخصان الملف نفسه وفُقد جزء. أين تبحث؟
++ In the version history || في سجل الإصدارات
+- In the recycle bin of your phone || في سلة محذوفات هاتفك
+- In your sent emails only || في البريد المرسل فقط
+- Nowhere, it is gone || لا مكان، لقد ضاع
+? Most cloud services keep earlier versions for a time. || تحتفظ معظم الخدمات السحابية بالإصدارات السابقة لفترة.
+apply: Check three files or folders you have shared. Remove one access that is no longer needed and record what you changed. || راجع ثلاثة ملفات أو مجلدات شاركتها. أزل صلاحية لم تعد مطلوبة وسجّل ما غيّرته.
+reflect: Which of your files would surprise you if a stranger could open them? || أي ملف لديك سيزعجك أن يفتحه شخص غريب؟
+take: One file, one link. || ملف واحد ورابط واحد.
+take: Least access, shortest time. || أقل صلاحية ولأقصر وقت.
+take: Check sync before you trust a copy. || راجع المزامنة قبل الثقة في نسخة.
+
+=== dig-files
+title: Name and organize files || تسمية الملفات وتنظيمها
+summary: A good name tells what the file is, where it belongs and whether it is current. || الاسم الجيد يخبر ما هو الملف وأين ينتمي وهل هو الحالي.
+level: L1
+skills: digital-collaboration coordination
+keys: file naming folders archive version تسمية الملفات مجلدات أرشفة إصدارات
+goal: Build a clear file name || بناء اسم ملف واضح
+goal: Keep one current version and an archive || الاحتفاظ بنسخة حالية واحدة وأرشيف
+why: People search for files every day. A shared pattern turns ten minutes of searching into ten seconds. || يبحث الناس عن الملفات كل يوم. والنمط المشترك يحول عشر دقائق بحث إلى عشر ثوانٍ.
+case: The folder holds "plan new", "plan new2", "plan final Ahmed" and "plan final final". The site engineer must choose one. || يحتوي المجلد على «plan new» و«plan new2» و«plan final Ahmed» و«plan final final»، وعلى مهندس الموقع أن يختار.
+idea: Order from general to specific: project, discipline, type, number, revision. || رتب من العام إلى الخاص: المشروع ثم التخصص ثم النوع ثم الرقم ثم الإصدار.
+idea: Write dates as 2026-05-14, so that files sort correctly. || اكتب التاريخ 2026-05-14 حتى تترتب الملفات بشكل صحيح.
+idea: Status belongs in a register or folder, not in words like "final". || الحالة مكانها السجل أو المجلد وليس كلمات مثل «نهائي».
+idea: If your project has a naming rule, follow it exactly. This lesson shows a general pattern. || إذا كان لمشروعك قاعدة تسمية فالتزم بها بالضبط. هذا الدرس يعرض نمطًا عامًا.
+step: Look for the project's naming rule first. || ابحث أولًا عن قاعدة التسمية في المشروع.
+step: Name the file before you start working in it. || سمِّ الملف قبل أن تبدأ العمل فيه.
+step: Move replaced files to an archive folder. || انقل الملفات المستبدلة إلى مجلد أرشيف.
+step: Open the folder as a stranger, and see if you can find the current file. || افتح المجلد كأنك غريب وتأكد أنك تجد الملف الحالي.
+weak: "Copy of stairs FINAL new (3).dwg" || «Copy of stairs FINAL new (3).dwg»
+strong: "HSP2-AR-DET-0412_RevC.dwg" with rev A and B in the archive. || «HSP2-AR-DET-0412_RevC.dwg» مع وجود الإصدارين A وB في الأرشيف.
+diff: The weak name needs a phone call. The strong one gives project, discipline, type, number and revision. || الاسم الضعيف يحتاج مكالمة. أما القوي فيعطي المشروع والتخصص والنوع والرقم والإصدار.
+mistake: Using spaces, slashes or very long names that some systems refuse || استخدام مسافات أو شرطات مائلة أو أسماء طويلة ترفضها بعض الأنظمة
+mistake: Archiving by putting files in a folder called "old old" || الأرشفة في مجلد اسمه «old old»
+tip: Put the pattern on one line at the top of the project folder. || ضع النمط في سطر واحد أعلى مجلد المشروع.
+tip: Ten minutes on Thursday keep a folder clean all year. || عشر دقائق كل خميس تبقي المجلد نظيفًا طوال العام.
+do order: Order the parts of a file name from general to specific. || رتب أجزاء اسم الملف من العام إلى الخاص.
+> Project code || كود المشروع
+> Discipline || التخصص
+> Type of document || نوع المستند
+> Number || الرقم
+> Revision || الإصدار
+q: Which date format sorts correctly in a folder? || أي صيغة تاريخ تترتب بشكل صحيح في المجلد؟
++ 2026-05-14 || 2026-05-14
+- 14-5-26 || 14-5-26
+- May 14 || 14 مايو
+- 5.14.2026 || 5.14.2026
+? Year, month, day: alphabetical order equals time order. || سنة ثم شهر ثم يوم: الترتيب الأبجدي يساوي الترتيب الزمني.
+q: Why avoid the word "final" in names? || لماذا نتجنب كلمة «نهائي» في الأسماء؟
++ The next change makes it untrue || التغيير التالي يجعلها غير صحيحة
+- It is too long || لأنها طويلة
+- Clients do not like it || لأن العملاء لا يحبونها
+- Computers cannot read it || لأن الأجهزة لا تقرؤها
+? A revision letter stays true after the next change. || حرف الإصدار يبقى صحيحًا بعد التغيير التالي.
+q: A new revision is issued. What happens to the old file? || صدر إصدار جديد. ماذا يحدث للملف القديم؟
++ It moves to the archive and stays readable || ينتقل إلى الأرشيف ويبقى قابلًا للقراءة
+- It is deleted at once || يُحذف فورًا
+- It stays next to the new one || يبقى بجوار الجديد
+- It is renamed "old" || يُعاد تسميته «قديم»
+? You may need it as a record, but nobody should use it by mistake. || قد تحتاجه كسجل، لكن لا يجب استخدامه بالخطأ.
+apply: Clean one folder you use weekly: name pattern, one current version, archive. Record how many files you moved and the pattern you used. || نظّف مجلدًا تستخدمه أسبوعيًا: نمط تسمية ونسخة حالية واحدة وأرشيف. سجّل عدد الملفات المنقولة والنمط المستخدم.
+reflect: How long would a colleague need to find your latest file without you? || كم يحتاج زميل ليجد أحدث ملف لك دونك؟
+take: General to specific. || من العام إلى الخاص.
+take: One current file, one archive. || ملف حالي واحد وأرشيف واحد.
+refs: iso-19650
+
+=== dig-teamwork
+title: Edit together without chaos || العمل المشترك دون فوضى
+summary: Work in one document, comment instead of copying and close every comment. || اعملوا في مستند واحد واكتبوا تعليقات بدل النسخ وأغلقوا كل تعليق.
+level: L1
+skills: digital-collaboration collaboration
+pre: dig-cloud
+tool: Microsoft Teams, Word, SharePoint
+keys: Teams co-editing comments collaboration تيمز تعديل مشترك تعليقات تعاون
+goal: Organize a shared document for several authors || تنظيم مستند مشترك لعدة كتّاب
+goal: Use comments, mentions and tasks correctly || استخدام التعليقات والإشارات والمهام بشكل صحيح
+why: A report by four people usually spends more time being merged than being written. || تقرير يكتبه أربعة أشخاص يستغرق في الدمج وقتًا أكثر من الكتابة غالبًا.
+case: Four disciplines write one design report for tomorrow. Three attachments arrive, two of them with changed headings. || أربعة تخصصات تكتب تقرير تصميم لصباح الغد. وصلت ثلاثة مرفقات، اثنان منها بعناوين مختلفة.
+idea: Prepare the skeleton first: headings, owners, page limits. || جهّز الهيكل أولًا: العناوين والمسؤولون وعدد الصفحات.
+idea: Suggest or comment on other people's text. Edit your own. || اقترح أو علّق على نص غيرك، وعدّل نصك أنت.
+idea: Mention a name when you need an answer. A comment without a name waits forever. || اذكر الاسم عندما تحتاج إجابة، فالتعليق بلا اسم ينتظر للأبد.
+idea: Channels are for topics, chat is for short coordination, the document is for content. || القنوات للموضوعات والدردشة للتنسيق السريع والمستند للمحتوى.
+step: Create one file in the team space with headings and names. || أنشئ ملفًا واحدًا في مساحة الفريق بعناوين وأسماء.
+step: Agree when writing stops and checking begins. || اتفقوا متى تتوقف الكتابة وتبدأ المراجعة.
+step: Resolve each comment with a change or a reason. || أغلق كل تعليق بتعديل أو سبب.
+step: One person reads everything once from start to end. || شخص واحد يقرأ كل شيء مرة من البداية للنهاية.
+weak: "Please everyone send me your part. I will put it together tonight." || «كل واحد يبعت لي جزئه وأنا هجمعهم بالليل.»
+strong: "The file is in the project channel. Your heading carries your name. Writing ends at 3 pm, then Rana checks the whole text." || «الملف في قناة المشروع، واسمك بجوار عنوانك. تنتهي الكتابة الساعة 3 ثم تراجع رنا النص كله.»
+diff: The weak plan makes one person repair four files at night. The strong one keeps a single text, clear owners and time to check. || الخطة الضعيفة تجعل شخصًا يصلح أربعة ملفات ليلًا. أما القوية فتحافظ على نص واحد ومسؤولين واضحين ووقت للمراجعة.
+mistake: Deciding something in chat and leaving the document unchanged || اتخاذ قرار في الدردشة وترك المستند دون تعديل
+mistake: Correcting a colleague's text without telling them || تعديل نص زميل دون إخباره
+tip: Turn on "track changes" for the last round. || فعّل «تتبع التغييرات» في الجولة الأخيرة.
+tip: If your company uses another platform, the same rules apply. || إذا كانت شركتك تستخدم منصة أخرى فالقواعد نفسها تنطبق.
+do sort: Where does it belong? || أين مكانه المناسب؟
+[a] Document || المستند
+[b] Channel post || منشور في القناة
+[c] Short chat || دردشة قصيرة
+a> The final text of the MEP section || النص النهائي لجزء MEP
+b> "Client moved the workshop to 12 May" || «نقل العميل ورشة العمل إلى 12 مايو»
+c> "Are you free for five minutes?" || «هل لديك خمس دقائق؟»
+a> A comment on a wrong level || تعليق على منسوب خاطئ
+b> A decision that affects the whole team || قرار يؤثر على الفريق كله
+q: You want to change a colleague's paragraph. What is best? || تريد تغيير فقرة لزميل. ما الأفضل؟
++ Suggest the change and mention their name || اقتراح التعديل مع ذكر اسمه
+- Rewrite it without a word || إعادة كتابتها دون إخبار
+- Copy the document and edit your copy || نسخ المستند وتعديل نسختك
+- Send a screenshot in chat || إرسال صورة شاشة في الدردشة
+? The author can accept or explain, and the file stays one. || يستطيع الكاتب القبول أو التوضيح ويبقى الملف واحدًا.
+q: What should be ready before four people start to write? || ما الذي يجب أن يكون جاهزًا قبل أن يبدأ أربعة أشخاص الكتابة؟
++ Headings, owners and length || العناوين والمسؤولون والطول
+- The cover image || صورة الغلاف
+- The final page numbers || أرقام الصفحات النهائية
+- The list of all comments || قائمة كل التعليقات
+? A shared skeleton prevents repeated and missing parts. || الهيكل المشترك يمنع التكرار والنقص.
+q: A decision was made in chat at 2 pm. What must happen next? || اتُّخذ قرار في الدردشة الساعة 2. ما الذي يجب أن يحدث؟
++ The document or log is updated || يُحدّث المستند أو السجل
+- Everyone remembers it || يتذكره الجميع
+- The chat is muted || تُكتم الدردشة
+- A new chat group is created || تُنشأ مجموعة دردشة جديدة
+? Chat moves on in an hour. The document stays. || تمضي الدردشة خلال ساعة، ويبقى المستند.
+apply: Run your next shared report with a skeleton, named owners and one stop time. Record how many merge problems you had compared with last time. || أدر تقريرك المشترك القادم بهيكل ومسؤولين ووقت توقف واحد. سجّل عدد مشكلات الدمج مقارنة بالمرة السابقة.
+reflect: Which decisions in your team live only in chat? || أي قرارات فريقك موجودة في الدردشة فقط؟
+take: One file, clear owners, one stop time. || ملف واحد ومسؤولون واضحون ووقت توقف واحد.
+take: Comment on others, edit your own. || علّق على نص غيرك وعدّل نصك.
+
+=== dig-inbox
+title: Control your inbox and calendar || تحكّم في بريدك وتقويمك
+summary: Decide once per message, plan work in the calendar and let rules do the sorting. || خذ قرارًا واحدًا لكل رسالة وخطط العمل في التقويم واترك الفرز للقواعد.
+level: L1
+skills: digital-collaboration self-management
+pre: soft-focus
+tool: Microsoft Outlook
+keys: Outlook inbox calendar rules tasks أوتلوك بريد تقويم قواعد مهام
+goal: Process messages with four decisions || معالجة الرسائل بأربعة قرارات
+goal: Turn requests into planned time || تحويل الطلبات إلى وقت مخطط
+why: An inbox is a list of what other people want. Without a system it becomes your work plan. || البريد الوارد قائمة بما يريده الآخرون. ودون نظام يصبح خطة عملك.
+case: You have 1,900 messages. The client's approval arrived last Tuesday, and you found it today. || لديك 1900 رسالة. وصل اعتماد العميل يوم الثلاثاء الماضي ولم تجده إلا اليوم.
+idea: Four decisions: do it (two minutes), plan it, pass it on, or file it. || أربعة قرارات: نفّذ (دقيقتان) أو خطط أو حوّل أو احفظ.
+idea: The inbox is not a storage room and not a to-do list. || صندوق الوارد ليس مخزنًا ولا قائمة مهام.
+idea: Rules can move newsletters and system messages out of sight. || القواعد تستطيع نقل النشرات ورسائل الأنظمة بعيدًا عن عينك.
+idea: Work that needs an hour deserves an hour in the calendar. || العمل الذي يحتاج ساعة يستحق ساعة في التقويم.
+step: Open mail at fixed times and read from the newest thread. || افتح البريد في أوقات ثابتة وابدأ بأحدث محادثة.
+step: Take one of the four decisions for each message. || خذ أحد القرارات الأربعة لكل رسالة.
+step: Put planned items in the calendar with the file linked. || ضع البنود المخططة في التقويم مع رابط الملف.
+step: Save project approvals in the project folder the same day. || احفظ اعتمادات المشروع في مجلده في اليوم نفسه.
+weak: Reading a message, marking it unread and reading it again tomorrow. || قراءة رسالة ثم تعليمها كغير مقروءة وقراءتها غدًا مرة أخرى.
+strong: "Approval of sample B: saved in the project folder. Task: update the finish schedule, Monday 9:00–9:45." || «اعتماد العينة B: محفوظ في مجلد المشروع. المهمة: تحديث جدول التشطيبات، الاثنين 9:00–9:45.»
+diff: The weak habit spends time without a decision. The strong one stores the record and reserves time for the work. || العادة الضعيفة تستهلك وقتًا دون قرار. أما القوية فتحفظ السجل وتحجز وقتًا للعمل.
+mistake: Keeping approvals only in a personal inbox || الاحتفاظ بالاعتمادات في بريد شخصي فقط
+mistake: Creating thirty folders that nobody can remember || إنشاء ثلاثين مجلدًا لا يتذكرها أحد
+tip: Use categories for projects and search for the rest. || استخدم التصنيفات للمشروعات والبحث للباقي.
+tip: Set an automatic reply with a backup name when you are away. || فعّل ردًا تلقائيًا باسم بديل عند غيابك.
+do sort: Which decision fits? || أي قرار مناسب؟
+[a] Do it now || نفّذ الآن
+[b] Plan it || خطط له
+[c] Pass it on || حوّله
+[d] File it || احفظه
+a> "Can you confirm the meeting time?" || «هل تؤكد موعد الاجتماع؟»
+b> "Please review this 40-page report." || «يرجى مراجعة هذا التقرير من 40 صفحة.»
+c> A payment question that belongs to finance || سؤال عن دفعة يخص المالية
+d> A signed approval for your records || اعتماد موقع للسجل
+b> A request for a new layout next week || طلب مخطط جديد الأسبوع القادم
+q: A message needs 90 minutes of work. What do you do? || رسالة تحتاج 90 دقيقة عمل. ماذا تفعل؟
++ Reserve time in the calendar and tell the sender when || تحجز وقتًا في التقويم وتخبر المرسل بالموعد
+- Leave it unread as a reminder || تتركها غير مقروءة كتذكير
+- Start at once, whatever you are doing || تبدأ فورًا مهما كان ما تفعله
+- Forward it to yourself || تحوّلها إلى نفسك
+? Work needs time, not a mark in the inbox. || العمل يحتاج وقتًا وليس علامة في البريد.
+q: Where should a client's written approval be kept? || أين يُحفظ اعتماد العميل المكتوب؟
++ In the project's shared record || في سجل المشروع المشترك
+- Only in the inbox of the person who received it || في بريد من استلمه فقط
+- In a chat message || في رسالة دردشة
+- On paper on your desk || على ورقة فوق مكتبك
+? The project must find it even when you are on leave. || يجب أن يجده المشروع حتى وأنت في إجازة.
+q: Which rule is useful in most inboxes? || أي قاعدة مفيدة في معظم صناديق البريد؟
++ Move newsletters to a "Read later" folder || نقل النشرات إلى مجلد «للقراءة لاحقًا»
+- Delete every message with an attachment || حذف كل رسالة بها مرفق
+- Forward all mail to a private account || تحويل كل البريد إلى حساب شخصي
+- Reply "received" to everyone || الرد بـ«تم الاستلام» على الجميع
+? It keeps requests visible. Forwarding to a private account breaks data rules. || تبقي الطلبات ظاهرة. أما التحويل لحساب شخصي فيخالف قواعد البيانات.
+apply: Process your inbox to under 20 messages with the four decisions. Record how long it took and one important message you found. || عالج بريدك حتى أقل من 20 رسالة بالقرارات الأربعة. سجّل الوقت ورسالة مهمة وجدتها.
+reflect: Which messages do you open again and again without a decision? || أي رسائل تفتحها مرارًا دون قرار؟
+take: One message, one decision. || رسالة واحدة وقرار واحد.
+take: Calendar for work, folder for records. || التقويم للعمل والمجلد للسجلات.
+
+=== dig-excel
+title: Spreadsheets you can trust || جداول يمكن الوثوق بها
+summary: Keep data in a clean table, separate inputs from results and check totals. || احفظ البيانات في جدول نظيف وافصل المدخلات عن النتائج وراجع الإجماليات.
+level: L2
+skills: spreadsheets data-literacy
+tool: Microsoft Excel
+keys: Excel table formula pivot spreadsheet إكسل جدول معادلات جدول محوري
+goal: Build a table that formulas can use || بناء جدول تستطيع المعادلات استخدامه
+goal: Summarize data with a pivot table || تلخيص البيانات بجدول محوري
+goal: Find errors before others do || اكتشاف الأخطاء قبل غيرك
+why: Quantities, fees and schedules live in spreadsheets. One hidden row can change a tender price. || الكميات والأتعاب والجداول تعيش في ملفات Excel. وصف مخفي واحد قد يغير سعر الطرح.
+case: Two copies of the same area schedule show totals that differ by 340 m². The client meeting is in one hour. || نسختان من جدول المساحات نفسه بإجمالين مختلفين بمقدار 340 م²، واجتماع العميل بعد ساعة.
+learn: A clean table has one header row, one kind of data in each column, one record in each row, and no merged cells or empty lines. When data has this shape, sorting, filtering and pivot tables work without tricks. || الجدول النظيف له صف عناوين واحد ونوع بيانات واحد في كل عمود وسجل واحد في كل صف، دون خلايا مدمجة أو أسطر فارغة. وبهذا الشكل يعمل الفرز والتصفية والجداول المحورية دون حيل.
+idea: Inputs, calculations and results belong in different places. || المدخلات والحسابات والنتائج في أماكن مختلفة.
+idea: Never type a number inside a formula. Put it in a named cell. || لا تكتب رقمًا داخل المعادلة، ضعه في خلية لها اسم.
+idea: A pivot table answers "how much per…" in a minute. || الجدول المحوري يجيب عن «كم لكل…» في دقيقة.
+idea: Compare every total with a second source. || قارن كل إجمالي بمصدر ثانٍ.
+step: Turn the range into a table with clear headings. || حوّل النطاق إلى جدول بعناوين واضحة.
+step: Mark input cells with one color. || ميّز خلايا الإدخال بلون واحد.
+step: Build the summary with a pivot table. || أنشئ الملخص بجدول محوري.
+step: Check: number of rows, total, smallest and largest value. || راجع: عدد الصفوف والإجمالي وأصغر وأكبر قيمة.
+weak: =B7*1.14+350 typed in 60 cells by hand, with some rows in m² and others in ft². || =B7*1.14+350 مكتوبة يدويًا في 60 خلية، وبعض الصفوف بالمتر وأخرى بالقدم المربع.
+strong: =[@Area]*VAT_rate in one table column. The VAT rate sits in one labeled cell. The total matches the plan area list. || =[@Area]*VAT_rate في عمود واحد من الجدول، والنسبة في خلية واحدة معنونة، والإجمالي يطابق قائمة مساحات المخططات.
+diff: The weak sheet hides numbers and mixes units. The strong one can be read, changed in one place and checked. || الملف الضعيف يخفي الأرقام ويخلط الوحدات. أما القوي فيمكن قراءته وتعديله من مكان واحد ومراجعته.
+mistake: Sorting one column without the others || فرز عمود واحد دون الباقي
+mistake: Trusting a green triangle more than your own estimate || الثقة في الملف أكثر من تقديرك الشخصي
+tip: Estimate the result in your head first. A total ten times larger is easy to see. || قدّر النتيجة في ذهنك أولًا، فيسهل رؤية إجمالي أكبر عشر مرات.
+tip: Write the unit in every heading: "Area (m²)". || اكتب الوحدة في كل عنوان: «المساحة (م²)».
+do spot: Select the habits that make a sheet dangerous. || اختر العادات التي تجعل الملف خطرًا.
+. One header row || صف عناوين واحد
+* Merged cells inside the data || خلايا مدمجة داخل البيانات || Sorting and pivot tables break. || يتعطل الفرز والجداول المحورية.
+. The unit written in the heading || الوحدة مكتوبة في العنوان
+* A rate typed inside 60 formulas || نسبة مكتوبة داخل 60 معادلة || One change must be made 60 times. || التغيير الواحد يتكرر 60 مرة.
+. A check row that compares two totals || صف مراجعة يقارن إجمالين
+* Hidden rows that nobody mentions || صفوف مخفية لا يذكرها أحد || They still count in many totals. || ما زالت تُحسب في إجماليات كثيرة.
+q: You need the total area per floor from 900 rows. What is the quickest reliable way? || تحتاج إجمالي المساحة لكل دور من 900 صف. ما أسرع طريقة موثوقة؟
++ A pivot table with floor and sum of area || جدول محوري بالدور ومجموع المساحة
+- Add the numbers by hand || جمع الأرقام يدويًا
+- Copy each floor to a new file || نسخ كل دور في ملف جديد
+- Color the rows and count them || تلوين الصفوف وعدّها
+? It groups, sums and updates from one table. || يجمّع ويجمع ويتحدث من جدول واحد.
+q: The tax rate changes. In a good workbook, how many cells do you edit? || تغيرت نسبة الضريبة. كم خلية تعدّل في ملف جيد؟
++ One || خلية واحدة
+- One per row || خلية لكل صف
+- One per sheet || خلية لكل ورقة
+- All formulas || كل المعادلات
+? One input cell feeds every formula. || خلية إدخال واحدة تغذي كل المعادلات.
+m: What do you check before you send a quantity sheet? || ما الذي تراجعه قبل إرسال جدول كميات؟
++ Units in each heading || الوحدات في كل عنوان
++ The total against a second source || الإجمالي مقابل مصدر ثانٍ
+- The font of the title || خط العنوان
+- The order of the worksheet tabs || ترتيب أوراق العمل
+? Unit errors and missing rows cause most wrong totals. || أخطاء الوحدات والصفوف الناقصة تسبب معظم الإجماليات الخاطئة.
+apply: Take one spreadsheet you use often. Make it a clean table, move one typed number into an input cell and add one check. Record what the check found. || خذ ملفًا تستخدمه كثيرًا. اجعله جدولًا نظيفًا وانقل رقمًا مكتوبًا إلى خلية إدخال وأضف مراجعة. سجّل ما كشفته المراجعة.
+reflect: Which number in your sheets do you believe without checking? || أي رقم في ملفاتك تصدقه دون مراجعة؟
+take: Clean table, separate inputs, checked totals. || جدول نظيف ومدخلات منفصلة وإجماليات مراجعة.
+take: Never hide a number in a formula. || لا تخفِ رقمًا داخل معادلة.
+
+=== dig-query
+title: Clean data once, refresh forever || نظّف البيانات مرة وحدّثها دائمًا
+summary: Record cleaning steps in a query so next month's report takes one click. || سجّل خطوات التنظيف في استعلام ليصبح تقرير الشهر القادم بضغطة واحدة.
+level: L3
+skills: spreadsheets automation
+pre: dig-excel
+tool: Microsoft Excel (Power Query), Power BI
+keys: Power Query data cleaning refresh تنظيف البيانات باور كويري تحديث تقرير
+goal: See when a query is better than manual cleaning || معرفة متى يكون الاستعلام أفضل من التنظيف اليدوي
+goal: Plan cleaning steps before clicking || تخطيط خطوات التنظيف قبل التنفيذ
+why: Monthly reports often repeat the same two hours of copying, splitting and deleting. The next person repeats them again. || تكرر التقارير الشهرية غالبًا ساعتين من النسخ والتقسيم والحذف، ثم يكررها الشخص التالي.
+case: Every month you combine six timesheet files. The layouts are the same, but the names are typed in different ways. || كل شهر تجمع ستة ملفات ساعات عمل بالتنسيق نفسه لكن الأسماء مكتوبة بطرق مختلفة.
+learn: Power Query, available in Excel and Power BI, connects to a source, records each cleaning step and repeats them when you press Refresh. The source file stays unchanged. Other tools offer similar functions. || يتصل Power Query المتاح في Excel وPower BI بالمصدر ويسجل كل خطوة تنظيف ويعيدها عند الضغط على «تحديث»، ويبقى الملف الأصلي كما هو. وتوجد وظائف مشابهة في أدوات أخرى.
+idea: Clean at the source when you can. A dropdown prevents ten cleaning steps. || نظّف من المصدر إن أمكن، فالقائمة المنسدلة تمنع عشر خطوات تنظيف.
+idea: Typical steps: remove blank rows, set data types, split columns, correct names, append files. || خطوات معتادة: حذف الصفوف الفارغة وتحديد نوع البيانات وتقسيم الأعمدة وتصحيح الأسماء ودمج الملفات.
+idea: Give each step a name that others understand. || أعطِ كل خطوة اسمًا يفهمه الآخرون.
+idea: After each refresh, check row count and total. || بعد كل تحديث راجع عدد الصفوف والإجمالي.
+step: Write the table you want at the end. || اكتب شكل الجدول الذي تريده في النهاية.
+step: List the differences between the raw data and that table. || اكتب الفروق بين البيانات الخام وهذا الجدول.
+step: Build one step for each difference. || أنشئ خطوة لكل فرق.
+step: Add a new month and compare the result with a manual count. || أضف شهرًا جديدًا وقارن النتيجة بعدّ يدوي.
+weak: Copy, paste, delete, fix, and nobody can repeat how it was done. || نسخ ولصق وحذف وإصلاح ولا يستطيع أحد تكرار ما تم.
+strong: "Files from the Timesheets folder are appended, names corrected from a list, and empty rows removed. Refresh takes 20 seconds. Check: 6 files, 412 rows." || «تُدمج ملفات مجلد Timesheets وتُصحح الأسماء من قائمة وتُحذف الصفوف الفارغة. التحديث في 20 ثانية. المراجعة: 6 ملفات و412 صفًا.»
+diff: Manual cleaning lives in one person's hands. Recorded steps can be read, repeated and corrected by the team. || التنظيف اليدوي في يد شخص واحد. أما الخطوات المسجلة فيمكن للفريق قراءتها وتكرارها وتصحيحها.
+mistake: Fixing values by hand after the refresh. They disappear next time || تصحيح القيم يدويًا بعد التحديث، فتختفي في المرة القادمة
+mistake: Loading confidential files into a shared report without permission || تحميل ملفات سرية في تقرير مشترك دون إذن
+tip: Keep a small table of name corrections: wrong name, right name. || احتفظ بجدول صغير لتصحيح الأسماء: الخطأ والصحيح.
+tip: Check with IT whether your version includes the query tool. || اسأل تقنية المعلومات هل يحتوي إصدارك على أداة الاستعلام.
+do order: Put the cleaning plan in a sensible order. || رتب خطة التنظيف ترتيبًا منطقيًا.
+> Decide the final table || تحديد الجدول النهائي
+> Connect to the folder of files || الاتصال بمجلد الملفات
+> Remove blank rows and set data types || حذف الصفوف الفارغة وتحديد أنواع البيانات
+> Correct names from a list || تصحيح الأسماء من قائمة
+> Check row count and total || مراجعة عدد الصفوف والإجمالي
+q: What is the main benefit of recorded cleaning steps? || ما الفائدة الرئيسية من خطوات التنظيف المسجلة؟
++ They can be repeated in the same way next month || يمكن تكرارها بالطريقة نفسها الشهر القادم
+- They make the source file smaller || تجعل ملف المصدر أصغر
+- They remove the need to check || تلغي الحاجة إلى المراجعة
+- They hide errors from readers || تخفي الأخطاء عن القراء
+? Repeatable steps save time and make errors visible. || الخطوات القابلة للتكرار توفر الوقت وتظهر الأخطاء.
+q: After refresh the total fell by 30%. What do you check first? || بعد التحديث انخفض الإجمالي 30%. ما أول ما تراجعه؟
++ Whether all source files were loaded || هل تم تحميل كل ملفات المصدر
+- The colors of the chart || ألوان الرسم
+- The size of the screen || حجم الشاشة
+- The names of the worksheets || أسماء أوراق العمل
+? A missing or renamed file is the most common reason. || الملف الناقص أو المعاد تسميته هو السبب الأكثر شيوعًا.
+q: The same name is typed in five ways every month. What is the best long-term fix? || يُكتب الاسم نفسه بخمس طرق كل شهر. ما أفضل حل طويل المدى؟
++ Offer a fixed list in the input form || توفير قائمة ثابتة في نموذج الإدخال
+- Correct it by hand each month || تصحيحه يدويًا كل شهر
+- Delete the rows with typing errors || حذف الصفوف التي بها أخطاء
+- Ask people to be careful || مطالبة الناس بالحرص
+? Prevention at the source is cheaper than cleaning. || المنع من المصدر أرخص من التنظيف.
+apply: Choose one repeated report. Write the final table, the raw problems and the cleaning steps. Build it if you have the tool, or give the plan to someone who does. || اختر تقريرًا متكررًا. اكتب الجدول النهائي ومشكلات البيانات الخام وخطوات التنظيف. نفّذها إذا توفرت الأداة أو سلّم الخطة لمن يستطيع.
+reflect: Which hour of your month is only copying and pasting? || أي ساعة في شهرك كلها نسخ ولصق؟
+take: Record steps instead of repeating them. || سجّل الخطوات بدل تكرارها.
+take: Refresh, then check. || حدّث ثم راجع.
+refs: power-query
+
+=== dig-process-map
+title: Map how work really happens || ارسم كيف يحدث العمل فعلًا
+summary: Follow one real case from start to end and draw steps, waits and returns. || تتبع حالة حقيقية من البداية للنهاية وارسم الخطوات والانتظار والإعادة.
+level: L2
+skills: process-improvement
+keys: process mapping workflow SOP bottleneck رسم العمليات خريطة العملية عنق الزجاجة إجراء
+goal: Draw a process with five simple symbols || رسم عملية بخمسة رموز بسيطة
+goal: Find the bottleneck || تحديد عنق الزجاجة
+why: People improve the step they see. The delay is usually between two desks, where nobody looks. || يحسّن الناس الخطوة التي يرونها، بينما التأخير غالبًا بين مكتبين حيث لا ينظر أحد.
+case: A submittal takes 16 days. Every reviewer says: "I need only half an hour." || يستغرق الاعتماد 16 يومًا، وكل مراجع يقول: «أحتاج نصف ساعة فقط».
+learn: Choose one real item, such as submittal 114, and follow it. Write each step, who did it, how long the work took and how long it waited. The written procedure tells you what should happen. The real case tells you what does happen. || اختر بندًا حقيقيًا مثل الاعتماد 114 وتتبعه. اكتب كل خطوة ومن نفذها وكم استغرق العمل وكم انتظر. الإجراء المكتوب يخبرك بما يجب أن يحدث، والحالة الحقيقية تخبرك بما يحدث فعلًا.
+idea: Five symbols: start/end, step, decision, wait, return. || خمسة رموز: بداية/نهاية وخطوة وقرار وانتظار وإعادة.
+idea: Work time and total time are different. Show both. || وقت العمل والوقت الكلي مختلفان، فاعرض الاثنين.
+idea: The bottleneck is where work piles up. || عنق الزجاجة هو المكان الذي يتراكم فيه العمل.
+idea: Draw it with the people who do the work, not alone. || ارسمها مع من ينفذون العمل وليس وحدك.
+step: Agree where the process starts and ends. || اتفقوا أين تبدأ العملية وأين تنتهي.
+step: Follow one normal case and one difficult case. || تتبع حالة عادية وحالة صعبة.
+step: Add work time and waiting time to each step. || أضف وقت العمل ووقت الانتظار لكل خطوة.
+step: Mark the largest wait and the most common return. || حدد أطول انتظار وأكثر إعادة شيوعًا.
+weak: A perfect flowchart from the manual with eight green boxes. || مخطط مثالي من الدليل بثمانية مربعات خضراء.
+strong: "Submittal 114: 16 days in total, 2.5 hours of work. Nine days waiting for MEP comments, because nobody told them it had arrived. Returned once for missing test data." || «الاعتماد 114: 16 يومًا إجمالًا و2.5 ساعة عمل. تسعة أيام انتظار لملاحظات MEP لأن أحدًا لم يبلغهم بوصوله. أُعيد مرة لنقص بيانات الاختبار.»
+diff: The manual shows a wish. The real case shows nine lost days and the reason for them. || الدليل يعرض أمنية. أما الحالة الحقيقية فتعرض تسعة أيام ضائعة وسببها.
+mistake: Mapping the whole company at once || رسم الشركة كلها دفعة واحدة
+mistake: Using the map to blame a person || استخدام الخريطة للوم شخص
+tip: Sticky notes on a wall are enough for the first version. || أوراق لاصقة على الحائط تكفي للنسخة الأولى.
+tip: Ask "What happens when it goes wrong?" at each step. || اسأل عند كل خطوة: «ماذا يحدث عندما تتعثر؟»
+do sort: Work, wait or return? || عمل أم انتظار أم إعادة؟
+[a] Work || عمل
+[b] Wait || انتظار
+[c] Return || إعادة
+a> Checking the product data against the clause || مراجعة بيانات المنتج مقابل البند
+b> The file sits in an inbox over the weekend || الملف في البريد طوال نهاية الأسبوع
+c> The form comes back because a signature is missing || يعود النموذج لنقص توقيع
+b> Everyone waits for the monthly committee || الجميع ينتظر اللجنة الشهرية
+a> Writing the reply with reference and decision || كتابة الرد بالمرجع والقرار
+q: Total time is 16 days and work time is 2.5 hours. Where is the improvement? || الوقت الكلي 16 يومًا ووقت العمل 2.5 ساعة. أين التحسين؟
++ In the waiting between steps || في الانتظار بين الخطوات
+- In typing faster || في الكتابة أسرع
+- In hiring more reviewers || في توظيف مراجعين أكثر
+- In a shorter report || في تقرير أقصر
+? Almost all of the time is waiting, so faster work changes little. || معظم الوقت انتظار، لذلك العمل الأسرع لا يغير كثيرًا.
+q: Which source shows how a process really runs? || أي مصدر يوضح كيف تعمل العملية فعلًا؟
++ One real case followed with the people involved || حالة حقيقية تُتتبع مع المشاركين فيها
+- The written manual || الدليل المكتوب
+- The manager's memory || ذاكرة المدير
+- A detailed template from another well-known office || قالب مفصل من مكتب آخر معروف
+? The manual describes the plan, not the exceptions. || الدليل يصف الخطة وليس الاستثناءات.
+q: Work piles up in front of one checker, while the others are free. What is this called? || يتراكم العمل أمام مراجع واحد والباقون متاحون. ماذا يسمى هذا؟
++ A bottleneck || عنق زجاجة
+- A milestone || محطة رئيسية
+- A baseline || خط أساس
+- A pilot || تجربة أولية
+? The whole process can only move as fast as this step. || لا تتحرك العملية كلها أسرع من هذه الخطوة.
+apply: Follow one real case in your team. Draw its steps, work time, waits and returns. Write the largest wait and its cause. || تتبع حالة حقيقية في فريقك. ارسم خطواتها ووقت العمل والانتظار والإعادة. اكتب أطول انتظار وسببه.
+reflect: Which process does everybody complain about but nobody has drawn? || أي عملية يشتكي منها الجميع ولم يرسمها أحد؟
+take: Follow one real case. || تتبع حالة حقيقية واحدة.
+take: Measure waiting, not only work. || قِس الانتظار وليس العمل فقط.
+take: Draw it with the people who do it. || ارسمها مع من ينفذونها.
+
+=== dig-waste
+title: Remove waste before adding tools || أزل الهدر قبل إضافة الأدوات
+summary: Waiting, rework, extra steps and searching are waste. Remove them, then write the new standard. || الانتظار وإعادة العمل والخطوات الزائدة والبحث هدر. أزلها ثم اكتب المعيار الجديد.
+level: L3
+skills: process-improvement
+pre: dig-process-map
+keys: Lean waste SOP standard هدر لين معيار إجراءات تشغيل تحسين
+goal: Recognize seven kinds of waste in office work || التعرف على سبعة أنواع هدر في العمل المكتبي
+goal: Write a short standard that people follow || كتابة معيار قصير يتبعه الناس
+why: Every unnecessary approval costs little once and a lot in a year. || كل اعتماد غير ضروري يكلف قليلًا مرة واحدة وكثيرًا خلال عام.
+case: A transmittal needs five signatures. Three people sign without opening the file. || يحتاج خطاب الإرسال خمسة توقيعات، وثلاثة أشخاص يوقعون دون فتح الملف.
+learn: Lean thinking comes from manufacturing, but it works in offices too. Look for waiting, rework, extra processing, unused reports, searching, too many handovers and unused skills. Then ask of each step: if we removed it, who would notice, and what would become unsafe? || جاء التفكير الرشيق «لين» من التصنيع لكنه يصلح للمكاتب أيضًا. ابحث عن الانتظار وإعادة العمل والمعالجة الزائدة والتقارير غير المستخدمة والبحث وكثرة التسليم والمهارات غير المستغلة. ثم اسأل عن كل خطوة: إذا حذفناها فمن سيلاحظ؟ وما الذي يصبح غير آمن؟
+idea: Remove, combine, reorder, simplify. Automate last. || احذف وادمج وأعد الترتيب وبسّط، ثم أتمت أخيرًا.
+idea: Checks that protect safety or contracts stay. || المراجعات التي تحمي السلامة أو العقود تبقى.
+idea: A good standard is one page: purpose, steps, owner, example. || المعيار الجيد صفحة واحدة: الغرض والخطوات والمسؤول ومثال.
+idea: Give the standard an owner and a review date. || اجعل للمعيار مسؤولًا وتاريخ مراجعة.
+step: Mark the waste on your process map. || حدد الهدر على خريطة العملية.
+step: Ask who uses each report and approval. || اسأل من يستخدم كل تقرير واعتماد.
+step: Try the shorter way in one project for two weeks. || جرّب الطريقة الأقصر في مشروع لمدة أسبوعين.
+step: Write the new standard with an example and teach it. || اكتب المعيار الجديد بمثال ودرّب عليه.
+weak: "Add one more approval so mistakes will not happen again." || «نضيف توقيع كمان عشان الغلط ما يتكررش.»
+strong: "Three of five signatures found no problem in 60 transmittals. We keep two: the author's check and the discipline lead. Time falls from four days to one. We review in a month." || «ثلاثة من خمسة توقيعات لم تكتشف أي مشكلة في 60 خطابًا. نبقي اثنين: مراجعة المُعد وقائد التخصص. ينخفض الوقت من أربعة أيام إلى يوم. ونراجع بعد شهر.»
+diff: The weak reaction adds a step after each error. The strong one looks at evidence and keeps the checks that find something. || رد الفعل الضعيف يضيف خطوة بعد كل خطأ. أما القوي فينظر إلى الدليل ويبقي المراجعات التي تكتشف شيئًا.
+mistake: Removing a control without asking what it protects || حذف رقابة دون سؤال عما تحميه
+mistake: Writing a 40-page procedure that nobody opens || كتابة إجراء من 40 صفحة لا يفتحه أحد
+tip: Stop sending one report for a month, with permission, and see who asks. || أوقف تقريرًا لمدة شهر بعد الإذن وانظر من سيسأل.
+tip: Teach the standard on a real job, not in a lecture. || درّب على المعيار في عمل حقيقي وليس في محاضرة.
+do match: Match the example with the type of waste. || وصّل المثال بنوع الهدر.
+= The sheet waits five days for a signature || اللوحة تنتظر توقيعًا خمسة أيام || Waiting || انتظار
+= A plan is redrawn after a missed comment || يُعاد رسم مخطط بسبب ملاحظة فائتة || Rework || إعادة عمل
+= The same data is typed in three files || تُكتب البيانات نفسها في ثلاثة ملفات || Extra processing || معالجة زائدة
+= A senior engineer renames files || مهندس خبير يعيد تسمية الملفات || Unused skill || مهارة غير مستغلة
+q: Which change should come last? || أي تغيير يأتي أخيرًا؟
++ Automating the step || أتمتة الخطوة
+- Removing a report nobody reads || حذف تقرير لا يقرؤه أحد
+- Combining two forms || دمج نموذجين
+- Changing the order of steps || تغيير ترتيب الخطوات
+? Automating waste makes waste faster. || أتمتة الهدر تجعل الهدر أسرع.
+q: You want to remove a check on fire doors to save a day. What is right? || تريد حذف مراجعة أبواب الحريق لتوفير يوم. ما الصحيح؟
++ Keep it, and shorten the waiting around it || إبقاؤها وتقصير الانتظار حولها
+- Remove it for small projects || حذفها في المشروعات الصغيرة
+- Remove it and add a note || حذفها وإضافة ملاحظة
+- Let the contractor do it || تركها للمقاول
+? Safety checks are not waste. The queue in front of them may be. || مراجعات السلامة ليست هدرًا، لكن الانتظار أمامها قد يكون كذلك.
+q: Which standard will people really use? || أي معيار سيستخدمه الناس فعلًا؟
++ One page with steps, an owner and a filled example || صفحة واحدة بخطوات ومسؤول ومثال معبأ
+- A long text with definitions || نص طويل بتعريفات
+- A verbal agreement || اتفاق شفهي
+- A colorful slide from the launch meeting last month || شريحة ملونة من اجتماع الإطلاق الشهر الماضي
+? Short, visible and with an example. || قصير وواضح وبه مثال.
+apply: Choose one approval, form or report. Find out who uses it and what it protects. Propose to keep, combine or stop it, and record the answer you received. || اختر اعتمادًا أو نموذجًا أو تقريرًا. اعرف من يستخدمه وماذا يحمي. اقترح إبقاءه أو دمجه أو إيقافه وسجّل الرد.
+reflect: Which step in your work exists only because "we always did it"? || أي خطوة في عملك موجودة فقط لأننا «دائمًا نفعلها»؟
+take: Remove, combine, reorder, simplify, then automate. || احذف وادمج ورتب وبسّط ثم أتمت.
+take: Protective checks stay. || المراجعات الحامية تبقى.
+
+=== dig-measure
+title: Measure an improvement honestly || قِس التحسين بأمانة
+summary: Record the starting point, choose one measure and compare like with like. || سجّل نقطة البداية واختر مقياسًا واحدًا وقارن المتشابه.
+level: L3
+skills: process-improvement data-literacy
+pre: dig-process-map
+keys: measurement KPI baseline time saving قياس مؤشر خط أساس توفير الوقت
+goal: Choose a measure that people cannot misread || اختيار مقياس لا يُساء فهمه
+goal: Separate estimated and measured benefit || الفصل بين الفائدة المقدرة والمقاسة
+why: "We saved 50% of the time" sounds great until someone asks: compared with what? || «وفرنا 50% من الوقت» تبدو رائعة حتى يسأل أحدهم: مقارنة بماذا؟
+case: A new form is called a success after one week. Nobody recorded how long the old way took. || وُصف نموذج جديد بالنجاح بعد أسبوع، ولم يسجل أحد كم كانت الطريقة القديمة تستغرق.
+idea: Baseline first. Without it there is no improvement, only opinion. || خط الأساس أولًا، فدونه لا يوجد تحسين بل رأي.
+idea: One main measure plus one guard: faster, and errors not higher. || مقياس رئيسي مع مقياس حارس: أسرع دون زيادة الأخطاء.
+idea: Compare similar work: 20 normal submittals before and after. || قارن أعمالًا متشابهة: 20 اعتمادًا عاديًا قبل وبعد.
+idea: Say "estimated" until you have measured. || قل «تقديري» حتى تقيس.
+step: Write the measure, its unit and where the data comes from. || اكتب المقياس ووحدته ومصدر بياناته.
+step: Record 10 to 20 cases before the change. || سجّل من 10 إلى 20 حالة قبل التغيير.
+step: Change one thing and record the same number again. || غيّر شيئًا واحدًا وسجّل العدد نفسه مرة أخرى.
+step: Report the difference, the guard measure and the limits. || اعرض الفرق والمقياس الحارس والحدود.
+weak: "The new process is much faster. Everyone is happy." || «العملية الجديدة أسرع كتير والكل مبسوط.»
+strong: "Median reply time fell from 9 to 5 days, 20 RFIs before and 20 after. Returned replies stayed at 2. August had fewer difficult RFIs, so we will check again in October." || «انخفض وسيط زمن الرد من 9 إلى 5 أيام على 20 استفسارًا قبل و20 بعد. وبقيت الردود المعادة 2. كان أغسطس أقل صعوبة، لذلك نراجع مرة أخرى في أكتوبر.»
+diff: The weak report shows a mood. The strong one gives numbers, sample, quality and an honest limit. || التقرير الضعيف يعرض مزاجًا. أما القوي فيعطي أرقامًا وعينة وجودة وحدًا صادقًا.
+mistake: Measuring only the cases that went well || قياس الحالات الناجحة فقط
+mistake: Turning hours saved into money without asking what happens with those hours || تحويل الساعات الموفرة إلى مال دون سؤال عن مصير هذه الساعات
+tip: Use the median when a few cases take very long. || استخدم الوسيط عندما تستغرق حالات قليلة وقتًا طويلًا جدًا.
+tip: Let the team collect the data. It should take seconds. || دع الفريق يجمع البيانات في ثوانٍ.
+do sort: Estimated or measured? || تقديري أم مُقاس؟
+[a] Estimated || تقديري
+[b] Measured || مُقاس
+a> "This should save two hours a week." || «يُتوقع أن يوفر ساعتين أسبوعيًا.»
+b> "20 replies took 5 days on median in October." || «وسيط زمن 20 ردًا في أكتوبر 5 أيام.»
+a> "Suppliers promise 30% less paper." || «يعد الموردون بتقليل الورق 30%.»
+b> "Printed pages fell from 4,100 to 2,900." || «انخفضت الصفحات المطبوعة من 4100 إلى 2900.»
+a> "We think errors will fall." || «نظن أن الأخطاء ستنخفض.»
+q: Reply time fell, but returned replies doubled. What is your conclusion? || انخفض زمن الرد لكن الردود المعادة تضاعفت. ما استنتاجك؟
++ It is faster, but quality got worse; do not expand yet || أصبح أسرع لكن الجودة ساءت؛ لا تتوسع بعد
+- Full success, because time is the main goal || نجاح كامل لأن الوقت هو الهدف
+- The data must be wrong || لا بد أن البيانات خاطئة
+- Quality is not part of the test || الجودة ليست جزءًا من الاختبار
+? The guard measure exists for exactly this case. || المقياس الحارس موجود لهذه الحالة تحديدًا.
+q: Nine cases take 3 to 5 days, and one takes 60. Which number describes a normal case? || تسع حالات تستغرق من 3 إلى 5 أيام وواحدة 60 يومًا. أي رقم يصف الحالة العادية؟
++ The median || الوسيط
+- The average || المتوسط
+- The maximum || الحد الأقصى
+- The total || المجموع
+? One extreme case pulls the average up. The median stays near the usual value. || حالة متطرفة واحدة ترفع المتوسط، بينما يبقى الوسيط قريبًا من المعتاد.
+q: What must exist before the change starts? || ما الذي يجب أن يكون موجودًا قبل بدء التغيير؟
++ A recorded baseline || خط أساس مسجل
+- A success story || قصة نجاح
+- A reward for the team || مكافأة للفريق
+- A final report || تقرير نهائي
+? You cannot measure the past after it has changed. || لا يمكنك قياس الماضي بعد تغييره.
+apply: Choose one improvement. Record a baseline of at least ten cases, a main measure and a guard measure. Write the numbers with their dates. || اختر تحسينًا واحدًا. سجّل خط أساس من عشر حالات على الأقل ومقياسًا رئيسيًا ومقياسًا حارسًا. اكتب الأرقام مع التواريخ.
+reflect: Which success in your team was never measured? || أي نجاح في فريقك لم يُقس أبدًا؟
+take: Baseline, one change, same measure. || خط أساس وتغيير واحد والمقياس نفسه.
+take: Always add a guard measure. || أضف دائمًا مقياسًا حارسًا.
+take: Say estimated until it is measured. || قل تقديري حتى يُقاس.
+
+=== dig-automation
+title: Decide what to automate || حدّد ما يستحق الأتمتة
+summary: Automate work that is frequent, rule-based, stable and easy to check. || أتمت العمل المتكرر المبني على قواعد والمستقر وسهل المراجعة.
+level: L2
+skills: automation process-improvement
+pre: dig-waste
+keys: automation no-code low-code readiness أتمتة بدون كود جاهزية قواعد عمل
+goal: Score a task for automation readiness || تقييم جاهزية مهمة للأتمتة
+goal: Estimate the time saved with care || تقدير الوقت الموفر بحذر
+goal: Know when a person must decide || معرفة متى يجب أن يقرر شخص
+why: Teams often automate the most annoying task instead of the most suitable one, and then repair the automation every week. || كثيرًا ما تؤتمت الفرق أكثر مهمة مزعجة بدل الأنسب، ثم تصلح الأتمتة كل أسبوع.
+case: Someone suggests automating the choice of façade material. Another wants automatic reminders for unanswered RFIs. Which comes first? || يقترح أحدهم أتمتة اختيار مادة الواجهة، ويريد آخر تذكيرًا آليًا بالاستفسارات غير المجابة. أيهما أولًا؟
+learn: No-code and low-code tools let you connect forms, files and messages with rules such as "when this happens, do that". They are strong at moving information and weak at judgment. || أدوات No-code وLow-code تربط النماذج والملفات والرسائل بقواعد مثل «عندما يحدث هذا نفّذ ذاك». هي قوية في نقل المعلومات وضعيفة في الحكم.
+idea: Five questions: How often? Are the rules clear? Is it stable? Is the data clean? What if it fails? || خمسة أسئلة: كم مرة؟ هل القواعد واضحة؟ هل هي مستقرة؟ هل البيانات نظيفة؟ وماذا لو فشلت؟
+idea: Saving = times per month × minutes saved − time to maintain. || التوفير = المرات شهريًا × الدقائق الموفرة − وقت الصيانة.
+idea: Reminders, copying, naming and collecting are good first candidates. || التذكير والنسخ والتسمية والتجميع مرشحون جيدون للبداية.
+idea: Approvals about safety, money or people stay with people. || الاعتمادات المتعلقة بالسلامة أو المال أو الأشخاص تبقى للأشخاص.
+step: Write the task as "when … then …". If you cannot, it is not ready. || اكتب المهمة بصيغة «عندما… إذن…». إذا لم تستطع فهي غير جاهزة.
+step: Answer the five questions. || أجب عن الأسئلة الخمسة.
+step: Estimate the monthly saving and the maintenance. || قدّر التوفير الشهري والصيانة.
+step: Start with a version that only informs. Let it act later. || ابدأ بنسخة تُبلغ فقط، ودعها تنفذ لاحقًا.
+weak: "Let us automate the whole approval process this month." || «يلا نأتمت كل عملية الاعتماد الشهر ده.»
+strong: "When an RFI has no reply after three days, the owner receives a reminder with its link. It happens about 25 times a month and saves around four minutes each time. Nobody's decision is replaced." || «عندما يمر على الاستفسار ثلاثة أيام دون رد يصل تذكير للمسؤول مع الرابط. يحدث نحو 25 مرة شهريًا ويوفر حوالي أربع دقائق في كل مرة. ولا يُستبدل قرار أحد.»
+diff: The weak idea is large and touches decisions. The strong one is small, countable and easy to stop. || الفكرة الضعيفة كبيرة وتمس القرارات. أما القوية فصغيرة وقابلة للعد وسهلة الإيقاف.
+mistake: Automating a process that changes every week || أتمتة إجراء يتغير كل أسبوع
+mistake: Building it on a private account that disappears when you leave || بناؤها على حساب شخصي يختفي عند رحيلك
+tip: Do it by hand ten times and write down every exception. || نفّذها يدويًا عشر مرات واكتب كل استثناء.
+tip: Ask IT before you connect company data to a new service. || اسأل تقنية المعلومات قبل ربط بيانات الشركة بخدمة جديدة.
+do sort: Ready for automation? || هل هي جاهزة للأتمتة؟
+[a] Good candidate || مرشح جيد
+[b] Keep it with people || تبقى للأشخاص
+a> Reminder when a reply is late || تذكير عند تأخر الرد
+b> Approving a change in the escape stairs || اعتماد تغيير في سلالم الهروب
+a> Saving form attachments in the right folder || حفظ مرفقات النموذج في المجلد الصحيح
+b> Choosing who gets promoted || اختيار من تتم ترقيته
+a> A weekly list of open actions || قائمة أسبوعية بالإجراءات المفتوحة
+b> Accepting a contractor's claim || قبول مطالبة مقاول
+q: A task happens 40 times a month. Automation saves 6 minutes each time and needs 1 hour of maintenance a month. What is the net saving? || مهمة تتكرر 40 مرة شهريًا. توفر الأتمتة 6 دقائق كل مرة وتحتاج ساعة صيانة شهريًا. ما صافي التوفير؟
++ 3 hours a month || 3 ساعات شهريًا
+- 4 hours a month || 4 ساعات شهريًا
+- 6 hours a month || 6 ساعات شهريًا
+- 24 hours a month || 24 ساعة شهريًا
+? 40 × 6 = 240 minutes = 4 hours, minus 1 hour. || 40 × 6 = 240 دقيقة = 4 ساعات ناقص ساعة.
+q: Which sign tells you a task is not ready? || أي علامة تدل على أن المهمة غير جاهزة؟
++ Two people describe the rule differently || شخصان يصفان القاعدة بشكل مختلف
+- It happens every day || تحدث كل يوم
+- It uses a standard form || تستخدم نموذجًا موحدًا
+- It takes only a few minutes || تستغرق دقائق قليلة
+? A machine needs one clear rule. || تحتاج الآلة إلى قاعدة واحدة واضحة.
+q: What is a careful first version? || ما النسخة الأولى الحذرة؟
++ It sends a message and lets a person act || ترسل رسالة ويتصرف شخص
+- It deletes old files automatically || تحذف الملفات القديمة تلقائيًا
+- It replies to clients without a check || ترد على العملاء دون مراجعة
+- It changes data in all projects || تغيّر البيانات في كل المشروعات
+? You learn from its errors before it can cause damage. || تتعلم من أخطائها قبل أن تسبب ضررًا.
+apply: Score three tasks with the five questions. Choose the best candidate and write it as "when … then …" with an estimated saving. || قيّم ثلاث مهام بالأسئلة الخمسة. اختر أفضل مرشح واكتبه بصيغة «عندما… إذن…» مع تقدير التوفير.
+reflect: Which task do you repeat so often that you no longer notice it? || أي مهمة تكررها حتى لم تعد تلاحظها؟
+take: Frequent, clear, stable, clean, safe to fail. || متكررة وواضحة ومستقرة وببيانات نظيفة وآمنة عند الفشل.
+take: Inform first, act later. || أبلغ أولًا ثم نفّذ لاحقًا.
+take: Judgment stays with people. || الحكم يبقى للأشخاص.
+
+=== dig-approval
+title: Forms and approval flows || النماذج ومسارات الاعتماد
+summary: Collect complete information once and send it to the right person with a clear choice. || اجمع المعلومات كاملة مرة واحدة وأرسلها للشخص المناسب باختيار واضح.
+level: L3
+skills: automation process-improvement
+pre: dig-automation
+tool: Microsoft Forms, Power Automate or n8n
+keys: Power Automate forms approval workflow n8n نماذج اعتماد باور أوتوميت مسار موافقة
+goal: Design a form that prevents returns || تصميم نموذج يمنع الإعادة
+goal: Plan an approval with owner, limit and backup || تخطيط اعتماد بمسؤول وحد وبديل
+why: Most requests come back because one field was empty. A good form asks for it at the start. || تعود معظم الطلبات لأن حقلًا واحدًا كان فارغًا. والنموذج الجيد يطلبه من البداية.
+case: Purchase requests arrive by chat, email and on paper. Finance calls people for missing codes. Nobody knows who approved what. || تصل طلبات الشراء عبر الدردشة والبريد والورق، وتتصل المالية لاستكمال الأكواد، ولا يعرف أحد من اعتمد ماذا.
+learn: A simple flow has a trigger (a form is sent), a check (is it complete?), a decision by a person (approve, reject, ask), a message with the result, and a record. Tools such as Power Automate and n8n can wait for a person's answer before they continue. || المسار البسيط له محفز (إرسال نموذج) وفحص (هل هو مكتمل؟) وقرار من شخص (اعتماد أو رفض أو سؤال) ورسالة بالنتيجة وسجل. وتستطيع أدوات مثل Power Automate وn8n انتظار إجابة الشخص قبل المتابعة.
+idea: Ask only what someone uses. Each field needs a reason. || اطلب فقط ما يستخدمه أحد. لكل حقل سبب.
+idea: Choices are better than free text for codes and types. || الاختيارات أفضل من النص الحر للأكواد والأنواع.
+idea: An approval needs the facts in the message, so the approver can decide on a phone. || يحتاج الاعتماد إلى الحقائق داخل الرسالة حتى يقرر المعتمد من الهاتف.
+idea: Always plan for absence: a backup after two days. || خطط دائمًا للغياب: بديل بعد يومين.
+step: Write the decision and who owns it. || اكتب القرار ومن يملكه.
+step: List the facts needed for this decision. || اكتب الحقائق المطلوبة لهذا القرار.
+step: Draw the paths: approved, rejected, question, no answer. || ارسم المسارات: معتمد ومرفوض وسؤال ودون رد.
+step: Test with five invented requests, including a bad one. || اختبر بخمسة طلبات تجريبية منها طلب خاطئ.
+weak: A form with 34 fields, then an email: "Please approve." || نموذج من 34 حقلًا ثم بريد: «يرجى الاعتماد».
+strong: Seven fields. The approver reads: "Laptop for site team, EGP 42,000, project HSP2, budget left 60,000. Approve / Reject / Ask." After two days without an answer it goes to the deputy. || سبعة حقول. يقرأ المعتمد: «جهاز محمول لفريق الموقع، 42,000 جنيه، مشروع HSP2، المتبقي من الميزانية 60,000. اعتماد / رفض / سؤال». وبعد يومين دون رد ينتقل إلى النائب.
+diff: The weak flow collects everything and explains nothing. The strong one gives exactly the facts for one decision. || المسار الضعيف يجمع كل شيء ولا يوضح شيئًا. أما القوي فيعطي الحقائق المطلوبة لقرار واحد بالضبط.
+mistake: Letting the system approve automatically when nobody answers || ترك النظام يعتمد تلقائيًا عند عدم الرد
+mistake: Building a flow around one person's email address || بناء المسار على بريد شخص واحد
+tip: Show the requester where the request is now. Calls will stop. || أظهر لصاحب الطلب أين وصل طلبه، وستتوقف المكالمات.
+tip: Amounts in this lesson are invented. Use your company's approval limits. || المبالغ في هذا الدرس مثال. استخدم حدود الاعتماد في شركتك.
+do order: Put the approval flow in order. || رتب مسار الاعتماد.
+> The form is sent || إرسال النموذج
+> Missing fields are refused || رفض الحقول الناقصة
+> The right approver receives the facts || وصول الحقائق للمعتمد المناسب
+> The person decides || الشخص يقرر
+> The requester gets the result || وصول النتيجة لصاحب الطلب
+> The decision is recorded || تسجيل القرار
+q: Nobody answers an approval for two days. What should the flow do? || لا رد على طلب اعتماد منذ يومين. ماذا يفعل المسار؟
++ Send it to the named deputy || يرسله للنائب المحدد
+- Approve it automatically || يعتمده تلقائيًا
+- Delete the request || يحذف الطلب
+- Send ten reminders an hour || يرسل عشرة تذكيرات كل ساعة
+? Silence is not a decision. A deputy keeps work moving. || الصمت ليس قرارًا، والنائب يحافظ على سير العمل.
+q: Which field is better as a list of choices? || أي حقل أفضل كقائمة اختيارات؟
++ Project code || كود المشروع
+- Description of the problem || وصف المشكلة
+- Comments || ملاحظات
+- Reason for the request || سبب الطلب
+? Lists prevent typing errors in codes. || القوائم تمنع أخطاء كتابة الأكواد.
+q: You test a flow with five perfect requests, and it works. What is missing? || اختبرت المسار بخمسة طلبات مثالية ونجح. ما الناقص؟
++ A test with wrong or missing data || اختبار ببيانات خاطئة أو ناقصة
+- A nicer color for the form || لون أجمل للنموذج
+- A longer description || وصف أطول
+- Nothing || لا شيء
+? Real requests are not perfect. The bad case shows the weakness. || الطلبات الحقيقية ليست مثالية، والحالة الخاطئة تُظهر الضعف.
+apply: Redesign one request form: list its fields, delete those nobody uses, and draw the four paths. Show it to the person who approves. || أعد تصميم نموذج طلب: اكتب حقوله واحذف ما لا يستخدمه أحد وارسم المسارات الأربعة. واعرضه على صاحب الاعتماد.
+reflect: Which form do people in your office fill in incorrectly most often? || أي نموذج يخطئ الناس في تعبئته أكثر في مكتبك؟
+take: Facts for one decision, nothing more. || حقائق لقرار واحد لا أكثر.
+take: Plan absence and refusal. || خطط للغياب والرفض.
+refs: power-automate n8n-human
+
+=== dig-api
+title: How systems talk: APIs || كيف تتحدث الأنظمة: الواجهات البرمجية
+summary: An API is an agreed way for one program to ask another for data or an action. || الواجهة البرمجية API طريقة متفق عليها يطلب بها برنامج بيانات أو إجراءً من برنامج آخر.
+level: L3
+skills: automation transformation
+pre: dig-automation
+keys: API integration webhook واجهة برمجية ربط الأنظمة تكامل
+goal: Explain an API without technical words || شرح الواجهة البرمجية دون مصطلحات تقنية
+goal: Ask the right questions before connecting two systems || طرح الأسئلة الصحيحة قبل ربط نظامين
+why: Copying numbers from one system to another by hand is slow, and every copy can be wrong. || نسخ الأرقام يدويًا من نظام لآخر بطيء، وكل نسخة قد تكون خاطئة.
+case: Hours are typed into the project tool and then again into the finance system. Every month they do not match. || تُكتب الساعات في أداة المشروعات ثم مرة أخرى في نظام المالية، وكل شهر لا تتطابق.
+learn: Think of a restaurant. You do not enter the kitchen. You give an order in an agreed form, and the waiter brings the result or says that it is not available. An API works in this way: request, answer or error. A key shows who is asking and what they may do. || تخيل مطعمًا. أنت لا تدخل المطبخ، بل تقدم طلبًا بشكل متفق عليه ويعود النادل بالنتيجة أو يخبرك أنها غير متاحة. هكذا تعمل الواجهة البرمجية: طلب ثم إجابة أو خطأ. والمفتاح يوضح من يطلب وما المسموح له.
+idea: One system must be the source of truth for each kind of data. || نظام واحد يجب أن يكون المصدر المعتمد لكل نوع بيانات.
+idea: A key is like a password. It never belongs in an email or a shared sheet. || المفتاح مثل كلمة المرور، ولا مكان له في بريد أو ملف مشترك.
+idea: Connections fail: networks stop, names change. Plan what happens then. || الربط يتعطل: الشبكات تتوقف والأسماء تتغير. خطط لما يحدث عندها.
+idea: Ask for the smallest access that does the job. || اطلب أقل صلاحية تكفي للمهمة.
+step: Name the data, its source and its destination. || حدد البيانات ومصدرها ووجهتها.
+step: Agree how often it moves and who owns it. || اتفقوا كم مرة تنتقل ومن المسؤول عنها.
+step: Decide what happens with errors and duplicates. || حددوا ما يحدث عند الأخطاء والتكرار.
+step: Involve IT for keys, access and logs. || أشركوا تقنية المعلومات في المفاتيح والصلاحيات والسجلات.
+weak: "Can't you just connect everything with everything?" || «ما تربطوا كله بكله وخلاص؟»
+strong: "Approved hours go from the project tool to finance every night. The project tool is the source. If a project code is unknown, the line is held and Mona gets a message." || «تنتقل الساعات المعتمدة من أداة المشروعات إلى المالية كل ليلة. أداة المشروعات هي المصدر. وإذا كان كود المشروع غير معروف يُحجز السطر وتصل رسالة إلى منى.»
+diff: The weak wish has no source, rhythm or rule for errors. The strong request can be built and tested. || الأمنية الضعيفة بلا مصدر أو توقيت أو قاعدة للأخطاء. أما الطلب القوي فيمكن بناؤه واختباره.
+mistake: Two systems that both change the same data || نظامان يغيّران البيانات نفسها
+mistake: Sending a key in chat "just for today" || إرسال مفتاح في الدردشة «لليوم فقط»
+tip: Draw two boxes and one arrow. Write on the arrow what travels. || ارسم مربعين وسهمًا واكتب على السهم ما ينتقل.
+tip: Ask who will notice if the connection stops. || اسأل من سيلاحظ إذا توقف الربط.
+do match: Match the API idea with its everyday picture. || وصّل فكرة الواجهة بصورتها اليومية.
+= Request || الطلب || Your order || طلبك
+= Key || المفتاح || Your member card || بطاقة عضويتك
+= Error || الخطأ || "This dish is finished" || «هذا الطبق انتهى»
+= Documentation || التوثيق || The menu || قائمة الطعام
+q: What is an API? || ما هي الواجهة البرمجية API؟
++ An agreed way for programs to exchange requests and answers || طريقة متفق عليها لتبادل الطلبات والإجابات بين البرامج
+- A type of database || نوع من قواعد البيانات
+- A simple screen where employees enter requests and answers || شاشة بسيطة يُدخل فيها الموظفون الطلبات والإجابات
+- A backup of a system || نسخة احتياطية من نظام
+? Programs use it, not people clicking on a screen. || تستخدمها البرامج وليس أشخاص يضغطون على شاشة.
+q: Two systems both allow changes to staff names. What will happen? || يسمح نظامان بتعديل أسماء الموظفين. ماذا سيحدث؟
++ The lists will differ, because there is no single source || ستختلف القوائم لغياب مصدر واحد
+- The newest system always wins, because its data is more recent || النظام الأحدث يفوز دائمًا لأن بياناته أحدث
+- The API corrects them || الواجهة البرمجية تصححها
+- Nothing, names rarely change || لا شيء، نادرًا ما تتغير الأسماء
+? Choose one source of truth first. || اختر المصدر المعتمد أولًا.
+q: A supplier asks you to email your API key for support. What do you do? || طلب مورد إرسال مفتاح API بالبريد للدعم. ماذا تفعل؟
++ Refuse, and ask IT for a safe way || ترفض وتسأل تقنية المعلومات عن طريقة آمنة
+- Send it and change it next year || ترسله وتغيّره العام القادم
+- Send only the first half || ترسل نصفه الأول فقط
+- Post it in the project channel || تنشره في قناة المشروع
+? A key opens the system for anyone who holds it. || المفتاح يفتح النظام لأي شخص يحمله.
+apply: Find data that is typed twice in your office. Draw source, arrow and destination. Write what travels, how often and what happens with an error. || ابحث عن بيانات تُكتب مرتين في مكتبك. ارسم المصدر والسهم والوجهة. اكتب ما ينتقل وكم مرة وماذا يحدث عند الخطأ.
+reflect: Which two systems in your work disagree most often? || أي نظامين في عملك يختلفان أكثر؟
+take: Request, answer or error. || طلب ثم إجابة أو خطأ.
+take: One source of truth. || مصدر معتمد واحد.
+take: Keys are passwords. || المفاتيح كلمات مرور.
+
+=== dig-monitoring
+title: Keep an automation healthy || حافظ على سلامة الأتمتة
+summary: Every automation needs an owner, a log, an alarm and a way to continue by hand. || كل أتمتة تحتاج مسؤولًا وسجلًا وتنبيهًا وطريقة للاستمرار يدويًا.
+level: L3
+skills: automation quality
+pre: dig-approval
+keys: monitoring automation errors owner متابعة الأتمتة أخطاء سجل تنبيه
+goal: Prepare for failure before launch || الاستعداد للفشل قبل التشغيل
+goal: Write a short card for each automation || كتابة بطاقة قصيرة لكل أتمتة
+why: A silent failure is worse than no automation. People believe that the reminder was sent. || الفشل الصامت أسوأ من عدم وجود أتمتة، لأن الناس يعتقدون أن التذكير أُرسل.
+case: The flow that saves site photos stopped in March because a password changed. The team noticed in May. || توقف المسار الذي يحفظ صور الموقع في مارس بسبب تغيير كلمة مرور، ولاحظ الفريق ذلك في مايو.
+idea: Name an owner and a deputy. "IT" is not a name. || حدد مسؤولًا ونائبًا. «تقنية المعلومات» ليست اسمًا.
+idea: Send an alarm on failure and also when nothing has run for longer than usual. || أرسل تنبيهًا عند الفشل وأيضًا عندما لا يعمل شيء لفترة أطول من المعتاد.
+idea: Keep a log with time, item and result, without private data. || احتفظ بسجل بالوقت والبند والنتيجة دون بيانات خاصة.
+idea: Write how to do the job by hand for one day. || اكتب طريقة تنفيذ المهمة يدويًا ليوم واحد.
+step: Fill in the card: purpose, owner, trigger, systems, data, manual route. || املأ البطاقة: الغرض والمسؤول والمحفز والأنظمة والبيانات والطريق اليدوي.
+step: Test three failures: no network, wrong data, missing person. || اختبر ثلاثة أعطال: انقطاع الشبكة وبيانات خاطئة وغياب الشخص.
+step: Check the log every week in the first month. || راجع السجل أسبوعيًا في الشهر الأول.
+step: Review twice a year: still useful, still correct, still allowed? || راجع مرتين سنويًا: هل ما زالت مفيدة وصحيحة ومسموحة؟
+weak: "It has been running for a year. I do not remember who built it." || «شغالة من سنة، مش فاكر مين عملها.»
+strong: "Card 07: site photos to folders. Owner Hossam, deputy Mai. Alarm if no photo arrives by 6 pm on a work day. By hand: upload with the date in the name." || «البطاقة 07: صور الموقع إلى المجلدات. المسؤول حسام والنائبة مي. تنبيه إذا لم تصل صور حتى 6 مساءً في يوم عمل. يدويًا: الرفع مع التاريخ في الاسم.»
+diff: The weak version depends on memory. The strong one can be found, repaired and replaced by another person. || النسخة الضعيفة تعتمد على الذاكرة. أما القوية فيمكن لشخص آخر إيجادها وإصلاحها واستبدالها.
+mistake: Sending every small message as an alarm, so that nobody reads them || إرسال كل رسالة صغيرة كتنبيه حتى لا يقرأها أحد
+mistake: Letting an automation continue after the process has changed || ترك الأتمتة تعمل بعد تغيّر الإجراء
+tip: Keep all cards in one list. You will be surprised how many exist. || ضع كل البطاقات في قائمة واحدة، وستفاجأ بعددها.
+tip: Stop an automation that nobody misses for a month. || أوقف أي أتمتة لا يفتقدها أحد لمدة شهر.
+do sort: Alarm now, or only a log line? || تنبيه الآن أم سطر في السجل فقط؟
+[a] Alarm || تنبيه
+[b] Log only || سجل فقط
+a> No RFI reminder was sent for three work days || لم يُرسل تذكير استفسارات منذ ثلاثة أيام عمل
+b> 14 files saved successfully || حُفظ 14 ملفًا بنجاح
+a> Access to the finance system was refused || رُفض الدخول إلى نظام المالية
+b> One reminder was sent at 9:00 || أُرسل تذكير الساعة 9:00
+a> The same invoice was created twice || أُنشئت الفاتورة نفسها مرتين
+q: Which failure is most dangerous? || أي فشل أكثر خطورة؟
++ One that nobody notices || الذي لا يلاحظه أحد
+- One that sends an alarm || الذي يرسل تنبيهًا
+- One that stops in a test || الذي يتوقف في الاختبار
+- One that happens on day one || الذي يحدث في اليوم الأول
+? Unnoticed failures grow until people find missing data. || الأعطال غير الملحوظة تكبر حتى يكتشف الناس نقص البيانات.
+q: The person who built an automation leaves the company. What should already exist? || غادر الشركة من بنى الأتمتة. ما الذي يجب أن يكون موجودًا؟
++ A card with a deputy, and a company account || بطاقة بها نائب وحساب تابع للشركة
+- Their private password || كلمة مروره الشخصية
+- A promise to answer calls for a few months || وعد بالرد على المكالمات لعدة أشهر
+- A new automation || أتمتة جديدة
+? Company automations run on company accounts with two people who know them. || أتمتة الشركة تعمل بحسابات الشركة ويعرفها شخصان.
+m: Which facts belong on the card? || أي معلومات مكانها البطاقة؟
++ Owner and deputy || المسؤول والنائب
++ How to work by hand || كيفية العمل يدويًا
+- The secret key || المفتاح السري
+- Everyone's opinion of the tool || رأي الجميع في الأداة
+? The card helps in an emergency, so it must be complete and contain no secrets. || البطاقة تساعد في الطوارئ، لذلك يجب أن تكون كاملة ودون أسرار.
+apply: Write a card for one automation, macro or scheduled report that already exists. Note what was missing: owner, alarm or manual route. || اكتب بطاقة لأتمتة أو ماكرو أو تقرير مجدول موجود. سجّل ما كان ناقصًا: مسؤول أو تنبيه أو طريق يدوي.
+reflect: Which invisible helper in your office would hurt most if it stopped? || أي مساعد خفي في مكتبك سيؤلم توقفه أكثر؟
+take: Owner, log, alarm, manual route. || مسؤول وسجل وتنبيه وطريق يدوي.
+take: Silence can be a failure. || الصمت قد يكون عطلًا.
+
+=== dig-bim
+title: BIM for everyone || نمذجة معلومات البناء للجميع
+summary: BIM is a way to create and share reliable project information. The 3D model is only one part of it. || الـBIM طريقة لإنشاء معلومات مشروع موثوقة ومشاركتها، والنموذج ثلاثي الأبعاد جزء واحد منها.
+level: L2
+skills: digital-engineering coordination
+keys: BIM model information common data environment CDE نمذجة معلومات البناء بيئة بيانات مشتركة ريفيت
+goal: Explain BIM to a client in simple words || شرح الـBIM لعميل بكلمات بسيطة
+goal: Agree what information is needed, by whom and when || الاتفاق على المعلومات المطلوبة ولمن ومتى
+why: Beautiful models can be useless if nobody knows which data in them is reliable. || قد تكون النماذج الجميلة بلا فائدة إذا لم يعرف أحد أي بياناتها موثوق.
+case: The client asks for "full BIM". The team models door handles, while room numbers are still missing. || يطلب العميل «BIM كامل»، فيرسم الفريق مقابض الأبواب بينما أرقام الغرف ما زالت ناقصة.
+learn: BIM combines geometry with information: what an element is, its size, its fire rating, its status. The important question is not "how detailed is the model?" but "which decision will use this information?" ISO 19650 describes concepts for managing information over the life of a built asset, including a common data environment (CDE). || يجمع الـBIM بين الشكل والمعلومات: ما هو العنصر وأبعاده وتصنيف الحريق وحالته. السؤال المهم ليس «ما مدى تفصيل النموذج؟» بل «أي قرار سيستخدم هذه المعلومة؟». ويصف ISO 19650 مفاهيم إدارة المعلومات خلال عمر الأصل المبني، ومنها بيئة البيانات المشتركة CDE.
+idea: Start from use: coordination, quantities, permits, operation. || ابدأ من الاستخدام: التنسيق أو الكميات أو التراخيص أو التشغيل.
+idea: Shared coordinates, grids and levels come before any clash check. || الإحداثيات والمحاور والمناسيب المشتركة قبل أي فحص تعارض.
+idea: The CDE holds one current version and shows its status. || تحتفظ بيئة البيانات بنسخة حالية واحدة وتوضح حالتها.
+idea: Everyone uses BIM: site, cost and facility teams as well as modelers. || الجميع يستخدم الـBIM: الموقع والتكلفة والتشغيل وليس المصممون فقط.
+step: Write the uses of the model for this stage. || اكتب استخدامات النموذج في هذه المرحلة.
+step: For each use, list the information and its author. || لكل استخدام اكتب المعلومات ومن يعدها.
+step: Agree coordinates, naming and exchange dates. || اتفقوا على الإحداثيات والتسمية ومواعيد التبادل.
+step: Check a sample of data, not only the picture. || راجع عينة من البيانات وليس الصورة فقط.
+weak: "Make the model as detailed as possible." || «اعمل الموديل بأكبر تفصيل ممكن.»
+strong: "At design development the model is used for ceiling coordination and door quantities. So we need levels, main ducts and beams, and door size and fire rating. Handles are not needed." || «في مرحلة تطوير التصميم يُستخدم النموذج لتنسيق الأسقف وكميات الأبواب. لذلك نحتاج المناسيب والدكتات والكمرات الرئيسية ومقاس الباب وتصنيف الحريق. ولا نحتاج المقابض.»
+diff: "As detailed as possible" spends time without a purpose. The strong request ties each piece of data to a use. || «أكبر تفصيل ممكن» يستهلك وقتًا دون هدف. أما الطلب القوي فيربط كل معلومة باستخدام.
+mistake: Treating the model as correct because it looks real || اعتبار النموذج صحيحًا لأنه يبدو حقيقيًا
+mistake: Exchanging models by email without a status || تبادل النماذج بالبريد دون حالة
+tip: Click on ten doors and read their data. You will learn more than from a rendering. || اضغط على عشرة أبواب واقرأ بياناتها، فستتعلم أكثر من صورة الإظهار.
+tip: Ask your BIM lead for the project's information requirements. || اطلب من مسؤول الـBIM متطلبات المعلومات في المشروع.
+do match: Match the user with the information they need first. || وصّل المستخدم بأول معلومة يحتاجها.
+= Quantity surveyor || مهندس الكميات || Types, sizes and counts || الأنواع والمقاسات والأعداد
+= Site engineer || مهندس الموقع || Current revision and dimensions || الإصدار الحالي والأبعاد
+= Facility operator || مشغل المبنى || Equipment model and maintenance access || موديل المعدة ومسار الصيانة
+= Structural engineer || المهندس الإنشائي || Openings and loads || الفتحات والأحمال
+q: What does the "I" in BIM remind us of? || بماذا يذكرنا حرف I في BIM؟
++ Information that someone will use || معلومات سيستخدمها شخص
+- Images for marketing and client approval || صور للتسويق واعتماد العميل
+- Internet connection || الاتصال بالإنترنت
+- Individual files || ملفات فردية
+? Geometry without reliable information helps only the eye. || الشكل دون معلومات موثوقة يفيد العين فقط.
+q: Two models do not align. What do you check first? || نموذجان لا يتطابقان. ما أول ما تراجعه؟
++ Shared coordinates and units || الإحداثيات المشتركة والوحدات
+- The colors of the walls || ألوان الحوائط
+- The number of clashes || عدد التعارضات
+- The rendering quality || جودة الإظهار
+? Clash results mean nothing until the models share one reference. || نتائج التعارض بلا معنى قبل توحيد المرجع.
+q: How detailed should a model be? || ما مدى التفصيل المطلوب في النموذج؟
++ As detailed as its agreed use at this stage needs || بقدر ما يحتاجه الاستخدام المتفق عليه في هذه المرحلة
+- As detailed as the software allows || بقدر ما يسمح البرنامج
+- The same in all stages || نفسه في كل المراحل
+- As detailed as in the last project || مثل آخر مشروع
+? Detail has a cost. The use decides if it is worth it. || للتفصيل تكلفة، والاستخدام يحدد هل يستحق.
+apply: For your project, write two uses of the model or drawings this month and the information each needs. Check five elements and record what was missing. || لمشروعك اكتب استخدامين للنموذج أو الرسومات هذا الشهر والمعلومات المطلوبة لكل منهما. راجع خمسة عناصر وسجّل الناقص.
+reflect: Which data in your drawings does nobody use? || أي بيانات في رسوماتك لا يستخدمها أحد؟
+take: Use first, detail second. || الاستخدام أولًا ثم التفصيل.
+take: One shared place with a status. || مكان مشترك واحد مع حالة.
+take: Check data, not only pictures. || راجع البيانات وليس الصور فقط.
+refs: iso-19650 openbim
+
+=== dig-exchange
+title: Exchange models and map data || تبادل النماذج والبيانات المكانية
+summary: Different programs can work together when you agree on format, purpose and check. || تستطيع البرامج المختلفة العمل معًا عند الاتفاق على الصيغة والغرض والمراجعة.
+level: L3
+skills: digital-engineering
+pre: dig-bim
+keys: interoperability IFC GIS digital twin exchange تبادل بيانات نظم معلومات جغرافية توأم رقمي
+goal: Choose a format for the purpose || اختيار الصيغة المناسبة للغرض
+goal: Check an exchange before others rely on it || مراجعة التبادل قبل أن يعتمد عليه الآخرون
+goal: Explain GIS and digital twin in simple words || شرح GIS والتوأم الرقمي بكلمات بسيطة
+why: A model that opens is not always a model that is complete. Lost data shows up weeks later in quantities. || النموذج الذي يفتح ليس دائمًا نموذجًا مكتملًا. والبيانات المفقودة تظهر بعد أسابيع في الكميات.
+case: The landscape team sends a file. In the architect's program the trees appear 300 km away from the building. || يرسل فريق اللاندسكيب ملفًا، وفي برنامج المعماري تظهر الأشجار على بعد 300 كم من المبنى.
+learn: Interoperability means that systems exchange information and can use it. IFC is an open format for building models. GIS connects data to places on a map: land use, networks, slopes. A digital twin is a digital representation of a real asset that is updated with real data. A model that nobody updates is not a twin. || التوافقية تعني أن الأنظمة تتبادل المعلومات وتستطيع استخدامها. صيغة IFC مفتوحة لنماذج المباني. ونظم GIS تربط البيانات بأماكن على الخريطة: الاستخدامات والشبكات والميول. والتوأم الرقمي تمثيل رقمي لأصل حقيقي يُحدّث ببيانات فعلية، فالنموذج الذي لا يُحدّث ليس توأمًا.
+idea: Native file: for editing with the same program. Open format: for coordination and records. || الملف الأصلي للتعديل بالبرنامج نفسه، والصيغة المفتوحة للتنسيق والسجلات.
+idea: Agree origin, units and coordinate system before the first export. || اتفقوا على نقطة الأصل والوحدات ونظام الإحداثيات قبل أول تصدير.
+idea: Test with a small file that has five known elements. || اختبر بملف صغير فيه خمسة عناصر معروفة.
+idea: Say what the file may be used for. || وضّح فيما يُستخدم الملف.
+step: Name the purpose: view, coordinate, count or edit. || حدد الغرض: عرض أو تنسيق أو حصر أو تعديل.
+step: Choose the format and the settings together. || اختاروا الصيغة والإعدادات معًا.
+step: Export a test and open it in the receiver's program. || صدّر ملف اختبار وافتحه في برنامج المستلم.
+step: Compare location, count and two properties. || قارن الموقع والعدد وخاصيتين.
+weak: "Here is the export. It opened on my computer." || «ده الملف، فتح عندي عادي.»
+strong: "IFC for coordination only. Origin at grid A/1, units in meters. Sent: 212 doors. Please confirm 212 doors and the fire rating of door D-14." || «ملف IFC للتنسيق فقط. الأصل عند المحور A/1 والوحدات بالمتر. المرسل: 212 بابًا. يرجى تأكيد العدد وتصنيف حريق الباب D-14.»
+diff: The weak note proves nothing about the receiver. The strong one gives purpose, reference and two things to check. || الملاحظة الضعيفة لا تثبت شيئًا لدى المستلم. أما القوية فتعطي الغرض والمرجع وشيئين للمراجعة.
+mistake: Exporting everything instead of what is needed || تصدير كل شيء بدل المطلوب
+mistake: Calling a 3D visualization a digital twin || تسمية العرض ثلاثي الأبعاد توأمًا رقميًا
+tip: Keep one page with export settings that worked. || احتفظ بصفحة لإعدادات التصدير التي نجحت.
+tip: Place one test object at the agreed origin. || ضع عنصر اختبار عند نقطة الأصل المتفق عليها.
+do sort: Which one fits best? || أيها الأنسب؟
+[a] Native file || الملف الأصلي
+[b] Open format || صيغة مفتوحة
+[c] GIS || نظم GIS
+a> A colleague continues modeling in the same program || زميل يكمل النمذجة بالبرنامج نفسه
+b> Coordinating models from three programs || تنسيق نماذج من ثلاثة برامج
+c> Finding plots near a water network || إيجاد أراضٍ قريبة من شبكة مياه
+b> Keeping a readable record for ten years || حفظ سجل قابل للقراءة عشر سنوات
+c> Comparing land use by district || مقارنة استخدامات الأراضي حسب الحي
+q: The imported model appears far from the site. What is the likely cause? || ظهر النموذج المستورد بعيدًا عن الموقع. ما السبب المرجح؟
++ Different origin or coordinate system || اختلاف نقطة الأصل أو نظام الإحداثيات
+- The file was saved in an older format || حُفظ الملف بصيغة أقدم
+- Too many trees || أشجار كثيرة جدًا
+- A slow computer || جهاز بطيء
+? Location depends on a shared reference, not on the file size. || الموقع يعتمد على مرجع مشترك وليس على حجم الملف.
+q: Which statement about a digital twin is correct? || أي عبارة صحيحة عن التوأم الرقمي؟
++ It is updated with data from the real asset || يُحدّث ببيانات من الأصل الحقيقي
+- It is any 3D model || هو أي نموذج ثلاثي الأبعاد
+- It is a complete backup of all the design drawings || هو نسخة احتياطية كاملة من رسومات التصميم
+- It needs no maintenance || لا يحتاج صيانة
+? Without the link to the real asset, it is only a model. || دون الارتباط بالأصل الحقيقي يبقى نموذجًا فقط.
+q: How do you know an exchange is complete? || كيف تعرف أن التبادل مكتمل؟
++ Compare known counts and properties in the receiver's program || مقارنة أعداد وخصائص معروفة في برنامج المستلم
+- The file is large || الملف كبير
+- No error message appeared during the export or the import || لم تظهر رسالة خطأ أثناء التصدير أو الاستيراد
+- The colors look right || الألوان تبدو صحيحة
+? Programs may skip data without any warning. || قد تتجاوز البرامج بيانات دون أي تنبيه.
+apply: Run one small exchange test with another discipline. Record format, origin, count sent, count received and one property you checked. || نفّذ اختبار تبادل صغيرًا مع تخصص آخر. سجّل الصيغة ونقطة الأصل والعدد المرسل والمستلم وخاصية راجعتها.
+reflect: Which data gets lost most often between your team and others? || أي بيانات تضيع أكثر بين فريقك والآخرين؟
+take: Purpose, format, origin, check. || الغرض والصيغة والأصل والمراجعة.
+take: "It opened" is not a check. || «الملف فتح» ليست مراجعة.
+refs: ifc gis openbim
+
+=== dig-review
+title: Review designs digitally || مراجعة التصميم رقميًا
+summary: Put each comment in one place, with a location, an owner and a status. || ضع كل ملاحظة في مكان واحد مع موقعها ومسؤولها وحالتها.
+level: L3
+skills: digital-engineering quality
+pre: craft-checking
+keys: digital design review BCF markup issues مراجعة رقمية ملاحظات تتبع
+goal: Write comments that can be solved without a call || كتابة ملاحظات يمكن حلها دون مكالمة
+goal: Track issues from open to verified || تتبع الملاحظات من الفتح حتى التحقق
+why: The same comment in an email, a marked PDF and a chat becomes three comments, or none. || الملاحظة نفسها في بريد وPDF ودردشة تصبح ثلاث ملاحظات أو لا شيء.
+case: Forty comments came back on five marked PDFs. Seven contradict each other, and nobody knows which ones are closed. || عادت أربعون ملاحظة على خمسة ملفات PDF، سبع منها متناقضة ولا يعرف أحد أيها أُغلق.
+learn: A digital review replaces loose markups with a list of issues. Each issue has a place, a picture, one question, an owner and a status. BCF is an open format that lets different model programs exchange such issues without sending the whole model. || المراجعة الرقمية تستبدل العلامات المتفرقة بقائمة ملاحظات. لكل ملاحظة مكان وصورة وسؤال واحد ومسؤول وحالة. وصيغة BCF المفتوحة تتيح للبرامج المختلفة تبادل هذه الملاحظات دون إرسال النموذج كله.
+idea: One comment, one subject. || ملاحظة واحدة لموضوع واحد.
+idea: Say what is wrong and what you expect. || قل ما الخطأ وما الذي تتوقعه.
+idea: Priority: safety, coordination, information, graphics. || الأولوية: السلامة ثم التنسيق ثم المعلومات ثم الإخراج.
+idea: The person who raised it verifies the answer. || من كتب الملاحظة يتحقق من الرد.
+step: Agree where comments live before the review starts. || اتفقوا على مكان الملاحظات قبل بدء المراجعة.
+step: Write place, problem, expected result. || اكتب المكان والمشكلة والنتيجة المتوقعة.
+step: Merge duplicates and solve contradictions first. || ادمج المكرر وحل المتناقض أولًا.
+step: Close only after opening the corrected sheet or model. || أغلق فقط بعد فتح اللوحة أو النموذج المصحح.
+weak: "Check this!!" with a red cloud around half of the plan. || «راجع هنا!!» مع سحابة حمراء حول نصف المخطط.
+strong: "A-204, axis C/7: the clear width at the column is 95 cm. The brief asks for 120. Please move the column or widen the corridor. Owner: Architecture, 12 May." || «A-204، محور C/7: العرض الصافي عند العمود 95 سم والموجز يطلب 120. يرجى تحريك العمود أو توسيع الممر. المسؤول: العمارة، 12 مايو.»
+diff: The weak comment needs a call to be understood. The strong one can be solved by someone who was not in the meeting. || الملاحظة الضعيفة تحتاج مكالمة لفهمها. أما القوية فيستطيع حلها من لم يحضر الاجتماع.
+mistake: Commenting on taste as if it were an error || كتابة الذوق كأنه خطأ
+mistake: Closing an issue because the answer says "done" || إغلاق الملاحظة لأن الرد يقول «تم»
+tip: Review one topic at a time: first levels, then doors, then notes. || راجع موضوعًا واحدًا كل مرة: المناسيب ثم الأبواب ثم الملاحظات.
+tip: Write "question" when you are not sure that it is an error. || اكتب «سؤال» عندما لا تكون متأكدًا أنه خطأ.
+do rewrite: Rewrite this comment so that it can be solved without a call. || أعد كتابة هذه الملاحظة بحيث يمكن حلها دون مكالمة.
+* "The stairs are not right, please fix." || «السلم غير مضبوط، يرجى التعديل.»
+# It gives the sheet and location || تذكر اللوحة والمكان
+# It names the difference || تحدد الفرق
+# It says what is expected and by when || توضح المتوقع وموعده
+! "A-301, stair 2: 19 risers are drawn, but the level difference needs 20. Please correct the section and plan by Sunday." || «A-301، سلم 2: مرسوم 19 قائمة وفرق المنسوب يحتاج 20. يرجى تصحيح القطاع والمسقط قبل الأحد.»
+q: Two reviewers ask for opposite changes. What happens first? || طلب مراجعان تعديلين متعارضين. ما الخطوة الأولى؟
++ The review lead decides between them before anyone draws || يحسم قائد المراجعة بينهما قبل أن يرسم أحد
+- The drafter chooses the change that needs fewer sheets || يختار الرسام التعديل الذي يحتاج لوحات أقل
+- Both are drawn as options || يُرسم الاثنان كبديلين
+- The later comment wins || الملاحظة الأحدث هي الصحيحة
+? Drawing before the decision guarantees rework. || الرسم قبل القرار يضمن إعادة العمل.
+q: Who should close an issue? || من يغلق الملاحظة؟
++ The person who raised it, after checking the correction || من كتبها بعد مراجعة التصحيح
+- The person who drew the correction, on the same day || من رسم التصحيح في اليوم نفسه
+- The system, after seven days || النظام بعد سبعة أيام
+- The newest team member || أحدث عضو في الفريق
+? A second pair of eyes confirms that the problem is solved. || عين ثانية تؤكد حل المشكلة.
+q: What is BCF used for? || فيما تُستخدم صيغة BCF؟
++ Exchanging model issues between programs || تبادل ملاحظات النموذج بين البرامج
+- Printing large drawings from any program || طباعة لوحات كبيرة من أي برنامج
+- Calculating loads || حساب الأحمال
+- Storing contracts || حفظ العقود
+? It carries the issue, its view and its comments, not the full model. || تنقل الملاحظة ومشهدها وتعليقاتها وليس النموذج كاملًا.
+apply: Run one review with a single issue list. Record how many comments you merged, how many contradicted each other and how many were verified. || أدر مراجعة بقائمة ملاحظات واحدة. سجّل عدد ما دُمج وما تعارض وما تم التحقق منه.
+reflect: How many of your last comments could a stranger solve? || كم ملاحظة من آخر ملاحظاتك يستطيع شخص غريب حلها؟
+take: Place, problem, expectation, owner. || المكان والمشكلة والمتوقع والمسؤول.
+take: Verified, not only answered. || تم التحقق وليس الرد فقط.
+refs: bcf
+
+=== dig-roadmap
+title: Build a digital roadmap || إعداد خارطة طريق رقمية
+summary: Choose a few steps that solve real problems, put them in order and say what will not be done. || اختر خطوات قليلة تحل مشكلات حقيقية ورتبها ووضّح ما لن يُنفذ.
+level: L4
+skills: transformation strategy-change
+pre: dig-maturity
+keys: roadmap digital strategy priorities champions خارطة طريق استراتيجية رقمية أولويات سفراء
+goal: Rank ideas by value and effort || ترتيب الأفكار حسب القيمة والجهد
+goal: Plan foundations before advanced tools || تخطيط الأسس قبل الأدوات المتقدمة
+goal: Give each step an owner and a measure || تحديد مسؤول ومقياس لكل خطوة
+why: A list of forty digital ideas frightens people. Three steps for this quarter move them. || قائمة من أربعين فكرة رقمية تخيف الناس، وثلاث خطوات لهذا الربع تحركهم.
+case: The director wants AI, new BIM software, a client portal and paperless finance, all this year. The team has two free people. || يريد المدير ذكاءً اصطناعيًا وبرنامج BIM جديدًا وبوابة عملاء ومالية بلا ورق، كلها هذا العام. ولدى الفريق شخصان متاحان.
+learn: A roadmap is a set of choices over time. Foundations come first: clean data, shared folders, clear owners, access rules. After that come quick wins that people feel. Large systems come when the first two are in place. || خارطة الطريق مجموعة اختيارات عبر الزمن. تأتي الأسس أولًا: بيانات نظيفة ومجلدات مشتركة ومسؤولون واضحون وقواعد صلاحيات. ثم مكاسب سريعة يشعر بها الناس. وتأتي الأنظمة الكبيرة عندما يتوفر الاثنان.
+idea: Score each idea: value for users, effort, risk, dependence. || قيّم كل فكرة: القيمة للمستخدم والجهد والخطر والاعتماد على غيرها.
+idea: Now, next, later is enough. Exact dates for year three are guesses. || الآن ثم التالي ثم لاحقًا يكفي. فالمواعيد الدقيقة للعام الثالث تخمين.
+idea: Champions are respected users who help others, not the loudest fans. || السفراء هم مستخدمون موثوقون يساعدون غيرهم وليسوا الأعلى حماسًا.
+idea: Write "not now" in the roadmap. It protects the team. || اكتب «ليس الآن» في الخارطة، فهذا يحمي الفريق.
+step: Collect problems from five departments, not wishes. || اجمع مشكلات من خمسة أقسام وليس أمنيات.
+step: Score and choose three steps for the next 90 days. || قيّم واختر ثلاث خطوات للتسعين يومًا القادمة.
+step: Name an owner, a champion and a measure for each. || حدد مسؤولًا وسفيرًا ومقياسًا لكل خطوة.
+step: Review each quarter: continue, change or stop. || راجع كل ربع: استمر أو عدّل أو أوقف.
+weak: "Our vision is to be a fully digital, AI-powered company by next year." || «رؤيتنا أن نكون شركة رقمية بالكامل مدعومة بالذكاء الاصطناعي العام القادم.»
+strong: "Now: one naming rule and one RFI log. Next: automatic reminders and a shared dashboard. Later: AI search in approved documents. Not now: client portal." || «الآن: قاعدة تسمية واحدة وسجل استفسارات واحد. التالي: تذكير آلي ولوحة متابعة مشتركة. لاحقًا: بحث بالذكاء الاصطناعي في المستندات المعتمدة. ليس الآن: بوابة العملاء.»
+diff: The vision cannot be started on Monday. The roadmap can, and it says what must wait. || الرؤية لا يمكن البدء بها يوم الاثنين. أما الخارطة فيمكن، وتوضح ما يجب أن ينتظر.
+mistake: Starting with the most fashionable tool || البدء بالأداة الأكثر رواجًا
+mistake: Measuring the number of projects started || قياس عدد المشروعات التي بدأت
+tip: Put the roadmap on one page that everyone may see. || ضع الخارطة في صفحة واحدة يراها الجميع.
+tip: Free real hours for the owners. A roadmap without time is a poster. || وفّر ساعات حقيقية للمسؤولين، فالخارطة دون وقت مجرد ملصق.
+do sort: Now, next or later? A two-person team begins from maturity level 1. || الآن أم التالي أم لاحقًا؟ فريق من شخصين يبدأ من مستوى نضج 1.
+[a] Now || الآن
+[b] Next || التالي
+[c] Later || لاحقًا
+a> One place for current drawings || مكان واحد للرسومات الحالية
+b> Automatic reminders from the shared log || تذكير آلي من السجل المشترك
+c> AI assistant that searches all project documents || مساعد ذكاء اصطناعي يبحث في كل المستندات
+a> Named owners for shared folders || مسؤولون محددون للمجلدات المشتركة
+b> A dashboard based on the clean log || لوحة متابعة مبنية على السجل النظيف
+q: Why do foundations come before AI search? || لماذا تأتي الأسس قبل البحث بالذكاء الاصطناعي؟
++ AI search repeats the disorder it finds in the documents || لأن البحث الذكي يكرر الفوضى الموجودة في المستندات
+- Because AI is only for large companies || لأن الذكاء الاصطناعي للشركات الكبيرة فقط
+- Because folders are cheaper to buy || لأن المجلدات أرخص
+- Because clients demand it || لأن العملاء يطلبون ذلك
+? If old and new versions are mixed, the answers will be mixed too. || إذا اختلطت الإصدارات القديمة والجديدة اختلطت الإجابات أيضًا.
+q: Who is a good digital champion? || من هو السفير الرقمي الجيد؟
++ A respected colleague who uses the tool and helps others || زميل موثوق يستخدم الأداة ويساعد غيره
+- The person who talks most about technology || أكثر شخص يتحدث عن التقنية
+- An external salesperson || مندوب مبيعات خارجي
+- The newest intern, alone || أحدث متدرب بمفرده
+? People copy someone they trust in daily work. || يقلد الناس من يثقون به في العمل اليومي.
+q: After a quarter one step brings no benefit. What is the healthy reaction? || بعد ربع سنة لم تحقق خطوة أي فائدة. ما رد الفعل السليم؟
++ Find out why, then change it or stop it || معرفة السبب ثم التعديل أو الإيقاف
+- Continue, because it is in the plan || الاستمرار لأنها في الخطة
+- Hide the result || إخفاء النتيجة
+- Add two more steps || إضافة خطوتين أخريين
+? A roadmap is a learning tool, not a promise carved in stone. || الخارطة أداة تعلم وليست وعدًا لا يتغير.
+apply: Collect five real problems and score them for value and effort. Write a one-page Now / Next / Later / Not now for your team. || اجمع خمس مشكلات حقيقية وقيّمها حسب القيمة والجهد. اكتب صفحة «الآن / التالي / لاحقًا / ليس الآن» لفريقك.
+reflect: Which digital project should have stopped earlier? || أي مشروع رقمي كان يجب أن يتوقف مبكرًا؟
+take: Foundations, quick wins, large systems. || الأسس ثم المكاسب السريعة ثم الأنظمة الكبيرة.
+take: Three steps, three owners, three measures. || ثلاث خطوات وثلاثة مسؤولين وثلاثة مقاييس.
+take: Write what will not be done now. || اكتب ما لن يُنفذ الآن.
+
+=== dig-case
+title: Write a digital business case || كتابة مبرر عمل لمبادرة رقمية
+summary: Show the problem, the full cost, a careful benefit and a small test. || اعرض المشكلة والتكلفة الكاملة وفائدة محسوبة بحذر واختبارًا صغيرًا.
+level: L4
+skills: transformation commercial
+pre: dig-measure
+keys: business case ROI cost benefit مبرر عمل تكلفة عائد استثمار ميزانية
+goal: Calculate cost and benefit with visible assumptions || حساب التكلفة والفائدة بافتراضات واضحة
+goal: Ask for a decision that carries limited risk || طلب قرار محدود الخطر
+why: Decision makers refuse unclear ideas and also approve bad ones when the numbers look nice. || يرفض أصحاب القرار الأفكار غير الواضحة، ويوافقون أيضًا على أفكار سيئة عندما تبدو الأرقام جميلة.
+case: A supplier promises that a tool will "save 40% of engineering time". Your director asks if you should buy 60 licenses. || يعد مورد بأن الأداة «توفر 40% من وقت المهندسين»، ويسألك المدير هل نشتري 60 ترخيصًا.
+idea: Full cost: licenses, setup, training, support and the time of your people. || التكلفة الكاملة: التراخيص والإعداد والتدريب والدعم ووقت الفريق.
+idea: Benefit: hours × people × real use, not × all employees. || الفائدة: الساعات × الأشخاص × الاستخدام الفعلي وليس × كل الموظفين.
+idea: Saved hours become money only if they replace other cost or bring more work. || الساعات الموفرة تصبح مالًا فقط إذا حلت محل تكلفة أو جلبت عملًا.
+idea: Show a low, middle and high case. || اعرض حالة منخفضة ومتوسطة ومرتفعة.
+step: Describe the problem with one number. || صف المشكلة برقم واحد.
+step: List every cost for the first year. || اكتب كل تكاليف السنة الأولى.
+step: Estimate the benefit with your own measurement. || قدّر الفائدة بقياسك أنت.
+step: Ask for a trial with a clear yes-or-no rule. || اطلب تجربة بقاعدة قرار واضحة.
+weak: "The supplier says 40%. For 60 engineers that is millions." || «المورد بيقول 40%، يعني لـ60 مهندس ملايين.»
+strong: "We measured 3 hours a week of manual clash lists for 6 people. If the tool halves this, we gain 36 hours a month. First-year cost equals about 25 hours a month. We ask for 6 licenses for 3 months and stop if the gain is below 25 hours." || «قسنا 3 ساعات أسبوعيًا لقوائم التعارض اليدوية لـ6 أشخاص. إذا خفضتها الأداة للنصف نكسب 36 ساعة شهريًا. وتعادل تكلفة السنة الأولى نحو 25 ساعة شهريًا. نطلب 6 تراخيص لثلاثة أشهر ونتوقف إذا كان المكسب أقل من 25 ساعة.»
+diff: The weak case repeats an advertisement. The strong one uses the office's own number, a full cost and a stop rule. || المبرر الضعيف يكرر إعلانًا. أما القوي فيستخدم رقم المكتب وتكلفة كاملة وقاعدة إيقاف.
+mistake: Forgetting the cost of moving old data || نسيان تكلفة نقل البيانات القديمة
+mistake: Adding "better image" as a number || إضافة «صورة أفضل» كرقم
+tip: Let finance check your calculation before the meeting. || دع المالية تراجع حسابك قبل الاجتماع.
+tip: Numbers in this lesson are examples, not KAD data. || الأرقام في هذا الدرس أمثلة وليست بيانات من كاد.
+do sort: Does it belong to cost, benefit or neither? || هل هو تكلفة أم فائدة أم لا شيء منهما؟
+[a] Cost || تكلفة
+[b] Benefit || فائدة
+[c] Not a number yet || ليس رقمًا بعد
+a> Two days of training for 6 people || يومان تدريب لـ6 أشخاص
+b> 36 measured hours a month || 36 ساعة مُقاسة شهريًا
+c> "We will look modern" || «سنبدو متطورين»
+a> Moving three years of old files || نقل ملفات ثلاث سنوات
+c> "Clients will love it" || «سيحبها العملاء»
+q: A tool saves 2 hours a week each, but only 5 of 20 people use it. What is the weekly saving? || توفر أداة ساعتين أسبوعيًا للشخص، ويستخدمها 5 من 20 فقط. ما التوفير الأسبوعي؟
++ 10 hours || 10 ساعات
+- 40 hours || 40 ساعة
+- 20 hours || 20 ساعة
+- 2 hours || ساعتان
+? Benefit comes only from people who use it: 5 × 2. || تأتي الفائدة ممن يستخدمونها فقط: 5 × 2.
+q: What makes a trial useful for a decision? || ما الذي يجعل التجربة مفيدة للقرار؟
++ A rule written before it starts: continue if…, stop if… || قاعدة مكتوبة قبل البدء: نستمر إذا… ونتوقف إذا…
+- A long list of participants || قائمة مشاركين طويلة
+- A discount from the supplier if the order comes this month || خصم من المورد إذا تم الطلب هذا الشهر
+- A final party || حفل ختامي
+? Without a rule people read any result as success. || دون قاعدة يقرأ الناس أي نتيجة كنجاح.
+q: The supplier's number is 40%. How do you use it? || رقم المورد 40%. كيف تستخدمه؟
++ As a claim to test with your own data || كادعاء تختبره ببياناتك
+- As the main benefit in the budget || كفائدة رئيسية في الميزانية
+- Reduce it to 30% to be safe || تخفضه إلى 30% للأمان
+- Ignore the tool completely || تتجاهل الأداة تمامًا
+? Another office's number tells you little about your work. || رقم مكتب آخر لا يخبرك كثيرًا عن عملك.
+apply: Write a one-page case for one improvement: problem number, full first-year cost, low/middle/high benefit, trial and stop rule. Ask a colleague to attack the numbers. || اكتب مبررًا في صفحة لتحسين واحد: رقم المشكلة والتكلفة الكاملة للسنة الأولى وفائدة منخفضة ومتوسطة ومرتفعة وتجربة وقاعدة إيقاف. واطلب من زميل مهاجمة الأرقام.
+reflect: Which past purchase would have failed this test? || أي شراء سابق كان سيفشل في هذا الاختبار؟
+take: Your own number, full cost, stop rule. || رقمك أنت والتكلفة الكاملة وقاعدة الإيقاف.
+take: Benefit needs use. || الفائدة تحتاج استخدامًا.

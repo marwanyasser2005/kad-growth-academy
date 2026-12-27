@@ -1,0 +1,141 @@
+// Every address below was opened, or found on the publisher's own site through a web search, on 2026-12-27.
+=== kad-about
+publisher: KADesigns
+name: Company profile, mission and code of conduct
+url: https://kadesigns-eg.com/about
+checked: opened
+=== kad-projects
+publisher: KADesigns
+name: Selected projects
+url: https://kadesigns-eg.com/projects
+checked: opened
+=== kad-media
+publisher: KADesigns
+name: Media: articles, events and awards
+url: https://kadesigns-eg.com/media
+checked: opened
+=== riba
+publisher: RIBA
+name: RIBA Plan of Work
+url: https://www.riba.org/knowledge-and-resources/resources-landing-page/riba-plan-of-work
+checked: search
+=== iso-19650
+publisher: ISO
+name: ISO 19650-1:2018, information management using BIM
+url: https://www.iso.org/standard/68078.html
+checked: search
+=== openbim
+publisher: buildingSMART International
+name: What openBIM is
+url: https://www.buildingsmart.org/about/openbim/
+checked: search
+=== ifc
+publisher: buildingSMART International
+name: Industry Foundation Classes (IFC)
+url: https://technical.buildingsmart.org/standards/ifc/
+checked: search
+=== bcf
+publisher: buildingSMART International
+name: BIM Collaboration Format (BCF)
+url: https://technical.buildingsmart.org/standards/bcf/
+checked: search
+=== gis
+publisher: Esri
+name: What is GIS?
+url: https://www.esri.com/en-us/what-is-gis/overview
+checked: search
+=== p6
+publisher: Oracle
+name: Primavera P6 help: working with critical activities
+url: https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/p6-help/workingwithcriticalactivities-6679a.html
+checked: search
+=== power-query
+publisher: Microsoft Learn
+name: What is Power Query?
+url: https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query
+checked: search
+=== power-automate
+publisher: Microsoft Learn
+name: Power Automate: get started with approvals
+url: https://learn.microsoft.com/en-us/power-automate/get-started-approvals
+checked: search
+=== n8n
+publisher: n8n
+name: n8n key concepts
+url: https://docs.n8n.io/key-concept-glossary
+checked: search
+=== n8n-human
+publisher: n8n
+name: Guardrails and approvals
+url: https://docs.n8n.io/build/build-and-manage-agents/guardrails-and-approvals
+checked: search
+=== asq-rca
+publisher: ASQ
+name: What is root cause analysis?
+url: https://asq.org/quality-resources/root-cause-analysis
+checked: search
+=== edmondson
+publisher: Administrative Science Quarterly, 1999
+name: Edmondson: Psychological safety and learning behavior in work teams
+url: https://doi.org/10.2307/2666999
+checked: search
+=== nist-ai
+publisher: NIST
+name: AI Risk Management Framework
+url: https://www.nist.gov/itl/ai-risk-management-framework
+checked: search
+=== nist-genai
+publisher: NIST
+name: Generative AI Profile (NIST AI 600-1)
+url: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+checked: search
+=== owasp-llm
+publisher: OWASP Gen AI Security Project
+name: Top 10 risks for LLM applications
+url: https://genai.owasp.org/llm-top-10/
+checked: search
+=== owasp-injection
+publisher: OWASP Gen AI Security Project
+name: LLM01:2025 Prompt injection
+url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+checked: search
+=== chatgpt
+publisher: OpenAI Help Center
+name: ChatGPT capabilities overview
+url: https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview
+checked: search
+=== chatgpt-truth
+publisher: OpenAI Help Center
+name: Does ChatGPT tell the truth?
+url: https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth
+checked: search
+=== chatgpt-prompts
+publisher: OpenAI Help Center
+name: Prompt engineering best practices for ChatGPT
+url: https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt
+checked: search
+=== copilot
+publisher: Microsoft Learn
+name: Data, privacy and security for Microsoft 365 Copilot
+url: https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy
+checked: search
+=== claude-prompts
+publisher: Anthropic
+name: Claude prompting best practices
+url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+checked: search
+=== gemini
+publisher: Google
+name: Use Gemini Apps
+url: https://support.google.com/gemini/answer/13275745
+checked: search
+=== cisa
+publisher: CISA
+name: Secure Our World
+url: https://www.cisa.gov/secure-our-world
+checked: search
+=== cisa-mfa
+publisher: CISA
+name: Require multifactor authentication
+url: https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/require-multifactor-authentication
+checked: search
