@@ -84,7 +84,7 @@ step: Prepare five open questions. || جهّز خمسة أسئلة مفتوحة.
 step: Listen for worries and repeat them. || استمع للمخاوف وأعد ذكرها.
 step: Agree how you will work: contact, reply time, decisions. || اتفقا على طريقة العمل: جهة الاتصال وزمن الرد والقرارات.
 step: Send a one-page summary, and ask for corrections. || أرسل ملخصًا في صفحة واطلب التصحيح.
-weak: "Glass? Of course. We will send you some examples." || «زجاج؟ طبعًا. هنبعت لحضرتك أمثلة.»
+weak: "Glass? Of course. We will send you some examples." || «زجاج؟ بالطبع. سنرسل لك أمثلة.»
 strong: "What do you like about that façade? … So patients should see it from the main road and feel welcome. May I show you two ways to do that, one with less sun in the waiting room?" || «ما الذي يعجبك في هذه الواجهة؟ … إذن المهم أن يراها المرضى من الشارع ويشعروا بالترحيب. هل أعرض طريقتين لذلك إحداهما بشمس أقل في الانتظار؟»
 diff: The weak answer takes the order. The strong one finds the need and opens better solutions. || الإجابة الضعيفة تأخذ الطلب كما هو. أما القوية فتجد الحاجة وتفتح حلولًا أفضل.
 mistake: Presenting solutions in the first ten minutes || عرض الحلول في أول عشر دقائق
@@ -141,7 +141,7 @@ step: Let the client finish. Take notes. || دع العميل ينهي كلام�
 step: Repeat problem and effect in your words. || أعد المشكلة والأثر بكلماتك.
 step: Say what happens today, who does it and when you call back. || قل ما سيحدث اليوم ومن ينفذه ومتى تعاود الاتصال.
 step: Find the cause and tell the client what has changed. || اعرف السبب وأخبر العميل بما تغيّر.
-weak: "It was the draftsman's mistake. I will tell them." || «دي غلطة الرسام، هقولهم.»
+weak: "It was the draftsman's mistake. I will tell them." || «هذا خطأ الرسام، سأخبرهم.»
 strong: "You wrote this three times, and it is still wrong. I am sorry. You will have the corrected elevations by 4 pm. I will also check why your comments did not reach the drawing, and call you tomorrow at 11." || «كتبت لنا ثلاث مرات وما زال الخطأ موجودًا. أعتذر. ستصلك الواجهات المصححة قبل الساعة 4. وسأعرف لماذا لم تصل ملاحظاتك إلى الرسم وأتصل بك غدًا الساعة 11.»
 diff: The weak answer blames a colleague. The strong one takes responsibility and gives two times: for the drawing and for the cause. || الإجابة الضعيفة تلوم زميلًا. أما القوية فتتحمل المسؤولية وتعطي موعدين: للرسم وللسبب.
 mistake: Explaining our internal problems || شرح مشكلاتنا الداخلية
@@ -252,7 +252,7 @@ step: Ask for the milestones and payment terms of your project. || اسأل عن
 step: Estimate the hours of a request before you agree. || قدّر ساعات أي طلب قبل الموافقة.
 step: Tell the project manager when a milestone is reached. || أخبر مدير المشروع عند تحقق محطة.
 step: Look at one finished project: planned and real hours. || راجع مشروعًا منتهيًا: الساعات المخططة والفعلية.
-weak: "Money is management's business. I only design." || «الفلوس شغل الإدارة، أنا بصمم بس.»
+weak: "Money is management's business. I only design." || «المال شأن الإدارة، أنا أصمم فقط.»
 strong: "The third layout takes about 20 hours and is not in our scope. We can offer it as extra, or improve option B within the scope. Milestone 2 was approved today, so the invoice can go out." || «المخطط الثالث يحتاج نحو 20 ساعة وليس ضمن النطاق. يمكن عرضه كعمل إضافي أو تحسين البديل B ضمن النطاق. واعتُمدت المحطة 2 اليوم فيمكن إصدار الفاتورة.»
 diff: The weak attitude hides costs until it is too late. The strong one gives the manager two facts to use today. || الموقف الضعيف يخفي التكلفة حتى يفوت الوقت. أما القوي فيعطي المدير حقيقتين يستخدمهما اليوم.
 mistake: Giving discounts by working at night || تقديم خصم بالعمل ليلًا
@@ -306,7 +306,7 @@ step: Before the event choose three people or topics. || قبل الفعالية
 step: Prepare your two sentences: what you do, for whom. || جهّز جملتيك: ماذا تفعل ولمن.
 step: Note one detail about each person right after the talk. || دوّن تفصيلة عن كل شخص بعد الحديث مباشرة.
 step: Send a short message with what you promised. || أرسل رسالة قصيرة بما وعدت به.
-weak: "Here is my card. We do everything. Call me!" || «ده كارتي، إحنا بنعمل كل حاجة، كلمني!»
+weak: "Here is my card. We do everything. Call me!" || «هذه بطاقتي، نحن ننفذ كل شيء، اتصل بي!»
 strong: "You said that shading is your problem at the new school. Here is the public article we talked about. If it helps, I can introduce you to our façade specialist." || «ذكرت أن التظليل مشكلتكم في المدرسة الجديدة. هذا المقال المنشور الذي تحدثنا عنه. وإذا أفادك فيمكنني تعريفك بمتخصص الواجهات لدينا.»
 diff: The weak contact asks for something. The strong one remembers, gives and offers a small next step. || التواصل الضعيف يطلب شيئًا. أما القوي فيتذكر ويقدم ويعرض خطوة صغيرة.
 mistake: Talking only to colleagues you already know || الحديث مع زملاء تعرفهم فقط
@@ -330,7 +330,7 @@ q: What is a good first question at an event? || ما أول سؤال جيد ف�
 q: Someone asks about a confidential project. What do you say? || سألك أحدهم عن مشروع سري. ماذا تقول؟
 + "I cannot talk about that one, but this published project is similar." || «لا أستطيع الحديث عنه، لكن هذا المشروع المنشور مشابه.»
 - A few interesting details, but without the name of the client or the city || بعض التفاصيل المثيرة دون اسم العميل أو المدينة
-- "Keep it between us, but…" || «خليها بيننا، لكن…»
+- "Keep it between us, but…" || «ليبقَ هذا بيننا، لكن…»
 - Nothing, and you walk away || لا شيء وتبتعد
 ? Discretion is the best advertisement for a consultant. || التكتم أفضل إعلان للاستشاري.
 q: When should you follow up? || متى تتابع؟

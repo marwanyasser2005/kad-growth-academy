@@ -221,7 +221,7 @@ step: Read contract, brief and earlier emails. || اقرأ العقد والمو
 step: Fill in the start sheet with the client. || املأ ورقة البدء مع العميل.
 step: Hold a 45-minute kick-off with all disciplines. || اعقد اجتماعًا افتتاحيًا 45 دقيقة مع كل التخصصات.
 step: Send the sheet, and ask for corrections within three days. || أرسل الورقة واطلب التصحيح خلال ثلاثة أيام.
-weak: "We all know this type of project. Let us start." || «كلنا عارفين النوع ده من المشاريع، نبدأ على طول.»
+weak: "We all know this type of project. Let us start." || «كلنا نعرف هذا النوع من المشروعات، لنبدأ مباشرة.»
 strong: "School extension: 12 classrooms open by September. Included: design to tender. Not included: supervision, furniture. Decision maker: Ms Amal. First risk: the survey of the old building is missing." || «توسعة مدرسة: 12 فصلًا تفتح في سبتمبر. مشمول: التصميم حتى الطرح. غير مشمول: الإشراف والأثاث. صاحبة القرار: أ. أمل. أول خطر: الرفع المساحي للمبنى القديم غير موجود.»
 diff: Experience hides differences between projects. The sheet makes them visible while it is still cheap. || الخبرة تخفي الفروق بين المشروعات. أما الورقة فتظهرها بينما ما زال الأمر رخيصًا.
 mistake: Inviting only architects to the kick-off || دعوة المعماريين فقط للاجتماع الافتتاحي
@@ -276,7 +276,7 @@ step: Write the final deliverables from the contract. || اكتب المخرجا
 step: Divide by building part or discipline, and choose one logic per level. || قسّم حسب جزء المبنى أو التخصص واختر منطقًا واحدًا لكل مستوى.
 step: Continue until each package has one owner. || استمر حتى يصبح لكل حزمة مسؤول واحد.
 step: Read it with another discipline to find gaps. || اقرأه مع تخصص آخر لاكتشاف النواقص.
-weak: "1. Design 2. More design 3. Finish drawings" || «1. تصميم 2. تصميم أكتر 3. تخليص اللوحات»
+weak: "1. Design 2. More design 3. Finish drawings" || «1. تصميم 2. تصميم أكثر 3. إنهاء اللوحات»
 strong: "Tender package → Architecture → Drawings: plans, sections, details, door schedule → Specification: finishes, doors → Coordination: two rounds → Check and issue." || «حزمة الطرح ← العمارة ← الرسومات: مساقط وقطاعات وتفاصيل وجدول أبواب ← المواصفات: تشطيبات وأبواب ← التنسيق: جولتان ← مراجعة وإصدار.»
 diff: The weak list cannot be measured. In the strong one every line can be given to someone and ticked off. || القائمة الضعيفة لا يمكن قياسها. أما القوية فكل سطر يمكن إسناده وإغلاقه.
 mistake: Mixing disciplines and phases on the same level || خلط التخصصات والمراحل في المستوى نفسه
@@ -383,7 +383,7 @@ keys: budget hours fee cost control resources ميزانية ساعات أتعا
 goal: Plan hours for each package || تخطيط الساعات لكل حزمة
 goal: See overspending before the budget is gone || رؤية التجاوز قبل نفاد الميزانية
 why: Design offices sell time. A project can be loved by the client and still lose money every week. || يبيع المكتب الوقت. وقد يحب العميل المشروع ويخسر المكتب كل أسبوع.
-case: 60% of the hours are used. The project manager says: "We are at about 60%, so it is fine." Only 40% of the drawings are finished. || استُهلك 60% من الساعات، ويقول مدير المشروع «نحن عند 60% تقريبًا، تمام». والمنجز من اللوحات 40% فقط.
+case: 60% of the hours are used. The project manager says: "We are at about 60%, so it is fine." Only 40% of the drawings are finished. || استُهلك 60% من الساعات، ويقول مدير المشروع «نحن عند 60% تقريبًا، والأمور جيدة». والمنجز من اللوحات 40% فقط.
 learn: Compare three numbers for each package: planned hours, spent hours and finished work. If 100 hours were planned for 20 sheets and you have finished 8 sheets, you have earned 40 hours. If you have spent 60, you are 20 hours over for this work. The forecast changes now, not at the end. || قارن ثلاثة أرقام لكل حزمة: الساعات المخططة والمستهلكة والعمل المنجز. إذا خُططت 100 ساعة لعشرين لوحة وأنهيت 8 لوحات فقد أنجزت ما قيمته 40 ساعة. وإذا استهلكت 60 فأنت متجاوز 20 ساعة لهذا العمل. والتوقع يتغير الآن وليس في النهاية.
 idea: Finished means checked and usable, not "almost". || المنجز يعني مراجعًا وصالحًا للاستخدام وليس «تقريبًا».
 idea: Record hours weekly and by package. || سجّل الساعات أسبوعيًا ولكل حزمة.
@@ -393,7 +393,7 @@ step: Divide the hours over the packages. || وزّع الساعات على ال
 step: Each week note spent hours and finished units. || سجّل أسبوعيًا الساعات والوحدات المنجزة.
 step: Calculate earned hours and the difference. || احسب الساعات المكتسبة والفرق.
 step: Choose: correct the cause, change the plan or claim a change. || اختر: إصلاح السبب أو تعديل الخطة أو المطالبة بتغيير.
-weak: "We have used 60% of the hours, so we are 60% done." || «استهلكنا 60% من الساعات يعني خلصنا 60%.»
+weak: "We have used 60% of the hours, so we are 60% done." || «استهلكنا 60% من الساعات، إذن أنجزنا 60%.»
 strong: "Sheets: 8 of 20 finished = 40 earned hours. Spent: 60. If this continues we need 150 hours instead of 100. Cause: two late brief changes. I am sending a change request today." || «اللوحات: 8 من 20 = 40 ساعة مكتسبة. المستهلك: 60. إذا استمر الأمر نحتاج 150 ساعة بدل 100. السبب: تغييران متأخران في الموجز. سأرسل طلب تغيير اليوم.»
 diff: Spending is not progress. The strong version compares with finished work, forecasts and acts. || الإنفاق ليس تقدمًا. أما النسخة القوية فتقارن بالمنجز وتتوقع وتتصرف.
 mistake: Looking at the budget only at the end of the stage || مراجعة الميزانية في نهاية المرحلة فقط
@@ -506,9 +506,9 @@ step: Write three to six criteria for each main package. || اكتب من ثلا
 step: Book checks and correction time in the schedule. || احجز المراجعات ووقت التصحيح في البرنامج.
 step: Name who may release and what happens if they say no. || حدد من يصدر وماذا يحدث إذا رفض.
 step: After issue, count errors and improve the list. || بعد الإصدار احسب الأخطاء وحسّن القائمة.
-weak: "Please check everything carefully before sending." || «راجعوا كل حاجة كويس قبل ما تبعتوا.»
+weak: "Please check everything carefully before sending." || «راجعوا كل شيء بعناية قبل الإرسال.»
 strong: "At 60%: do plans, sections and structure use the same levels? Checker: Sameh, 6 hours on Tuesday. Two days for corrections. Release: discipline lead." || «عند 60%: هل تستخدم المساقط والقطاعات والإنشائي المناسيب نفسها؟ المراجع: سامح، 6 ساعات الثلاثاء. يومان للتصحيح. الإصدار: قائد التخصص.»
-diff: "Carefully" cannot be planned. A question, a person, hours and correction time can. || «كويس» لا يمكن تخطيطها. أما السؤال والشخص والساعات ووقت التصحيح فيمكن.
+diff: "Carefully" cannot be planned. A question, a person, hours and correction time can. || «بعناية» لا يمكن تخطيطها. أما السؤال والشخص والساعات ووقت التصحيح فيمكن.
 mistake: Cutting the correction time and keeping the check || حذف وقت التصحيح مع الإبقاء على المراجعة
 mistake: Using one list for every type of project || استخدام قائمة واحدة لكل أنواع المشروعات
 tip: Three excellent questions beat a list of eighty. || ثلاثة أسئلة ممتازة أفضل من قائمة من ثمانين.
@@ -568,7 +568,7 @@ mistake: Attaching 40 photos and no conclusion || إرفاق 40 صورة دون 
 tip: Write the first page last, and read it aloud in one minute. || اكتب الصفحة الأولى في النهاية واقرأها بصوتك في دقيقة.
 tip: Tell the person concerned before you mark their work red. || أخبر صاحب العمل قبل وضع عمله بالأحمر.
 do rewrite: Improve this status line. || حسّن سطر الحالة هذا.
-* "MEP design is almost finished." || «تصميم MEP خلص تقريبًا.»
+* "MEP design is almost finished." || «تصميم MEP انتهى تقريبًا.»
 # It counts finished work against the plan || يعد المنجز مقابل المخطط
 # It names what is open || يذكر المفتوح
 # It gives a forecast date || يعطي موعدًا متوقعًا
@@ -606,7 +606,7 @@ keys: delay recovery plan notice extension of time تأخير خطة تعويض 
 goal: Decide whether a delay is critical || تحديد هل التأخير حرج
 goal: Prepare a realistic recovery plan || إعداد خطة تعويض واقعية
 why: A late notice can cost more than the late work. || الإشعار المتأخر قد يكلف أكثر من العمل المتأخر.
-case: The soil report is nine days late. The team says: "We will catch up." Nobody changes the plan or informs the client. || تأخر تقرير التربة تسعة أيام. يقول الفريق «هنعوّض»، ولم يعدّل أحد الخطة أو يبلغ العميل.
+case: The soil report is nine days late. The team says: "We will catch up." Nobody changes the plan or informs the client. || تأخر تقرير التربة تسعة أيام. يقول الفريق «سنعوّض»، ولم يعدّل أحد الخطة أو يبلغ العميل.
 idea: Four questions: what happened, is it critical, who is affected, what does the contract require? || أربعة أسئلة: ماذا حدث؟ هل هو حرج؟ من المتأثر؟ وماذا يتطلب العقد؟
 idea: Recovery tools: change the order, split packages, add people, reduce scope, move the date. || أدوات التعويض: تغيير الترتيب أو تقسيم الحزم أو إضافة أشخاص أو تقليل النطاق أو نقل الموعد.
 idea: Adding people late costs time first. They must learn the project. || إضافة أشخاص متأخرًا تستهلك وقتًا أولًا لأن عليهم تعلم المشروع.
@@ -615,9 +615,9 @@ step: Record the event, date and evidence on the same day. || سجّل الحد�
 step: Show the effect on the critical path. || أظهر الأثر على المسار الحرج.
 step: Inform the right parties in the form the contract requires. || أبلغ الأطراف بالشكل الذي يتطلبه العقد.
 step: Agree a recovery plan and check it weekly. || اتفقوا على خطة تعويض وراجعوها أسبوعيًا.
-weak: "We will work harder and catch up." || «هنشد شوية ونعوّض.»
+weak: "We will work harder and catch up." || «سنبذل جهدًا أكبر ونعوّض.»
 strong: "Soil report nine days late, five of them critical. Plan: start the frame design with assumed values and check them on arrival; deliver foundations separately on 12 June. Forecast: two days late instead of five. The client was informed on 3 May." || «تأخر تقرير التربة تسعة أيام، منها خمسة حرجة. الخطة: بدء تصميم الهيكل بقيم مفترضة ومراجعتها عند الوصول وتسليم الأساسات منفصلة 12 يونيو. التوقع: تأخير يومين بدل خمسة. أُبلغ العميل في 3 مايو.»
-diff: "Harder" is not a plan. The strong answer separates critical days, changes the order and says what is assumed. || «هنشد شوية» ليست خطة. أما القوية فتفصل الأيام الحرجة وتغيّر الترتيب وتوضح الافتراضات.
+diff: "Harder" is not a plan. The strong answer separates critical days, changes the order and says what is assumed. || «جهد أكبر» ليست خطة. أما القوية فتفصل الأيام الحرجة وتغيّر الترتيب وتوضح الافتراضات.
 mistake: Hiding the delay until the milestone || إخفاء التأخير حتى المحطة الرئيسية
 mistake: Looking for a guilty person before looking for a solution || البحث عن مذنب قبل البحث عن حل
 tip: Mark every assumption that you use to recover time. || حدد كل افتراض تستخدمه للتعويض.
@@ -740,7 +740,7 @@ step: Write the milestone and what must be true on that day. || اكتب الم�
 step: Choose the tasks for one week with the team. || اختر مهام أسبوع مع الفريق.
 step: Meet for ten minutes a day: done, next, blocked. || لقاء عشر دقائق يوميًا: تم والتالي والمتوقف.
 step: On Thursday show results and choose one change. || يوم الخميس اعرض النتائج واختر تغييرًا واحدًا.
-weak: "We are agile, so we do not need a plan." || «إحنا agile، مش محتاجين خطة.»
+weak: "We are agile, so we do not need a plan." || «نحن نعمل بأسلوب agile، لذلك لا نحتاج إلى خطة.»
 strong: "Concept freeze is on 30 June. This week: three façade studies with shade at 3 pm, each on one sheet. Thursday: choose one. Limit: two open studies per person." || «تثبيت الفكرة 30 يونيو. هذا الأسبوع: ثلاث دراسات للواجهة مع الظل الساعة 3، كل منها في لوحة. الخميس: اختيار واحدة. الحد: دراستان مفتوحتان للشخص.»
 diff: The weak sentence uses a method as an excuse. The strong one has a fixed frame, a small goal and a decision day. || الجملة الضعيفة تستخدم الأسلوب عذرًا. أما القوية فلها إطار ثابت وهدف صغير ويوم قرار.
 mistake: Daily meetings that last 45 minutes || اجتماعات يومية تستغرق 45 دقيقة

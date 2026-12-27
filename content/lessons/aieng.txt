@@ -24,7 +24,7 @@ step: Write the three design questions of this week. || اكتب أسئلة ال
 step: Ask for strategies and risks for each question. || اطلب استراتيجيات ومخاطر لكل سؤال.
 step: Verify named projects and record the source. || تحقق من المشروعات المذكورة وسجّل المصدر.
 step: Present findings as "verified", "to check" and "idea". || اعرض النتائج كـ«متحقق» و«للمراجعة» و«فكرة».
-weak: "Give me 10 famous training centers with areas." || «اديني 10 مراكز تدريب مشهورة بمساحاتها.»
+weak: "Give me 10 famous training centers with areas." || «أعطني 10 مراكز تدريب مشهورة مع مساحاتها.»
 strong: "For a training center in a hot, windy desert climate, list eight strategies for shaded arrival and outdoor breaks. For each: the benefit, a risk and what I must verify locally. Name projects only if you mark them 'to verify'." || «لمركز تدريب في مناخ صحراوي حار ومعرض للرياح اكتب ثماني استراتيجيات للوصول المظلل والاستراحات الخارجية. لكل منها: الفائدة وخطر وما يجب التحقق منه محليًا. اذكر المشروعات فقط مع عبارة للتحقق.»
 diff: The weak prompt collects names and numbers that may be false. The strong one collects strategies and says openly what is unverified. || الأمر الضعيف يجمع أسماء وأرقامًا قد تكون خاطئة. أما القوي فيجمع استراتيجيات ويوضح ما لم يُتحقق منه.
 mistake: Showing AI images as if they were precedents || عرض صور الأداة كأنها مشروعات قائمة
@@ -154,7 +154,7 @@ step: Choose one section and count its clauses yourself. || اختر قسمًا 
 step: Ask for the table with exact words, without judgment. || اطلب الجدول بالنص الحرفي دون حكم.
 step: Compare the count and check all safety rows. || قارن العدد وراجع كل صفوف السلامة.
 step: Add design value and status in your own columns. || أضف قيمة التصميم والحالة في أعمدتك.
-weak: "Does our lobby meet this specification?" || «هل الردهة بتاعتنا مطابقة للمواصفات؟»
+weak: "Does our lobby meet this specification?" || «هل ردهتنا مطابقة للمواصفات؟»
 strong: "From section 09 30 only: list each requirement for floor tiles. Columns: clause, exact words, value, unit, refers to. Mark unclear sentences. Do not say whether anything complies." || «من القسم 09 30 فقط: اكتب كل اشتراط لبلاط الأرضيات. الأعمدة: البند، النص الحرفي، القيمة، الوحدة، الإحالة. حدد الجمل غير الواضحة. لا تقل هل هناك مطابقة.»
 diff: The weak question asks a tool for a compliance decision. The strong one asks for a list that an engineer can check. || السؤال الضعيف يطلب من الأداة قرار مطابقة. أما القوي فيطلب قائمة يستطيع المهندس مراجعتها.
 mistake: Forgetting the drawings and addenda, which may change a clause || نسيان الرسومات والملاحق التي قد تغيّر بندًا
@@ -219,7 +219,7 @@ step: Confirm that you have the right two revisions. || تأكد من الإصد
 step: Run a text comparison or drawing overlay. || نفّذ مقارنة نصوص أو تراكب لوحات.
 step: Group the differences and mark cost, time, safety. || اجمع الفروق وحدد التكلفة والوقت والسلامة.
 step: Give each effect an owner and a date. || حدد لكل أثر مسؤولًا وموعدًا.
-weak: "What changed between these two PDFs?" and forwarding the answer. || «إيه اللي اتغير بين الملفين؟» ثم تحويل الإجابة كما هي.
+weak: "What changed between these two PDFs?" and forwarding the answer. || «ما الذي تغيّر بين هذين الملفين؟» ثم تحويل الإجابة كما هي.
 strong: "The comparison tool found 11 differences. AI grouped them: 4 architecture, 5 MEP, 2 general. I opened both revisions for each. Two affect the fire strategy. Nadine answers by Wednesday." || «وجدت أداة المقارنة 11 فرقًا. جمعتها الأداة: 4 عمارة و5 MEP و2 عام. فتحت الإصدارين لكل فرق. اثنان يؤثران في استراتيجية الحريق، ونادين ترد قبل الأربعاء.»
 diff: The weak way has no proof that all changes were found. The strong one uses calculation for finding, AI for sorting and people for the effect. || الطريقة الضعيفة بلا دليل على اكتمال التغييرات. أما القوية فتستخدم الحساب للإيجاد والأداة للفرز والأشخاص للأثر.
 mistake: Comparing with a file that was never issued || المقارنة بملف لم يصدر أصلًا
@@ -265,7 +265,7 @@ keys: RFI reply correspondence draft استفسار رد مراسلات صياغ
 goal: Turn site notes into a clear RFI or reply || تحويل ملاحظات الموقع إلى استفسار أو رد واضح
 goal: Keep the decision and the wording apart || الفصل بين القرار والصياغة
 why: Contractors act on the words. A smooth but vague reply produces a second RFI. || المقاول ينفذ ما يُكتب. والرد السلس الغامض ينتج استفسارًا ثانيًا.
-case: Site note: "stair 3, level wrong?? contractor waiting, structure says ok, tell him go". You have ten minutes. || ملاحظة الموقع: «سلم 3 المنسوب غلط؟؟ المقاول مستني، الإنشائي قال تمام، قوله يمشي». ولديك عشر دقائق.
+case: Site note: "stair 3, level wrong?? contractor waiting, structure says ok, tell him go". You have ten minutes. || ملاحظة الموقع: «سلم 3 المنسوب خطأ؟؟ المقاول ينتظر، الإنشائي وافق، قل له يكمل». ولديك عشر دقائق.
 idea: Decide first: what is the answer, who confirmed it, which sheet? || قرر أولًا: ما الإجابة ومن أكدها وأي لوحة؟
 idea: Then let AI put it in order: question, decision, reference, effect. || ثم دع الأداة ترتبها: السؤال والقرار والمرجع والأثر.
 idea: If a reference is missing, the draft must say so. || إذا نقص المرجع فيجب أن تقول المسودة ذلك.
@@ -281,7 +281,7 @@ step: Write the decision in one line yourself. || اكتب القرار بنفس
 step: Add references and conditions. || أضف المراجع والشروط.
 step: Ask for a draft of at most 100 words. || اطلب مسودة 100 كلمة بحد أقصى.
 step: Check, sign and record it in the log. || راجع ووقّع وسجّله في السجل.
-weak: "Answer this RFI professionally." || «رد على الـRFI ده بشكل احترافي.»
+weak: "Answer this RFI professionally." || «رد على استفسار الموقع هذا بشكل احترافي.»
 strong: "Write a reply in max. 100 words. Decision: keep landing level +4.20 as on S-311 rev B; the note on A-305 is wrong and will be corrected. Condition: handrail height unchanged. Effect: none on cost. Use only these facts. Mark anything missing." || «اكتب ردًا بحد أقصى 100 كلمة. القرار: يبقى منسوب البسطة +4.20 حسب S-311 إصدار B، والملاحظة في A-305 خاطئة وستُصحح. الشرط: ارتفاع الدرابزين دون تغيير. الأثر: لا أثر على التكلفة. استخدم هذه الحقائق فقط وحدد أي نقص.»
 diff: The weak prompt lets the tool decide a stair level. The strong one gives the decision and asks only for clear words. || الأمر الضعيف يترك للأداة تحديد منسوب السلم. أما القوي فيعطي القرار ويطلب كلمات واضحة فقط.
 mistake: Writing "structure confirmed" without a name or date || كتابة «الإنشائي أكد» دون اسم أو تاريخ
@@ -328,9 +328,9 @@ keys: site report daily report coordination minutes photos تقرير موقع �
 goal: Take notes that AI can use || كتابة ملاحظات تستطيع الأداة استخدامها
 goal: Check a report against photos and notes || مراجعة التقرير مقابل الصور والملاحظات
 why: Reports written at 9 pm from memory miss exactly the points that matter in a dispute. || التقارير المكتوبة 9 مساءً من الذاكرة تفقد بالضبط النقاط المهمة عند الخلاف.
-case: After a visit you have 24 photos, nine voice notes and one sentence in your head: "waterproofing looked bad". || بعد الزيارة لديك 24 صورة وتسع رسائل صوتية وجملة في ذهنك: «العزل كان شكله سيئ».
+case: After a visit you have 24 photos, nine voice notes and one sentence in your head: "waterproofing looked bad". || بعد الزيارة لديك 24 صورة وتسع رسائل صوتية وجملة في ذهنك: «بدا العزل سيئًا».
 idea: Good note = place + what you saw + number or photo + time. || الملاحظة الجيدة = المكان + ما شاهدته + رقم أو صورة + الوقت.
-idea: Write what you saw, not what you think. "Crack 0.4 mm", not "bad work". || اكتب ما رأيته وليس رأيك: «شرخ 0.4 مم» وليس «شغل سيئ».
+idea: Write what you saw, not what you think. "Crack 0.4 mm", not "bad work". || اكتب ما رأيته وليس رأيك: «شرخ 0.4 مم» وليس «عمل سيئ».
 idea: AI can order, shorten and translate. It cannot see what you did not record. || الأداة ترتب وتختصر وتترجم لكنها لا ترى ما لم تسجله.
 idea: Image tools can miss or invent defects. Never use them as an inspection. || أدوات الصور قد تفوّت عيوبًا أو تختلقها، فلا تستخدمها كفحص.
 ai.inputs: Numbered notes with place, fact, time and photo number || ملاحظات مرقمة بالمكان والحقيقة والوقت ورقم الصورة
@@ -348,7 +348,7 @@ weak: "Write a professional site report about bad waterproofing." || «اكتب 
 strong: "Order these nine notes into a site report. Keep note numbers and photo numbers. Do not judge quality and do not add causes. List missing information at the end." || «رتب هذه الملاحظات التسع في تقرير موقع. احتفظ بأرقام الملاحظات والصور. لا تحكم على الجودة ولا تضف أسبابًا. واكتب المعلومات الناقصة في النهاية.»
 diff: The weak request starts with a judgment, so the tool writes a story around it. The strong one keeps facts and their numbers. || الطلب الضعيف يبدأ بحكم فتكتب الأداة قصة حوله. أما القوي فيحافظ على الحقائق وأرقامها.
 mistake: Sending voice recordings of other people to a tool without permission || إرسال تسجيلات صوتية لآخرين إلى أداة دون إذن
-mistake: Writing "all good" when you did not look || كتابة «كله تمام» دون أن تنظر
+mistake: Writing "all good" when you did not look || كتابة «كل شيء جيد» دون أن تنظر
 tip: Take one wide photo and one close photo with a scale. || التقط صورة عامة وأخرى قريبة مع مقياس.
 tip: Say date, level and axis at the start of each voice note. || اذكر التاريخ والدور والمحور في بداية كل رسالة صوتية.
 do sort: Observation or opinion? || ملاحظة أم رأي؟
@@ -361,9 +361,9 @@ b> "It will surely leak." || «سيسرب بالتأكيد.»
 a> "Flood test started at 10:20." || «بدأ اختبار الغمر الساعة 10:20.»
 q: Which note gives AI the best input? || أي ملاحظة أفضل مدخل للأداة؟
 + "Note 5, 11:15, level 1, room 104: tile hollow at 6 points, photos 9–11" || «ملاحظة 5، 11:15، الدور 1، غرفة 104: البلاط مُطبّل في 6 نقاط، صور 9–11»
-- "The tiles in room 104 are a disaster again, somebody must do something" || «البلاط في غرفة 104 كارثة مرة أخرى، لازم حد يتصرف»
+- "The tiles in room 104 are a disaster again, somebody must do something" || «البلاط في غرفة 104 كارثة مرة أخرى، يجب أن يتصرف أحد»
 - "See photos" || «انظر الصور»
-- "Room 104 again!" || «غرفة 104 تاني!»
+- "Room 104 again!" || «الغرفة 104 مرة أخرى!»
 ? Place, time, fact and photo can all be checked. || يمكن مراجعة المكان والوقت والحقيقة والصورة.
 q: The draft report says "caused by poor workmanship". You did not write a cause. What do you do? || يقول التقرير «بسبب سوء التنفيذ» ولم تكتب أنت سببًا. ماذا تفعل؟
 + Delete it, and add the cause only after investigation || تحذفها ولا تضيف سببًا إلا بعد الدراسة
@@ -409,7 +409,7 @@ step: Write the lesson within a week of the event. || اكتب الدرس خلا
 step: Add conditions: climate, system, date. || أضف الشروط: المناخ والنظام والتاريخ.
 step: Let a specialist review it. || دع متخصصًا يراجعه.
 step: Search before you design a repeated detail. || ابحث قبل تصميم تفصيلة متكررة.
-weak: "Lesson: take care with expansion joints." || «الدرس: خلوا بالكم من فواصل التمدد.»
+weak: "Lesson: take care with expansion joints." || «الدرس: انتبهوا لفواصل التمدد.»
 strong: "Problem: leak at podium joint after the first rain. Cause: cover fixed on both sides. Solution: fixed on one side, water test before finishes. Evidence: test of 12 March. Applies to: open podiums, joints up to 50 mm. Reviewed by: façade specialist." || «المشكلة: تسريب عند فاصل البوديوم بعد أول مطر. السبب: تثبيت الغطاء من الجهتين. الحل: التثبيت من جهة واحدة واختبار مياه قبل التشطيب. الدليل: اختبار 12 مارس. ينطبق على: البوديوم المكشوف وفواصل حتى 50 مم. المراجع: متخصص الواجهات.»
 diff: The weak note is only a wish. The strong one can be found, judged and reused, and it says where it does not apply. || الملاحظة الضعيفة أمنية. أما القوية فيمكن إيجادها وتقييمها وإعادة استخدامها وتوضح أين لا تنطبق.
 mistake: Copying an old detail without its conditions || نسخ تفصيلة قديمة دون شروطها
@@ -471,7 +471,7 @@ step: Agree units and rounding before import. || اتفقوا على الوحد�
 step: Compare the number of rows and the totals with the original. || قارن عدد الصفوف والإجماليات بالأصل.
 step: Check the ten largest items by hand. || راجع أكبر عشرة بنود يدويًا.
 step: List differences between drawings, specification and BOQ. || اكتب الفروق بين الرسومات والمواصفات والجدول.
-weak: "Calculate the quantities from this plan image." || «احسب الكميات من صورة المسقط دي.»
+weak: "Calculate the quantities from this plan image." || «احسب الكميات من صورة المسقط هذه.»
 strong: "Here are 120 item descriptions without prices. Group items that may be duplicates and list items without a specification reference. Do not change numbers. Keep the row number." || «هذه أوصاف 120 بندًا دون أسعار. اجمع البنود التي قد تكون مكررة واكتب البنود بلا إحالة للمواصفات. لا تغيّر الأرقام واحتفظ برقم الصف.»
 diff: The weak request asks for measuring, which the tool cannot do reliably. The strong one asks for sorting and keeps the numbers untouched. || الطلب الضعيف يطلب القياس وهو غير موثوق في الأداة. أما القوي فيطلب الفرز ويترك الأرقام كما هي.
 mistake: Checking only the total, when two errors cancel each other || مراجعة الإجمالي فقط بينما خطآن يلغي أحدهما الآخر
@@ -601,7 +601,7 @@ step: Write your own five risks first. || اكتب مخاطرك الخمسة أ�
 step: Ask the tool for ten others by interface. || اطلب من الأداة عشرة أخرى حسب التداخل.
 step: Keep only those with a sign in this project. || احتفظ فقط بما له إشارة في هذا المشروع.
 step: Add owner, action and review date. || أضف المسؤول والإجراء وموعد المراجعة.
-weak: "Give me the risks of a hotel project with percentages." || «اديني مخاطر مشروع فندق بالنسب.»
+weak: "Give me the risks of a hotel project with percentages." || «أعطني مخاطر مشروع فندق مع نسبها.»
 strong: "Hotel, end of schematic design. Interfaces: kitchen, laundry, MEP, operator. List ten risks as cause – event – effect and one question to test each. No probabilities. I will delete those that do not fit." || «فندق في نهاية التصميم المبدئي. التداخلات: المطبخ والمغسلة وMEP والمشغل. اكتب عشرة مخاطر بصيغة سبب – حدث – أثر مع سؤال لاختبار كل منها. دون نسب. وسأحذف ما لا يناسب.»
 diff: Percentages from a chat look scientific but have no basis. Questions can be answered by the team. || النسب من الدردشة تبدو علمية لكنها بلا أساس. أما الأسئلة فيستطيع الفريق الإجابة عنها.
 mistake: Copying thirty risks into the register, so that nobody reads it || نسخ ثلاثين خطرًا في السجل فلا يقرؤه أحد

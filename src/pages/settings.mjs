@@ -1,0 +1,38 @@
+import {downloadFile,esc,today} from "../core/dom.mjs";
+import {lessonCard} from "../core/content.mjs";
+import {requestPersistence,storageHealth} from "../core/idb.mjs";
+import {on,refresh} from "../core/kit.mjs";
+import {backupPayload,validateImport} from "../core/state.mjs";
+import {T,dateText,number,persist,recordKey,replaceState,resetRecord,state,timeText,tr} from "../core/store.mjs";
+import {signedIn,team} from "../core/team.mjs";
+import {icon} from "../ui/icons.mjs";
+import {alert,applyAppearance,button,confirmDialog,linkButton,pageHead,section,segments,toast,toggle} from "../ui/components.mjs";
+const kb=n=>number(Math.max(1,Math.round(n/1024)));
+let health=null;
+export const page={
+  title:()=>T("Settings","الإعدادات"),
+  async load(){health=await storageHealth(recordKey).catch(()=>null);return health;},
+  view(p,h){
+    return `<div class="page read">${pageHead(T("Settings","الإعدادات"))}
+    ${section(T("Appearance and reading","المظهر والقراءة"),`<div class="card form"><div class="stack s"><span class="label">${T("Language","اللغة")}</span>${segments({name:"set-language",label:T("Language","اللغة"),value:state.language,options:[["ar","العربية"],["en","English"]],attrs:'data-change="set-language"'})}</div><div class="stack s"><span class="label">${T("Theme","المظهر")}</span>${segments({name:"set-theme",label:T("Theme","المظهر"),value:state.theme,options:[["system",T("As on my device","حسب الجهاز")],["light",T("Light","فاتح")],["dark",T("Dark","داكن")]],attrs:'data-change="set-theme"'})}</div><div class="stack s"><span class="label">${T("Text size","حجم النص")}</span>${segments({name:"set-size",label:T("Text size","حجم النص"),value:state.prefs.textSize,options:[["normal",T("Normal","عادي")],["large",T("Large","كبير")]],attrs:'data-change="set-size"'})}</div>
+      ${toggle({id:"set-contrast",label:T("Stronger contrast","تباين أقوى"),hint:T("Darker secondary text and lines","نصوص ثانوية وخطوط أغمق"),checked:state.highContrast,attrs:'data-change="set-flag" data-value="highContrast"'})}${toggle({id:"set-motion",label:T("Less motion","حركة أقل"),hint:T("Your device setting is always respected, too","يُحترم إعداد جهازك أيضًا دائمًا"),checked:state.reducedMotion,attrs:'data-change="set-flag" data-value="reducedMotion"'})}</div>`)}
+    ${section(T("Your data","بياناتك"),`<div class="card stack"><p>${signedIn()?T("Progress is saved on your company’s server and in this browser. Notes, drafts, reflections and self-ratings exist only in this browser, so export them before you change device.","يُحفظ تقدمك على خادم شركتك وفي هذا المتصفح. أما الملاحظات والمسودات والتأملات والتقييم الذاتي فتوجد في هذا المتصفح فقط، لذلك صدّرها قبل تغيير الجهاز."):T("Everything is saved in this browser only. Export a backup before you change device or clear the browser data.","يُحفظ كل شيء في هذا المتصفح فقط. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات المتصفح.")}</p>
+      <div class="actions">${button(T("Export backup","صدّر نسخة احتياطية"),{action:"backup-export",variant:"primary",icon:"download"})}<label class="btn">${icon("upload")}<span>${T("Import backup","استورد نسخة")}</span><input type="file" id="backup-file" class="sr" accept=".json,application/json" data-change="backup-import"></label>${state.issues.length?button(T(`Export my ${number(state.issues.length)} content reports`,`صدّر بلاغات المحتوى (${number(state.issues.length)})`),{action:"issues-export"}):""}</div>
+      <dl class="facts"><div><dt>${T("Last saved","آخر حفظ")}</dt><dd>${state.updatedAt?`${dateText(state.updatedAt)} ${timeText(state.updatedAt)}`:"—"}</dd></div><div><dt>${T("Second copy in this browser","نسخة ثانية في المتصفح")}</dt><dd>${h?.indexedDB?T("Working","تعمل"):T("Not available","غير متاحة")}</dd></div><div><dt>${T("Space used","المساحة المستخدمة")}</dt><dd>${h?.usage?`${kb(h.usage)} KB`:"—"}</dd></div><div><dt>${T("Protected from automatic clean-up","محمية من الحذف التلقائي")}</dt><dd>${h?.persisted?T("Yes","نعم"):`<button type="button" class="link" data-action="persist-ask">${T("Ask the browser","اطلب من المتصفح")}</button>`}</dd></div></dl></div>`)}
+    ${section(T("Keyboard","لوحة المفاتيح"),`<div class="card"><dl class="stack s">${[["Ctrl / ⌘ + K",T("Search and commands","البحث والأوامر")],["Tab",T("Next control","العنصر التالي")],["Enter / Space",T("Open or choose","فتح أو اختيار")],["Esc",T("Close a window or menu","إغلاق نافذة أو قائمة")],["↑ ↓",T("Move in search results and choices","التنقل في النتائج والاختيارات")]].map(([k,t])=>`<div class="row" style="padding:0"><dt>${t}</dt><dd><kbd dir="ltr">${k}</kbd></dd></div>`).join("")}</dl></div>`)}
+    ${section(T("Start again","البدء من جديد"),alert("warn",T("Delete the record on this device","احذف السجل من هذا الجهاز"),signedIn()?T("Private notes, drafts and settings are deleted here. Your progress on the company server stays.","تُحذف هنا الملاحظات والمسودات والإعدادات الخاصة. ويبقى تقدمك على خادم الشركة."):T("Progress, notes, answers and settings are deleted. Backups that you exported stay with you.","يُحذف التقدم والملاحظات والإجابات والإعدادات. وتبقى النسخ التي صدّرتها معك."),{actions:button(T("Delete my local record","احذف سجلي المحلي"),{action:"record-reset",variant:"danger",small:true,icon:"trash-2"})}))}</div>`;
+  }
+};
+on({
+  "change set-language":el=>{state.language=el.value;persist();return refresh();},"change set-theme":el=>{state.theme=el.value;persist();return refresh();},"change set-size":el=>{state.prefs.textSize=el.value;persist();applyAppearance();},
+  "change set-flag":el=>{state[el.dataset.value]=el.checked;persist();applyAppearance();},
+  "click backup-export":()=>{downloadFile(`kad-elevate-backup-${today()}.json`,JSON.stringify(backupPayload(state)),"application/json");toast(T("Backup exported. Keep it private.","صُدّرت النسخة. احتفظ بها في مكان خاص."));},
+  "change backup-import":async el=>{
+    const file=el.files[0];if(!file)return;let next;try{if(file.size>8000000)throw new Error("size");next=validateImport(JSON.parse(await file.text()));}catch{el.value="";toast(T("This file is not a valid KAD backup. Nothing was changed.","هذا الملف ليس نسخة صالحة من كاد. لم يتغير شيء."));return;}
+    if(!await confirmDialog({title:T("Replace the record on this device?","استبدال السجل على هذا الجهاز؟"),text:`${T("The backup was saved on","تاريخ حفظ النسخة")} ${dateText(next.updatedAt)}. ${T("Your current record is downloaded first, so nothing is lost.","يُنزّل سجلك الحالي أولًا حتى لا يضيع شيء.")}`,confirm:T("Import","استيراد")})){el.value="";return;}
+    downloadFile(`kad-elevate-before-import-${today()}.json`,JSON.stringify(backupPayload(state)),"application/json");replaceState({...next,language:next.language||state.language,teamQueue:state.teamQueue});toast(T("Backup imported.","تم استيراد النسخة."));return refresh({fields:false});
+  },
+  "click issues-export":()=>downloadFile(`kad-elevate-content-reports-${today()}.txt`,state.issues.map(i=>`${i.at?.slice(0,10)||""} ${tr(lessonCard(i.lessonId)?.title)||i.lessonId||""}\n${i.text}`).join("\n\n---\n\n")),
+  "click persist-ask":async()=>{const r=await requestPersistence();toast(r.persisted?T("The browser will keep your record.","سيحتفظ المتصفح بسجلك."):T("The browser did not agree. Export a backup from time to time.","لم يوافق المتصفح. صدّر نسخة من وقت لآخر."));return refresh();},
+  "click record-reset":async()=>{if(!await confirmDialog({title:T("Delete the record on this device?","حذف السجل من هذا الجهاز؟"),text:T("This cannot be undone. Export a backup first if you may need it.","لا يمكن التراجع. صدّر نسخة أولًا إذا كنت قد تحتاجها."),confirm:T("Delete","حذف"),danger:true}))return;await resetRecord();toast(T("The local record was deleted.","حُذف السجل المحلي."));location.hash="#/";return refresh({fields:false});}
+});

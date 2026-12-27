@@ -997,17 +997,17 @@ case: You stop a structural colleague in the corridor. You have one minute to ex
 learn: Most unclear speech starts with history: who said what, and when. The listener waits for the point and stops listening before it comes. Turn the order around. || يبدأ معظم الكلام غير الواضح بالتاريخ: من قال ماذا ومتى. ينتظر المستمع النقطة ثم يفقد تركيزه قبل أن تصل. اعكس الترتيب.
 idea: Point first, reason second, request last. || النقطة أولًا ثم السبب ثم الطلب.
 idea: Your body speaks too. Looking at a phone says "this is not important". || جسدك يتحدث أيضًا. النظر إلى الهاتف يقول «هذا غير مهم».
-idea: A pause is stronger than "eh" and "basically". || الصمت القصير أقوى من «يعني» و«بصراحة».
+idea: A pause is stronger than "eh" and "basically". || الصمت القصير أقوى من «أعني» و«بصراحة».
 idea: Slow down for numbers, names and dates. || أبطئ عند الأرقام والأسماء والمواعيد.
 step: Write your point in one sentence before you speak. || اكتب نقطتك في جملة قبل أن تتحدث.
 step: Say it, then give one fact that supports it. || قلها ثم اذكر حقيقة واحدة تدعمها.
 step: Ask for one action with a time. || اطلب إجراءً واحدًا مع موعد.
 step: Ask the listener to repeat what they will do. || اطلب من المستمع إعادة ما سيفعله.
-weak: "So, last week we had this meeting, and Karim said something about the ceiling, and then I opened the model…" || «يعني الأسبوع الماضي كان عندنا اجتماع، وكريم قال حاجة عن السقف، وبعدين فتحت النموذج…»
+weak: "So, last week we had this meeting, and Karim said something about the ceiling, and then I opened the model…" || «حسنًا، كان لدينا اجتماع الأسبوع الماضي، وقال كريم شيئًا عن السقف، ثم فتحت النموذج…»
 strong: "Beam B12 blocks the main duct by 15 cm. We lose the ceiling height in the clinic. Can you check a shallower beam by tomorrow noon?" || «الكمرة B12 تعترض الدكت الرئيسي بمقدار 15 سم، وسنخسر ارتفاع السقف في العيادة. هل يمكنك دراسة كمرة أقل عمقًا قبل ظهر غد؟»
 diff: The weak version tells a story and hides the request. The strong one gives the place, the size, the effect and a date in ten seconds. || النسخة الضعيفة تحكي قصة وتخفي الطلب. أما القوية فتذكر المكان والمقدار والأثر والموعد في عشر ثوانٍ.
 mistake: Speaking faster when you are nervous || التحدث أسرع عند التوتر
-mistake: Ending with "so, yes…" and no request || الختام بـ«وبس كده» دون طلب
+mistake: Ending with "so, yes…" and no request || الختام بـ«هذا كل شيء» دون طلب
 tip: Practice the first sentence aloud. The rest becomes easier. || تدرّب على الجملة الأولى بصوت مسموع، وسيصبح الباقي أسهل.
 tip: Stand where the listener can see the drawing and your face. || قف حيث يرى المستمع الرسم ووجهك.
 do order: Put this one-minute message in a clear order. || رتب هذه الرسالة القصيرة ترتيبًا واضحًا.
@@ -1117,7 +1117,7 @@ step: Set core hours when everyone can be reached. || حددوا ساعات مش
 step: Send the question and the file before each call. || أرسل السؤال والملف قبل كل مكالمة.
 step: Ask remote participants first, by name. || اسأل المشاركين عن بُعد أولًا وبأسمائهم.
 step: Write decisions in the shared log before you close the call. || اكتب القرارات في السجل المشترك قبل إنهاء المكالمة.
-weak: "We agreed it after you left the call. Nobody told you?" || «اتفقنا عليها بعد ما خرجت من المكالمة. محدش قالك؟»
+weak: "We agreed it after you left the call. Nobody told you?" || «اتفقنا عليها بعد خروجك من المكالمة. ألم يخبرك أحد؟»
 strong: "Decision 14: corridor becomes 2.4 m. Written during the call. Hossam and Lara, please confirm you can work with it before 4 pm." || «القرار 14: يصبح الممر 2.4 متر. كُتب أثناء المكالمة. حسام ولارا، يرجى تأكيد إمكانية العمل به قبل الساعة 4.»
 diff: The weak version blames the person who was absent. The strong one makes the decision visible to all, at the same moment. || النسخة الضعيفة تلوم الغائب. أما القوية فتجعل القرار مرئيًا للجميع في اللحظة نفسها.
 mistake: Continuing the real discussion in the room after the call ends || إكمال النقاش الحقيقي في الغرفة بعد انتهاء المكالمة
@@ -1178,7 +1178,7 @@ step: List three messages that lead to it, then build slides. || حدد ثلاث
 step: Rehearse once aloud with a timer. || تدرّب مرة بصوت مسموع مع مؤقت.
 step: Prepare answers for the three hardest questions. || جهّز إجابات لأصعب ثلاثة أسئلة.
 step: Close by asking for the decision, then stop talking. || اختم بطلب القرار ثم توقف عن الكلام.
-weak: Reading 45 slides aloud and finishing with "that's all, any questions?" || قراءة 45 شريحة بصوت عالٍ ثم «ده كل اللي عندي، أي أسئلة؟»
+weak: Reading 45 slides aloud and finishing with "that's all, any questions?" || قراءة 45 شريحة بصوت عالٍ ثم «هذا كل ما لدي، هل من أسئلة؟»
 strong: "Today we need one decision: where guests arrive. I will show two options in eight minutes, compare them on three points, and then ask for your choice." || «نحتاج اليوم قرارًا واحدًا: أين يصل الضيوف. سأعرض بديلين في ثماني دقائق وأقارنهما في ثلاث نقاط، ثم أطلب اختياركم.»
 diff: The weak talk gives information without direction. The strong one tells people what will happen and what is expected from them. || العرض الضعيف يقدم معلومات بلا اتجاه. أما القوي فيخبر الناس بما سيحدث وما هو مطلوب منهم.
 mistake: Putting your speaking notes on the slide || وضع ملاحظات كلامك على الشريحة
@@ -1356,7 +1356,7 @@ tip: Ask new colleagues how they prefer to receive bad news. || اسأل الز�
 tip: Check holidays and prayer times before you fix a meeting. || راجع الإجازات وأوقات الصلاة قبل تحديد اجتماع.
 do cards: Read the message, think of what may be behind it, then compare. || اقرأ الرسالة وفكر فيما قد يكون خلفها ثم قارن.
 = "I told you this three times already." || «قلت لك هذا ثلاث مرات.» || They feel unheard. Repeat their point before you answer. || يشعر أنه غير مسموع. أعد نقطته قبل أن ترد.
-= "Do whatever you want." || «اعملوا اللي انتوا عايزينه.» || They may have lost influence. Ask for one thing they still want protected. || ربما فقد التأثير. اسأله عن شيء واحد يريد حمايته.
+= "Do whatever you want." || «افعلوا ما تريدون.» || They may have lost influence. Ask for one thing they still want protected. || ربما فقد التأثير. اسأله عن شيء واحد يريد حمايته.
 = "Is this really necessary?" || «هل هذا ضروري فعلًا؟» || They may lack time. Explain the risk in one line. || ربما ينقصه الوقت. وضّح الخطر في سطر.
 q: Which sentence shows empathy without giving in? || أي جملة تظهر تعاطفًا دون تنازل؟
 + "I see the delay hurts you. We still need the test result before we approve." || «أرى أن التأخير يضرك، وما زلنا نحتاج نتيجة الاختبار قبل الاعتماد.»
@@ -1400,7 +1400,7 @@ step: Listen to the end and write the words down. || استمع حتى النه�
 step: Ask: "Which part, and what would better look like?" || اسأل: «أي جزء؟ وكيف يبدو الأفضل؟»
 step: Say what you will change and when you will show it. || قل ما ستغيره ومتى ستعرضه.
 step: Show the new version and ask if the point is solved. || اعرض النسخة الجديدة واسأل هل حُلت النقطة.
-weak: "You approved the same style last month, and nobody gave me time." || «حضرتك وافقت على نفس الأسلوب الشهر الماضي، ومحدش إداني وقت.»
+weak: "You approved the same style last month, and nobody gave me time." || «وافقت أنت على الأسلوب نفسه الشهر الماضي، ولم يمنحني أحد وقتًا.»
 strong: "Thank you. Is the problem the order of the images or the amount of text? I will cut the text by half and show you at 2 pm." || «شكرًا لك. هل المشكلة في ترتيب الصور أم في كمية النص؟ سأقلل النص إلى النصف وأعرضها الساعة 2.»
 diff: The weak answer defends the past. The strong one finds the exact problem and moves the work forward the same day. || الإجابة الضعيفة تدافع عن الماضي. أما القوية فتحدد المشكلة بدقة وتقدم العمل في اليوم نفسه.
 mistake: Agreeing quickly without understanding || الموافقة السريعة دون فهم
@@ -1457,7 +1457,7 @@ step: Repeat the request to show that you heard it. || أعد الطلب لتو�
 step: State the fact that limits you. || اذكر الحقيقة التي تحدّك.
 step: Offer two realistic options. || قدّم بديلين واقعيين.
 step: Ask the person to choose, and write the choice down. || اطلب من الشخص الاختيار ووثّقه.
-weak: "Hmm… ok, I will try to do both…" (and nothing is finished) || «ممم… ماشي، هحاول أعمل الاتنين…» (ولا ينتهي شيء)
+weak: "Hmm… ok, I will try to do both…" (and nothing is finished) || «حسنًا… سأحاول إنجاز الاثنين…» (ولا ينتهي شيء)
 strong: "You need an image for tomorrow. I am on the escape check until 7 pm. I can send last week's view with new furniture by 9 am, or a full rendering on Wednesday. Which one do you want?" || «تحتاج صورة للغد. أنا في مراجعة مسارات الهروب حتى 7 مساءً. أستطيع إرسال مشهد الأسبوع الماضي بأثاث جديد قبل 9 صباحًا، أو صورة كاملة يوم الأربعاء. أيهما تختار؟»
 diff: The weak reply hides a conflict until tomorrow. The strong one shows it now and leaves the choice with the person who asked. || الرد الضعيف يخفي التعارض حتى الغد. أما القوي فيظهره الآن ويترك الاختيار لصاحب الطلب.
 mistake: Starting with a long apology || البدء باعتذار طويل
@@ -1468,7 +1468,7 @@ do sort: Passive, aggressive or assertive? || سلبي أم عدواني أم ح
 [a] Passive || سلبي
 [b] Aggressive || عدواني
 [c] Assertive || حازم
-a> "If you want… no problem… I will stay late again." || «لو عايز… مفيش مشكلة… هسهر تاني.»
+a> "If you want… no problem… I will stay late again." || «إذا أردت… لا مشكلة… سأسهر مرة أخرى.»
 b> "You always bring things late!" || «أنت دائمًا تطلب متأخرًا!»
 c> "I can start on it tomorrow at 10." || «أستطيع البدء فيه غدًا الساعة 10.»
 c> "I will not sign before the check is finished." || «لن أوقّع قبل انتهاء المراجعة.»
@@ -1482,7 +1482,7 @@ q: Two managers give you urgent tasks for the same afternoon. What do you do? ||
 q: Which reply is assertive? || أي رد حازم؟
 + "I can review ten sheets today, not thirty. Which ten matter most?" || «أستطيع مراجعة عشر لوحات اليوم وليس ثلاثين. أيها الأهم؟»
 - "Thirty sheets? Are you serious?" || «ثلاثون لوحة؟ هل أنت جاد؟»
-- "Maybe… let me see… I will try." || «ربما… خليني أشوف… هحاول.»
+- "Maybe… let me see… I will try." || «ربما… دعني أرى… سأحاول.»
 - "Fine, I will do all thirty, but please do not blame me for the mistakes." || «حسنًا سأراجع الثلاثين كلها، لكن لا تلمني على الأخطاء.»
 ? It gives a fact, a limit and a choice. || تعطي حقيقة وحدًا واختيارًا.
 m: What makes a refusal easier to accept? || ما الذي يجعل الرفض أسهل قبولًا؟
@@ -1575,7 +1575,7 @@ step: Notice the body signal: heat, tight jaw, fast speech. || لاحظ إشار
 step: Breathe out slowly and name the feeling to yourself. || ازفر ببطء وسمِّ الشعور لنفسك.
 step: Ask: "What do I want from this meeting?" || اسأل: «ماذا أريد من هذا الاجتماع؟»
 step: Reply to the content now. Talk about the behavior later, in private. || رد على المحتوى الآن، وتحدث عن السلوك لاحقًا على انفراد.
-weak: "At least I can draw. You only criticize." (in front of the client) || «على الأقل أنا بعرف أرسم، إنما أنت بتنتقد بس.» (أمام العميل)
+weak: "At least I can draw. You only criticize." (in front of the client) || «على الأقل أنا أجيد الرسم، أما أنت فتنتقد فقط.» (أمام العميل)
 strong: In the meeting: "Thank you. Is the concern the drainage or the thickness?" Later: "When you laughed at the detail in front of the client, I found it hard to continue. Please bring me technical comments before the meeting." || في الاجتماع: «شكرًا. هل الملاحظة على الصرف أم على السماكة؟» ثم لاحقًا: «عندما ضحكت من التفصيلة أمام العميل صعب عليّ الاستمرار. أرجو أن تعطيني ملاحظاتك الفنية قبل الاجتماع.»
 diff: The weak reply wins a second and loses the client's respect. The strong one keeps the meeting on the work and solves the behavior privately. || الرد الضعيف يكسب لحظة ويخسر احترام العميل. أما القوي فيبقي الاجتماع في العمل ويحل السلوك على انفراد.
 mistake: Pretending you feel nothing until you explode || التظاهر بعدم الشعور حتى الانفجار
@@ -1597,7 +1597,7 @@ q: Which sentence describes impact without blame? || أي جملة تصف الأ
 + "When the date changed today, I had to cancel a check." || «عندما تغيّر الموعد اليوم اضطررت لإلغاء مراجعة.»
 - "You never respect my time." || «أنت لا تحترم وقتي أبدًا.»
 - "Everyone thinks you are disorganized." || «الجميع يرى أنك غير منظم.»
-- "It is fine, forget it." || «عادي، انسَ الموضوع.»
+- "It is fine, forget it." || «لا بأس، انسَ الموضوع.»
 ? It gives a fact and its effect, so the other person can respond. || تعطي حقيقة وأثرها، فيستطيع الآخر الرد.
 q: You notice that late changes always make you react sharply. What is the best use of this knowledge? || لاحظت أن التغييرات المتأخرة تجعلك حادًا دائمًا. ما أفضل استفادة من ذلك؟
 + Prepare one calm sentence for the next late change || تجهيز جملة هادئة للتغيير القادم
@@ -1630,7 +1630,7 @@ step: Choose the one task that needs your best attention. || اختر المهم
 step: Block 45 to 90 minutes and show it in your calendar. || احجز من 45 إلى 90 دقيقة وأظهرها في التقويم.
 step: Close chat and email, and keep the phone for calls only. || أغلق الدردشة والبريد واترك الهاتف للمكالمات فقط.
 step: Write down where you stopped before you switch. || اكتب أين توقفت قبل الانتقال.
-weak: Checking levels with chat open, "in case someone needs me". || مراجعة المناسيب والدردشة مفتوحة «لو حد احتاجني».
+weak: Checking levels with chat open, "in case someone needs me". || مراجعة المناسيب والدردشة مفتوحة «إذا احتاجني أحد».
 strong: Calendar: "9:00–10:15 stair check, call me if site stops." Messages answered at 10:15 and 14:00. || التقويم: «9:00–10:15 مراجعة السلم، اتصلوا إذا توقف الموقع.» والرد على الرسائل 10:15 و14:00.
 diff: The weak way gives everyone a small part of you. The strong one gives the stair full attention and still leaves a door for emergencies. || الطريقة الضعيفة تعطي الجميع جزءًا صغيرًا منك. أما القوية فتعطي السلم انتباهًا كاملًا وتترك بابًا للطوارئ.
 mistake: Filling the best hour of the day with email || ملء أفضل ساعة في اليوم بالبريد
@@ -1688,7 +1688,7 @@ step: Write the result you own and who uses it. || اكتب النتيجة ال�
 step: Confirm that the next person can continue. || تأكد أن الشخص التالي يستطيع الاستمرار.
 step: If a date is in danger, tell people the same day. || إذا كان الموعد مهددًا فأخبر الناس في اليوم نفسه.
 step: Close the loop: say when it is really finished. || أغلق الدائرة: أخبر عندما ينتهي الأمر فعلًا.
-weak: "I sent it on Sunday. What they did with it is not my problem." || «أنا بعته يوم الأحد. اللي عملوه بيه مش مشكلتي.»
+weak: "I sent it on Sunday. What they did with it is not my problem." || «أرسلته يوم الأحد. وما فعلوه به ليس مشكلتي.»
 strong: "I called the contractor on Monday to confirm the schedule. Two door types had no fire rating. I corrected them, and the order went out on Tuesday." || «اتصلت بالمقاول يوم الاثنين لتأكيد الجدول. كان ينقص نوعين من الأبواب تصنيف الحريق، فصححتهما وخرجت الطلبية يوم الثلاثاء.»
 diff: The weak answer protects the person. The strong one protects the project by checking one step after the task. || الإجابة الضعيفة تحمي الشخص. أما القوية فتحمي المشروع بمتابعة خطوة واحدة بعد المهمة.
 mistake: Waiting for a reminder before you report a delay || انتظار التذكير قبل الإبلاغ عن التأخير
@@ -1718,7 +1718,7 @@ q: You see an error in a sheet approved by another discipline. What is right? ||
 q: What is the best way to bring a problem to your manager? || ما أفضل طريقة لعرض مشكلة على مديرك؟
 + Fact, effect, two options and your recommendation || الحقيقة والأثر وخياران وتوصيتك
 - A long story of who caused it || قصة طويلة عمن تسبب فيها
-- Only the sentence "we have a problem" || جملة «عندنا مشكلة» فقط
+- Only the sentence "we have a problem" || جملة «لدينا مشكلة» فقط
 - An email without a request || بريد دون طلب
 ? The manager can decide in a minute, and you show ownership. || يستطيع المدير القرار في دقيقة وتظهر أنت مسؤوليتك.
 apply: Choose one thing you sent this week. Check whether the receiver could use it, close what is missing and record the difference. || اختر شيئًا أرسلته هذا الأسبوع. تحقق هل استطاع المستلم استخدامه وأكمل الناقص وسجّل الفرق.
@@ -1747,7 +1747,7 @@ step: Write the claim in one sentence. || اكتب الادعاء في جملة.
 step: Mark each part as fact, assumption or opinion. || صنّف كل جزء: حقيقة أو افتراض أو رأي.
 step: Write two other explanations. || اكتب تفسيرين آخرين.
 step: Choose the cheapest check that could prove you wrong. || اختر أرخص اختبار قد يثبت خطأك.
-weak: "It is obviously the AC. Tell the contractor to install bigger units." || «واضح إنه التكييف. قولوا للمقاول يركب وحدات أكبر.»
+weak: "It is obviously the AC. Tell the contractor to install bigger units." || «من الواضح أنه التكييف. أخبروا المقاول بتركيب وحدات أكبر.»
 strong: "Fact: west rooms are 4°C warmer at 4 pm. Possible causes: glass, missing shade, airflow. Checking the glass data sheet takes one hour, so we start there." || «الحقيقة: الغرف الغربية أدفأ بـ4 درجات الساعة 4 مساءً. الأسباب الممكنة: الزجاج أو غياب التظليل أو تدفق الهواء. مراجعة بيانات الزجاج تستغرق ساعة، فلنبدأ بها.»
 diff: The weak version jumps from a feeling to a cost. The strong one lists causes and starts with the cheapest check. || النسخة الضعيفة تقفز من شعور إلى تكلفة. أما القوية فتسرد الأسباب وتبدأ بأرخص اختبار.
 mistake: Asking only people who agree with you || سؤال من يتفقون معك فقط

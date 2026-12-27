@@ -1,6 +1,6 @@
 // Sector guides use general professional knowledge. Project names and grouping follow kadesigns-eg.com/projects (read on 2026-12-27).
 === communities
-icon: home
+icon: house
 title: Residential communities || المجتمعات السكنية
 intro: Homes and shared places that must work for families for decades, and for the developer from day one. || منازل وأماكن مشتركة يجب أن تنجح للأسر لعقود، وللمطور من اليوم الأول.
 projects: VALLIS | MIST | 31WEST | Park Central | Taj City Gardens | Moon Valley 2 Compound
@@ -38,7 +38,7 @@ q: Which change usually simplifies a large community most? || أي تغيير ي
 ? Repetition reduces drawings, cost and mistakes. || التكرار يقلل الرسومات والتكلفة والأخطاء.
 
 === hospitality
-icon: sun
+icon: hotel
 title: Hospitality & resorts || الضيافة والمنتجعات
 intro: Guest experience in front, efficient service behind, and an operator who must run both. || تجربة النزيل في الأمام وخدمة فعالة في الخلف ومشغل يدير الاثنين.
 projects: D.O.S.E | Abu Tig Hill | Veneto, Marassi | Soul Luxury Beach Resort | Swissotel Living Jeddah | Fanadir Town Houses
@@ -76,7 +76,7 @@ q: Which plan review reveals service problems fastest? || أي مراجعة لل
 ? Following a real flow exposes crossings and gaps. || تتبع الحركة الفعلية يكشف التقاطعات والفجوات.
 
 === mixeduse
-icon: grid
+icon: store
 title: Mixed-use, retail & workplaces || متعدد الاستخدامات والتجزئة والعمل
 intro: Different users, hours and owners share one structure, one site and one set of services. || مستخدمون وساعات وملاك مختلفون يشتركون في منشأ وموقع وخدمات واحدة.
 projects: Il-Bosco Radical 1 | Mivida Business Park | The Place, Mivida | Campus+, District 5 | Al-Rajhi Tower | Mercedes Showroom
@@ -114,7 +114,7 @@ q: Why define landlord and tenant work limits early? || لماذا تُحدد ح
 ? Gaps and overlaps become disputes during fit-out. || الفجوات والتداخلات تتحول إلى خلافات أثناء التجهيز.
 
 === education
-icon: book
+icon: graduation-cap
 title: Education || التعليم
 intro: Safe, clear and healthy places where hundreds of children and staff move at the same minute. || أماكن آمنة وواضحة وصحية يتحرك فيها مئات الأطفال والعاملين في الدقيقة نفسها.
 projects: AIS, Belle Vie | AIS, Uptown Cairo | TU Berlin University
@@ -152,7 +152,7 @@ q: A reading corner is hidden from every adult. What do you do? || ركن قرا
 ? Good design supports natural supervision. || التصميم الجيد يدعم الإشراف الطبيعي.
 
 === healthcare
-icon: heart
+icon: hospital
 title: Healthcare || الرعاية الصحية
 intro: Clinical safety, clean flows and calm spaces, planned with the people who will work there. || سلامة إكلينيكية ومسارات نظيفة وأماكن هادئة تُخطط مع من سيعملون فيها.
 projects: Equine Hospital
@@ -190,7 +190,7 @@ q: Dirty linen crosses the visitor lobby on the plan. What is the right response
 ? Separate flows by design wherever you can. || افصل المسارات بالتصميم كلما أمكن.
 
 === mobility
-icon: arrows
+icon: train-front
 title: Transport & public infrastructure || النقل والبنية العامة
 intro: Clear, safe movement for very large numbers of people, every day and in emergencies. || حركة واضحة وآمنة لأعداد كبيرة جدًا من الناس يوميًا وفي الطوارئ.
 projects: Transportation Hub | Cairo LRT Stations
@@ -228,7 +228,7 @@ q: Five authorities must approve. How do you control the process? || خمس جه
 ? Approvals depend on each other, so they need one view. || الاعتمادات مترابطة وتحتاج رؤية واحدة.
 
 === culture
-icon: star
+icon: landmark
 title: Museums & public buildings || المتاحف والمباني العامة
 intro: Places that protect valuable objects, tell a clear story and welcome everyone. || أماكن تحمي مقتنيات ثمينة وتروي قصة واضحة وترحب بالجميع.
 projects: Al-Ula Museum | Al Qassem Museum | Arar Museum | El-Ehsaa Museum | Ghamama Museum

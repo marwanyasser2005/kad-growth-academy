@@ -1,44 +1,59 @@
-import {esc} from "../core/dom.mjs";
-import {storageStatus} from "../core/state.mjs";
-import {T,route,state} from "../core/store.mjs";
-import {team} from "../core/team.mjs";
+// The frame around every page: side navigation, header, mobile navigation and footer.
+import {cls,esc} from "../core/dom.mjs";
+import {T,number,route,state} from "../core/store.mjs";
+import {team,can} from "../core/team.mjs";
+import {unread} from "../core/notices.mjs";
 import {icon} from "./icons.mjs";
+import {iconButton} from "./components.mjs";
 
-export function getNav(){
- return [
-  {title:T("LEARN","التعلّم"),items:[
-   ["/","home",T("Home","الرئيسية")],
-   ["/plan","target",T("My plan","خطتي")],
-   ["/academy","compass",T("Tracks","المسارات")],
-   ["/sectors","grid",T("Sectors","القطاعات")],
-   ["/library","play",T("Video library","مكتبة الفيديو")]
-  ]},
-  {title:T("USE IT","التطبيق"),items:[
-   ["/practice","layers",T("Practice cases","مواقف التطبيق")],
-   ["/toolkit","tool",T("Tools","الأدوات")],
-   ["/notes","pen",T("My notes","ملاحظاتي")],
-   ["/progress","chart",T("My progress","تقدمي")],
-   ["/team","users",T("Team","الفريق")]
-  ]}
- ];
+// [path, icon, label, other path starts that belong to it, permission]
+export const NAV=()=>[
+  ["",[["/","house",T("Home","الرئيسية")],["/learning","book-open",T("My learning","تعلمي"),["/lesson","/test"]]]],
+  [T("Learn","التعلم"),[["/academies","library",T("Academies","الأكاديميات"),["/tracks"]],["/plan","route",T("Development plan","خطة التطوير"),["/career","/onboarding","/mentoring"]],["/skills","target",T("Skills","المهارات")]]],
+  [T("Practice","التطبيق"),[["/practice","flask-conical",T("Practice lab","معمل التطبيق")],["/ai","brain-circuit",T("AI workspace","مساحة الذكاء الاصطناعي")]]],
+  [T("Find","المعرفة"),[["/knowledge","folder",T("Knowledge hub","مركز المعرفة")],["/resources","clipboard-list",T("Templates","النماذج")],["/innovation","lightbulb",T("Innovation hub","مركز الابتكار")]]],
+  [T("My record","سجلي"),[["/progress","chart-column",T("My progress","تقدمي")],["/achievements","award",T("Achievements","الإنجازات"),["/certificate"]]]],
+  [T("Manage","الإدارة"),[["/team","users",T("My team","فريقي"),[],"team"],["/analytics","chart-line",T("Analytics","التحليلات"),[],"analytics"],["/studio","pencil",T("Content studio","استوديو المحتوى"),[],"content"],["/admin","settings",T("Administration","إدارة النظام"),[],"admin"]]]
+];
+const active=([path,,,also=[]])=>path==="/"?route.path==="/":[path,...also].some(p=>route.path===p||route.path.startsWith(`${p}/`));
+const link=item=>`<a class="nav" href="#${item[0]}"${active(item)?' aria-current="page"':""}${state.prefs.sidebar==="mini"?` title="${esc(item[2])}"`:""}>${icon(item[1])}<span>${item[2]}</span></a>`;
+export function sidebar(){
+  const groups=NAV().map(([title,items])=>[title,items.filter(i=>!i[4]||can(i[4]))]).filter(([,items])=>items.length);
+  const mini=state.prefs.sidebar==="mini";
+  return `<a class="side-brand" href="#/" aria-label="KAD ELEVATE Academy"><img src="assets/kad-wordmark.png" alt="" width="77" height="30"><span>ELEVATE<br>${T("Academy","أكاديمية")}</span><button type="button" class="icon-btn small side-close" data-action="close-menu" aria-label="${T("Close menu","إغلاق القائمة")}">${icon("x")}</button></a>
+  <nav class="side-nav" aria-label="${T("Main navigation","التنقل الرئيسي")}">${groups.map(([title,items])=>`<div class="side-group">${title?`<h2>${title}</h2>`:""}${items.map(link).join("")}</div>`).join("")}</nav>
+  <div class="side-foot"><button type="button" data-action="toggle-sidebar" aria-expanded="${!mini}">${icon(mini?"panel-left-open":"panel-left-close")}<span>${T("Collapse","طي القائمة")}</span></button></div>`;
 }
-const ALSO_ACTIVE={"/academy":["/unit"],"/library":["/learn","/leadership","/saved"],"/progress":["/assessment","/achievements","/certificate","/capstone"]};
-export function activeNav(path){
- if(path==="/")return route.path==="/"||route.path==="/home";
- return [path,...(ALSO_ACTIVE[path]||[])].some(p=>route.path===p||route.path.startsWith(p+"/"));
+export function crumbs(items){
+  if(!items?.length)return `<ol class="crumbs"></ol>`;
+  return `<nav class="crumbs" aria-label="${T("You are here","موقعك الحالي")}"><ol class="crumbs">${items.map(([label,path],i)=>`<li>${i?icon("chevron-right"):""}${path&&i<items.length-1?`<a href="#${path}">${esc(label)}</a>`:`<span aria-current="page">${esc(label)}</span>`}</li>`).join("")}</ol></nav>`;
 }
-export function shell(content){
- if(!state.language)return `<a href="#main" class="skip-link">Skip to content · انتقل إلى المحتوى</a><main id="main" tabindex="-1" class="gate-main">${content}</main><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="modal-root"></div>`;
- const name=state.profile.name.trim(),current=href=>activeNav(href)?'class="active" aria-current="page"':"";
- return `<a href="#main" class="skip-link">${T("Skip to content","انتقل إلى المحتوى")}</a>
- <div class="mobile-overlay" data-action="close-menu"></div>
- <aside class="sidebar" id="sidebar" aria-label="${T("Main navigation","القائمة الرئيسية")}">
- <a class="brand" href="#/" aria-label="KAD Elevate"><span class="brand-logo"><img src="./assets/kad-logo.png" data-kad-logo alt="Kader & Associates Designs"></span><span class="brand-caption">ELEVATE <span>ACADEMY</span></span></a>
- <div class="nav-scroll">${getNav().map(group=>`<div class="nav-group"><div class="nav-label">${group.title}</div>${group.items.map(([href,ic,label])=>`<a class="nav-link ${activeNav(href)?"active":""}" href="#${href}" ${activeNav(href)?'aria-current="page"':""}>${icon(ic)}<span>${label}</span></a>`).join("")}</div>`).join("")}</div>
- <div class="sidebar-bottom"><a href="#/help">${icon("help")}${T("Help & support","المساعدة والدعم")}</a><a href="#/settings">${icon("settings")}${T("Settings","الإعدادات")}</a><div class="open-indicator"><span></span>${team.user?`${T("TEAM ACCOUNT","حساب الفريق")} · ${esc(team.user.name)}`:T("PERSONAL MODE · THIS DEVICE","وضع شخصي · هذا الجهاز")}</div></div></aside>
- <div class="app-main"><header class="topbar"><div class="topbar-left"><button class="icon-btn mobile-menu" data-action="toggle-menu" aria-label="${T("Open navigation","فتح القائمة")}" aria-controls="sidebar" aria-expanded="false">${icon("menu")}</button><div class="breadcrumb">KAD ELEVATE <span>/</span> <strong>${T("Academy","الأكاديمية")}</strong></div></div><div class="topbar-right"><form class="top-search" id="global-search" role="search">${icon("search")}<label class="sr-only" for="search-all">${T("Search the academy","ابحث في الأكاديمية")}</label><input id="search-all" name="q" placeholder="${T("Skill, sector or tool...","مهارة أو قطاع أو أداة...")}" maxlength="100"><kbd>/</kbd></form><button class="language-btn" data-action="language" aria-label="${T("Switch to Arabic — العربية","التبديل إلى الإنجليزية — EN")}">${icon("globe")}<span>${T("العربية","EN")}</span></button><a class="profile-avatar" href="#/profile" aria-label="${T("My profile","ملفي")}">${name?esc(name[0].toUpperCase()):icon("user")}</a></div></header>
- <main id="main" tabindex="-1"><div id="storage-alert" class="notice warning ${storageStatus.available?"hidden":""}">${icon("info")}<div>${T("Local storage is unavailable. Your changes are in memory only; export a backup in Settings before leaving.","التخزين المحلي غير متاح. تغييراتك في الذاكرة فقط؛ صدّر نسخة من الإعدادات قبل المغادرة.")}</div></div>${content}</main>
- <footer class="footer"><div><strong>KAD ELEVATE</strong><span>${T("Learn with purpose. Lead with confidence.","تعلّم بهدف. وقُد بثقة.")}</span></div><nav aria-label="${T("Footer","روابط إضافية")}"><a href="#/library">${T("Library","المكتبة")}</a><a href="#/toolkit">${T("Tools","الأدوات")}</a><a href="#/notes">${T("Notes","الملاحظات")}</a><a href="#/about">${T("About","عن المنصة")}</a><a href="#/privacy">${T("Privacy","الخصوصية")}</a></nav><small>${team.user?T("Progress is saved to your team account. Notes stay on this device.","يُحفظ التقدم في حساب الفريق، وتبقى الملاحظات على هذا الجهاز."):T("Personal mode keeps your record on this device.","يحفظ الوضع الشخصي سجلك على هذا الجهاز.")}</small></footer></div>
- <div id="toast" class="toast" role="status" aria-live="polite"></div><div id="modal-root"></div>
- <nav class="bottom-nav" aria-label="${T("Primary","التنقل الرئيسي")}">${[["/","home",T("Home","الرئيسية")],["/plan","target",T("Plan","خطتي")],["/academy","compass",T("Tracks","المسارات")],["/progress","chart",T("Progress","تقدمي")],["/team","users",T("Team","الفريق")]].map(([href,ico,label])=>`<a href="#${href}" ${current(href)}>${icon(ico)}<span>${label}</span></a>`).join("")}</nav>`;
+export const initials=name=>{const parts=String(name||"").trim().split(/\s+/).filter(Boolean);return parts.length?parts.slice(0,2).map(p=>[...p][0]).join(state.language==="ar"?"‌":"").toUpperCase():"";};
+export function header(trail){
+  const n=unread(),name=team.user?.name||state.profile.name;
+  return `${iconButton("menu",T("Open menu","فتح القائمة"),{action:"open-menu",attrs:'aria-controls="side" aria-expanded="false"'}).replace("icon-btn","icon-btn menu-btn")}${crumbs(trail)}
+  <button type="button" class="find" data-action="palette" aria-label="${T("Search","بحث")}">${icon("search")}<span>${T("Search or jump to…","ابحث أو انتقل إلى…")}</span><kbd dir="ltr">Ctrl K</kbd></button>
+  <button type="button" class="lang-btn hide-s" data-action="language" lang="${state.language==="ar"?"en":"ar"}" aria-label="${state.language==="ar"?"Switch to English":"التبديل إلى العربية"}">${state.language==="ar"?"EN":"ع"}</button>
+  <span class="hide-s">${iconButton(document.documentElement.dataset.theme==="dark"?"sun":"moon",document.documentElement.dataset.theme==="dark"?T("Light theme","المظهر الفاتح"):T("Dark theme","المظهر الداكن"),{action:"theme"})}</span>
+  <a class="icon-btn" href="#/notifications" aria-label="${T("Notifications","الإشعارات")}${n?` (${number(n)})`:""}">${icon("bell")}${n?`<span class="badge-n" aria-hidden="true">${number(Math.min(n,99))}</span>`:""}</a>
+  <div class="pop"><button type="button" class="icon-btn" data-action="account-menu" aria-haspopup="true" aria-expanded="false" aria-label="${T("Account menu","قائمة الحساب")}"><span class="avatar">${esc(initials(name))||icon("user","s")}</span></button><div id="account-menu" hidden></div></div>`;
+}
+export const accountMenu=()=>`<div class="menu">${[["/profile","user",T("Profile","الملف الشخصي")],["/notes","notebook-pen",T("Notes","ملاحظاتي")],["/settings","sliders-horizontal",T("Settings","الإعدادات")],["/help","life-buoy",T("Help","المساعدة")],["/privacy","shield",T("Privacy","الخصوصية")]].map(([p,i,l])=>`<a href="#${p}">${icon(i)}${l}</a>`).join("")}<hr>
+  <button type="button" data-action="language">${icon("languages")}${state.language==="ar"?"English":"العربية"}</button><button type="button" data-action="theme">${icon(document.documentElement.dataset.theme==="dark"?"sun":"moon")}${document.documentElement.dataset.theme==="dark"?T("Light theme","المظهر الفاتح"):T("Dark theme","المظهر الداكن")}</button>
+  ${team.available?`<hr>${team.user?`<button type="button" data-action="sign-out">${icon("log-out")}${T("Sign out","تسجيل الخروج")}</button>`:`<a href="#/signin">${icon("log-in")}${T("Sign in","تسجيل الدخول")}</a>`}`:""}</div>`;
+export function dock(){
+  const items=[["/","house",T("Home","الرئيسية")],["/learning","book-open",T("Learning","تعلمي"),["/lesson","/test"]],["/academies","library",T("Academies","الأكاديميات"),["/tracks"]],["/practice","flask-conical",T("Practice","التطبيق")]];
+  return `${items.map(i=>`<a href="#${i[0]}"${active(i)?' aria-current="page"':""}>${icon(i[1])}<span>${i[2]}</span></a>`).join("")}<button type="button" data-action="open-menu">${icon("menu")}<span>${T("Menu","القائمة")}</span></button>`;
+}
+export const footer=()=>`<span>© 2026 KADesigns · ${T("Internal learning platform","منصة تعلم داخلية")}</span><nav aria-label="${T("More pages","صفحات أخرى")}"><a href="#/about">${T("About","عن المنصة")}</a><a href="#/company">${T("The company","الشركة")}</a><a href="#/sources">${T("Sources","المصادر")}</a><a href="#/privacy">${T("Privacy","الخصوصية")}</a><a href="#/terms">${T("Terms of use","شروط الاستخدام")}</a></nav>`;
+export function banner(){
+  if(team.offline)return `<div class="banner" role="status">${icon("cloud-off")}<span>${T("The team service cannot be reached. You can keep learning; your work is sent when the connection returns.","تعذر الوصول إلى خدمة الفريق. يمكنك متابعة التعلم وسيُرسل عملك عند عودة الاتصال.")}</span><button type="button" class="link" data-action="team-retry">${T("Try again","إعادة المحاولة")}</button></div>`;
+  if(team.expired)return `<div class="banner" role="status">${icon("clock-alert")}<span>${T("Your session has ended. Sign in to send your latest work.","انتهت جلستك. سجّل الدخول لإرسال آخر أعمالك.")}</span><a class="link" href="#/signin">${T("Sign in","تسجيل الدخول")}</a></div>`;
+  return "";
+}
+export function shell(content,trail){
+  return `<a class="skip" href="#main" data-action="skip">${T("Skip to content","انتقل إلى المحتوى")}</a>
+  <div class="${cls("app",state.prefs.sidebar==="mini"&&"mini")}"><aside class="side" id="side">${sidebar()}</aside><div class="scrim" data-action="close-menu"></div>
+  <div class="frame"><header class="head">${header(trail)}</header><div id="banner">${banner()}</div><main class="main" id="main" tabindex="-1">${content}</main><footer class="foot">${footer()}</footer></div>
+  <nav class="dock" aria-label="${T("Quick navigation","تنقل سريع")}">${dock()}</nav></div>`;
 }

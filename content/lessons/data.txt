@@ -190,7 +190,7 @@ step: Write the claimed cause as "A leads to B because…". || اكتب السب
 step: Write two other explanations. || اكتب تفسيرين آخرين.
 step: Compare similar cases. || قارن حالات متشابهة.
 step: Try the change in a small group and watch both groups. || جرّب التغيير في مجموعة صغيرة وراقب المجموعتين.
-weak: "Teams with the new software have fewer errors. The software works." || «الفرق اللي معاها البرنامج الجديد أخطاؤها أقل. يبقى البرنامج شغال.»
+weak: "Teams with the new software have fewer errors. The software works." || «الفرق التي لديها البرنامج الجديد أخطاؤها أقل، إذن البرنامج ناجح.»
 strong: "The software went first to our most experienced teams. We now compare two similar teams for two months: one with it, one without." || «ذهب البرنامج أولًا إلى أكثر فرقنا خبرة. لذلك نقارن الآن فريقين متشابهين لشهرين: أحدهما به والآخر دونه.»
 diff: Experience may explain the difference. The strong plan separates the software from the people. || قد تفسر الخبرة الفرق. والخطة القوية تفصل أثر البرنامج عن الأشخاص.
 mistake: Using one success story as proof || استخدام قصة نجاح واحدة كدليل
@@ -354,7 +354,7 @@ step: Ask the users which decision they take with it. || اسأل المستخد
 step: Draw it on paper, and let them use the paper once. || ارسمها على ورقة ودعهم يستخدمونها مرة.
 step: Prepare one clean table for each kind of data. || جهّز جدولًا نظيفًا لكل نوع بيانات.
 step: Build, compare with a manual count, then publish. || ابنِ وقارن بعد يدوي ثم انشر.
-weak: "Put everything on it. They can filter." || «حط كل حاجة، وهم يفلتروا.»
+weak: "Put everything on it. They can filter." || «ضع كل شيء، وليقوموا هم بالتصفية.»
 strong: "For discipline leads, every Monday: open comments by age, RFIs over four days, sheets due this week. Updated at 7:00. A click shows the list." || «لقادة التخصصات كل اثنين: الملاحظات المفتوحة حسب العمر والاستفسارات فوق أربعة أيام واللوحات المستحقة هذا الأسبوع. تتحدث الساعة 7:00 والضغط يعرض القائمة.»
 diff: "Everything" leaves the work to the reader. The strong plan has a user, a moment and three questions. || «كل حاجة» تترك العمل للقارئ. أما الخطة القوية فلها مستخدم ووقت وثلاثة أسئلة.
 mistake: Showing green lights without explaining the rule || عرض أضواء خضراء دون توضيح القاعدة
@@ -410,7 +410,7 @@ step: Write the recommendation in one sentence. || اكتب التوصية في 
 step: Choose the one chart that supports it. || اختر الرسم الواحد الذي يدعمها.
 step: Add effect in hours, money or risk, with its basis. || أضف الأثر بالساعات أو المال أو الخطر مع أساسه.
 step: Name the limit and the next check. || اذكر الحد والمراجعة القادمة.
-weak: "Here are the tables. As you can see, there is a lot of rework." || «دي الجداول، وزي ما انتوا شايفين فيه إعادة شغل كتير.»
+weak: "Here are the tables. As you can see, there is a lot of rework." || «هذه هي الجداول، وكما ترون هناك إعادة عمل كثيرة.»
 strong: "A third of our rework in May came from one cause: late lift data. That was about 60 hours. We suggest asking for lift data at concept stage and checking the result in September. Basis: 41 records from three projects." || «ثلث إعادة العمل في مايو جاء من سبب واحد: تأخر بيانات المصاعد، أي نحو 60 ساعة. نقترح طلبها في مرحلة الفكرة ومراجعة النتيجة في سبتمبر. الأساس: 41 سجلًا من ثلاثة مشروعات.»
 diff: The weak version asks the audience to find the point. The strong one gives fact, effect, action, check and basis. || النسخة الضعيفة تطلب من الجمهور إيجاد النقطة. أما القوية فتعطي الحقيقة والأثر والإجراء والمراجعة والأساس.
 mistake: Starting with the method || البدء بالمنهجية

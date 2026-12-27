@@ -493,7 +493,7 @@ step: Hold a 30-minute talk with each person in the first two weeks. || اجلس
 step: Agree three team results with your own manager. || اتفق مع مديرك على ثلاث نتائج للفريق.
 step: Set one weekly plan meeting and one check time. || حدد اجتماع خطة أسبوعيًا ووقت مراجعة.
 step: Hand over two of your old tasks completely. || سلّم مهمتين من مهامك القديمة بالكامل.
-weak: "I will fix the sheets myself tonight. It takes too long to explain." || «هصلح اللوحات بنفسي الليلة. الشرح بياخد وقت.»
+weak: "I will fix the sheets myself tonight. It takes too long to explain." || «سأصلح اللوحات بنفسي الليلة، فالشرح يستغرق وقتًا.»
 strong: "Omar, please lead the stair package. Here is a good example and the check list. Let us look at the first sheet together tomorrow at 11." || «عمر، تولَّ حزمة السلالم. هذا مثال جيد وقائمة المراجعة. نراجع أول لوحة معًا غدًا الساعة 11.»
 diff: Fixing it yourself helps one night. Explaining it once helps the whole year. || الإصلاح بنفسك يفيد ليلة واحدة، والشرح مرة يفيد العام كله.
 mistake: Trying to stay "one of the friends" and avoiding every hard talk || محاولة البقاء «واحدًا من الأصدقاء» وتجنب كل حديث صعب
@@ -608,7 +608,7 @@ step: In your next one-to-one, ask what gives energy and what takes it. || في 
 step: Fix one small obstacle within a week. || أزل عائقًا صغيرًا خلال أسبوع.
 step: Thank one person a week for a specific result. || اشكر شخصًا كل أسبوع على نتيجة محددة.
 step: Check over a month that recognition reached everybody who earned it. || راجع خلال شهر أن التقدير وصل إلى كل من يستحقه.
-weak: "Great job, everyone!" || «شغل ممتاز يا جماعة!»
+weak: "Great job, everyone!" || «عمل ممتاز للجميع!»
 strong: "Mariam found the level conflict on A-301 before issue. That saved us a redesign of the ramp. Thank you, Mariam." || «اكتشفت مريم تعارض المنسوب في A-301 قبل الإصدار، ووفّر ذلك إعادة تصميم المنحدر. شكرًا يا مريم.»
 diff: General praise is forgotten in a minute. Specific praise shows the team which behavior matters. || المديح العام يُنسى في دقيقة. والمحدد يوضح للفريق أي سلوك مهم.
 mistake: Praising long hours instead of good results || مدح ساعات العمل الطويلة بدل النتائج الجيدة
@@ -617,9 +617,9 @@ tip: Ask whether the person prefers public or private thanks. || اسأل هل �
 tip: Tell your own manager who did the work, by name. || أخبر مديرك باسم من نفذ العمل.
 do spot: Select the parts that weaken this message to the team. || اختر الأجزاء التي تضعف هذه الرسالة للفريق.
 . "The tender went out on Sunday, two days early." || «صدر الطرح يوم الأحد قبل الموعد بيومين.»
-* "As usual, some people worked and others did not." || «كالعادة، ناس اشتغلت وناس لا.» || It shames without a name or a fact. || يُحرج دون اسم أو حقيقة.
+* "As usual, some people worked and others did not." || «كالعادة، بعضهم عمل وبعضهم لم يعمل.» || It shames without a name or a fact. || يُحرج دون اسم أو حقيقة.
 . "Hany's checklist caught 14 missing references." || «قائمة هاني كشفت 14 مرجعًا ناقصًا.»
-* "If you continue, there may be a big surprise." || «لو كملتوا كده هيكون فيه مفاجأة كبيرة.» || It hints at a promise that may not come true. || يلمح إلى وعد قد لا يتحقق.
+* "If you continue, there may be a big surprise." || «إذا واصلتم هكذا فقد تكون هناك مفاجأة كبيرة.» || It hints at a promise that may not come true. || يلمح إلى وعد قد لا يتحقق.
 . "Thursday is free of meetings so that everyone can rest and tidy up." || «يوم الخميس دون اجتماعات حتى يرتاح الجميع ويرتبوا ملفاتهم.»
 q: Which thank-you teaches the team most? || أي شكر يعلّم الفريق أكثر؟
 + "Your sketch let the site continue the same day." || «رسمك التوضيحي سمح للموقع بالاستمرار في اليوم نفسه.»
@@ -665,7 +665,7 @@ step: Invite problems in every meeting: "What could hurt us this week?" || اط�
 step: When someone reports, say thank you and ask for facts. || عندما يبلغ أحدهم اشكره واسأل عن الحقائق.
 step: Fix the effect together, without looking for a culprit. || عالجوا الأثر معًا دون البحث عن مذنب.
 step: Tell the team what changed because someone spoke up. || أخبر الفريق بما تغيّر لأن أحدهم تحدث.
-weak: "How could you miss this? Do you know what it costs?" || «إزاي فاتتك حاجة زي دي؟ عارف ده هيكلف كام؟»
+weak: "How could you miss this? Do you know what it costs?" || «كيف فاتك هذا؟ هل تعرف كم سيكلف؟»
 strong: "Thank you for telling me today. Which openings are affected? Let us call structure now. On Thursday we will look at how our check missed it." || «شكرًا لإخباري اليوم. ما الفتحات المتأثرة؟ لنتصل بالإنشائي الآن. ويوم الخميس ندرس كيف فاتت مراجعتنا.»
 diff: The weak reaction punishes honesty, so the next error stays hidden. The strong one keeps the standard and rewards early news. || رد الفعل الضعيف يعاقب الصراحة فيبقى الخطأ التالي مخفيًا. أما القوي فيحافظ على المعيار ويكافئ الإبلاغ المبكر.
 mistake: Saying "my door is always open" and then answering with irritation || قول «بابي مفتوح دائمًا» ثم الرد بضيق
@@ -727,7 +727,7 @@ step: Open the talk with the purpose and the facts. || افتح الحديث ب�
 step: Ask for their view and listen for the cause. || اسأل عن رأيه واستمع للسبب.
 step: Agree actions, support, a date and how you will measure. || اتفقا على الإجراءات والدعم والموعد وطريقة القياس.
 step: Follow up on the date and recognize progress. || تابع في الموعد وقدّر التقدم.
-weak: "People are complaining about you. You need to change your attitude." || «الناس بتشتكي منك. لازم تغيّر أسلوبك.»
+weak: "People are complaining about you. You need to change your attitude." || «الناس يشتكون منك. يجب أن تغيّر أسلوبك.»
 strong: "The last three packages came two to four days late, and each had missing references. The team corrected them for about ten hours. I want to understand what is behind it. What do you see?" || «آخر ثلاث حزم وصلت متأخرة من يومين إلى أربعة وفي كل منها مراجع ناقصة، وصححها الفريق في نحو عشر ساعات. أريد فهم السبب. كيف ترى الأمر؟»
 diff: The weak opening attacks a person with rumors. The strong one gives facts and effect, then opens a real question. || البداية الضعيفة تهاجم شخصًا بالشائعات. أما القوية فتعطي حقائق وأثرًا ثم تطرح سؤالًا حقيقيًا.
 mistake: Waiting for the yearly appraisal || الانتظار حتى التقييم السنوي
@@ -785,9 +785,9 @@ step: List next month's work with hours for each role. || اكتب عمل الش
 step: Write real available hours next to it. || اكتب بجواره الساعات المتاحة فعلًا.
 step: Mark weeks above 85% and find the cause. || حدد الأسابيع فوق 85% وابحث عن السبب.
 step: Agree one choice with the project managers and record it. || اتفق مع مديري المشروعات على اختيار واحد وسجّله.
-weak: "We are all very busy, but we will manage somehow." || «كلنا مشغولين جدًا بس هنتصرف.»
+weak: "We are all very busy, but we will manage somehow." || «كلنا مشغولون جدًا لكننا سنتدبر الأمر.»
 strong: "In week 32 we need 140 hours of structural checking and have 90. Options: move the villa issue by one week, or borrow a checker for three days. I recommend the first." || «في الأسبوع 32 نحتاج 140 ساعة مراجعة إنشائية ولدينا 90. البدائل: تأجيل إصدار الفيلا أسبوعًا أو استعارة مراجع لثلاثة أيام. أوصي بالأول.»
-diff: "Somehow" hides the gap. Two numbers and two options let managers decide in a minute. || «هنتصرف» تخفي الفجوة. أما رقمان وبديلان فتجعل المديرين يقررون في دقيقة.
+diff: "Somehow" hides the gap. Two numbers and two options let managers decide in a minute. || «سنتدبر الأمر» تخفي الفجوة. أما رقمان وبديلان فتجعل المديرين يقررون في دقيقة.
 mistake: Planning people at 100% || تخطيط الأشخاص عند 100%
 mistake: Giving every urgent task to the most reliable person || إعطاء كل مهمة عاجلة لأكثر شخص يُعتمد عليه
 tip: Review capacity every Thursday for the next four weeks. || راجع القدرات كل خميس للأسابيع الأربعة القادمة.
@@ -845,7 +845,7 @@ step: Gather a small group and name one decision maker. || اجمع مجموعة
 step: Tell the team what you know, what is open and when you will speak again. || أخبر الفريق بما تعرفه وما هو مفتوح ومتى ستتحدث مجددًا.
 step: Keep the time you promised, even without news. || التزم بالموعد حتى دون أخبار.
 step: Review afterwards what you will change. || راجع لاحقًا ما ستغيره.
-weak: "There is nothing to worry about." (and then silence for four days) || «مفيش حاجة تقلق.» (ثم صمت أربعة أيام)
+weak: "There is nothing to worry about." (and then silence for four days) || «لا يوجد ما يدعو للقلق.» (ثم صمت أربعة أيام)
 strong: "We know: payments from one client stopped today. We do not know: for how long. Salaries this month are covered, finance has confirmed it. Work on the hospital continues. Next update tomorrow at 12." || «نعرف أن مدفوعات أحد العملاء توقفت اليوم. لا نعرف المدة. رواتب هذا الشهر مغطاة وأكدت المالية ذلك. العمل في المستشفى مستمر. التحديث القادم غدًا الساعة 12.»
 diff: The weak message asks for trust without facts. The strong one separates known and unknown, and promises a time. || الرسالة الضعيفة تطلب الثقة دون حقائق. أما القوية فتفصل المعروف عن المجهول وتعد بموعد.
 mistake: Promising an outcome nobody can guarantee || الوعد بنتيجة لا يضمنها أحد
@@ -906,7 +906,7 @@ step: Ask the team which repeated task wastes most time. || اسأل الفري�
 step: Confirm the approved tool and data limits with IT or management. || أكد الأداة المعتمدة وحدود البيانات مع تقنية المعلومات أو الإدارة.
 step: Run a four-week trial with volunteers and record time and errors. || نفّذ تجربة أربعة أسابيع مع متطوعين وسجّل الوقت والأخطاء.
 step: Share results, good and bad, and decide together. || شارك النتائج الجيدة والسيئة وقرروا معًا.
-weak: "From Sunday everyone must use AI. We have to be modern." || «من يوم الأحد الكل يستخدم الذكاء الاصطناعي. لازم نبقى متطورين.»
+weak: "From Sunday everyone must use AI. We have to be modern." || «من يوم الأحد يستخدم الجميع الذكاء الاصطناعي. يجب أن نواكب العصر.»
 strong: "For four weeks three volunteers will draft meeting minutes with the approved tool. No client names. We compare total time and errors with last month, then decide." || «لمدة أربعة أسابيع سيكتب ثلاثة متطوعين مسودات المحاضر بالأداة المعتمدة دون أسماء عملاء. نقارن الوقت الكامل والأخطاء بالشهر الماضي ثم نقرر.»
 diff: The weak order has no purpose, limit or measure. The strong plan has a task, a rule, a team and a decision point. || الأمر الضعيف بلا هدف أو حد أو قياس. أما الخطة القوية فلها مهمة وقاعدة وفريق ونقطة قرار.
 mistake: Counting only the minutes saved in drafting || احتساب الدقائق الموفرة في الصياغة فقط

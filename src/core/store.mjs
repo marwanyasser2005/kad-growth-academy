@@ -1,54 +1,53 @@
-import {academyCompletionStats,completionStats,unitComplete} from "./engine.mjs";
+// The open record and everything a page needs to read or change it.
+import {REFLECTION_MIN,unitComplete} from "./engine.mjs";
+import {PASS,dueReviews} from "./assess.mjs";
+import {academy,academyLessons,catalog,department as findDepartment,lessonCard,sector,stage as findStage} from "./content.mjs";
+import {localDay,today} from "./dom.mjs";
 import {deleteSnapshot,readSnapshot,writeSnapshot} from "./idb.mjs";
+import {recommend} from "./recommend.mjs";
+import {skillStatus,skillTargets} from "./skills.mjs";
 import {STORAGE_KEY,accountKey,freshState,loadState,recoverStorage,saveState,storageStatus,validateImport} from "./state.mjs";
-import {academyTracks,academyUnits,developmentLevels} from "../data/academy.mjs";
-import {buildPlan,normalizeDepartment} from "../data/departments.mjs";
-import {getSector} from "../data/sectors.mjs";
-import {curriculum} from "../data/curriculum.mjs";
-import {questionBank} from "../data/questions.mjs";
 
 export let state=freshState();
-export let route={path:"/",params:new URLSearchParams()};
-export const lessonList=curriculum.lessons;
-export const moduleList=curriculum.modules;
-export const getTrack=id=>academyTracks.find(track=>track.id===id);
-export const getUnit=id=>academyUnits.find(unit=>unit.id===id);
-export const unitProgressFor=id=>state.unitProgress?.[id]||{};
-export const upsertUnitProgress=id=>(state.unitProgress??={},state.unitProgress[id]??={readConfirmed:false,attempts:[],bestScore:0,application:""});
-export const academyProgress=()=>academyCompletionStats(academyUnits,state.unitProgress||{});
+export let route={path:"/",params:{},query:new URLSearchParams()};
+export const setRoute=next=>{route=next;};
 export const T=(en,ar)=>state.language==="ar"?ar:en;
-export const tr=obj=>typeof obj==="string"?obj:(obj?.[state.language]??obj?.en??"");
-export const i18nLang=()=>state.language==="ar"?"ar-EG-u-nu-latn":"en-GB";
-export const getLesson=id=>lessonList.find(l=>l.id===id);
-export const getModule=id=>moduleList.find(m=>m.id===id);
-export const effectiveVideo=l=>state.contentOverrides[l.id]?.youtubeId||l.youtubeId;
-export const progressFor=id=>state.progress[id]||{};
-export const upsertProgress=id=>(state.progress[id]??={watched:[],attempts:[],bestScore:0,reflection:"",selfConfirmed:false});
-export const stats=()=>completionStats(lessonList,state.progress);
-export const countQuestions=()=>Object.values(questionBank).reduce((s,q)=>s+q.length,0);
-export const localLabel=()=>T("Saved on this device","محفوظ على هذا الجهاز");
-export const number=n=>Number(n).toLocaleString(i18nLang());
-// Arabic counts: 1, 2, 3–10 and 11 or more take different noun forms.
-export const plural=(n,[one,many],[single,two,few,rest])=>state.language!=="ar"?(n===1?one:many):n===1?single:n===2?two:n%100>=3&&n%100<=10?few:rest;
-export const emptyDash=()=>T("Not measured","لم يُقَس بعد");
-export const langLabel=l=>l==="ar"?T("Arabic","العربية"):T("English","الإنجليزية");
-export const difficultyLabel=l=>T({foundation:"Foundation",intermediate:"Intermediate",advanced:"Deep dive"}[l],{foundation:"تأسيسي",intermediate:"متوسط",advanced:"متعمّق"}[l]);
+export const tr=pair=>typeof pair==="string"?pair:(pair?.[state.language]??pair?.en??"");
+export const locale=()=>state.language==="ar"?"ar-EG-u-nu-latn":"en-GB";
+export const number=n=>Number(n).toLocaleString(locale());
+export const percent=n=>`${number(Math.round(n))}%`;
+// Arabic counts: 1, 2, 3–10 and 11 or more take different noun forms. Returns number and noun together.
+export function count(n,[one,many],[single,two,few,rest]){
+  if(state.language!=="ar")return `${number(n)} ${n===1?one:many}`;
+  if(n===1)return single;if(n===2)return two;
+  return `${number(n)} ${n%100>=3&&n%100<=10?few:rest}`;
+}
+export const nLessons=n=>count(n,["lesson","lessons"],["درس واحد","درسان","دروس","درسًا"]);
+export const nQuestions=n=>count(n,["question","questions"],["سؤال واحد","سؤالان","أسئلة","سؤالًا"]);
+export const nMinutes=n=>count(n,["min","min"],["دقيقة","دقيقتان","دقائق","دقيقة"]);
+export const nHours=n=>count(n,["hour","hours"],["ساعة واحدة","ساعتان","ساعات","ساعة"]);
+export const nTime=minutes=>minutes<90?nMinutes(minutes):`${T("about","نحو")} ${nHours(Math.round(minutes/60))}`;
+export const nDays=n=>count(n,["day","days"],["يوم واحد","يومان","أيام","يومًا"]);
+export const nMissed=n=>count(n,["wrong answer","wrong answers"],["إجابة خاطئة واحدة","إجابتان خاطئتان","إجابات خاطئة","إجابة خاطئة"]);
+export const nPeople=n=>count(n,["person","people"],["شخص واحد","شخصان","أشخاص","شخصًا"]);
+export function dateText(value,options={day:"numeric",month:"short",year:"numeric"}){
+  if(!value)return "—";const d=/^\d{4}-\d{2}-\d{2}$/.test(value)?new Date(`${value}T12:00:00`):new Date(value);
+  return Number.isNaN(d.getTime())?"—":d.toLocaleDateString(locale(),options);
+}
+export const timeText=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString(locale(),{hour:"numeric",minute:"2-digit"});};
 
-// ---- The open record: personal, or one per signed-in team account ----
+// ---- Saving ----
 const ACTIVE_ACCOUNT="kad-growth.active-account";
 export let recordKey=STORAGE_KEY;
-export function rememberedAccount(){try{return localStorage.getItem(ACTIVE_ACCOUNT)||"";}catch{return "";}}
+export const rememberedAccount=()=>{try{return localStorage.getItem(ACTIVE_ACCOUNT)||"";}catch{return "";}};
 function rememberAccount(userId){try{if(userId)localStorage.setItem(ACTIVE_ACCOUNT,userId);else localStorage.removeItem(ACTIVE_ACCOUNT);}catch{}}
 let snapshotTimer=null;
-export function flushSnapshot(){
-  if(!snapshotTimer)return;
-  clearTimeout(snapshotTimer);snapshotTimer=null;
-  writeSnapshot(recordKey,state).catch(()=>{});
-}
+const listeners=new Set();
+export const onSave=fn=>listeners.add(fn);
+export function flushSnapshot(){if(!snapshotTimer)return;clearTimeout(snapshotTimer);snapshotTimer=null;writeSnapshot(recordKey,state).catch(()=>{});}
 export function persist(){
   if(!state.language)return true;
-  const ok=saveState(state,null,recordKey);
-  document.querySelector("#storage-alert")?.classList.toggle("hidden",ok);
+  const ok=saveState(state,null,recordKey);for(const fn of listeners)fn(ok);
   clearTimeout(snapshotTimer);snapshotTimer=setTimeout(flushSnapshot,400);
   return ok;
 }
@@ -56,8 +55,7 @@ export function replaceState(next){state=next;persist();}
 // Opens a record. When the working copy is missing or damaged, the IndexedDB copy is restored.
 export async function openRecord(userId=""){
   flushSnapshot();
-  const language=state.language;
-  recordKey=userId?accountKey(userId):STORAGE_KEY;rememberAccount(userId);
+  const {language}=state;recordKey=userId?accountKey(userId):STORAGE_KEY;rememberAccount(userId);
   state=loadState(null,recordKey);
   const damaged=!storageStatus.available;let restored=false;
   if(damaged||storageStatus.empty){
@@ -74,32 +72,93 @@ export async function openRecord(userId=""){
   return {restored};
 }
 export async function resetRecord(){
-  const {language}=state;
-  clearTimeout(snapshotTimer);snapshotTimer=null;
+  const {language}=state;clearTimeout(snapshotTimer);snapshotTimer=null;
   recoverStorage(null,recordKey);try{localStorage.removeItem(`${recordKey}.damaged`);}catch{}await deleteSnapshot(recordKey).catch(()=>{});
   state=freshState();state.language=language;persist();
 }
 export async function forgetAccountRecord(userId){
-  const key=accountKey(userId);
-  if(key===recordKey){clearTimeout(snapshotTimer);snapshotTimer=null;}
-  try{localStorage.removeItem(key);}catch{}
-  await deleteSnapshot(key).catch(()=>{});
+  const key=accountKey(userId);if(key===recordKey){clearTimeout(snapshotTimer);snapshotTimer=null;}
+  try{localStorage.removeItem(key);}catch{}await deleteSnapshot(key).catch(()=>{});
 }
 // Another tab saved the same record: adopt it, so an older tab cannot overwrite newer work.
 export function adoptExternalChange(event){
   if(event.key!==recordKey||!event.newValue)return false;
   try{state=validateImport(JSON.parse(event.newValue));return true;}catch{return false;}
 }
-export const setRoute=next=>{route=next;};
 
-// ---- Development plan ----
-export const department=()=>normalizeDepartment(state.profile.department);
-export const plan=()=>buildPlan(academyUnits,{department:department(),stage:state.profile.role,ratings:state.skillRatings||{},interests:(state.profile.sectors||[]).flatMap(id=>getSector(id)?.units||[])});
-export function nextUnit(){
-  const open=unit=>unit&&!unitComplete(unitProgressFor(unit.id));
-  return plan().ids.map(getUnit).find(open)||academyUnits.find(open)||academyUnits[0];
+// ---- Team facts that personal mode does not have. team.mjs fills them in. ----
+export const teamFacts={active:false,assignments:[],records:[],companyTargets:null,company:null,features:null,practice:{}};
+
+// ---- Learning ----
+export const progressOf=id=>state.unitProgress[id]||{};
+export const upsertProgress=id=>(state.unitProgress[id]??={readConfirmed:false,attempts:[],bestScore:0,application:""});
+export const isDone=id=>unitComplete(state.unitProgress[id]);
+export const isStarted=id=>{const p=state.unitProgress[id];return Boolean(p&&(p.readConfirmed||p.bestScore||p.application?.trim()||p.attempts?.length))||Boolean(state.activities[id]);};
+export const shareDone=ids=>ids.length?Math.round(ids.filter(isDone).length/ids.length*100):0;
+export const testOf=(kind,ref)=>state.tests[`${kind}:${ref}`]||{attempts:[],best:0,passedAt:null};
+export const testPassed=(kind,ref)=>testOf(kind,ref).best>=PASS;
+export const reviewsDue=()=>dueReviews(state.reviews).filter(r=>lessonCard(r.lesson));
+export const myDepartment=()=>findDepartment(state.profile.department)||null;
+export const myStage=()=>findStage(state.profile.role)||null;
+export const mySectors=()=>(state.profile.sectors||[]).map(sector).filter(Boolean);
+export const targets=()=>skillTargets({department:myDepartment(),rank:Number(myStage()?.rank||0),company:teamFacts.companyTargets});
+export function practiceCount(skillId){
+  const lessons=catalog.lessons.filter(l=>l.skills.includes(skillId)&&(state.unitProgress[l.id]?.application||"").trim().length>=80).length;
+  const runs=catalog.simulations.filter(s=>s.skills.includes(skillId)&&state.simulations[s.id]?.runs?.length).length;
+  return lessons+runs;
 }
-// The level a learner is working on: the first level that still has unfinished units.
-export function workingLevel(){
-  return developmentLevels.find(level=>academyUnits.some(unit=>unit.level===level.id&&!unitComplete(unitProgressFor(unit.id))))||developmentLevels.at(-1);
+export function statuses(){
+  const goal=targets(),out={};
+  for(const s of catalog.skills)out[s.id]=skillStatus({skill:s.id,lessons:catalog.lessons,progress:state.unitProgress,target:goal[s.id]||null,self:state.selfSkills[s.id]||null,records:teamFacts.records,practice:practiceCount(s.id)});
+  return out;
 }
+// Lessons whose questions were answered wrongly in module, final or review tests.
+export function missedLessons(){
+  const out={};
+  for(const [key,test] of Object.entries(state.tests)){if(key.startsWith("base:"))continue;const last=test.attempts.at(-1);if(!last?.wrong?.length)continue;for(const q of last.wrong){const id=q.replace(/-q\d+$/,"");out[id]=(out[id]||0)+1;}}
+  return out;
+}
+export function journeyLessons(){
+  const current=state.onboarding.journey&&journeys.find(j=>j.id===state.onboarding.journey);if(!current)return [];
+  return current.phases.flatMap(p=>p.tasks).filter(t=>t.lesson&&!state.onboarding.done[t.id]).slice(0,4).map(t=>t.lesson);
+}
+let journeys=[];export const setJourneys=list=>{journeys=list||[];};
+export function recommendations(){
+  const order=catalog.academies.flatMap(a=>a.modules.flatMap(m=>m.lessons));
+  return recommend({lessons:catalog.lessons,progress:state.unitProgress,department:myDepartment(),stage:myStage(),statuses:myStage()||Object.keys(state.selfSkills).length?statuses():{},
+    assignments:teamFacts.assignments.filter(a=>a.status==="assigned"&&a.lesson),pinned:state.plan.pinned,hidden:state.plan.hidden,missed:missedLessons(),
+    goalSkills:state.plan.goals.filter(g=>!g.done&&g.skill).map(g=>g.skill),sectors:mySectors().map(s=>s.lessons),journey:journeyLessons(),order,today:today()});
+}
+export function academyState(a){
+  const lessons=academyLessons(a),done=lessons.filter(l=>isDone(l.id)).length;
+  const tests=a.modules.filter(m=>testPassed("module",`${a.id}.${m.id}`)).length;
+  return {lessons:lessons.length,done,percent:lessons.length?Math.round(done/lessons.length*100):0,tests,modules:a.modules.length,final:testPassed("final",a.id),minutes:lessons.reduce((sum,l)=>sum+l.minutes,0)};
+}
+// An academy record needs every required module and the final test. Modules named "advanced" are optional.
+export const requiredModules=a=>a.modules.filter(m=>m.id!=="advanced");
+export function academyRecordReady(a){return requiredModules(a).every(m=>m.lessons.every(isDone))&&testPassed("final",a.id);}
+
+// ---- Activity: points and minutes are added up per day and only on this record ----
+export const POINTS={read:5,lesson:15,application:10,module:30,final:60,review:8,simulation:12,activity:4,base:10,idea:10};
+export function addActivity(kind,minutes=0){
+  const day=today(),entry=state.activity[day]??={minutes:0,points:0};
+  entry.points=Math.min(5000,entry.points+(POINTS[kind]||0));entry.minutes=Math.min(1440,entry.minutes+minutes);
+}
+export const weekStart=(date=new Date())=>{const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return d;}; // Sunday, the first work day in Egypt
+export function weekDays(date=new Date()){const start=weekStart(date);return Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);const key=localDay(d);return {key,date:d,...(state.activity[key]||{minutes:0,points:0})};});}
+export const weekMinutes=()=>weekDays().reduce((sum,d)=>sum+d.minutes,0);
+export const totalPoints=()=>Object.values(state.activity).reduce((sum,d)=>sum+(d.points||0),0);
+export function weekStreak(){
+  let weeks=0;const start=weekStart();
+  for(let i=0;i<520;i++){const d=new Date(start);d.setDate(d.getDate()-7*i);if(weekDays(d).some(x=>x.minutes>0))weeks++;else if(i>0)break;}
+  return weeks;
+}
+export function remember(type,id){state.recent=[{type,id,at:new Date().toISOString()},...state.recent.filter(r=>!(r.type===type&&r.id===id))].slice(0,20);persist();}
+export const isMarked=(type,id)=>state.marks.some(m=>m.type===type&&m.id===id);
+export function toggleMark(type,id){
+  const on=!isMarked(type,id);state.marks=on?[{type,id,at:new Date().toISOString()},...state.marks]:state.marks.filter(m=>!(m.type===type&&m.id===id));
+  if(type==="video")state.saved=on?[...new Set([...state.saved,id])]:state.saved.filter(x=>x!==id);
+  persist();return on;
+}
+export const reflectionReady=text=>typeof text==="string"&&text.trim().length>=REFLECTION_MIN;
+export {academy};

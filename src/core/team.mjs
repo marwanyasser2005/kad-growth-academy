@@ -1,87 +1,99 @@
 // Browser side of Team mode. The server is the source of truth for team records; work done while
 // the connection is down waits in the account record and is sent later.
-import {forgetAccountRecord,openRecord,persist,rememberedAccount,state,upsertUnitProgress} from "./store.mjs";
+import {addTeamContent,lessonCard} from "./content.mjs";
+import {forgetAccountRecord,openRecord,persist,rememberedAccount,state,teamFacts,upsertProgress} from "./store.mjs";
+import {serverNotices} from "./notices.mjs";
 
-export const team={available:false,checked:false,user:null,data:null,csrf:"",expired:false};
-export class TeamError extends Error{constructor(code,message,status=0){super(message);this.code=code;this.status=status;}}
+export const team={available:false,checked:false,user:null,permissions:[],data:null,csrf:"",expired:false,offline:false,features:{},company:null};
+export class TeamError extends Error{constructor(code,message,status=0,details=null){super(message);this.code=code;this.status=status;this.details=details;}}
 export async function request(method,path,body){
   let response;
-  try{response=await fetch(path,{method,credentials:"same-origin",headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
+  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
   catch{throw new TeamError("OFFLINE","The team service cannot be reached");}
   let data=null;try{data=await response.json();}catch{}
   if(!data)throw new TeamError("UNAVAILABLE","The team service is not available here",response.status);
-  if(!response.ok)throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status);
+  if(!response.ok){if(response.status===401&&team.user&&path!=="/auth/login")team.expired=true;throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}
   return data;
 }
-export const canManage=()=>["manager","admin"].includes(team.user?.role);
+export const can=permission=>Boolean(team.user&&!team.user.mustChangePassword&&team.permissions.includes(permission));
+export const signedIn=()=>Boolean(team.user&&!team.user.mustChangePassword);
+export const feature=name=>Boolean(team.features?.[name]);
 
 function mergeServerProgress(rows){
   // The server copy wins, except for work on this device that is still waiting to be sent.
   const pending=new Set((state.teamQueue||[]).map(item=>item.unitId));
   for(const row of rows){
     if(pending.has(row.unit_id))continue;
-    Object.assign(upsertUnitProgress(row.unit_id),{readConfirmed:Boolean(row.read_confirmed),application:row.application,bestScore:row.best_score,completedAt:row.completed_at});
+    Object.assign(upsertProgress(row.unit_id),{readConfirmed:Boolean(row.read_confirmed),application:row.application,bestScore:row.best_score,completedAt:row.completed_at});
+    if(row.best_score>=80)state.reviews[row.unit_id]??={at:row.completed_at||row.updated_at};
   }
 }
-export async function refresh(){
-  const me=await request("GET","/api/me");
-  team.user=me.user;team.csrf=me.csrfToken;team.expired=false;team.data={...team.data,...me};
-  if(me.user.mustChangePassword)return;
-  if(rememberedAccount()!==me.user.id)await openRecord(me.user.id);
+function applyMe(me){
+  team.user=me.user;team.csrf=me.csrfToken;team.permissions=me.permissions||[];team.features=me.features||{};team.company=me.company||null;team.expired=false;team.offline=false;team.data={...team.data,...me};
+  teamFacts.active=true;teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];
+  teamFacts.assignments=(me.assignments||[]).map(a=>({id:a.id,lesson:lessonCard(a.unit_id)?a.unit_id:"",due:a.due_at||"",by:a.assigned_by,status:a.status,at:a.created_at}));
+  serverNotices.items=(me.notifications||[]).map(n=>({id:n.id,type:n.kind,title:n.title,text:n.body,path:n.link||"/",at:n.created_at,read:Boolean(n.read_at)}));
+  if(me.content?.length)addTeamContent(me.content,async id=>(await request("GET",`/content/lessons/${encodeURIComponent(id)}`)).lesson);
+}
+export async function refreshTeam(){
+  const me=await request("GET","/me");
+  if(!me.user.mustChangePassword&&rememberedAccount()!==me.user.id)await openRecord(me.user.id);
+  applyMe(me);if(me.user.mustChangePassword)return;
   if(!state.profile.name)state.profile.name=me.user.name;
   if(me.user.department)state.profile.department=me.user.department;
   if(me.user.stage)state.profile.role=me.user.stage;
-  mergeServerProgress(me.progress);persist();
-  const [evidence,members,shared]=await Promise.all([request("GET","/api/evidence"),canManage()?request("GET","/api/manager/team"):null,canManage()?request("GET","/api/manager/evidence"):null]);
-  Object.assign(team.data,{evidence:evidence.evidence,members:members?.members||[],shared:shared?.evidence||[]});
+  if(me.preferences?.language&&!state.language)state.language=me.preferences.language;
+  mergeServerProgress(me.progress||[]);
+  for(const [id,test] of Object.entries(me.tests||{})){const own=state.tests[id]??={attempts:[],best:0,passedAt:null};own.best=Math.max(own.best||0,test.best||0);own.passedAt=own.passedAt||test.passedAt||null;if(test.last)own.attempts=[...own.attempts.filter(a=>a.at!==test.last.at),test.last].slice(-100);}
+  persist();
 }
 // Returns "signed-in", "signed-out", "ended" (a remembered session is over), "offline" or "personal".
 export async function connect(){
-  try{const health=await request("GET","/api/health");team.available=health.mode==="team";}
-  catch(error){team.checked=true;if(error.code==="OFFLINE"&&rememberedAccount()){team.available=true;return "offline";}return "personal";}
-  team.checked=true;if(!team.available)return "personal";
-  try{await refresh();await flushQueue();return "signed-in";}
+  // Only the team server marks its page, so a static copy of the site never calls an API that is not there.
+  team.checked=true;team.available=document.querySelector('meta[name="kad-mode"]')?.content==="team";if(!team.available)return "personal";
+  try{await refreshTeam();await flushQueue();return "signed-in";}
   catch(error){
-    if(error.status!==401)return "offline";
-    team.user=null;team.data=null;team.csrf="";
-    if(!rememberedAccount())return "signed-out";
+    if(error.status!==401){team.offline=error.code==="OFFLINE";return "offline";}
+    clearTeam();if(!rememberedAccount())return "signed-out";
     await openRecord();return "ended";
   }
 }
+function clearTeam(){
+  Object.assign(team,{user:null,permissions:[],data:null,csrf:"",expired:false,features:{},company:null});serverNotices.items=[];
+  Object.assign(teamFacts,{active:false,assignments:[],records:[],companyTargets:null,company:null});
+}
 export async function signIn(email,password){
-  const result=await request("POST","/api/auth/login",{email,password});
-  team.csrf=result.csrfToken;team.user=result.user;await refresh();await flushQueue();
+  const result=await request("POST","/auth/login",{email,password});team.csrf=result.csrfToken;team.user=result.user;await refreshTeam();await flushQueue();
 }
 export async function signOut(keepCopy){
   const userId=team.user?.id||rememberedAccount();
-  await request("POST","/api/auth/logout").catch(error=>{if(error.status!==401)throw error;});
+  await request("POST","/auth/logout",{}).catch(error=>{if(error.status!==401)throw error;});
   if(!keepCopy&&userId)await forgetAccountRecord(userId);
-  Object.assign(team,{user:null,data:null,csrf:"",expired:false});
-  await openRecord();
+  clearTeam();await openRecord();
 }
+// kind: "progress" | "quiz" | "test". The queue survives a restart, so nothing is lost offline.
 export function enqueue(kind,unitId,payload){
   if(!rememberedAccount())return false;
   const queue=state.teamQueue??=[],existing=kind==="progress"&&queue.find(item=>item.kind==="progress"&&item.unitId===unitId&&!item.sending);
-  if(existing)Object.assign(existing.payload,payload);else queue.push({kind,unitId,payload});
+  if(existing)Object.assign(existing.payload,payload);else queue.push({kind,unitId,payload,id:globalThis.crypto?.randomUUID?.()||String(Date.now())});
   persist();return true;
 }
 let flushing=null;
 export function flushQueue(){return flushing??=drain().finally(()=>{flushing=null;});}
 async function drain(){
-  if(!team.user||team.user.mustChangePassword)return !state.teamQueue?.length;
+  if(!signedIn())return !state.teamQueue?.length;
   while(state.teamQueue?.length){
     const item=state.teamQueue[0],queue=state.teamQueue;item.sending=true;
     try{
-      if(item.kind==="quiz")await request("POST",`/api/quizzes/${encodeURIComponent(item.unitId)}/attempts`,item.payload);
-      else await request("PUT",`/api/progress/${encodeURIComponent(item.unitId)}`,item.payload);
+      if(item.kind==="quiz")await request("POST",`/quizzes/${encodeURIComponent(item.unitId)}/attempts`,{...item.payload,requestId:item.id});
+      else await request("PUT",`/progress/${encodeURIComponent(item.unitId)}`,item.payload);
+      team.offline=false;
     }catch(error){
-      delete item.sending;
-      if(error.status===401)team.expired=true;
+      delete item.sending;if(error.status===401)team.expired=true;if(error.code==="OFFLINE")team.offline=true;
       // Keep the item unless the server says that this exact request can never succeed.
-      if(![400,404,413].includes(error.status)){persist();return false;}
+      if(![400,404,409,413].includes(error.status)){persist();return false;}
     }
-    const index=state.teamQueue.indexOf(item);
-    if(index>=0)state.teamQueue.splice(index,1);else if(state.teamQueue!==queue)return false;
+    const index=state.teamQueue.indexOf(item);if(index>=0)state.teamQueue.splice(index,1);else if(state.teamQueue!==queue)return false;
     persist();
   }
   return true;

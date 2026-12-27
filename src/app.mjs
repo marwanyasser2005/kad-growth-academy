@@ -1,322 +1,158 @@
-import {dateLabel,downloadFile,esc} from "./core/dom.mjs";
-import {REFLECTION_MIN,mergeProgress,safeFilename,validYoutubeId,validateTextFields} from "./core/engine.mjs";
-import {validateImport} from "./core/state.mjs";
-import {T,adoptExternalChange,flushSnapshot,getLesson,lessonList,number,openRecord,persist,recordKey,rememberedAccount,replaceState,resetRecord,route,setRoute,state,tr,upsertProgress} from "./core/store.mjs";
-import {connect,flushQueue,team} from "./core/team.mjs";
-import {academyUnits} from "./data/academy.mjs";
-import {cases,tools} from "./data/practice.mjs";
-import {questionBank} from "./data/questions.mjs";
-import {academyPage} from "./pages/academy.mjs";
-import {countCompleted,exportBackup,profilePage,refreshStorageHealth,settingsPage} from "./pages/account.mjs";
-import {adminPage,editContent,sourceExport} from "./pages/content.mjs";
-import {achievementsPage,addNote,assessmentItems,assessmentPage,certificatePage,editNote,notesPage,progressPage} from "./pages/growth.mjs";
-import {homePage,welcomePage} from "./pages/home.mjs";
-import {aboutPage,helpPage,legalPage,notFoundPage,sourcesPage} from "./pages/info.mjs";
-import {cleanupPlayer,lessonPage,loadVideo,refreshCompletion,startQuiz,submitQuiz} from "./pages/lesson.mjs";
-import {leadershipPage,libraryPage} from "./pages/library.mjs";
-import {planPage,savePlan} from "./pages/plan.mjs";
-import {capstoneFields,capstonePage,casePage,getFieldValues,practicePage,showFieldErrors,toolkitPage} from "./pages/practice.mjs";
-import {searchPage} from "./pages/search.mjs";
-import {retrySectorCheck,saveSectorAnswer,sectorsPage,submitSectorCheck} from "./pages/sectors.mjs";
-import {leaveTeam,setTeamRender,teamAction,teamChange,teamPage,teamSubmit} from "./pages/team.mjs";
-import {confirmRead,draftApplication,retryUnitQuiz,saveAnswer,saveApplication,submitUnitQuiz,unitPage} from "./pages/unit.mjs";
-import {applyTheme,closeModal,confirmDialog,extLink,notice,openModal,settleModal,systemDarkQuery,toast} from "./ui/components.mjs";
-import {shell} from "./ui/shell.mjs";
+// Application frame: start, routes, drawing and events. Pages load on demand.
+import {esc} from "./core/dom.mjs";
+import {ContentError,loadCatalog,loadDetails} from "./core/content.mjs";
+import {handlers,navigate as go,on,setFrame} from "./core/kit.mjs";
+import {T,adoptExternalChange,flushSnapshot,onSave,openRecord,persist,rememberedAccount,route,setJourneys,setRoute,state,toggleMark} from "./core/store.mjs";
+import {connect,flushQueue,refreshTeam,team} from "./core/team.mjs";
+import {alert,applyAppearance,button,closeDialog,dialogOpen,skeleton,toast} from "./ui/components.mjs";
+import {accountMenu,banner,shell} from "./ui/shell.mjs";
 
 const app=document.getElementById("app");
-let pendingImport=null;
-systemDarkQuery?.addEventListener?.("change",()=>{if(state.theme!=="light"&&state.theme!=="dark")applyTheme("system");});
-
-function parseRoute(){
- const raw=location.hash.slice(1)||"/",[path,qs=""]=raw.split("?");
- return {path:path.startsWith("/")?path.replace(/\/+$/,"")||"/":"/404",params:new URLSearchParams(qs)};
-}
-// Page by first path segment. The number is the deepest path each page accepts.
 const PAGES={
- "":[0,homePage],home:[1,homePage],welcome:[1,welcomePage],plan:[1,planPage],academy:[2,academyPage],unit:[2,unitPage],sectors:[2,sectorsPage],search:[1,searchPage],
- leadership:[1,leadershipPage],learn:[2,lessonPage],library:[1,()=>libraryPage()],saved:[1,()=>libraryPage(true)],practice:[2,id=>id?casePage(id):practicePage()],toolkit:[2,toolkitPage],
- assessment:[1,assessmentPage],progress:[1,progressPage],notes:[1,notesPage],capstone:[1,capstonePage],achievements:[1,achievementsPage],certificate:[1,certificatePage],
- profile:[1,profilePage],settings:[1,settingsPage],help:[1,helpPage],about:[1,aboutPage],sources:[1,sourcesPage],privacy:[1,()=>legalPage("privacy")],terms:[1,()=>legalPage("terms")],
- admin:[2,adminPage],team:[3,teamPage]
+  "/":()=>import("./pages/home.mjs"),"/welcome":()=>import("./pages/welcome.mjs"),"/signin":()=>import("./pages/signin.mjs"),
+  "/learning":()=>import("./pages/learning.mjs"),"/academies":()=>import("./pages/academies.mjs"),"/academies/:id":()=>import("./pages/academy.mjs"),"/tracks/:id":()=>import("./pages/track.mjs"),
+  "/lesson/:id":()=>import("./pages/lesson.mjs"),"/test/:kind/:ref":()=>import("./pages/test.mjs"),
+  "/plan":()=>import("./pages/plan.mjs"),"/skills":()=>import("./pages/skills.mjs"),"/skills/:id":()=>import("./pages/skill.mjs"),"/career":()=>import("./pages/career.mjs"),"/onboarding":()=>import("./pages/onboarding.mjs"),"/mentoring":()=>import("./pages/mentoring.mjs"),
+  "/practice":()=>import("./pages/practice.mjs"),"/practice/sim/:id":()=>import("./pages/simulation.mjs"),"/practice/case/:id":()=>import("./pages/case.mjs"),"/practice/challenge":()=>import("./pages/challenge.mjs"),
+  "/ai":()=>import("./pages/ai.mjs"),"/ai/prompts":()=>import("./pages/prompts.mjs"),"/ai/prompts/:id":()=>import("./pages/prompt.mjs"),"/ai/checker":()=>import("./pages/checker.mjs"),"/ai/documents":()=>import("./pages/documents.mjs"),
+  "/knowledge":()=>import("./pages/knowledge.mjs"),"/knowledge/glossary":()=>import("./pages/glossary.mjs"),"/knowledge/sectors":()=>import("./pages/sectors.mjs"),"/knowledge/sectors/:id":()=>import("./pages/sector.mjs"),
+  "/knowledge/videos":()=>import("./pages/videos.mjs"),"/knowledge/video/:id":()=>import("./pages/video.mjs"),"/knowledge/guide/:id":()=>import("./pages/guide.mjs"),"/knowledge/article/:id":()=>import("./pages/article.mjs"),"/knowledge/write":()=>import("./pages/write.mjs"),"/knowledge/write/:id":()=>import("./pages/write.mjs"),
+  "/knowledge/people":()=>import("./pages/people.mjs"),"/knowledge/workshops":()=>import("./pages/workshops.mjs"),"/knowledge/departments":()=>import("./pages/departments.mjs"),"/knowledge/departments/:id":()=>import("./pages/department.mjs"),
+  "/resources":()=>import("./pages/resources.mjs"),"/resources/:id":()=>import("./pages/template.mjs"),"/innovation":()=>import("./pages/innovation.mjs"),"/innovation/:id":()=>import("./pages/idea.mjs"),
+  "/progress":()=>import("./pages/progress.mjs"),"/achievements":()=>import("./pages/achievements.mjs"),"/certificate/:id":()=>import("./pages/certificate.mjs"),"/verify/:code":()=>import("./pages/verify.mjs"),"/notes":()=>import("./pages/notes.mjs"),"/search":()=>import("./pages/search.mjs"),
+  "/notifications":()=>import("./pages/notifications.mjs"),"/profile":()=>import("./pages/profile.mjs"),"/settings":()=>import("./pages/settings.mjs"),"/help":()=>import("./pages/help.mjs"),
+  "/about":()=>import("./pages/about.mjs"),"/company":()=>import("./pages/company.mjs"),"/sources":()=>import("./pages/sources.mjs"),"/privacy":()=>import("./pages/privacy.mjs"),"/terms":()=>import("./pages/terms.mjs"),
+  "/team":()=>import("./pages/team.mjs"),"/team/evidence":()=>import("./pages/evidence.mjs"),"/team/assign":()=>import("./pages/assign.mjs"),"/team/person/:id":()=>import("./pages/person.mjs"),
+  "/analytics":()=>import("./pages/analytics.mjs"),"/studio":()=>import("./pages/studio.mjs"),"/studio/:kind/:id":()=>import("./pages/editor.mjs"),"/admin":()=>import("./pages/admin.mjs"),"/admin/:tab":()=>import("./pages/admin.mjs")
 };
-// Addresses from earlier releases.
-const MOVED={login:"/team",register:"/team","forgot-password":"/team","reset-password":"/team",manager:"/team/members"};
-function pageForRoute(){
- const [name="",...rest]=route.path.split("/").filter(Boolean),page=Object.hasOwn(PAGES,name)?PAGES[name]:null;
- if(!page||rest.length+1>Math.max(1,page[0]))return notFoundPage();
- return page[1](...rest);
+const TABLE=Object.entries(PAGES).map(([pattern,load])=>({pattern,load,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
+// Addresses from releases 1 to 3.
+const MOVED=[[/^\/(home|)$/,"/"],[/^\/academy$/,"/academies"],[/^\/academy\/(.+)$/,"/tracks/$1"],[/^\/unit\/(.+)$/,"/lesson/$1"],[/^\/sectors$/,"/knowledge/sectors"],[/^\/sectors\/(.+)$/,"/knowledge/sectors/$1"],
+  [/^\/(leadership|library)$/,"/knowledge/videos"],[/^\/learn\/(.+)$/,"/knowledge/video/$1"],[/^\/saved$/,"/learning?tab=saved"],[/^\/practice\/(?!sim\/|case\/|challenge$)([^/]+)$/,"/practice/case/$1"],[/^\/toolkit$/,"/resources"],[/^\/toolkit\/(.+)$/,"/resources/$1"],
+  [/^\/assessment$/,"/skills"],[/^\/capstone$/,"/practice/challenge"],[/^\/certificate$/,"/achievements"],[/^\/(login|register|forgot-password|reset-password)$/,"/signin"],[/^\/(manager|team\/members)$/,"/team"],[/^\/team\/(learning|account)$/,"/learning"],[/^\/team\/(people|activity|reports?)$/,"/admin"]];
+
+function parse(){
+  const raw=location.hash.slice(1)||"/",[path,qs=""]=raw.split("?");let clean=path.startsWith("/")?path.replace(/\/+$/,"")||"/":"/404";
+  for(const [from,to] of MOVED)if(from.test(clean)&&!(clean==="/"))return {moved:clean.replace(from,to)+(qs&&!to.includes("?")?`?${qs}`:"")};
+  for(const row of TABLE){const m=row.regex.exec(clean);if(m){const params={};try{for(const [k,v] of Object.entries(m.groups||{}))params[k]=decodeURIComponent(v);}catch{break;}return {path:clean,params,query:new URLSearchParams(qs),row};}}
+  return {path:clean,params:{},query:new URLSearchParams(qs),row:{pattern:"404",load:()=>import("./pages/missing.mjs")}};
 }
-// Pages are rebuilt as a whole, so keyboard focus is put back on the matching control.
 function focusKey(){
- const el=document.activeElement;if(!el||el===document.body||!app.contains(el))return "";
- if(el.id)return `#${CSS.escape(el.id)}`;
- if(el.dataset.action)return `[data-action="${el.dataset.action}"]${el.dataset.id?`[data-id="${CSS.escape(el.dataset.id)}"]`:""}`;
- return "";
+  const el=document.activeElement;if(!el||el===document.body||!app.contains(el))return "";
+  if(el.id)return `#${CSS.escape(el.id)}`;
+  if(el.name&&el.type==="radio")return `[name="${CSS.escape(el.name)}"][value="${CSS.escape(el.value)}"]`;
+  if(el.dataset.action)return `[data-action="${el.dataset.action}"]${["id","value","type"].map(k=>el.dataset[k]?`[data-${k}="${CSS.escape(el.dataset[k])}"]`:"").join("")}`;
+  return el.getAttribute("href")?`a[href="${CSS.escape(el.getAttribute("href"))}"]`:"";
 }
-let renderedPath="";
-function render({keepScroll=false,focus=""}={}){
- const scroll=window.scrollY,previous=keepScroll?focusKey():"";
- cleanupPlayer();setRoute(parseRoute());
- const moved=MOVED[route.path.slice(1)];if(moved){history.replaceState(null,"",`#${moved}`);setRoute(parseRoute());}
- if(!state.language&&route.path!=="/welcome")setRoute({path:"/welcome",params:new URLSearchParams()});
- const root=document.documentElement,language=state.language||"ar";
- root.lang=language;root.dir=language==="ar"?"rtl":"ltr";
- root.classList.toggle("reduced-motion",state.reducedMotion);root.classList.toggle("high-contrast",state.highContrast);applyTheme(state.theme);
- document.body.classList.remove("nav-open","modal-open");settleModal(false);
- if(!route.path.startsWith("/team"))leaveTeam();
- app.innerHTML=shell(pageForRoute());
- document.title=`${document.querySelector("main h1")?.textContent||"KAD ELEVATE"} | KAD ELEVATE Academy`;
- window.scrollTo(0,keepScroll?scroll:0);
- const target=document.querySelector(focus||previous||"none")||(!keepScroll&&renderedPath&&renderedPath!==route.path?document.getElementById("main"):null);
- target?.focus({preventScroll:!focus});
- document.querySelector(".admin-tabs .active")?.scrollIntoView({block:"nearest",inline:"center"});
- renderedPath=route.path;
- if(route.path==="/settings")refreshStorageHealth();
-}
-// For updates that arrive on their own: an open dialog is never replaced under the user.
-let viewIsStale=false;
-function refreshView(){if(document.querySelector(".modal")){viewIsStale=true;return;}render({keepScroll:true});}
-document.addEventListener("kad:modal-closed",()=>{if(viewIsStale){viewIsStale=false;render({keepScroll:true});}});
-setTeamRender(refreshView);
-function navigate(path){if(location.hash===`#${path}`)render();else location.hash=path;}
-document.addEventListener("click",async event=>{
- const section=event.target.closest("[data-section]");
- if(section){event.preventDefault();document.getElementById(section.dataset.section)?.scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});return;}
- const skip=event.target.closest(".skip-link");if(skip){event.preventDefault();document.getElementById("main").focus();return;}
- const el=event.target.closest("[data-action]");if(!el)return;
- const action=el.dataset.action,id=el.dataset.id;
- if(action==="close-modal-backdrop"&&event.target!==el)return;
- if(el.tagName==="A"||el.tagName==="BUTTON")event.preventDefault();
- switch(action){
-  case "toggle-menu":{
-   const open=document.body.classList.toggle("nav-open");el.setAttribute("aria-expanded",String(open));
-   if(open)document.querySelector(".sidebar .nav-link")?.focus();break;
-  }
-  case "close-menu":document.body.classList.remove("nav-open");document.querySelector(".mobile-menu")?.setAttribute("aria-expanded","false");break;
-  case "choose-language":{
-   const lang=el.dataset.lang;
-   if(lang!=="ar"&&lang!=="en")break;
-   state.language=lang;persist();
-   toast(T("Language saved on this device. Progress is preserved.","حُفظت اللغة على هذا الجهاز. التقدم محفوظ."));
-   const wanted=location.hash.slice(1);navigate(wanted&&wanted!=="/welcome"?wanted:"/");
-   break;
-  }
-  case "language":state.language=state.language==="ar"?"en":"ar";persist();render({keepScroll:true});break;
-  case "save-lesson":{
-   if(!getLesson(id))break;
-   state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];persist();
-   document.querySelectorAll(`[data-action="save-lesson"][data-id="${id}"]`).forEach(btn=>{btn.classList.toggle("is-saved",state.saved.includes(id));btn.setAttribute("aria-pressed",String(state.saved.includes(id)));});
-   if(route.path==="/saved")render({keepScroll:true});
-   toast(state.saved.includes(id)?T("Lesson saved.","تم حفظ الدرس."):T("Lesson removed from saved items.","أُزيل الدرس من المحفوظات."));
-   break;
-  }
-  case "start-quiz":case "retry-quiz":startQuiz(id);break;
-  case "focus-reflection":document.getElementById("lesson-reflection")?.focus();document.getElementById("reflection")?.scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});break;
-  case "save-reflection":{
-   const p=upsertProgress(id);p.reflection=document.getElementById("lesson-reflection").value.slice(0,4000);persist();refreshCompletion(id);
-   toast(T("Reflection saved on this device.","تم حفظ التأمل على هذا الجهاز."));break;
-  }
-  case "quick-note":if(addNote(document.getElementById("quick-note").value,id)){document.getElementById("quick-note").value="";toast(T("Idea added to your notes.","أُضيفت الفكرة إلى ملاحظاتك."));}else toast(T("Write a note first.","اكتب ملاحظة أولًا."),"info");break;
-  case "edit-note":editNote(id);break;
-  case "delete-note":if(await confirmDialog(T("Delete this note?","حذف هذه الملاحظة؟"),T("This removes the local note. Exported copies will not change.","سيحذف هذا الملاحظة المحلية دون تغيير النسخ المصدرة."),T("Delete note","احذف الملاحظة"))){state.notes=state.notes.filter(n=>n.id!==id);persist();render({keepScroll:true});toast(T("Note deleted.","تم حذف الملاحظة."));}break;
-  case "export-notes":downloadFile("KAD-notes.txt",state.notes.map(n=>`${dateLabel(n.at,state.language)}\n${getLesson(n.lessonId)?tr(getLesson(n.lessonId).title):""}\n${n.text}`).join("\n\n--------------------\n\n"));break;
-  case "download-tool":{
-   const t=tools.find(t=>t.id===id),form=document.getElementById("tool-form");if(!t||!form)break;
-   const values=getFieldValues(form,t.fields);state.toolValues[id]=values;persist();
-   downloadFile("KAD-"+safeFilename(id)+".txt",`${tr(t.title)}\nKAD Growth | Personal working canvas\n\n`+t.fields.map(f=>`${tr(f.label)}\n${values[f.id]||"—"}`).join("\n\n"));break;
-  }
-  case "export-data":exportBackup();break;
-  case "export-sources":downloadFile("KAD-content-register.json",JSON.stringify(sourceExport(),null,2),"application/json");break;
-  case "export-questions":downloadFile("KAD-bilingual-question-bank.json",JSON.stringify({version:1,notice:"Original formative topic-aligned questions; not official provider exams.",questions:questionBank},null,2),"application/json");break;
-  case "export-issues":downloadFile("KAD-local-issue-reports.json",JSON.stringify({notice:"Locally saved; never sent by the application.",issues:state.issues},null,2),"application/json");break;
-  case "reset-data":
-   if(await confirmDialog(T("Reset all local learning data?","إعادة ضبط كل بيانات التعلم المحلية؟"),T("This deletes the current browser record, including notes and progress. Export a backup before proceeding.","سيحذف سجل المتصفح الحالي، بما فيه الملاحظات والتقدم. صدّر نسخة قبل المتابعة."),T("Reset this device","إعادة ضبط هذا الجهاز"))){
-    await resetRecord();render();toast(T("Local data reset.","تمت إعادة ضبط البيانات المحلية."));
-   }break;
-   case "close-modal":case "close-modal-backdrop":closeModal();pendingImport=null;break;
-   case "import-replace":
-    if(pendingImport){replaceState(pendingImport);pendingImport=null;closeModal();render();toast(T("Backup imported.","تم استيراد النسخة."));}
-    break;
-   case "import-merge":{
-    if(!pendingImport)break;
-    const incoming=pendingImport;pendingImport=null;
-    state.progress=mergeProgress(state.progress,incoming.progress);
-    for(const [id,inc] of Object.entries(incoming.unitProgress||{})){
-     const cur=state.unitProgress?.[id];if(!state.unitProgress)state.unitProgress={};
-     if(!cur){state.unitProgress[id]=inc;continue;}
-     state.unitProgress[id]={...cur,...inc,readConfirmed:Boolean(cur.readConfirmed||inc.readConfirmed),bestScore:Math.max(cur.bestScore||0,inc.bestScore||0),application:(String(inc.application||"").trim().length>String(cur.application||"").trim().length?inc.application:cur.application),attempts:[...(cur.attempts||[]),...(inc.attempts||[])].slice(-20),completedAt:cur.completedAt||inc.completedAt||null};
-    }
-    const seen=new Set(state.notes.map(n=>n.id));
-    for(const n of incoming.notes||[])if(!seen.has(n.id)){state.notes.push(n);seen.add(n.id);}
-    state.saved=[...new Set([...(state.saved||[]),...(incoming.saved||[])])];
-    for(const [k,v] of Object.entries(incoming.quizDrafts||{}))if(!state.quizDrafts[k])state.quizDrafts[k]=v;
-    for(const [k,v] of Object.entries(incoming.practices||{}))if(!state.practices[k])state.practices[k]=v;
-    for(const [k,v] of Object.entries(incoming.toolValues||{}))if(!state.toolValues[k])state.toolValues[k]=v;
-    if(!state.capstone?.fields||Object.keys(state.capstone.fields).length===0)state.capstone=incoming.capstone||state.capstone;
-    persist();closeModal();render({keepScroll:true});toast(T("Records merged. Best evidence kept.","دُمجت السجلات مع الاحتفاظ بأفضل الأدلة."));
-    break;
-   }
-  case "edit-content":editContent(id);break;
-  case "reset-content":delete state.contentOverrides[id];persist();closeModal();render({keepScroll:true});toast(T("Original source restored.","تمت استعادة المصدر الأصلي."));break;
-  case "print":window.print();break;
-  case "load-video":loadVideo(id);break;
-  case "load-unit-video":{
-   const mount=document.getElementById("unit-video-mount");const vid=el.dataset.video;
-   if(!mount||!validYoutubeId(vid))break;
-   if(location.protocol==="file:"){mount.innerHTML=notice(`${T("For embedded playback open the site through a local server or a hosted URL.","للتشغيل المضمّن افتح الموقع عبر خادم محلي أو رابط مستضاف.")} ${extLink(`https://www.youtube.com/watch?v=${vid}`,T("Open on YouTube","افتح على يوتيوب"))}`,"warning");break;}
-   mount.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0&modestbranding=1&hl=${state.language}" title="${esc(el.dataset.title||"")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`;
-   break;
-  }
-  case "retry-unit-quiz":retryUnitQuiz(id);render({keepScroll:true});document.getElementById("unit-check")?.scrollIntoView({block:"start"});break;
-  case "retry-sector":retrySectorCheck(id);render({keepScroll:true});break;
-  default:await teamAction(action,id);
- }
-});
-document.addEventListener("submit",async event=>{
- const form=event.target;
- if(!(form instanceof HTMLFormElement))return;
- event.preventDefault();
- const data=new FormData(form);
- if(await teamSubmit(form,data,event.submitter))return;
- switch(form.id){
-  case "global-search":case "page-search":navigate("/search?q="+encodeURIComponent(String(data.get("q")||"").trim()));break;
-  case "library-filter":{
-   const params=new URLSearchParams();for(const k of ["q","lang","module"]){const v=String(data.get(k)||"");if(v&&v!=="all")params.set(k,v);}
-   navigate(`${route.path}?${params}`);break;
-  }
-  case "quiz-form":submitQuiz(form);break;
-  case "unit-quiz-form":if(submitUnitQuiz(form.dataset.id))render({keepScroll:true,focus:"#unit-result"});break;
-  case "unit-application-form":if(saveApplication(form.dataset.id,String(data.get("application")||"")))render({keepScroll:true});break;
-  case "sector-form":if(submitSectorCheck(form.dataset.id))render({keepScroll:true,focus:"#sector-check"});break;
-  case "plan-form":savePlan(data);render();toast(T("Your plan is ready.","خطتك جاهزة."));break;
-  case "practice-form":{
-   const c=cases.find(c=>c.id===form.dataset.id),intent=event.submitter?.value||"draft",values=getFieldValues(form,c.fields),rubric=c.rubric.map((r,i)=>data.has("rubric-"+i)?i:null).filter(i=>i!==null);
-   const missing=validateTextFields(values,c.fields,30);showFieldErrors(c.fields,intent==="submit"?missing:[],30);
-   if(intent==="submit"&&(missing.length||rubric.length!==c.rubric.length)){document.getElementById("practice-error").textContent=T("Complete every response and confirm all self-review statements before submitting.","أكمل كل الإجابات وأكد جميع بنود المراجعة الذاتية قبل التسليم.");return;}
-   state.practices[c.id]={fields:values,rubric,status:intent==="submit"?"submitted":"draft",updatedAt:new Date().toISOString()};
-   persist();render({keepScroll:true});toast(intent==="submit"?T("Practice submitted locally; no manager approval is implied.","تم تسليم التطبيق محليًا؛ دون ادعاء اعتماد المدير."):T("Practice draft saved.","حُفظت مسودة التطبيق."));break;
-  }
-  case "tool-form":{
-   const tool=tools.find(t=>t.id===form.dataset.id);state.toolValues[tool.id]=getFieldValues(form,tool.fields);persist();toast(T("Canvas saved.","تم حفظ النموذج."));break;
-  }
-  case "assessment-form":{
-   const values={},missing=[];
-   assessmentItems.forEach(([id])=>{const v=data.get(id);if(v===null)missing.push(id);else values[id]=Number(v);});
-   if(missing.length){document.getElementById("assessment-error").textContent=T("Choose a rating or Not observed for each behavior.","اختر درجة أو «لم ألاحظه» لكل سلوك.");form.querySelector(`input[name="${missing[0]}"]`)?.focus();return;}
-   state.assessments[form.dataset.phase]={values,focus:String(data.get("focus")||"").trim().slice(0,1000),at:new Date().toISOString()};
-   persist();toast(T("Self-reflection saved. It is separate from quiz scores.","تم حفظ المراجعة الذاتية بشكل منفصل عن درجات الاختبارات."));break;
-  }
-  case "note-form":if(addNote(String(data.get("text")||""),String(data.get("lessonId")||""))){render({keepScroll:true});toast(T("Note added.","أُضيفت الملاحظة."));}break;
-  case "edit-note-form":{
-   const n=state.notes.find(n=>n.id===form.dataset.id),text=String(data.get("text")||"").trim();
-   if(n&&text){n.text=text.slice(0,4000);n.updatedAt=new Date().toISOString();persist();closeModal();render({keepScroll:true});toast(T("Note updated.","تم تحديث الملاحظة."));}break;
-  }
-  case "capstone-form":{
-   const intent=event.submitter?.value||"draft",values=getFieldValues(form,capstoneFields),missing=validateTextFields(values,capstoneFields,40),honest=data.has("honest");
-   showFieldErrors(capstoneFields,intent==="submit"?missing:[],40);
-   if(intent==="submit"&&(missing.length||!honest)){document.getElementById("capstone-error").textContent=T("Complete all six fields (40 characters each) and confirm the declaration.","أكمل الحقول الستة (40 حرفًا لكل منها) وأكد الإقرار.");return;}
-   state.capstone={fields:values,honest,status:intent==="submit"?"submitted":"draft",updatedAt:new Date().toISOString()};
-   persist();render({keepScroll:true});toast(intent==="submit"?T("Impact challenge submitted locally.","تم تسليم تحدي الأثر محليًا."):T("Impact challenge draft saved.","حُفظت مسودة تحدي الأثر."));break;
-  }
-  case "profile-form":{
-   state.profile.name=String(data.get("name")||"").trim().slice(0,100);savePlan(data);
-   persist();render({keepScroll:true});toast(T("Your preferences are saved locally.","تفضيلاتك محفوظة محليًا."));break;
-  }
-  case "issue-form":{
-   const text=String(data.get("text")||"").trim();if(text.length<10)return;
-   state.issues.push({id:globalThis.crypto?.randomUUID?.()||`issue-${Date.now()}`,type:String(data.get("type")),text:text.slice(0,4000),at:new Date().toISOString()});
-   persist();form.reset();toast(T("Report saved locally. It has not been sent.","حُفظ التقرير محليًا ولم يُرسل."));break;
-  }
-  case "question-selector":navigate("/admin/questions?lesson="+encodeURIComponent(String(data.get("lesson")||"")));break;
-  case "content-edit-form":{
-   const id=form.dataset.id,videoId=String(data.get("youtubeId")||"").trim();
-   if(!validYoutubeId(videoId)){document.getElementById("content-error").textContent=T("Enter a valid 11-character YouTube ID, not a full URL.","أدخل معرّف يوتيوب صحيحًا من 11 حرفًا، وليس رابطًا كاملًا.");return;}
-   state.contentOverrides[id]={youtubeId:videoId,note:String(data.get("note")||"").slice(0,2000),reviewedAt:null};
-   persist();closeModal();render({keepScroll:true});toast(T("Local override saved. Source and quiz alignment need review.","حُفظ التعديل محليًا. تلزم مراجعة المصدر وتوافق الاختبار."));break;
-  }
- }
-});
-document.addEventListener("change",async event=>{
- const el=event.target;
- if(el.matches('input[type="radio"]')&&el.closest("#quiz-form")){
-  const id=el.closest("#quiz-form").dataset.id,draft=state.quizDrafts[id];if(!draft||draft.submitted)return;
-  draft.answers[el.name]=el.value;persist();
-  document.querySelectorAll(`input[name="${el.name}"]`).forEach(r=>r.closest(".quiz-option").classList.toggle("selected",r.checked));
-  document.getElementById("answered-count").textContent=`${number(Object.keys(draft.answers).length)} / ${number(questionBank[id].length)}`;
- }
- if(el.type==="radio"&&el.closest("#unit-quiz-form,#sector-form")){
-  const form=el.form;(form.id==="unit-quiz-form"?saveAnswer:saveSectorAnswer)(form.dataset.id,el.name,el.value);
-  form.querySelectorAll(`input[name="${el.name}"]`).forEach(r=>r.closest(".quiz-option").classList.toggle("selected",r.checked));return;
- }
- if(el.id==="unit-read"){confirmRead(el.dataset.id,el.checked);render({keepScroll:true});return;}
- if(el.dataset.skill){state.skillRatings[el.dataset.skill]=Number(el.value);persist();render({keepScroll:true});document.querySelector(`[name="${el.name}"][value="${el.value}"]`)?.focus({preventScroll:true});return;}
- if(teamChange(el))return;
-  if(el.dataset.setting){
-  const key=el.dataset.setting;
-  if(["reducedMotion","highContrast"].includes(key)){state[key]=Boolean(el.checked);persist();document.documentElement.classList.toggle(key==="reducedMotion"?"reduced-motion":"high-contrast",el.checked);toast(T("Preference saved.","تم حفظ التفضيل."));}
-  if(key==="theme"){state.theme=el.value;persist();applyTheme(state.theme);toast(T("Preference saved.","تم حفظ التفضيل."));}
- }
- if(el.id==="import-data"&&el.files?.[0]){
-  const file=el.files[0];
+// Text that was typed but not saved yet survives a redraw, for example when the language changes.
+function formValues(){return [...document.querySelectorAll("#main input[id],#main textarea[id],#main select[id]")].filter(el=>el.type!=="file"&&el.type!=="password").map(el=>[el.id,["checkbox","radio"].includes(el.type)?el.checked:el.value,el.selectionStart]);}
+function restoreForm(values){for(const [id,value] of values){const el=document.getElementById(id);if(!el)continue;if(typeof value==="boolean")el.checked=value;else if(el.value!==value&&!(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===value)))el.value=value;}}
+
+let current=null,ticket=0,drawn="",main=()=>document.getElementById("main");
+async function render({keep=false,fields=true,focus=""}={}){
+  const next=parse();
+  if(next.moved!==undefined){location.replace(`#${next.moved}`);return;}
+  if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
+  else setRoute(next);
+  const mine=++ticket,same=keep&&drawn===location.hash,scroll=window.scrollY,key=same?focusKey():"",values=same&&fields?formValues():[];
+  applyAppearance();document.body.classList.remove("nav-open");
+  if(!same&&!keep){current?.leave?.();current=null;}
+  let module,html,trail=[],title="KAD ELEVATE Academy",problem=null;
+  const wait=!same&&setTimeout(()=>{if(mine===ticket&&main())main().innerHTML=`<div class="page">${skeleton()}</div>`;},180);
   try{
-   if(file.size>6000000)throw new Error("Too large");
-   const imported=validateImport(JSON.parse(await file.text()));
-   // Restrict data keyed by known curriculum identifiers before it reaches the UI.
-   const lessonIds=new Set(lessonList.map(l=>l.id)),caseIds=new Set(cases.map(c=>c.id)),toolIds=new Set(tools.map(t=>t.id));
-   const unitIds=new Set(academyUnits.map(unit=>unit.id));
-   for(const field of ["progress","quizDrafts","contentOverrides","questionOverrides","lessonFlags"])if(Object.keys(imported[field]).some(id=>!lessonIds.has(id)))throw new Error("Unknown lesson");
-   if(Object.keys(imported.unitProgress||{}).some(id=>!unitIds.has(id)))throw new Error("Unknown unit");
-   if(Object.keys(imported.practices).some(id=>!caseIds.has(id))||Object.keys(imported.toolValues).some(id=>!toolIds.has(id))||imported.saved.some(id=>!lessonIds.has(id)))throw new Error("Unknown record");
-   for(const [id,d] of Object.entries(imported.quizDrafts)){
-    const qs=questionBank[id],ids=new Set(qs.map(q=>q.id));
-    if(!Array.isArray(d.order)||d.order.length!==qs.length||new Set(d.order).size!==qs.length||d.order.some(qid=>!ids.has(qid))||!d.answers||!d.optionOrder)throw new Error("Invalid quiz draft");
-    for(const q of qs){if(!Array.isArray(d.optionOrder[q.id])||d.optionOrder[q.id].length!==4||new Set(d.optionOrder[q.id]).size!==4||d.optionOrder[q.id].some(oid=>!q.options.some(o=>o.id===oid)))throw new Error("Invalid options");}
-   }
-   const currentDone=countCompleted(state.progress),incomingDone=countCompleted(imported.progress);
-   pendingImport=imported;
-   openModal(T("Import learning record","استيراد سجل التعلم"),`<p>${T("Compare before choosing. Imported data is user-controlled and not independently verified.","قارن قبل الاختيار. البيانات المستوردة يتحكم بها المستخدم وليست متحققًا منها مستقلًا.")}</p><div class="backup-meta"><span>${T("This device","هذا الجهاز")}</span><strong>${number(currentDone)} / ${number(lessonList.length)}</strong></div><div class="backup-meta"><span>${T("Backup file","ملف النسخة")}</span><strong>${number(incomingDone)} / ${number(lessonList.length)}</strong></div><p class="small muted">${T("Merge keeps the best of both: best scores take the maximum, reflections keep the richer entry, and notes are combined. Replace discards this device's record.","الدمج يحتفظ بأفضل ما في النسختين: تُؤخذ أعلى الدرجات، ويُحتفظ بالتأمل الأكثر اكتمالًا، وتُدمج الملاحظات. الاستبدال يحذف سجل هذا الجهاز.")}</p><div class="form-actions"><button class="btn btn-outline" data-action="close-modal">${T("Cancel","إلغاء")}</button><button class="btn btn-dark" data-action="import-merge">${T("Merge","دمج")}</button><button class="btn btn-red" data-action="import-replace">${T("Replace","استبدال")}</button></div>`);
-  }catch{toast(T("This file is not a valid compatible KAD backup. No data was changed.","هذا الملف ليس نسخة KAD متوافقة وصحيحة. لم تتغير البيانات."),"error");}
-  el.value="";
- }
+    module=await route.row.load();
+    const page=module.page;
+    if(page.team&&!team.user){html=needSignIn();trail=[[T("Sign in","تسجيل الدخول")]];title=T("Sign in","تسجيل الدخول");}
+    else{
+      if(page.details)setJourneys((await loadDetails()).journeys);
+      const data=page.load?await page.load(route.params,route.query):undefined;if(mine!==ticket)return;
+      html=page.view(route.params,data,route.query);title=page.title?.(route.params,data)||"";trail=page.crumbs?.(route.params,data)||[[title]];
+      current=page;current.data=data;
+    }
+  }catch(error){
+    if(mine!==ticket)return;problem=error;html=failure(error);trail=[[T("Not available","غير متاح")]];
+    if(!(error instanceof ContentError)&&!error.status)console.error(error);
+  }finally{clearTimeout(wait);}
+  if(mine!==ticket)return;
+  if(module?.page?.bare&&!problem)app.innerHTML=html;
+  else if(same&&main()){app.innerHTML=shell(html,trail);}
+  else app.innerHTML=shell(html,trail);
+  document.title=`${title||"KAD ELEVATE"} | KAD ELEVATE Academy`;
+  if(same)restoreForm(values);
+  window.scrollTo(0,same?scroll:0);drawn=location.hash;
+  if(!problem)current?.after?.(route.params,current.data);
+  const target=(focus&&document.querySelector(focus))||(key&&document.querySelector(key));
+  if(target)target.focus({preventScroll:!focus});else if(!same&&history.state!=="first")document.querySelector("#main h1")?.focus({preventScroll:true});
+  document.querySelector(".tabs [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"});
+}
+const needSignIn=()=>`<div class="page read">${alert("",T("This page needs Team mode","هذه الصفحة تحتاج وضع الفريق"),team.available?T("Sign in with your company account to open it.","سجّل الدخول بحساب الشركة لفتحها."):T("Your company has not connected the team service here. Everything in Personal mode keeps working.","لم تربط الشركة خدمة الفريق هنا. كل ما في الوضع الشخصي يعمل كالمعتاد."),{actions:team.available?`<a class="btn primary" href="#/signin">${T("Sign in","تسجيل الدخول")}</a>`:`<a class="btn" href="#/help">${T("What is Team mode?","ما هو وضع الفريق؟")}</a>`})}</div>`;
+function failure(error){
+  const offline=error instanceof ContentError||error.code==="OFFLINE",denied=error.status===403;
+  return `<div class="page read">${alert("danger",offline?T("This page could not be loaded","تعذر تحميل هذه الصفحة"):denied?T("You do not have access to this page","لا تملك صلاحية لهذه الصفحة"):T("Something went wrong","حدث خطأ"),offline?T("Check your connection. Pages that you opened before also work offline.","تحقق من اتصالك. الصفحات التي فتحتها من قبل تعمل دون اتصال أيضًا."):denied?T("Ask your administrator if you need it for your work.","اسأل مسؤول النظام إذا كنت تحتاجها لعملك."):T("Your saved work is safe. Try again, or go back to Home.","عملك المحفوظ آمن. حاول مرة أخرى أو ارجع إلى الرئيسية."),{actions:`${button(T("Try again","حاول مرة أخرى"),{action:"retry",variant:"primary"})}<a class="btn" href="#/">${T("Home","الرئيسية")}</a>`})}${offline||denied?"":`<p class="tiny muted ltr">${esc(error.message||"")}</p>`}</div>`;
+}
+let stale=false;
+function redraw(options){if(dialogOpen()){stale=true;return;}return render({keep:true,...options});}
+document.addEventListener("kad:dialog-closed",()=>{if(stale){stale=false;render({keep:true});}});
+setFrame({render:redraw,navigate(path){if(location.hash===`#${path}`)render();else location.hash=path;}});
+
+// ---- Events ----
+const closeMenus=()=>{const menu=document.getElementById("account-menu");if(menu&&!menu.hidden){menu.hidden=true;document.querySelector('[data-action="account-menu"]')?.setAttribute("aria-expanded","false");}};
+document.addEventListener("click",event=>{
+  if(!event.target.closest(".pop"))closeMenus();
+  const el=event.target.closest("[data-action]");if(!el||el.disabled)return;
+  const fn=handlers.click[el.dataset.action];if(!fn)return;
+  if(el.tagName!=="INPUT"&&el.tagName!=="LABEL")event.preventDefault();
+  Promise.resolve(fn(el,event)).catch(report);
 });
-document.addEventListener("input",event=>{
- if(event.target.id==="unit-application"){draftApplication(event.target.dataset.id,event.target.value);return;}
- if(event.target.id!=="lesson-reflection")return;
- const id=event.target.dataset.id, value=event.target.value.slice(0,4000);
- // Save synchronously so immediate navigation, export, or page close cannot lose the last keystroke.
- upsertProgress(id).reflection=value;persist();
- const counter=document.getElementById("reflection-length");
- if(counter)counter.textContent=`${number(value.trim().length)} / ${number(REFLECTION_MIN)} ${T("minimum characters","حرفًا كحد أدنى")}`;
- refreshCompletion(id);
+document.addEventListener("input",event=>{const name=event.target.dataset?.input;if(name)handlers.input[name]?.(event.target,event);});
+document.addEventListener("change",event=>{const name=event.target.dataset?.change;if(name)Promise.resolve(handlers.change[name]?.(event.target,event)).catch(report);});
+document.addEventListener("submit",event=>{const form=event.target.closest("[data-form]");if(!form)return;event.preventDefault();Promise.resolve(handlers.submit[form.dataset.form]?.(form,event)).catch(report);});
+export function report(error){
+  if(error.code==="OFFLINE"||error instanceof ContentError)toast(T("No connection. Your work on this device is saved.","لا يوجد اتصال. عملك على هذا الجهاز محفوظ."));
+  else if(error.status)toast(error.message);else{console.error(error);toast(T("Something went wrong. Please try again.","حدث خطأ. حاول مرة أخرى."));}
+}
+on({
+  "click skip":()=>main()?.focus(),"click retry":()=>render(),
+  "click open-menu":()=>{document.body.classList.add("nav-open");document.querySelector('[data-action="open-menu"]')?.setAttribute("aria-expanded","true");document.querySelector("#side a.nav")?.focus();},
+  "click close-menu":(el,event)=>{event.stopPropagation();document.body.classList.remove("nav-open");document.querySelector(".menu-btn")?.focus();},
+  "click toggle-sidebar":()=>{state.prefs.sidebar=state.prefs.sidebar==="mini"?"open":"mini";persist();render({keep:true,focus:'[data-action="toggle-sidebar"]'});},
+  "click account-menu":el=>{const menu=document.getElementById("account-menu"),open=menu.hidden;menu.innerHTML=accountMenu();menu.hidden=!open;el.setAttribute("aria-expanded",String(open));if(open)menu.querySelector("a,button").focus();},
+  "click language":()=>{state.language=state.language==="ar"?"en":"ar";persist();return render({keep:true});},
+  "click theme":()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";persist();return render({keep:true});},
+  "click close-dialog":()=>closeDialog(),
+  "click palette":async()=>(await import("./ui/palette.mjs")).openPalette(),
+  "click mark":el=>{const added=toggleMark(el.dataset.type,el.dataset.id);toast(added?T("Saved. Find it in My learning.","تم الحفظ. تجده في «تعلمي»."):T("Removed from saved items.","أُزيل من المحفوظات."));return render({keep:true});},
+  "click sign-out":async()=>(await import("./pages/signin.mjs")).leave(),
+  "click team-retry":async()=>{const result=await connect();toast(result==="signed-in"?T("Connected again.","عاد الاتصال."):T("Still no connection.","ما زال الاتصال غير متاح."));return render({keep:true});},
+  "click print":()=>window.print(),"click back":()=>history.length>1?history.back():go("/")
 });
 document.addEventListener("keydown",event=>{
- if(event.key==="Escape"){
-  if(document.querySelector(".modal"))closeModal();
-  document.body.classList.remove("nav-open");
- }
- if(event.key==="/"&&!["INPUT","TEXTAREA","SELECT"].includes(event.target.tagName)){
-  event.preventDefault();document.getElementById("search-all")?.focus();
- }
- if(event.key==="Tab"&&document.querySelector(".modal")){
-  const f=[...document.querySelectorAll(".modal button:not([disabled]),.modal input:not([disabled]),.modal textarea,.modal select,.modal a[href]")];
-  const first=f[0],last=f.at(-1);
-  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
-  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
- }
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){event.preventDefault();handlers.click.palette();return;}
+  if(event.key==="Escape"){if(document.body.classList.contains("nav-open"))document.body.classList.remove("nav-open");closeMenus();}
+  if(event.key==="Tab"&&document.body.classList.contains("nav-open")){
+    const items=[...document.querySelectorAll("#side a,#side button")].filter(x=>x.offsetParent),first=items[0],last=items.at(-1);
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
 });
-window.addEventListener("hashchange",()=>render());
-window.addEventListener("pagehide",()=>{flushSnapshot();cleanupPlayer();});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSnapshot();});
-window.addEventListener("storage",event=>{if(adoptExternalChange(event)&&!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))refreshView();});
-window.addEventListener("online",async()=>{if(team.user&&state.teamQueue?.length&&await flushQueue())refreshView();});
+window.addEventListener("hashchange",()=>{closeDialog();render();});
+window.addEventListener("storage",event=>{if(event.key==="kad-growth.active-account"){if(event.newValue!==(rememberedAccount()||null))location.reload();return;}if(adoptExternalChange(event))redraw();});
+window.addEventListener("pagehide",flushSnapshot);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSnapshot();else if(team.user)refreshTeam().then(()=>{const slot=document.getElementById("banner");if(slot)slot.innerHTML=banner();}).catch(()=>{});});
+window.addEventListener("online",()=>{if(team.available)connect().then(()=>redraw());});
+let warned=false;
+onSave(ok=>{if(!ok&&!warned){warned=true;toast(T("This browser cannot save. Export a backup in Settings before you leave.","لا يستطيع هذا المتصفح الحفظ. صدّر نسخة من الإعدادات قبل المغادرة."));}});
 
 async function start(){
- const {restored}=await openRecord(rememberedAccount());
- render();
- if(restored)toast(T("Your saved record was restored on this device.","تمت استعادة سجلك المحفوظ على هذا الجهاز."));
- const before=recordKey,status=/^https?:$/.test(location.protocol)?await connect():"personal";
- if(status==="ended")toast(T("Your team session ended. This is Personal mode.","انتهت جلسة الفريق. أنت الآن في الوضع الشخصي."),"info");
- const typing=["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName);
- if(before!==recordKey||route.path.startsWith("/team")||status==="signed-in"&&!typing)refreshView();
+  const opened=await openRecord(rememberedAccount());applyAppearance();
+  try{await loadCatalog();}catch{app.innerHTML=`<main class="main" id="main">${failure(new ContentError("offline"))}</main>`;return;}
+  history.replaceState("first","");
+  await render();history.replaceState(null,"");
+  if(opened.restored)toast(T("Your record was restored from the copy in this browser.","تمت استعادة سجلك من النسخة المحفوظة في هذا المتصفح."));
+  const result=await connect();
+  if(result==="ended")toast(T("Your session has ended. Sign in again to open your team record.","انتهت جلستك. سجّل الدخول مرة أخرى لفتح سجل الفريق."));
+  if(result!=="personal")redraw({fields:false});
+  setInterval(()=>{if(team.user&&state.teamQueue.length)flushQueue().catch(()=>{});},30000);
+  const idle=globalThis.requestIdleCallback||(fn=>setTimeout(fn,600));idle(()=>loadDetails().then(d=>setJourneys(d.journeys)).catch(()=>{}));
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!["0"].includes(new URLSearchParams(location.search).get("sw")))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 start();

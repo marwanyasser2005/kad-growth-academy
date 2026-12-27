@@ -227,7 +227,8 @@ export function loadContent({fresh=false}={}){
   const sources=guard(()=>readRecords("sources.txt",{plain:["publisher","name","url","checked"],required:["publisher","name","url","checked"]}));
   const lessons=loadLessons({skills:skills.map(s=>s.id),refs:sources.map(s=>s.id)});
   const ids=new Set(lessons.lessons.map(l=>l.lesson.id)),skillIds=new Set(skills.map(s=>s.id));
-  const departments=guard(()=>readRecords("departments.txt",{pairs:["title","focus","interfaces"],plain:["icon","status","family"],ids:["technical","digital","ai","skills"],required:["title","focus","status","family","technical"]}));
+  const departments=guard(()=>readRecords("departments.txt",{pairs:["title","focus","interfaces"],plain:["icon","status","family"],ids:["technical","digital","ai","skills"],lists:{habit:"habits"},
+    special:Object.fromEntries(["lead","connect","solve","deliver","adapt","craft"].map(track=>[`lens.${track}`,(record,value,where)=>{(record.lens??={})[track]=parsePair(value,where);}])),required:["title","focus","status","family","technical"]}));
   const stages=guard(()=>readRecords("stages.txt",{pairs:["title","summary"],plain:["old","rank"],ids:["levels","lessons"],required:["title","rank","levels"]}));
   const sectors=guard(()=>readRecords("sectors.txt",{pairs:["title","intro"],plain:["icon","projects","words"],lists:{driver:"drivers",risk:"risks",ask:"asks"},ids:["lessons"],questions:true,required:["title","intro","drivers","risks","asks","questions"]}));
   const templates=guard(()=>readRecords("templates.txt",{pairs:["title","purpose"],plain:["group"],lists:{field:"fields",tip:"tips"},required:["title","purpose","group","fields"]}));
@@ -249,9 +250,15 @@ export function loadContent({fresh=false}={}){
   for(const j of journeys)for(const p of j.phases)check(`journeys ${j.id}`,p.tasks.map(t=>t.lesson).filter(Boolean),ids,"lesson");
   for(const s of simulations){check(`simulations ${s.id}`,[s.next],ids,"lesson");check(`simulations ${s.id}`,s.skills,skillIds,"competency");}
   for(const c of careers)check(`careers ${c.id}`,c.skills,skillIds,"competency");
+  const library=json("library/videos.json"),cases=json("library/cases.json"),company=json("company.json");
+  for(const x of company.services)check(`company ${x.title.en}`,x.departments,new Set(departments.map(d=>d.id)),"department");for(const x of company.projects)check(`company ${x.title}`,[x.sector],new Set(sectors.map(s=>s.id)),"sector");
   if(problems.length)throw new Error(`Content has ${problems.length} problem(s):\n- ${problems.slice(0,60).join("\n- ")}`);
   const sectorBuilt=sectors.map(({questions,projects,...rest})=>{const built=questions.map((q,i)=>buildQuestion(`sector-${rest.id}-q${i+1}`,q));return {sector:{...rest,projects:(projects||"").split("|").map(x=>x.trim()).filter(Boolean),check:built.map(b=>b.question)},keys:Object.fromEntries(built.map(b=>[b.question.id,b.key]))};});
-  const library=json("library/videos.json"),libraryQuestions=json("library/video-questions.json"),cases=json("library/cases.json");
-  cache={...lessons,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases};
+  // The file keeps the right answer first. Rebuilding gives neutral positions and option IDs, as in the lessons.
+  const libraryQuestions=Object.fromEntries(Object.entries(json("library/video-questions.json")).map(([id,list])=>[id,list.map(q=>{
+    const right=q.options.find(o=>o.id===q.correctId),built=buildQuestion(q.id,{type:"single",prompt:q.prompt,correct:[right.text],wrong:q.options.filter(o=>o!==right).map(o=>o.text),why:q.explanation});
+    return {question:built.question,key:built.key};
+  })]));
+  cache={...lessons,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,company};
   return cache;
 }

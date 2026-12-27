@@ -1,151 +1,113 @@
-import {esc,formatTime} from "../core/dom.mjs";
-import {PASS_SCORE,REFLECTION_MIN,calculateScore,lessonComplete,shuffle} from "../core/engine.mjs";
-import {T,difficultyLabel,effectiveVideo,getLesson,getModule,langLabel,lessonList,localLabel,number,persist,progressFor,route,state,tr,upsertProgress} from "../core/store.mjs";
-import {tools} from "../data/practice.mjs";
-import {questionBank} from "../data/questions.mjs";
-import {notFoundPage} from "./info.mjs";
-import {extLink,notice,pill,routeLink,toast} from "../ui/components.mjs";
+import {answered} from "../core/assess.mjs";
+import {debounce,esc,uid} from "../core/dom.mjs";
+import {catalog,details,lessonCard,loadLesson,moduleOf,track} from "../core/content.mjs";
+import {REFLECTION_MIN,UNIT_APPLICATION_MIN} from "../core/engine.mjs";
+import {on,refresh} from "../core/kit.mjs";
+import {confirmRead,saveApplication,submitLessonCheck} from "../core/learning.mjs";
+import {T,dateText,isDone,myDepartment,nMinutes,nQuestions,number,persist,progressOf,remember,state,tr} from "../core/store.mjs";
+import {can,request,signedIn} from "../core/team.mjs";
+import {activityMarkup} from "../ui/activity.mjs";
 import {icon} from "../ui/icons.mjs";
+import {alert,button,closeDialog,external,field,fieldError,levelName,linkButton,openDialog,row,rows,tag,textLink,textarea,ticks,toast} from "../ui/components.mjs";
+import {lessonCode,lessonRow,markButton,skillName} from "../ui/learning.mjs";
+import {questionMarkup,setAnswers,startOrder} from "../ui/questions.mjs";
+import {missing} from "./missing.mjs";
 
-export let player=null;
-export let playbackTimer=null;
-export let lastPlayback=null;
-export let playerReadyTimer=null;
-export function lessonRequirements(l){
- const p=progressFor(l.id), ready=lessonComplete(p);
- return `<div class="lesson-checks ${ready?"all-done":""}" id="lesson-checks"><div class="optional-step">${icon("play")}<span>${T("Video resource","مصدر الفيديو")}</span><strong>${T("Optional","اختياري")}</strong></div><div class="${(p.bestScore||0)>=PASS_SCORE?"done":""}">${icon((p.bestScore||0)>=PASS_SCORE?"checkCircle":"target")}<span>${T("Quiz","الاختبار")}</span><strong>${p.attempts?.length?number(p.bestScore)+"%":T("Ready now","متاح الآن")}</strong></div><div class="${(p.reflection||"").trim().length>=REFLECTION_MIN?"done":""}">${icon((p.reflection||"").trim().length>=REFLECTION_MIN?"checkCircle":"pen")}<span>${T("Reflection","التأمل")}</span><strong>${(p.reflection||"").trim().length>=REFLECTION_MIN?T("Saved","محفوظ"):T("Write a next action","اكتب خطوتك التالية")}</strong></div></div>${ready?`<div class="completion-message">${icon("checkCircle")}${T("Lesson complete. Take one idea into your next conversation.","اكتمل الدرس. طبّق فكرة واحدة في محادثتك التالية.")}</div>`:""}`;
+// The result of the last check is shown until the learner leaves the lesson or starts again.
+const results=new Map();
+let lesson=null,seeds=new Map();
+const seed=id=>seeds.get(id)||seeds.set(id,`${id}:${progressOf(id).attempts?.length||0}`).get(id);
+const draft=id=>state.unitDrafts[id]??={};
+const AI_ROWS=()=>[["inputs","inbox",T("What you give it","ما تعطيه للأداة")],["outputs","file-text",T("What you can expect","ما تتوقعه منها")],["use","circle-check",T("Good use","الاستخدام المناسب")],["fail","triangle-alert",T("How it can fail","كيف قد تخطئ")],["check","search-check",T("How to check","كيف تراجعها")],["privacy","lock",T("Confidentiality","السرية")],["approve","user-check",T("Who approves","من يعتمد")]];
+const parts=l=>{const p=progressOf(l.id);return [["read",T("Learn","تعلّم"),p.readConfirmed],["steps",T("Steps","الخطوات")],["examples",T("Examples","أمثلة")],...(l.ai?[["ai",T("AI rules","قواعد الأداة")]]:[]),["activity",T("Activity","نشاط"),state.activities[l.id]?.done],["check",T("Check","اختبار"),(p.bestScore||0)>=80],["apply",T("Apply","تطبيق"),(p.application||"").trim().length>=UNIT_APPLICATION_MIN],["takeaways",T("Summary","الخلاصة")]];};
+export const page={
+  details:true,title:(p,l)=>tr((l||lessonCard(p.id))?.title)||T("Not found","غير موجود"),
+  crumbs(p,l){const m=l&&moduleOf(l);return m?[[T("Academies","الأكاديميات"),"/academies"],[tr(m.academy.title),`/academies/${m.academy.id}`],[lessonCode(l)]]:[[T("Lesson","درس")]];},
+  load:({id})=>loadLesson(id),
+  view({id},l){
+    if(!l)return missing();lesson=l;const p=progressOf(id),m=moduleOf(l),order=m.academy.modules.flatMap(x=>x.lessons),at=order.indexOf(id),next=order[at+1],previous=order[at-1],dept=myDepartment(),lens=lensFor(l,dept),refs=(l.refs||[]).map(r=>details.sources.find(s=>s.id===r)).filter(Boolean),pre=(l.pre||[]).filter(x=>!isDone(x));
+    return `<div class="page"><header class="block"><div class="block-main"><span class="block-code">${esc(lessonCode(l))}${l.team?` · ${T("Company content","محتوى الشركة")}`:""}</span><h1 tabindex="-1">${esc(tr(l.title))}</h1><p>${esc(tr(l.summary))}</p></div>
+    <div class="block-cells"><div><div class="k">${T("Time","الوقت")}</div><div class="v">${nMinutes(l.minutes)}</div></div><div><div class="k">${T("Level","المستوى")}</div><div class="v">${levelName(l.level)}</div></div><div><div class="k">${T("Skill","المهارة")}</div><div class="v"><a href="#/skills/${l.skills[0]}">${skillName(l.skills[0])}</a></div></div><div><div class="k">${T("Status","الحالة")}</div><div class="v">${isDone(id)?T("Completed","مكتمل"):p.bestScore||p.readConfirmed?T("In progress","قيد التقدم"):T("Not started","لم يبدأ")}</div></div><div style="display:flex;justify-content:flex-end;align-items:center">${markButton("lesson",id,false)}</div></div></header>
+    <div class="lesson"><article class="lesson-body">
+    ${pre.length?alert("",T("Helpful first","مفيد قبله"),pre.map(x=>`<a href="#/lesson/${x}">${esc(tr(lessonCard(x)?.title))}</a>`).join(T(", ","، "))):""}
+    ${l.review==="specialist"?alert("warn",T("General guidance, waiting for specialist review","إرشاد عام بانتظار مراجعة متخصص"),T("A KAD specialist should confirm this lesson against company practice, contracts and local codes before it is used as a standard.","يجب أن يؤكد متخصص من كاد هذا الدرس مقابل ممارسات الشركة والعقود والأكواد المحلية قبل اعتماده كمعيار.")):""}
+    ${l.tool?alert("",T("About the tools in this lesson","عن الأدوات في هذا الدرس"),T(`Examples mention ${esc(l.tool)}. Ask IT which tools your company provides. The method works with similar tools, too.`,`تذكر الأمثلة ${esc(l.tool)}. اسأل تقنية المعلومات عن الأدوات المتاحة في شركتك. والطريقة تنطبق على أدوات مشابهة أيضًا.`)):""}
+    <section id="read"><h2>${T("What you will be able to do","ما ستستطيع فعله")}</h2>${ticks(l.goals)}</section>
+    <section><h2>${T("Why it matters","لماذا هو مهم")}</h2><p class="prose">${esc(tr(l.why))}</p>${lens?`<div class="why-line"><b>${T("In your department","في قسمك")}:</b> ${esc(tr(lens))}</div>`:""}</section>
+    <section class="case"><h2>${T("A situation you may know","موقف قد تعرفه")}</h2><p class="prose">${esc(tr(l.case))}</p></section>
+    <section><h2>${T("The idea","الفكرة")}</h2>${l.learn?.length?`<div class="prose" style="margin-block-end:var(--s5)">${l.learn.map(x=>`<p>${esc(tr(x))}</p>`).join("")}</div>`:""}${l.ideas?.length?`<ul class="ideas">${l.ideas.map(x=>`<li>${icon("arrow-right","s")}<span>${esc(tr(x))}</span></li>`).join("")}</ul>`:""}</section>
+    <section id="steps"><h2>${T("Step by step","خطوة بخطوة")}</h2><ol class="numbered prose">${l.steps.map(x=>`<li><span>${esc(tr(x))}</span></li>`).join("")}</ol></section>
+    <section id="examples"><h2>${T("Compare two examples","قارن بين مثالين")}</h2><div class="compare"><div class="sample"><h3>${icon("circle-x")}${T("Weak","ضعيف")}</h3><p>${esc(tr(l.weak))}</p></div><div class="sample good"><h3>${icon("circle-check")}${T("Better","أفضل")}</h3><p>${esc(tr(l.strong))}</p></div></div><p class="why-line"><b>${T("What makes the difference","ما الذي يصنع الفرق")}:</b> ${esc(tr(l.diff))}</p></section>
+    <section class="grid two"><div><h3>${T("Common mistakes","أخطاء شائعة")}</h3>${ticks(l.mistakes,"x","x")}</div><div><h3>${T("Practical tips","نصائح عملية")}</h3>${ticks(l.tips,"lightbulb")}</div></section>
+    ${l.ai?`<section id="ai"><h2>${T("Before you use AI for this","قبل استخدام الذكاء الاصطناعي هنا")}</h2><dl class="ai-table">${AI_ROWS().map(([key,name,label])=>`<div><dt>${icon(name)}${label}</dt><dd>${esc(tr(l.ai[key]))}</dd></div>`).join("")}</dl></section>`:""}
+    ${l.video?`<section><h2>${T("Optional video","فيديو اختياري")}</h2><div id="video-slot">${rows([`<div class="row lead"><span class="row-mark">${icon("video","s")}</span><div class="row-main"><span class="row-title">${esc(l.video.source)}</span><span class="row-text">${T("Loads from YouTube only after you press Play. It does not affect your progress.","يُحمّل من يوتيوب بعد الضغط على «تشغيل» فقط، ولا يؤثر في تقدمك.")}</span></div><div class="end">${button(T("Play","تشغيل"),{action:"play-video",small:true,icon:"play",attrs:`data-value="${esc(l.video.youtubeId)}"`})}</div></div>`])}</div></section>`:""}
+    <section>${p.readConfirmed?`<p class="answer-note ok">${icon("circle-check")}<span>${T("You confirmed the reading.","أكدت قراءة الدرس.")}</span></p>`:button(T("I have read and understood this","قرأت الدرس وفهمته"),{action:"confirm-read",variant:"primary",icon:"check"})}</section>
+    <section id="activity"><h2>${T("Try it","جرّب بنفسك")}</h2>${activityMarkup(l)}</section>
+    <section id="check"><h2>${T("Check your understanding","اختبر فهمك")}</h2>${checkMarkup(l)}</section>
+    <section id="apply"><h2>${T("Apply it at work","طبّقه في عملك")}</h2>${applyMarkup(l)}</section>
+    <section><h2>${T("Reflect","تأمل")}</h2><div class="field"><label for="reflect-${id}">${esc(tr(l.reflect))}</label><p class="hint">${icon("lock","s")} ${T("Private. It stays on this device, and nobody else can read it.","خاص. يبقى على هذا الجهاز ولا يقرؤه أحد غيرك.")}</p><textarea class="textarea" id="reflect-${id}" rows="3" maxlength="4000" data-input="lesson-reflect">${esc(state.reflections[id]||"")}</textarea></div></section>
+    <section id="takeaways"><h2>${T("Remember","تذكّر")}</h2>${ticks(l.take)}${refs.length?`<h3 style="margin-block:var(--s6) var(--s3)">${T("Sources","المصادر")}</h3><ul class="stack s">${refs.map(r=>`<li>${external(r.url,`${esc(r.publisher)}: ${esc(r.name)}`)}</li>`).join("")}</ul>`:""}</section>
+    <section class="stack">${isDone(id)?alert("ok",T("Lesson completed","اكتمل الدرس"),T("Short review checks appear after 7 and 30 days, so that you keep it.","تظهر اختبارات مراجعة قصيرة بعد 7 و30 يومًا حتى تحتفظ بما تعلمته.")):""}${next?rows([lessonRow(next,{reason:`<b>${T("Next lesson","الدرس التالي")}</b>`})]):rows([row({path:`/academies/${m.academy.id}`,title:T("Back to the academy","العودة إلى الأكاديمية"),mark:icon("library","s")})])}<div class="actions">${previous?textLink(`/lesson/${previous}`,T("Previous lesson","الدرس السابق"),"arrow-left"):""}<span style="flex:1"></span>${button(T("Report a problem","أبلغ عن مشكلة"),{action:"lesson-feedback",variant:"quiet",small:true,icon:"flag"})}</div></section>
+    </article><aside class="lesson-toc"><nav aria-label="${T("In this lesson","في هذا الدرس")}"><ol>${parts(l).map(([key,label,done])=>`<li><a href="#/lesson/${id}" data-action="jump" data-value="${key}">${label}${done?icon("circle-check"):""}</a></li>`).join("")}</ol></nav>
+    <div class="side-extra stack"><div><h3 class="small">${T("To complete this lesson","لإكمال هذا الدرس")}</h3><ul class="steps-done small">${[[T("Confirm the reading","أكد القراءة"),p.readConfirmed],[T("Score 80% or more","احصل على 80% أو أكثر"),(p.bestScore||0)>=80],[T("Save an application","احفظ تطبيقًا"),(p.application||"").trim().length>=UNIT_APPLICATION_MIN]].map(([t,d])=>`<li class="${d?"is-done":""}">${icon(d?"circle-check":"circle-dot")}<span>${t}</span></li>`).join("")}</ul></div>${l.skills.length>1?`<div><h3 class="small">${T("Skills","المهارات")}</h3><div class="chips">${l.skills.map(s=>`<a class="tag" href="#/skills/${s}">${skillName(s)}</a>`).join("")}</div></div>`:""}</div></aside></div></div>`;
+  },
+  after({id},l){
+    if(!l)return;setAnswers("lesson",{questions:l.check,answers:draft(id).answers??={},seed:seed(id)});if(state.recent[0]?.id!==id)remember("lesson",id);state.lastLesson=id;watchSections();
+  },
+  leave(){results.clear();seeds=new Map();observer?.disconnect();}
+};
+function lensFor(l,dept){const t=catalog.tracks.find(x=>x.lessons.includes(l.id));return t&&dept?.lens?.[t.id]||null;}
+function checkMarkup(l){
+  const result=results.get(l.id),p=progressOf(l.id),answers=result?.answers||draft(l.id).answers||{},need=nQuestions(l.check.length);
+  if(result?.queued)return alert("",T("Your answers are saved","إجاباتك محفوظة"),T("They will be graded when the connection returns.","ستُصحح عند عودة الاتصال."));
+  const head=result?`<div class="result ${result.passed?"pass":"retry"}" role="status" id="check-result" tabindex="-1"><div class="score">${number(result.percent)}%</div><div><h3>${result.passed?T("Passed","اجتزت الاختبار"):T("Not yet. You need 80%.","ليس بعد. تحتاج 80%.")}</h3><p class="soft">${T(`${number(result.correct)} of ${number(result.total)} correct.`,`${number(result.correct)} من ${number(result.total)} صحيحة.`)} ${result.passed?T("Read the notes below.","اقرأ الملاحظات أدناه."):result.revealed?T("The right answers are shown now.","تظهر الإجابات الصحيحة الآن."):T("Read the notes and try again. The right answers appear after the third attempt.","اقرأ الملاحظات وحاول مجددًا. تظهر الإجابات الصحيحة بعد المحاولة الثالثة.")}</p></div></div>`:p.bestScore?`<p class="small soft">${T("Your best score","أفضل نتيجة")}: <b>${number(p.bestScore)}%</b> · ${T(`${number(p.attempts?.length||0)} attempts`,`عدد المحاولات ${number(p.attempts?.length||0)}`)}</p>`:`<p class="small soft">${T(`${need}. Pass mark 80%. You can repeat it as often as you like.`,`${need}. درجة النجاح 80%. ويمكنك إعادته كما تشاء.`)}</p>`;
+  return `<form class="quiz" data-form="lesson-check" novalidate>${head}${l.check.map((q,i)=>questionMarkup(q,i,{answer:answers[q.id],result:result?.items.find(x=>x.id===q.id)||null,seed:seed(l.id),scope:"lesson"})).join("")}<div class="actions">${result?button(T("Try again","حاول مرة أخرى"),{action:"lesson-retry",variant:result.passed?"":"primary",icon:"rotate-ccw"}):button(T("Submit answers","أرسل الإجابات"),{type:"submit",variant:"primary"})}</div></form>`;
 }
-export function quizMarkup(l){
- const qs=questionBank[l.id],draft=state.quizDrafts[l.id];
- if(!draft)return `<div class="quiz-intro"><div class="quiz-intro-icon">${icon("target")}</div><div><div class="eyebrow">${T("CHECK YOUR UNDERSTANDING","اختبر فهمك")}</div><h2>${T("Make the ideas stick.","ثبّت ما تعلمته.")}</h2><p>${T("A mix of concepts, application, and hypothetical KAD workplace scenarios.","مزيج من المفاهيم والتطبيق ومواقف افتراضية مرتبطة ببيئة عمل KAD.")}</p><div class="inline-meta">${pill(number(qs.length)+" "+T("questions","أسئلة"))}${pill(T("80% to pass","80٪ للنجاح"))}${pill(T("Unlimited formative retries","إعادة تكوينية دون حد"))}</div><button class="btn btn-red" data-action="start-quiz" data-id="${l.id}">${T("Start the knowledge check","ابدأ اختبار المعرفة")}${icon("arrow","directional")}</button></div></div>`;
- const order=Array.isArray(draft.order)?draft.order:qs.map(q=>q.id);
- const ordered=order.map(id=>qs.find(q=>q.id===id)).filter(Boolean);
- const result=draft.submitted?calculateScore(qs,draft.answers||{}):null;
- return `${result?`<div class="quiz-result ${result.passed?"passed":"retry"}"><div class="result-number">${number(result.percent)}<small>%</small></div><div><h2>${result.passed?T("A strong step forward.","خطوة موفقة للأمام."):T("A chance to strengthen your understanding.","فرصة لتقوية فهمك.")}</h2><p>${number(result.correct)} ${T("correct out of","إجابة صحيحة من")} ${number(result.total)}. ${T("Read every explanation, then apply the lesson.","اقرأ تفسير كل إجابة، ثم طبّق الدرس.")}</p><span>${T("Best recorded score: ","أفضل درجة مسجلة: ")}${number(progressFor(l.id).bestScore||0)}%</span></div></div>`:`<div class="quiz-header"><div><div class="eyebrow">${T("KNOWLEDGE CHECK","اختبار المعرفة")}</div><h2>${number(qs.length)} ${T("questions. One clear next step.","أسئلة. وخطوة تالية واضحة.")}</h2></div><span id="answered-count">${number(Object.keys(draft.answers||{}).length)} / ${number(qs.length)}</span></div>`}
- <form id="quiz-form" data-id="${l.id}" novalidate>
- ${ordered.map((q,idx)=>{
- const options=(draft.optionOrder?.[q.id]||q.options.map(o=>o.id)).map(id=>q.options.find(o=>o.id===id)).filter(Boolean);
- return `<fieldset class="quiz-question ${result?(draft.answers[q.id]===q.correctId?"question-correct":"question-wrong"):""}"><legend><span class="question-num">${String(idx+1).padStart(2,"0")}</span>${esc(tr(q.prompt))}</legend><div class="quiz-options">${options.map((o,oi)=>{
- const selected=draft.answers?.[q.id]===o.id,correct=q.correctId===o.id;
- return `<label class="quiz-option ${selected?"selected":""} ${result&&correct?"correct-option":""} ${result&&selected&&!correct?"wrong-option":""}"><input type="radio" name="${q.id}" value="${o.id}" ${selected?"checked":""} ${result?"disabled":""}><span class="option-letter">${String.fromCharCode(65+oi)}</span><span>${esc(tr(o.text))}</span>${result&&correct?icon("checkCircle"):""}</label>`;
- }).join("")}</div>${result?`<div class="answer-explanation">${icon(draft.answers[q.id]===q.correctId?"checkCircle":"info")}<span>${esc(tr(q.explanation))}</span></div>`:""}</fieldset>`;
- }).join("")}
- <div class="form-error" id="quiz-error" role="alert"></div><div class="quiz-submit">${result?`<button class="btn btn-outline" type="button" data-action="retry-quiz" data-id="${l.id}">${T("Try again with a new order","أعد المحاولة بترتيب جديد")}</button><a class="btn btn-red" href="#reflection" data-action="focus-reflection">${T("Write your next action","اكتب خطوتك التالية")}${icon("arrow","directional")}</a>`:`<span class="small muted">${T("Answers are saved as you go, on this device.","تُحفظ اختياراتك أثناء الحل على هذا الجهاز.")}</span><button class="btn btn-red" type="submit">${T("Submit answers","تسليم الإجابات")}${icon("arrow","directional")}</button>`}</div></form>`;
+function applyMarkup(l){
+  const p=progressOf(l.id),text=draft(l.id).application??p.application??"",saved=(p.application||"").trim(),enough=saved.length>=UNIT_APPLICATION_MIN;
+  return `<p class="prose">${esc(tr(l.apply))}</p><div class="stack" style="margin-block-start:var(--s5)">${field({id:"apply-text",label:T("What did you do, and what happened?","ماذا فعلت؟ وماذا حدث؟"),hint:T(`Write at least ${number(UNIT_APPLICATION_MIN)} characters. No client names or confidential data.`,`اكتب ${number(UNIT_APPLICATION_MIN)} حرفًا على الأقل دون أسماء عملاء أو بيانات سرية.`),control:textarea({id:"apply-text",value:text,rows:5,hint:true,attrs:'data-input="lesson-apply"'})})}<div class="actions">${button(enough?T("Save changes","حفظ التعديلات"):T("Save application","حفظ التطبيق"),{action:"save-application",variant:"primary",icon:"save"})}${enough&&signedIn()&&can("evidence.own")?button(T("Share as evidence","شارك كدليل"),{action:"share-evidence",icon:"share-2"}):""}<span class="count" id="apply-count">${number(text.trim().length)} / ${number(UNIT_APPLICATION_MIN)}</span></div>${enough?`<p class="answer-note ok">${icon("circle-check")}<span>${T("Saved.","تم الحفظ.")} ${signedIn()?T("Only you can read this text, unless you share it as evidence.","أنت فقط من يقرأ هذا النص ما لم تشاركه كدليل."):""}</span></p>`:`<p class="hint">${T("The length only makes sure that the field is not empty. A real result from your work is what counts.","الطول يضمن فقط أن الحقل ليس فارغًا. المهم نتيجة حقيقية من عملك.")}</p>`}</div>`;
 }
-export function lessonPage(id){
- const l=getLesson(id);if(!l)return notFoundPage();
- const m=getModule(l.moduleId),p=progressFor(id), index=lessonList.indexOf(l),ls=lessonList.filter(x=>x.moduleId===m.id);
- const vid=effectiveVideo(l),ytUrl=`https://www.youtube.com/watch?v=${vid}`;
- state.lastLesson=id;persist();
- return `<div class="lesson-breadcrumb"><a href="#/leadership">${T("Leadership Foundation","أساسيات القيادة")}</a>${icon("chevron","directional")}<span>${esc(tr(m.title))}</span></div>
- <div class="lesson-heading"><div><div class="eyebrow">${T("MODULE","الوحدة")} ${String(m.number).padStart(2,"0")} <span> / </span> ${T("LESSON","الدرس")} ${String(index+1).padStart(2,"0")}</div><h1>${esc(tr(l.title))}</h1><div class="inline-meta"><span>${langLabel(l.language)}</span><span>${difficultyLabel(l.difficulty)}</span><span>${number(l.questionCount)} ${T("questions","أسئلة")}</span></div></div><button class="btn btn-outline ${state.saved.includes(id)?"is-saved":""}" data-action="save-lesson" data-id="${id}" aria-pressed="${state.saved.includes(id)}">${icon("bookmark")}${T("Save lesson","حفظ الدرس")}</button></div>
- <div class="lesson-layout"><div class="lesson-main">
- <div class="video-container"><div id="video-mount" class="video-consent"><div class="video-decoration">${icon(m.icon)}</div><span class="video-source-label">KAD GROWTH <span> / </span> ${l.language==="ar"?"AR":"EN"}</span><div class="consent-content"><button class="play-button" data-action="load-video" data-id="${id}" aria-label="${T("Load YouTube player","تحميل مشغل يوتيوب")}">${icon("play")}</button><h2>${T("A new perspective starts here.","من هنا تبدأ رؤية جديدة.")}</h2><p>${T("Load the official YouTube player to watch. YouTube will receive technical data only after you choose to load it.","حمّل مشغل يوتيوب الرسمي للمشاهدة. لن يُطلب المشغل إلا بعد اختيارك، وعندها يستقبل يوتيوب بيانات تقنية.")}</p><button class="btn btn-white" data-action="load-video" data-id="${id}">${T("Load video","تحميل الفيديو")}${icon("play")}</button></div></div></div>
- <div class="video-toolbar"><div>${icon("clock")}<span id="video-duration">${p.duration?formatTime(p.duration):T("Duration available in the player","المدة تظهر عند تحميل المشغل")}</span></div>${extLink(ytUrl,T("Open video","افتح الفيديو"))}</div>
- <div id="player-message"></div>
-  <div id="lesson-completion">${lessonRequirements(l)}</div>
- <div class="lesson-tab-nav"><a href="#lesson-notes" data-section="lesson-notes">${T("Practice notes","ملاحظات التطبيق")}</a><a href="#knowledge-check" data-section="knowledge-check">${T("Knowledge check","اختبار المعرفة")}</a><a href="#reflection" data-section="reflection">${T("Your next action","خطوتك التالية")}</a></div>
- <section class="panel lesson-brief" id="lesson-notes"><div class="eyebrow">${T("ORIGINAL KAD LEARNING NOTES","ملاحظات تعليمية أُعدّت للمنصة")}</div><h2>${T("From idea to everyday practice.","من الفكرة إلى الممارسة اليومية.")}</h2><div class="objectives">${l.objectives.map(o=>`<div>${icon("checkCircle")}<span>${esc(tr(o))}</span></div>`).join("")}</div>${l.brief.map((s,i)=>`<div class="brief-point"><span>${String(i+1).padStart(2,"0")}</span><p>${esc(tr(s))}</p></div>`).join("")}<div class="application-callout">${icon("briefcase")}<div><strong>${T("Try this at work","جرّب هذا في العمل")}</strong><p>${esc(tr(l.application))}</p></div></div><p class="editorial-note">${T("These notes and quizzes are independently authored topic-aligned practice, not a video transcript or an official assessment by the source. Full transcript and corporate reuse review remain required before an institutionally approved rollout.","هذه الملاحظات والاختبارات تطبيقات مستقلة مرتبطة بموضوع الدرس، وليست تفريغًا للفيديو أو اختبارًا رسميًا من الجهة المصدر. تظل مراجعة التفريغ وحقوق الاستخدام المؤسسي مطلوبة قبل إطلاق معتمد من المؤسسة.")}</p></section>
- <section class="panel quiz-panel" id="knowledge-check">${quizMarkup(l)}</section>
- <section class="panel reflection-panel" id="reflection"><div class="eyebrow">${T("TURN LEARNING INTO ACTION","حوّل التعلّم إلى إجراء")}</div><h2>${T("What will you do differently?","ما الذي ستفعله بشكل مختلف؟")}</h2><p>${T("Name one real behavior to try, the context, and how you will know it helped. Avoid client names, confidential drawings, or sensitive project information.","سمِّ سلوكًا ستجربه وسياقه وكيف ستعرف أنه أفاد. تجنب أسماء العملاء والرسومات السرية وبيانات المشاريع الحساسة.")}</p><label for="lesson-reflection" class="sr-only">${T("Your application reflection","تأملك حول التطبيق")}</label><textarea id="lesson-reflection" data-id="${id}" rows="5" maxlength="4000" placeholder="${T("In my next coordination meeting, I will...","في اجتماع التنسيق التالي، سأقوم بـ...")}">${esc(p.reflection||"")}</textarea><div class="field-footer"><span id="reflection-length">${number((p.reflection||"").trim().length)} / ${number(REFLECTION_MIN)} ${T("minimum characters","حرفًا كحد أدنى")}</span><span id="reflection-saved">${localLabel()}</span></div><button class="btn btn-dark" data-action="save-reflection" data-id="${id}">${icon("check")}${T("Save reflection","حفظ التأمل")}</button></section>
- <div class="lesson-bottom-nav">${index>0?routeLink(`/learn/${lessonList[index-1].id}`,T("Previous lesson","الدرس السابق"),"btn btn-outline","back"):"<span></span>"}${index<lessonList.length-1?routeLink(`/learn/${lessonList[index+1].id}`,T("Next lesson","الدرس التالي"),"btn btn-red","arrow"):routeLink("/capstone",T("Go to impact challenge","انتقل لتحدي الأثر"),"btn btn-red")}</div>
- </div><aside class="lesson-sidebar"><div class="panel in-module"><div class="eyebrow">${T("IN THIS MODULE","في هذه الوحدة")}</div><h3>${esc(tr(m.title))}</h3>${ls.map((x,i)=>`<a class="module-lesson ${x.id===id?"current":""}" href="#/learn/${x.id}"><span>${lessonComplete(progressFor(x.id))?icon("check"):String(i+1).padStart(2,"0")}</span><div>${esc(tr(x.title))}<small>${langLabel(x.language)} · ${number(x.questionCount)} ${T("questions","أسئلة")}</small></div></a>`).join("")}<a class="module-lesson practice-entry" href="#/practice/${m.practiceId}">${icon("layers")}<div>${T("Apply the module","طبّق الوحدة")}<small>${T("A hypothetical KAD scenario","موقف افتراضي لبيئة KAD")}</small></div></a></div>
- <div class="panel"><span class="tool-icon">${icon("briefcase")}</span><h3>${T("A tool for your next meeting.","أداة لاجتماعك التالي.")}</h3><p>${T("Put the idea into a simple, editable canvas.","حوّل الفكرة إلى نموذج بسيط قابل للتعديل.")}</p>${routeLink(`/toolkit/${tools.find(t=>t.moduleId===m.id)?.id}`,T("Open the toolkit","افتح الأداة"),"text-link")}</div>
- <div class="panel note-quick"><h3>${T("Capture an idea","سجل فكرة")}</h3><label class="sr-only" for="quick-note">${T("Personal note","ملاحظة شخصية")}</label><textarea id="quick-note" rows="4" maxlength="4000" placeholder="${T("An idea worth keeping...","فكرة تستحق الاحتفاظ...")}"></textarea><button class="btn btn-outline btn-full" data-action="quick-note" data-id="${id}">${icon("plus")}${T("Add to my notes","أضف إلى ملاحظاتي")}</button></div>
- <p class="small muted">${T("Video language and interface language are independent. Caption availability is not pre-verified; check the player's CC control.","لغة الفيديو مستقلة عن لغة الواجهة. توافر الترجمة غير متحقق منه مسبقًا؛ راجع زر CC في المشغل.")}</p></aside></div>`;
+let observer=null;
+function watchSections(){
+  observer?.disconnect();if(!("IntersectionObserver" in window))return;
+  const links=new Map([...document.querySelectorAll('.lesson-toc [data-value]')].map(a=>[a.dataset.value,a]));
+  observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){for(const a of links.values())a.removeAttribute("aria-current");links.get(e.target.id)?.setAttribute("aria-current","true");}},{rootMargin:"-20% 0px -65% 0px"});
+  for(const id of links.keys()){const el=document.getElementById(id);if(el)observer.observe(el);}
 }
-export function cleanupPlayer(){
- if(playbackTimer)clearInterval(playbackTimer);
- if(playerReadyTimer)clearTimeout(playerReadyTimer);
- playbackTimer=null;playerReadyTimer=null;lastPlayback=null;
- if(player){try{player.destroy();}catch{}player=null;}
-}
-export function refreshCompletion(id){
- const l=getLesson(id);if(!l)return;
- const p=upsertProgress(id);
- if(lessonComplete(p)&&!p.completedAt){p.completedAt=new Date().toISOString();persist();}
- const node=document.getElementById("lesson-completion");
- if(node)node.innerHTML=lessonRequirements(l);
-}
-export function startQuiz(id){
-  const qs=questionBank[id];if(!qs)return;
- state.quizDrafts[id]={order:shuffle(qs.map(q=>q.id)),optionOrder:Object.fromEntries(qs.map(q=>[q.id,shuffle(q.options.map(o=>o.id))])),answers:{},submitted:false,startedAt:new Date().toISOString()};
- persist();
- document.getElementById("knowledge-check").innerHTML=quizMarkup(getLesson(id));
- document.getElementById("knowledge-check").scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});
-}
-export function submitQuiz(form){
-  const id=form.dataset.id,qs=questionBank[id],draft=state.quizDrafts[id];
-  if(!qs||!draft||draft.submitted)return;
- const missing=qs.filter(q=>!q.options.some(o=>o.id===draft.answers[q.id]));
- if(missing.length){
-  document.getElementById("quiz-error").textContent=T(`Please answer all questions. ${missing.length} remain.`,`يرجى الإجابة عن كل الأسئلة. المتبقي: ${number(missing.length)}.`);
-  form.querySelector(`input[name="${missing[0].id}"]`)?.focus();
-  return;
- }
- const result=calculateScore(qs,draft.answers),p=upsertProgress(id);
- draft.submitted=true;draft.submittedAt=new Date().toISOString();
- p.bestScore=Math.max(p.bestScore||0,result.percent);
- p.attempts=[...(p.attempts||[]),{...result,at:draft.submittedAt}].slice(-100);
- persist();document.getElementById("knowledge-check").innerHTML=quizMarkup(getLesson(id));
- refreshCompletion(id);
- document.getElementById("knowledge-check").scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});
- toast(result.passed?T("Knowledge check passed. Add your application reflection.","اجتزت اختبار المعرفة. أضف تأملك حول التطبيق."):T("Review the explanations and try again when ready.","راجع التفسيرات وأعد المحاولة عندما تستعد."),result.passed?"success":"info");
-}
-export function playerFailure(id,message){
- const el=document.getElementById("player-message");
- if(el)el.innerHTML=notice(`${esc(message)} ${extLink(`https://www.youtube.com/watch?v=${effectiveVideo(getLesson(id))}`,T("Open on YouTube","افتح على يوتيوب"))}`,"warning");
-}
-export let youtubeApiPromise=null;
-export function loadYoutubeApi(){
- if(globalThis.YT?.Player)return Promise.resolve();
- if(youtubeApiPromise)return youtubeApiPromise;
- youtubeApiPromise=new Promise((resolve,reject)=>{
-  const existing=window.onYouTubeIframeAPIReady;
-  window.onYouTubeIframeAPIReady=()=>{if(typeof existing==="function")existing();resolve();};
-  const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.async=true;script.referrerPolicy="strict-origin-when-cross-origin";
-  script.onerror=()=>{youtubeApiPromise=null;script.remove();reject(new Error("YouTube API unavailable"));};
-  document.head.appendChild(script);
- });
- return youtubeApiPromise;
-}
-export async function loadVideo(id){
- const l=getLesson(id),mount=document.getElementById("video-mount");if(!l||!mount||mount.dataset.loading)return;
- if(location.protocol==="file:"){
-  playerFailure(id,T("For embedded playback, open this site through the included local server (npm run dev) or a hosted URL. The standalone file can still use the original YouTube link.","للتشغيل المضمّن، افتح الموقع عبر الخادم المحلي المرفق (npm run dev) أو عنوان مستضاف. يمكنك استخدام رابط يوتيوب الأصلي من الملف المستقل."));
-  return;
- }
- mount.dataset.loading="true";
- mount.innerHTML=`<div class="player-loading"><span class="loading-spinner"></span><p>${T("Loading the official player...","جارٍ تحميل المشغل الرسمي...")}</p></div>`;
- playerReadyTimer=setTimeout(()=>playerFailure(id,T("The player is taking longer than expected. Network policies or source restrictions may prevent playback.","المشغل يستغرق وقتًا أطول من المتوقع. قد تمنع سياسات الشبكة أو قيود المصدر التشغيل.")),14000);
- try{
-  await loadYoutubeApi();
-  if(route.path!==`/learn/${id}`||!document.getElementById("video-mount"))return;
-  mount.innerHTML='<div id="youtube-player"></div>';
-  player=new YT.Player("youtube-player",{
-   host:"https://www.youtube-nocookie.com",videoId:effectiveVideo(l),width:"100%",height:"100%",
-   playerVars:{playsinline:1,rel:0,origin:location.origin,hl:state.language,enablejsapi:1},
-   events:{
-    onReady:e=>{
-     clearTimeout(playerReadyTimer);
-     const frame=e.target.getIframe();frame.title=tr(l.title);frame.setAttribute("referrerpolicy","strict-origin-when-cross-origin");frame.setAttribute("allow","accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");frame.setAttribute("allowfullscreen","");
-     const duration=e.target.getDuration();if(duration>0){upsertProgress(id).duration=duration;persist();document.getElementById("video-duration").textContent=formatTime(duration);}
-     document.getElementById("player-message").innerHTML="";
-    },
-    onStateChange:e=>{
-     if(playbackTimer)clearInterval(playbackTimer);
-     lastPlayback=null;
-     if(e.data===YT.PlayerState.PLAYING){
-      const duration=player.getDuration();if(duration>0){upsertProgress(id).duration=duration;document.getElementById("video-duration").textContent=formatTime(duration);persist();}
-     }
-    },
-    onError:e=>{
-     clearTimeout(playerReadyTimer);
-     playerFailure(id,T(`YouTube could not play this video (code ${e.data}). Use the source link; embedding may be restricted.`,`تعذر تشغيل الفيديو من يوتيوب (الرمز ${e.data}). استخدم رابط المصدر؛ قد توجد قيود على التضمين.`));
-    }
-   }
-  });
- }catch{
-  if(route.path===`/learn/${id}`){clearTimeout(playerReadyTimer);playerFailure(id,T("YouTube could not be reached. The lesson notes and quiz remain available.","تعذر الاتصال بيوتيوب. تظل ملاحظات الدرس والاختبار متاحين."));mount.dataset.loading="";mount.innerHTML=`<div class="player-loading">${icon("info")}<p>${T("Player unavailable","المشغل غير متاح")}</p><button class="btn btn-white" data-action="load-video" data-id="${id}">${T("Try again","حاول مجددًا")}</button></div>`;}
- }
+const saveDraft=debounce(()=>persist(),400);
+on({
+  "click jump":el=>{const t=document.getElementById(el.dataset.value);t?.scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});const h=t?.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}},
+  "click confirm-read":()=>{confirmRead(lesson.id);toast(T("Reading confirmed.","تم تأكيد القراءة."));return refresh({focus:"#activity h2"});},
+  "click play-video":el=>{document.getElementById("video-slot").innerHTML=`<iframe style="width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r3)" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.value)}?autoplay=1&rel=0" title="${esc(tr(lesson.title))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><p style="margin-block-start:var(--s3)">${external(`https://www.youtube.com/watch?v=${encodeURIComponent(el.dataset.value)}`,T("Open on YouTube","افتح على يوتيوب"))}</p>`;},
+  "submit lesson-check":async form=>{
+    const l=lesson,answers=draft(l.id).answers??={};
+    for(const q of l.check)if(q.type==="order"&&!answers[q.id])answers[q.id]=startOrder(q,`${seed(l.id)}`);
+    const open=l.check.filter(q=>!answered(q,answers[q.id]));
+    if(open.length){toast(T(`Answer all questions first. ${number(open.length)} left.`,`أجب عن كل الأسئلة أولًا. المتبقي ${number(open.length)}.`));document.getElementById(`lesson-${open[0].id}`)?.scrollIntoView({block:"center"});document.getElementById(`lesson-${open[0].id}`)?.querySelector("input,select")?.focus({preventScroll:true});return;}
+    const btn=form.querySelector('[type="submit"]');btn.classList.add("busy");
+    try{results.set(l.id,{...await submitLessonCheck(l,answers),answers:{...answers}});}finally{btn.classList.remove("busy");}
+    return refresh({focus:"#check-result"});
+  },
+  "click lesson-retry":()=>{results.delete(lesson.id);seeds.delete(lesson.id);if(state.unitDrafts[lesson.id])delete state.unitDrafts[lesson.id].answers;persist();return refresh({focus:"#check input,#check select"});},
+  "input lesson-apply":el=>{draft(lesson.id).application=el.value.slice(0,4000);saveDraft();document.getElementById("apply-count").textContent=`${number(el.value.trim().length)} / ${number(UNIT_APPLICATION_MIN)}`;fieldError("apply-text","");},
+  "input lesson-reflect":el=>{state.reflections[lesson.id]=el.value.slice(0,4000);saveDraft();},
+  "click save-application":()=>{const text=document.getElementById("apply-text").value;if(text.trim().length<UNIT_APPLICATION_MIN){fieldError("apply-text",T(`Please add ${number(UNIT_APPLICATION_MIN-text.trim().length)} more characters: what you did and what changed.`,`أضف ${number(UNIT_APPLICATION_MIN-text.trim().length)} حرفًا أخرى: ماذا فعلت وما الذي تغيّر.`));document.getElementById("apply-text").focus();return;}saveApplication(lesson.id,text);toast(isDone(lesson.id)?T("Saved. The lesson is complete.","تم الحفظ. اكتمل الدرس."):T("Application saved.","تم حفظ التطبيق."));return refresh();},
+  "click share-evidence":()=>evidenceDialog(lesson.id,{summary:progressOf(lesson.id).application||""}),
+  "submit evidence":async form=>{
+    const data={unitId:form.dataset.id,summary:val("ev-summary"),result:val("ev-result"),nextStep:val("ev-next"),shared:document.getElementById("ev-shared").checked};let ok=true;
+    for(const [id,key] of [["ev-summary","summary"],["ev-result","result"],["ev-next","nextStep"]])ok=fieldError(id,data[key].trim().length<30?T("Write at least 30 characters.","اكتب 30 حرفًا على الأقل."):"")&&ok;
+    if(!ok)return;await request(form.dataset.edit?"PUT":"POST",form.dataset.edit?`/evidence/${form.dataset.edit}`:"/evidence",data);closeDialog();toast(data.shared?T("Shared with your manager.","تمت المشاركة مع مديرك."):T("Saved privately.","حُفظ بشكل خاص."));return refresh();
+  },
+  "click lesson-feedback":()=>openDialog({title:T("Report a problem","أبلغ عن مشكلة"),body:`<form class="form" id="feedback-form" data-form="lesson-feedback" novalidate>${field({id:"fb-text",label:T("What is unclear or wrong?","ما غير الواضح أو الخاطئ؟"),control:textarea({id:"fb-text",rows:5,max:2000})})}</form>`,foot:`<button class="btn primary" type="submit" form="feedback-form">${T("Send","إرسال")}</button>`}),
+  "submit lesson-feedback":async()=>{
+    const text=val("fb-text").trim();if(!fieldError("fb-text",text.length<10?T("Write at least 10 characters.","اكتب 10 أحرف على الأقل."):""))return;
+    if(signedIn())await request("POST","/feedback",{lesson:lesson.id,text});else{state.issues=[{id:uid("issue"),lessonId:lesson.id,text:text.slice(0,2000),at:new Date().toISOString()},...state.issues].slice(0,200);persist();}
+    closeDialog();toast(signedIn()?T("Thank you. The content team will read it.","شكرًا لك. سيقرؤها فريق المحتوى."):T("Saved on this device. You can export it in Settings.","حُفظت على هذا الجهاز ويمكنك تصديرها من الإعدادات."));
+  }
+});
+const val=id=>document.getElementById(id)?.value||"";
+export function evidenceDialog(unitId,values={},edit=""){
+  openDialog({title:T("Share evidence","شارك دليلًا"),body:`<p class="soft small">${T("Your manager sees only what you write here. Remove client names and confidential data.","يرى مديرك فقط ما تكتبه هنا. احذف أسماء العملاء والبيانات السرية.")}</p><form class="form" id="evidence-form" data-form="evidence" data-id="${esc(unitId)}" data-edit="${esc(edit)}" novalidate>
+  ${field({id:"ev-summary",label:T("What did you do?","ماذا فعلت؟"),control:textarea({id:"ev-summary",value:values.summary||"",rows:3})})}${field({id:"ev-result",label:T("What was the result? How do you know?","ما النتيجة؟ وكيف عرفت؟"),control:textarea({id:"ev-result",value:values.result||"",rows:3})})}${field({id:"ev-next",label:T("What will you do next?","ما خطوتك التالية؟"),control:textarea({id:"ev-next",value:values.nextStep||"",rows:2})})}
+  <label class="check"><input type="checkbox" id="ev-shared"${values.shared===false?"":" checked"}><span>${T("Share with my manager","شارك مع مديري")}</span></label></form>`,foot:`<button class="btn primary" type="submit" form="evidence-form">${T("Save","حفظ")}</button>`});
 }

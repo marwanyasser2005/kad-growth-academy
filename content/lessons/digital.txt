@@ -315,7 +315,7 @@ step: Create one file in the team space with headings and names. || أنشئ م�
 step: Agree when writing stops and checking begins. || اتفقوا متى تتوقف الكتابة وتبدأ المراجعة.
 step: Resolve each comment with a change or a reason. || أغلق كل تعليق بتعديل أو سبب.
 step: One person reads everything once from start to end. || شخص واحد يقرأ كل شيء مرة من البداية للنهاية.
-weak: "Please everyone send me your part. I will put it together tonight." || «كل واحد يبعت لي جزئه وأنا هجمعهم بالليل.»
+weak: "Please everyone send me your part. I will put it together tonight." || «ليرسل كل واحد جزءه وسأجمعها ليلًا.»
 strong: "The file is in the project channel. Your heading carries your name. Writing ends at 3 pm, then Rana checks the whole text." || «الملف في قناة المشروع، واسمك بجوار عنوانك. تنتهي الكتابة الساعة 3 ثم تراجع رنا النص كله.»
 diff: The weak plan makes one person repair four files at night. The strong one keeps a single text, clear owners and time to check. || الخطة الضعيفة تجعل شخصًا يصلح أربعة ملفات ليلًا. أما القوية فتحافظ على نص واحد ومسؤولين واضحين ووقت للمراجعة.
 mistake: Deciding something in chat and leaving the document unchanged || اتخاذ قرار في الدردشة وترك المستند دون تعديل
@@ -609,7 +609,7 @@ step: Mark the waste on your process map. || حدد الهدر على خريطة
 step: Ask who uses each report and approval. || اسأل من يستخدم كل تقرير واعتماد.
 step: Try the shorter way in one project for two weeks. || جرّب الطريقة الأقصر في مشروع لمدة أسبوعين.
 step: Write the new standard with an example and teach it. || اكتب المعيار الجديد بمثال ودرّب عليه.
-weak: "Add one more approval so mistakes will not happen again." || «نضيف توقيع كمان عشان الغلط ما يتكررش.»
+weak: "Add one more approval so mistakes will not happen again." || «لنضف توقيعًا آخر حتى لا يتكرر الخطأ.»
 strong: "Three of five signatures found no problem in 60 transmittals. We keep two: the author's check and the discipline lead. Time falls from four days to one. We review in a month." || «ثلاثة من خمسة توقيعات لم تكتشف أي مشكلة في 60 خطابًا. نبقي اثنين: مراجعة المُعد وقائد التخصص. ينخفض الوقت من أربعة أيام إلى يوم. ونراجع بعد شهر.»
 diff: The weak reaction adds a step after each error. The strong one looks at evidence and keeps the checks that find something. || رد الفعل الضعيف يضيف خطوة بعد كل خطأ. أما القوي فينظر إلى الدليل ويبقي المراجعات التي تكتشف شيئًا.
 mistake: Removing a control without asking what it protects || حذف رقابة دون سؤال عما تحميه
@@ -663,7 +663,7 @@ step: Write the measure, its unit and where the data comes from. || اكتب ا�
 step: Record 10 to 20 cases before the change. || سجّل من 10 إلى 20 حالة قبل التغيير.
 step: Change one thing and record the same number again. || غيّر شيئًا واحدًا وسجّل العدد نفسه مرة أخرى.
 step: Report the difference, the guard measure and the limits. || اعرض الفرق والمقياس الحارس والحدود.
-weak: "The new process is much faster. Everyone is happy." || «العملية الجديدة أسرع كتير والكل مبسوط.»
+weak: "The new process is much faster. Everyone is happy." || «العملية الجديدة أسرع كثيرًا والجميع سعداء.»
 strong: "Median reply time fell from 9 to 5 days, 20 RFIs before and 20 after. Returned replies stayed at 2. August had fewer difficult RFIs, so we will check again in October." || «انخفض وسيط زمن الرد من 9 إلى 5 أيام على 20 استفسارًا قبل و20 بعد. وبقيت الردود المعادة 2. كان أغسطس أقل صعوبة، لذلك نراجع مرة أخرى في أكتوبر.»
 diff: The weak report shows a mood. The strong one gives numbers, sample, quality and an honest limit. || التقرير الضعيف يعرض مزاجًا. أما القوي فيعطي أرقامًا وعينة وجودة وحدًا صادقًا.
 mistake: Measuring only the cases that went well || قياس الحالات الناجحة فقط
@@ -723,7 +723,7 @@ step: Write the task as "when … then …". If you cannot, it is not ready. || 
 step: Answer the five questions. || أجب عن الأسئلة الخمسة.
 step: Estimate the monthly saving and the maintenance. || قدّر التوفير الشهري والصيانة.
 step: Start with a version that only informs. Let it act later. || ابدأ بنسخة تُبلغ فقط، ودعها تنفذ لاحقًا.
-weak: "Let us automate the whole approval process this month." || «يلا نأتمت كل عملية الاعتماد الشهر ده.»
+weak: "Let us automate the whole approval process this month." || «لنؤتمت عملية الاعتماد كلها هذا الشهر.»
 strong: "When an RFI has no reply after three days, the owner receives a reminder with its link. It happens about 25 times a month and saves around four minutes each time. Nobody's decision is replaced." || «عندما يمر على الاستفسار ثلاثة أيام دون رد يصل تذكير للمسؤول مع الرابط. يحدث نحو 25 مرة شهريًا ويوفر حوالي أربع دقائق في كل مرة. ولا يُستبدل قرار أحد.»
 diff: The weak idea is large and touches decisions. The strong one is small, countable and easy to stop. || الفكرة الضعيفة كبيرة وتمس القرارات. أما القوية فصغيرة وقابلة للعد وسهلة الإيقاف.
 mistake: Automating a process that changes every week || أتمتة إجراء يتغير كل أسبوع
@@ -842,7 +842,7 @@ step: Name the data, its source and its destination. || حدد البيانات 
 step: Agree how often it moves and who owns it. || اتفقوا كم مرة تنتقل ومن المسؤول عنها.
 step: Decide what happens with errors and duplicates. || حددوا ما يحدث عند الأخطاء والتكرار.
 step: Involve IT for keys, access and logs. || أشركوا تقنية المعلومات في المفاتيح والصلاحيات والسجلات.
-weak: "Can't you just connect everything with everything?" || «ما تربطوا كله بكله وخلاص؟»
+weak: "Can't you just connect everything with everything?" || «لماذا لا نربط كل شيء بكل شيء؟»
 strong: "Approved hours go from the project tool to finance every night. The project tool is the source. If a project code is unknown, the line is held and Mona gets a message." || «تنتقل الساعات المعتمدة من أداة المشروعات إلى المالية كل ليلة. أداة المشروعات هي المصدر. وإذا كان كود المشروع غير معروف يُحجز السطر وتصل رسالة إلى منى.»
 diff: The weak wish has no source, rhythm or rule for errors. The strong request can be built and tested. || الأمنية الضعيفة بلا مصدر أو توقيت أو قاعدة للأخطاء. أما الطلب القوي فيمكن بناؤه واختباره.
 mistake: Two systems that both change the same data || نظامان يغيّران البيانات نفسها
@@ -897,7 +897,7 @@ step: Fill in the card: purpose, owner, trigger, systems, data, manual route. ||
 step: Test three failures: no network, wrong data, missing person. || اختبر ثلاثة أعطال: انقطاع الشبكة وبيانات خاطئة وغياب الشخص.
 step: Check the log every week in the first month. || راجع السجل أسبوعيًا في الشهر الأول.
 step: Review twice a year: still useful, still correct, still allowed? || راجع مرتين سنويًا: هل ما زالت مفيدة وصحيحة ومسموحة؟
-weak: "It has been running for a year. I do not remember who built it." || «شغالة من سنة، مش فاكر مين عملها.»
+weak: "It has been running for a year. I do not remember who built it." || «تعمل منذ عام، ولا أتذكر من أنشأها.»
 strong: "Card 07: site photos to folders. Owner Hossam, deputy Mai. Alarm if no photo arrives by 6 pm on a work day. By hand: upload with the date in the name." || «البطاقة 07: صور الموقع إلى المجلدات. المسؤول حسام والنائبة مي. تنبيه إذا لم تصل صور حتى 6 مساءً في يوم عمل. يدويًا: الرفع مع التاريخ في الاسم.»
 diff: The weak version depends on memory. The strong one can be found, repaired and replaced by another person. || النسخة الضعيفة تعتمد على الذاكرة. أما القوية فيمكن لشخص آخر إيجادها وإصلاحها واستبدالها.
 mistake: Sending every small message as an alarm, so that nobody reads them || إرسال كل رسالة صغيرة كتنبيه حتى لا يقرأها أحد
@@ -954,7 +954,7 @@ step: Write the uses of the model for this stage. || اكتب استخدامات
 step: For each use, list the information and its author. || لكل استخدام اكتب المعلومات ومن يعدها.
 step: Agree coordinates, naming and exchange dates. || اتفقوا على الإحداثيات والتسمية ومواعيد التبادل.
 step: Check a sample of data, not only the picture. || راجع عينة من البيانات وليس الصورة فقط.
-weak: "Make the model as detailed as possible." || «اعمل الموديل بأكبر تفصيل ممكن.»
+weak: "Make the model as detailed as possible." || «أنشئ النموذج بأكبر قدر من التفاصيل.»
 strong: "At design development the model is used for ceiling coordination and door quantities. So we need levels, main ducts and beams, and door size and fire rating. Handles are not needed." || «في مرحلة تطوير التصميم يُستخدم النموذج لتنسيق الأسقف وكميات الأبواب. لذلك نحتاج المناسيب والدكتات والكمرات الرئيسية ومقاس الباب وتصنيف الحريق. ولا نحتاج المقابض.»
 diff: "As detailed as possible" spends time without a purpose. The strong request ties each piece of data to a use. || «أكبر تفصيل ممكن» يستهلك وقتًا دون هدف. أما الطلب القوي فيربط كل معلومة باستخدام.
 mistake: Treating the model as correct because it looks real || اعتبار النموذج صحيحًا لأنه يبدو حقيقيًا
@@ -1012,7 +1012,7 @@ step: Name the purpose: view, coordinate, count or edit. || حدد الغرض: �
 step: Choose the format and the settings together. || اختاروا الصيغة والإعدادات معًا.
 step: Export a test and open it in the receiver's program. || صدّر ملف اختبار وافتحه في برنامج المستلم.
 step: Compare location, count and two properties. || قارن الموقع والعدد وخاصيتين.
-weak: "Here is the export. It opened on my computer." || «ده الملف، فتح عندي عادي.»
+weak: "Here is the export. It opened on my computer." || «هذا هو الملف، وقد فُتح على جهازي.»
 strong: "IFC for coordination only. Origin at grid A/1, units in meters. Sent: 212 doors. Please confirm 212 doors and the fire rating of door D-14." || «ملف IFC للتنسيق فقط. الأصل عند المحور A/1 والوحدات بالمتر. المرسل: 212 بابًا. يرجى تأكيد العدد وتصنيف حريق الباب D-14.»
 diff: The weak note proves nothing about the receiver. The strong one gives purpose, reference and two things to check. || الملاحظة الضعيفة لا تثبت شيئًا لدى المستلم. أما القوية فتعطي الغرض والمرجع وشيئين للمراجعة.
 mistake: Exporting everything instead of what is needed || تصدير كل شيء بدل المطلوب
@@ -1049,7 +1049,7 @@ q: How do you know an exchange is complete? || كيف تعرف أن التباد
 apply: Run one small exchange test with another discipline. Record format, origin, count sent, count received and one property you checked. || نفّذ اختبار تبادل صغيرًا مع تخصص آخر. سجّل الصيغة ونقطة الأصل والعدد المرسل والمستلم وخاصية راجعتها.
 reflect: Which data gets lost most often between your team and others? || أي بيانات تضيع أكثر بين فريقك والآخرين؟
 take: Purpose, format, origin, check. || الغرض والصيغة والأصل والمراجعة.
-take: "It opened" is not a check. || «الملف فتح» ليست مراجعة.
+take: "It opened" is not a check. || «فُتح الملف» ليست مراجعة.
 refs: ifc gis openbim
 
 === dig-review
@@ -1189,7 +1189,7 @@ step: Describe the problem with one number. || صف المشكلة برقم وا
 step: List every cost for the first year. || اكتب كل تكاليف السنة الأولى.
 step: Estimate the benefit with your own measurement. || قدّر الفائدة بقياسك أنت.
 step: Ask for a trial with a clear yes-or-no rule. || اطلب تجربة بقاعدة قرار واضحة.
-weak: "The supplier says 40%. For 60 engineers that is millions." || «المورد بيقول 40%، يعني لـ60 مهندس ملايين.»
+weak: "The supplier says 40%. For 60 engineers that is millions." || «يقول المورد 40%، وهذا يعني الملايين مع 60 مهندسًا.»
 strong: "We measured 3 hours a week of manual clash lists for 6 people. If the tool halves this, we gain 36 hours a month. First-year cost equals about 25 hours a month. We ask for 6 licenses for 3 months and stop if the gain is below 25 hours." || «قسنا 3 ساعات أسبوعيًا لقوائم التعارض اليدوية لـ6 أشخاص. إذا خفضتها الأداة للنصف نكسب 36 ساعة شهريًا. وتعادل تكلفة السنة الأولى نحو 25 ساعة شهريًا. نطلب 6 تراخيص لثلاثة أشهر ونتوقف إذا كان المكسب أقل من 25 ساعة.»
 diff: The weak case repeats an advertisement. The strong one uses the office's own number, a full cost and a stop rule. || المبرر الضعيف يكرر إعلانًا. أما القوي فيستخدم رقم المكتب وتكلفة كاملة وقاعدة إيقاف.
 mistake: Forgetting the cost of moving old data || نسيان تكلفة نقل البيانات القديمة

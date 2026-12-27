@@ -708,7 +708,7 @@ step: Write question, criteria from the brief and participants. || اكتب ال
 step: Collect written comments before the meeting. || اجمع الملاحظات المكتوبة قبل الاجتماع.
 step: Discuss only "must" items and contradictions. || ناقش بنود «يجب» والتناقضات فقط.
 step: End with a decision: go, go with conditions, or repeat. || اختم بقرار: استمر، أو استمر بشروط، أو أعد.
-weak: "Any comments on the design?" || «حد عنده ملاحظات على التصميم؟»
+weak: "Any comments on the design?" || «هل لدى أحد ملاحظات على التصميم؟»
 strong: "Question: can we fix the core? Criteria: six from the brief. We have 31 written comments, 5 are 'must'. We decide these five in 40 minutes." || «السؤال: هل يمكن تثبيت النواة الرأسية؟ المعايير: ستة من الموجز. لدينا 31 ملاحظة مكتوبة منها 5 يجب تغييرها. نحسمها في 40 دقيقة.»
 diff: An open question brings opinions. A clear one with criteria and weights brings a decision. || السؤال المفتوح يجلب آراء. أما الواضح بمعايير وأوزان فيجلب قرارًا.
 mistake: Reviewing everything at the end of the stage || مراجعة كل شيء في نهاية المرحلة
@@ -768,9 +768,9 @@ step: Record the request, who asked and why. || سجّل الطلب ومن طل�
 step: Check effects with all disciplines within a fixed time. || راجع الأثر مع كل التخصصات خلال وقت محدد.
 step: Present options with time and cost. || اعرض البدائل بالوقت والتكلفة.
 step: After approval update, check, issue and close the record. || بعد الاعتماد حدّث وراجع وأصدر وأغلق السجل.
-weak: "It is only one wall. Just move it." || «ده حيطة واحدة، انقلها وخلاص.»
+weak: "It is only one wall. Just move it." || «إنه حائط واحد فقط، انقله.»
 strong: "Change 09: meeting room 2.14 moves by one bay. Affected: architecture 4 sheets, MEP 6, signs 1. Six working days, additional fee to be agreed. Option B keeps the sprinklers and takes two days. Please choose by Thursday." || «تغيير 09: نقل غرفة الاجتماعات 2.14 بمقدار باكية. المتأثر: 4 لوحات عمارة و6 MEP ولافتة. ستة أيام عمل وأتعاب إضافية يُتفق عليها. البديل B يحافظ على الرشاشات ويستغرق يومين. يرجى الاختيار قبل الخميس.»
-diff: "Only one wall" hides ten sheets. The strong note shows the full effect and a cheaper option. || «حيطة واحدة» تخفي عشر لوحات. أما الملاحظة القوية فتعرض الأثر الكامل وبديلًا أرخص.
+diff: "Only one wall" hides ten sheets. The strong note shows the full effect and a cheaper option. || «حائط واحد» تخفي عشر لوحات. أما الملاحظة القوية فتعرض الأثر الكامل وبديلًا أرخص.
 mistake: Telling only the disciplines you think are affected || إبلاغ التخصصات التي تظن أنها متأثرة فقط
 mistake: Calling your own error a client change || تسمية خطئك تغييرًا من العميل
 tip: Draw a ring around the change and list everything inside it on all sheets. || ارسم دائرة حول التغيير واكتب كل ما بداخلها في كل اللوحات.
@@ -941,9 +941,9 @@ step: Record place, time, measured value and photo. || سجّل المكان و�
 step: Find the exact requirement. || ابحث عن الاشتراط بالضبط.
 step: Inform the right people before the work is covered. || أبلغ الأشخاص المناسبين قبل تغطية العمل.
 step: Follow the correction and verify it on site. || تابع التصحيح وتحقق منه في الموقع.
-weak: "Bad steel work at level 3. Please improve." || «شغل حديد سيئ في الدور 3، يرجى التحسين.»
+weak: "Bad steel work at level 3. Please improve." || «أعمال حديد سيئة في الدور 3، يرجى التحسين.»
 strong: "NCR 021, 11:40, level 3, axes B–C/4–5. Measured cover 15 mm at 7 points, photos 3–9. Required 25 mm, S-001 note 6. Pouring of this bay is on hold. Contractor to propose a correction. Structural engineer informed at 11:50." || «NCR 021، 11:40، الدور 3، المحاور B–C/4–5. الغطاء المقاس 15 مم في 7 نقاط، صور 3–9. المطلوب 25 مم حسب S-001 ملاحظة 6. صب هذه الباكية موقوف. على المقاول اقتراح تصحيح. أُبلغ المهندس الإنشائي 11:50.»
-diff: "Bad work" can be argued about for weeks. Numbers, clause and location can be corrected today. || «شغل سيئ» يمكن الجدال حوله أسابيع. أما الأرقام والبند والمكان فيمكن تصحيحها اليوم.
+diff: "Bad work" can be argued about for weeks. Numbers, clause and location can be corrected today. || «عمل سيئ» يمكن الجدال حوله أسابيع. أما الأرقام والبند والمكان فيمكن تصحيحها اليوم.
 mistake: Using an NCR as a threat || استخدام التقرير كتهديد
 mistake: Closing it because the contractor says "done" || إغلاقه لأن المقاول قال «تم»
 tip: Values in this example are for training. Use your project's drawings. || القيم في هذا المثال للتدريب. استخدم رسومات مشروعك.
@@ -999,7 +999,7 @@ step: List handover requirements from the contract at the start. || اكتب م�
 step: Collect documents during construction, not at the end. || اجمع المستندات أثناء التنفيذ وليس في النهاية.
 step: Walk through the building with the operator. || تجول في المبنى مع المشغل.
 step: Follow up after one and three months. || تابع بعد شهر وثلاثة أشهر.
-weak: "All documents are on this USB drive. Good luck." || «كل المستندات على الفلاشة دي. بالتوفيق.»
+weak: "All documents are on this USB drive. Good luck." || «كل المستندات على وحدة التخزين هذه. بالتوفيق.»
 strong: "Five folders: as-built, manuals, warranties, test reports, spare parts. We will show your team the fire panel on Sunday. 23 snags are open; none stops the opening. Next visit: 3 March." || «خمسة مجلدات: الرسومات المنفذة والكتيبات والضمانات وتقارير الاختبار وقطع الغيار. سنشرح لوحة الحريق لفريقكم يوم الأحد. 23 ملاحظة مفتوحة لا تمنع الافتتاح. الزيارة القادمة 3 مارس.»
 diff: The weak handover delivers files. The strong one delivers a building that people can run. || التسليم الضعيف يسلم ملفات. أما القوي فيسلم مبنى يستطيع الناس تشغيله.
 mistake: Starting to collect manuals in the last week || البدء في جمع الكتيبات في الأسبوع الأخير

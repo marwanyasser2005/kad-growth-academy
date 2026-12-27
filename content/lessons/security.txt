@@ -17,7 +17,7 @@ step: Stop. Real urgency survives a two-minute check. || توقف. العجلة 
 step: Look at the sender's full address and the real link. || انظر إلى العنوان الكامل للمرسل والرابط الحقيقي.
 step: Confirm by another way. || تأكد بطريقة أخرى.
 step: Report it, and do not forward it to colleagues. || أبلغ عنها ولا تحوّلها للزملاء.
-weak: Clicking "just to see" and saying nothing when the page looks strange. || الضغط «عشان أشوف بس» والصمت عندما تبدو الصفحة غريبة.
+weak: Clicking "just to see" and saying nothing when the page looks strange. || الضغط «لأرى فقط» والصمت عندما تبدو الصفحة غريبة.
 strong: "I received a strange sign-in message and clicked, but entered nothing. Time 9:14. Here is a screenshot. What should I do?" || «وصلتني رسالة دخول غريبة وضغطت عليها دون إدخال شيء. الوقت 9:14. هذه صورة. ماذا أفعل؟»
 diff: Silence gives the attacker time. An early, exact report lets IT protect everybody. || الصمت يعطي المهاجم وقتًا. أما الإبلاغ المبكر الدقيق فيتيح حماية الجميع.
 mistake: Trusting a message because it shows the company logo || الثقة في رسالة لأنها تحمل شعار الشركة
@@ -132,7 +132,7 @@ step: Name what is unusual: person, time, account, secrecy. || حدد غير ا�
 step: Use contact data from your own records. || استخدم بيانات الاتصال من سجلاتك.
 step: Ask a second person before money or access moves. || اسأل شخصًا ثانيًا قبل نقل المال أو الصلاحية.
 step: Record the check, and report attempts. || سجّل التحقق وأبلغ عن المحاولات.
-weak: "It is our old supplier, and the invoice number is correct. I changed the account." || «ده مورد قديم ورقم الفاتورة صح، غيّرت الحساب.»
+weak: "It is our old supplier, and the invoice number is correct. I changed the account." || «إنه مورد قديم ورقم الفاتورة صحيح، فغيّرت الحساب.»
 strong: "I called Mr Adel on the number in our contract. He did not change any bank. We informed him, finance and IT." || «اتصلت بالأستاذ عادل على الرقم الموجود في العقد. لم يغيّر أي بنك. أبلغناه وأبلغنا المالية وتقنية المعلومات.»
 diff: A correct invoice number proves only that somebody has read the emails. The call reaches the real person. || رقم الفاتورة الصحيح يثبت فقط أن شخصًا قرأ الرسائل. أما الاتصال فيصل للشخص الحقيقي.
 mistake: Calling the number in the new email || الاتصال بالرقم الموجود في البريد الجديد
@@ -186,7 +186,7 @@ step: Ask who needs it, for what and how long. || اسأل من يحتاجه و�
 step: Check the class of the information. || راجع تصنيف المعلومة.
 step: Share with minimum rights and an end date. || شارك بأقل صلاحية وتاريخ انتهاء.
 step: Record it and remove access afterwards. || سجّل المشاركة وأزل الصلاحية بعدها.
-weak: "Here is the link to everything, take what you need." || «ده لينك كل حاجة، خد اللي محتاجه.»
+weak: "Here is the link to everything, take what you need." || «هذا رابط كل الملفات، خذ ما تحتاجه.»
 strong: "Plan L02 rev C, view only, for you and Mr Sami until 20 May. Security room details are removed. Please tell me if anyone else needs it." || «المسقط L02 إصدار C للعرض فقط لك وللأستاذ سامي حتى 20 مايو. حُذفت تفاصيل غرفة الأمن. أخبرني إذا احتاجه شخص آخر.»
 diff: The weak link opens contracts and photos as well. The strong one gives one sheet to two people for ten days. || الرابط الضعيف يفتح العقود والصور أيضًا. أما القوي فيعطي لوحة واحدة لشخصين لعشرة أيام.
 mistake: Leaving printed plans in a meeting room || ترك مخططات مطبوعة في غرفة الاجتماعات
@@ -300,7 +300,7 @@ step: Stop using the device and disconnect the network. || أوقف استخدا
 step: Call the security contact. Do not use the affected account. || اتصل بجهة الأمن ولا تستخدم الحساب المتأثر.
 step: Say what, when, where, what you did. || قل ماذا ومتى وأين وما فعلته.
 step: Follow instructions and write down times. || اتبع التعليمات وسجّل الأوقات.
-weak: "My computer is acting up. I will restart it a few times." || «الجهاز بيخرّف، هعمله ريستارت كام مرة.»
+weak: "My computer is acting up. I will restart it a few times." || «الجهاز يتصرف بغرابة، سأعيد تشغيله عدة مرات.»
 strong: "8:52: files renamed on drive P, message asks for money. I pulled the network cable at 8:54 and touched nothing else. I am calling from my mobile." || «8:52: تغيّرت أسماء ملفات على القرص P ورسالة تطلب مالًا. فصلت كابل الشبكة 8:54 ولم ألمس شيئًا آخر. أتصل من هاتفي.»
 diff: Restarting can destroy traces and spread the problem. The strong report lets others act within minutes. || إعادة التشغيل قد تمحو الآثار وتنشر المشكلة. أما البلاغ القوي فيتيح للآخرين التصرف خلال دقائق.
 mistake: Investigating alone out of curiosity || التحقيق وحدك بدافع الفضول

@@ -17,7 +17,7 @@ next: biz-complaints
 @ start: It is 9:05 pm. What do you do first? || الساعة 9:05 مساءً. ما أول ما تفعله؟
 > Check the minutes and the last issue before you answer || مراجعة المحضر وآخر إصدار قبل الرد || Good. You find that the client is right. Now you can answer with facts. || جيد. اكتشفت أن العميل محق، ويمكنك الرد بحقائق. -> facts +2
 > Reply at once: "We never ignore clients." || الرد فورًا: «نحن لا نتجاهل العملاء أبدًا.» || The client now has a second reason to be angry, and you do not know the facts yet. || أصبح لدى العميل سبب ثانٍ للغضب وأنت لا تعرف الحقائق بعد. -> angry +0
-> Forward the email to the team: "Who did this?" || تحويل البريد للفريق: «مين عمل كده؟» || The team looks for a guilty person at night. The client still has no answer. || يبحث الفريق عن مذنب ليلًا، والعميل ما زال دون رد. -> angry +0
+> Forward the email to the team: "Who did this?" || تحويل البريد للفريق: «من المسؤول عن هذا؟» || The team looks for a guilty person at night. The client still has no answer. || يبحث الفريق عن مذنب ليلًا، والعميل ما زال دون رد. -> angry +0
 @ facts: You know the request was missed. The engineer needs a day. How do you write? || عرفت أن الطلب سقط، ويحتاج المهندس يومًا. كيف تكتب؟
 > Admit the miss, give the next step and Wednesday 4 pm || الإقرار بالخطأ والخطوة التالية وموعد الأربعاء 4 || The client sees honesty, a reason for one day and a date. || يرى العميل الصدق وسبب اليوم وموعدًا. -> follow +2
 > Promise the new drawing for tomorrow morning || الوعد بالرسم الجديد صباح الغد || It sounds good tonight. The engineer has not confirmed, so the promise may break. || يبدو جيدًا الليلة، لكن المهندس لم يؤكد وقد ينكسر الوعد. -> broken +1
@@ -49,7 +49,7 @@ limit: You may not change the approved tile yourself. || لا يحق لك تغي
 best: Ask for the order confirmation and delivery date, show the four days of float, record the delay in writing and agree a recovery step: start with the rooms for which tiles are already on site. || اطلب تأكيد الطلب وموعد التسليم، ووضّح فائض الأربعة أيام، وسجّل التأخير كتابيًا، واتفق على خطوة تعويض: البدء بالغرف التي وصل بلاطها.
 reflect: Which promise on your site has no evidence behind it? || أي وعد في موقعك بلا دليل؟
 next: pm-delay
-@ start: The contractor says: "Tiles come next week, no problem." || يقول المقاول: «البلاط هيوصل الأسبوع الجاي، مفيش مشكلة.»
+@ start: The contractor says: "Tiles come next week, no problem." || يقول المقاول: «سيصل البلاط الأسبوع القادم، لا مشكلة.»
 > Ask for the order confirmation and the delivery date in writing || طلب تأكيد الطلب وموعد التسليم كتابيًا || Now you have something to check. Delivery is planned in 11 days. || أصبح لديك ما تراجعه. التسليم بعد 11 يومًا. -> effect +2
 > Accept it; he knows his supplier || قبول الكلام لأنه يعرف مورده || Next week comes without tiles. You have lost the time to react. || مر الأسبوع دون بلاط، وخسرت وقت التصرف. -> late +0
 > Threaten to replace him || التهديد باستبداله || He becomes careful with information. You still do not know the date. || أصبح حذرًا في المعلومات وما زلت لا تعرف الموعد. -> late +0
@@ -73,7 +73,7 @@ level: L1
 skills: communication collaboration
 title: Prepare a meeting that decides || تجهيز اجتماع ينتهي بقرار
 summary: Turn a vague invitation into a meeting with one question, the right people and an end. || حوّل دعوة غامضة إلى اجتماع بسؤال واحد والأشخاص المناسبين ونهاية واضحة.
-background: Your lead says: "Set up a meeting about the façade." Ten people are free tomorrow for one hour. || يقول قائدك: «رتب اجتماع بخصوص الواجهة». عشرة أشخاص متاحون غدًا لمدة ساعة.
+background: Your lead says: "Set up a meeting about the façade." Ten people are free tomorrow for one hour. || يقول قائدك: «رتّب اجتماعًا بخصوص الواجهة». عشرة أشخاص متاحون غدًا لمدة ساعة.
 objective: Leave the meeting with a decision that lets the team continue. || الخروج بقرار يسمح للفريق بالاستمرار.
 info: Two façade options are drawn. Cost and shading data exist for both. || بديلان للواجهة مرسومان وبيانات التكلفة والتظليل متاحة لهما.
 limit: The structural team needs the decision by Thursday. || يحتاج الفريق الإنشائي القرار قبل الخميس.
@@ -101,7 +101,7 @@ level: L1
 skills: communication coordination
 title: Write minutes people use || كتابة محضر يستخدمه الناس
 summary: Separate decisions, actions and open points while the talk is still going on. || افصل القرارات والإجراءات والنقاط المفتوحة أثناء الحديث نفسه.
-background: Coordination meeting for a school. Rana: "We could move the pump room." Karim: "I must check the level." The client: "Then let us see on Tuesday." || اجتماع تنسيق لمدرسة. رنا: «ممكن ننقل غرفة المضخات». كريم: «لازم أراجع المنسوب». العميل: «يبقى نشوف يوم الثلاثاء».
+background: Coordination meeting for a school. Rana: "We could move the pump room." Karim: "I must check the level." The client: "Then let us see on Tuesday." || اجتماع تنسيق لمدرسة. رنا: «يمكننا نقل غرفة المضخات». كريم: «يجب أن أراجع المنسوب». العميل: «سنرى إذن يوم الثلاثاء».
 objective: Record exactly what was agreed, and nothing more. || توثيق ما تم الاتفاق عليه بالضبط دون زيادة.
 info: No decision was made about the pump room. || لم يُتخذ قرار بشأن غرفة المضخات.
 limit: The minutes go to the client today. || يُرسل المحضر للعميل اليوم.
@@ -112,7 +112,7 @@ next: ai-summarize
 > As an open point with an action for Karim || كنقطة مفتوحة مع إجراء لكريم || Exact. Nobody will move the room by mistake. || دقيق. لن ينقل أحد الغرفة بالخطأ. -> owner +2
 > "Decision: the pump room will be moved" || «القرار: ستُنقل غرفة المضخات» || It was only an idea. MEP begins to redraw tonight. || كانت فكرة فقط، ويبدأ MEP إعادة الرسم الليلة. -> wrong +0
 > "The pump room was discussed" || «نوقشت غرفة المضخات» || True, and useless. Nobody knows what happens next. || صحيح لكنه بلا فائدة. لا يعرف أحد ما التالي. -> owner +0
-@ wrong: The MEP lead calls: "Since when do we move the pumps?" || يتصل قائد MEP: «من امتى بننقل المضخات؟»
+@ wrong: The MEP lead calls: "Since when do we move the pumps?" || يتصل قائد MEP: «منذ متى ننقل المضخات؟»
 > Correct the minutes at once and tell everybody || تصحيح المحضر فورًا وإبلاغ الجميع || Honest and quick. One evening of work is lost. || صادق وسريع، وضاع عمل مساء واحد. -> owner +1
 > Say that it will probably be decided that way || القول إن القرار سيكون كذلك غالبًا || A guess becomes a drawing. On Tuesday the level does not work. || أصبح التخمين رسمًا، ويوم الثلاثاء يتضح أن المنسوب لا يصلح. -> weak +0
 @ owner: Karim's action has no date. The meeting is ending. || إجراء كريم بلا موعد والاجتماع ينتهي.
@@ -122,7 +122,7 @@ next: ai-summarize
 > Send them today, and ask for corrections within two days || إرساله اليوم وطلب التصحيح خلال يومين || Everybody still remembers, and silence now has a clear meaning. || الجميع ما زال يتذكر، وأصبح للصمت معنى واضح. -> good +2
 > Wait until next week, to make them perfect || الانتظار للأسبوع القادم لتحسينه || People remember different things by then. || يتذكر الناس أشياء مختلفة وقتها. -> weak +0
 @ good!: The next meeting starts with three closed actions instead of old questions. || يبدأ الاجتماع التالي بثلاثة إجراءات مغلقة بدل أسئلة قديمة.
-@ weak!: The next meeting begins with "That is not what I said". Record decisions, owners and dates on the spot. || يبدأ الاجتماع التالي بـ«أنا مقولتش كده». سجّل القرارات والمسؤولين والمواعيد في لحظتها.
+@ weak!: The next meeting begins with "That is not what I said". Record decisions, owners and dates on the spot. || يبدأ الاجتماع التالي بـ«لم أقل ذلك». سجّل القرارات والمسؤولين والمواعيد في لحظتها.
 
 === conflicting-deadlines
 group: delivery
@@ -175,9 +175,9 @@ next: lead-feedback
 @ open: How do you begin? || كيف تبدأ؟
 > "You spoke over Dina four times, and we missed the duct conflict." || «تحدثت فوق كلام دينا أربع مرات وفاتنا تعارض الدكت.» || A fact and an effect. He cannot argue with a count. || حقيقة وأثر، ولا يمكنه مجادلة عدد. -> listen +2
 > "You are too aggressive in meetings." || «أنت عدواني جدًا في الاجتماعات.» || That is a label. He answers: "I am only passionate." || هذا وصف للشخصية، فيرد: «أنا متحمس فقط.» -> defend +0
-@ defend: Youssef: "So I should not say anything any more?" || يوسف: «يعني مقولش حاجة تاني؟»
+@ defend: Youssef: "So I should not say anything any more?" || يوسف: «إذن لا أقول شيئًا بعد الآن؟»
 > "I want your ideas. I also want hers. Here is what I saw." || «أريد أفكارك وأفكارها أيضًا. وهذا ما رأيته.» || You go back to facts and show respect. He relaxes. || عدت إلى الحقائق وأظهرت احترامًا فهدأ. -> listen +1
-> "Do not take it personally." || «متاخدهاش بشكل شخصي.» || He takes it personally. || يأخذها بشكل شخصي. -> weak +0
+> "Do not take it personally." || «لا تأخذها بشكل شخصي.» || He takes it personally. || يأخذها بشكل شخصي. -> weak +0
 @ listen: He says: "I was afraid that we would run out of time." || يقول: «كنت خائفًا أن ينتهي الوقت.»
 > Agree one change for Tuesday, and tell him that you will watch the time || الاتفاق على تغيير واحد ليوم الثلاثاء وأنك ستضبط الوقت || You solve his worry and the behavior together. || حللت قلقه والسلوك معًا. -> good +2
 > Give him a list of eight things to improve || إعطاؤه قائمة بثمانية أشياء للتحسين || He remembers none of them. || لن يتذكر أيًا منها. -> partly +0
@@ -208,7 +208,7 @@ next: craft-coordination
 > Send another email with "URGENT" || إرسال بريد آخر بكلمة «عاجل» || Two more replies, no option. || ردان إضافيان دون بديل. -> weak +0
 @ interests: What do you ask first? || ما أول سؤال؟
 > "What must we protect here, and what could change?" || «ما الذي يجب حمايته هنا؟ وما الذي يمكن تغييره؟» || Structure needs its depth near the column only. MEP needs area, not height. || الإنشائي يحتاج العمق قرب العمود فقط، وMEP يحتاج المساحة وليس الارتفاع. -> options +2
-> "Who can give in?" || «مين فيكم يتنازل؟» || Giving in sounds like losing. Both say no. || التنازل يبدو خسارة، فيرفض الاثنان. -> weak +0
+> "Who can give in?" || «من منكما يتنازل؟» || Giving in sounds like losing. Both say no. || التنازل يبدو خسارة، فيرفض الاثنان. -> weak +0
 @ options: Three options: flat duct, opening in the beam, new route through the store. || ثلاثة بدائل: دكت مسطح أو فتحة في الكمرة أو مسار عبر المخزن.
 > Compare on height, time and risk, and let the design lead decide || المقارنة بالارتفاع والوقت والخطر وترك القرار لقائد التصميم || The flat duct wins. The beam stays untouched, and the noise will be checked. || فاز الدكت المسطح وبقيت الكمرة كما هي مع مراجعة الضوضاء. -> good +2
 > Choose the opening, it looks quickest || اختيار الفتحة لأنها تبدو الأسرع || The structural check takes five days. You have three. || المراجعة الإنشائية تحتاج خمسة أيام ولديك ثلاثة. -> partly +0
@@ -232,7 +232,7 @@ next: craft-site
 @ start: It is 3 pm. What do you do? || الساعة 3 مساءً. ماذا تفعل؟
 > Check the revisions of both documents, then write the RFI || مراجعة إصدار المستندين ثم كتابة الاستفسار || Both are current. It is a real conflict, not an old print. || كلاهما حالي. إنه تعارض حقيقي وليس نسخة قديمة. -> write +2
 > Build 90 cm, because plans usually govern || تنفيذ 90 سم لأن المساقط تسري عادة || Only the contract says what governs. You may have to break the wall. || العقد وحده يحدد ما يسري، وقد تضطر لهدم الحائط. -> weak +0
-> Send a chat message: "door 12 which size?" || إرسال رسالة: «باب 12 مقاسه كام؟» || Someone answers "as schedule" without a date or name. || يرد أحدهم «زي الجدول» دون تاريخ أو اسم. -> unclear +0
+> Send a chat message: "door 12 which size?" || إرسال رسالة: «ما مقاس الباب 12؟» || Someone answers "as schedule" without a date or name. || يرد أحدهم «مثل الجدول» دون تاريخ أو اسم. -> unclear +0
 @ unclear: The office asks: "Which project, which floor?" || يسأل المكتب: «أي مشروع؟ وأي دور؟»
 > Write a complete RFI now || كتابة استفسار كامل الآن || You lost two hours, but the question is now clear. || خسرت ساعتين لكن السؤال أصبح واضحًا. -> write +1
 > Decide on site with the foreman || القرار في الموقع مع الملاحظ || Neither of you may decide the width of an escape door. || لا يحق لأي منكما تحديد عرض باب هروب. -> weak +0
@@ -252,7 +252,7 @@ level: L3
 skills: site-support negotiation quality
 title: A rejected submittal || اعتماد مرفوض
 summary: The contractor is angry about a rejection. Keep the requirement and show the way to approval. || المقاول غاضب من الرفض. حافظ على الاشتراط ووضّح طريق القبول.
-background: You rejected a glass type: the test report is missing and the thickness is different. The contractor says: "It is better glass. You are delaying us." || رفضت نوع زجاج لنقص تقرير الاختبار واختلاف السماكة. يقول المقاول: «ده زجاج أحسن، أنتم بتعطلونا».
+background: You rejected a glass type: the test report is missing and the thickness is different. The contractor says: "It is better glass. You are delaying us." || رفضت نوع زجاج لنقص تقرير الاختبار واختلاف السماكة. يقول المقاول: «هذا زجاج أفضل، أنتم تعطلوننا».
 objective: Reach a valid approval without lowering the requirement. || الوصول إلى اعتماد سليم دون خفض الاشتراط.
 info: The specification allows an "equal or better" product with proof. || تسمح المواصفات بمنتج «مكافئ أو أفضل» مع الإثبات.
 limit: The façade installation starts in four weeks; glass needs three weeks. || تركيب الواجهة بعد أربعة أسابيع والزجاج يحتاج ثلاثة.
@@ -261,8 +261,8 @@ reflect: Do your rejections show the way to a yes? || هل يوضح رفضك ط�
 next: epp-submittals
 @ start: The contractor calls you, loudly. || يتصل بك المقاول بصوت مرتفع.
 > Ask what the change is meant to solve || سؤاله ما الذي يحله هذا التغيير || He explains: the original glass takes nine weeks. Now you understand the pressure. || يوضح أن الزجاج الأصلي يحتاج تسعة أسابيع، وأصبحت تفهم الضغط. -> proof +2
-> "Rejected means rejected." || «مرفوض يعني مرفوض.» || True, and the façade now has no glass. || صحيح، والواجهة الآن دون زجاج. -> stuck +0
-> "Fine, if it is really better." || «ماشي لو هو فعلًا أحسن.» || A verbal approval without proof. You now carry the risk. || اعتماد شفهي دون إثبات، وأصبحت تتحمل الخطر. -> weak +0
+> "Rejected means rejected." || «المرفوض مرفوض.» || True, and the façade now has no glass. || صحيح، والواجهة الآن دون زجاج. -> stuck +0
+> "Fine, if it is really better." || «حسنًا، إذا كان أفضل فعلًا.» || A verbal approval without proof. You now carry the risk. || اعتماد شفهي دون إثبات، وأصبحت تتحمل الخطر. -> weak +0
 @ stuck: Two days later nothing has moved. || بعد يومين لم يتحرك شيء.
 > Call back and list what "equal" requires || معاودة الاتصال وكتابة ما يتطلبه «المكافئ» || Better late than never. Two days of the four weeks are gone. || متأخر لكنه مفيد، وضاع يومان من الأسابيع الأربعة. -> proof +1
 > Wait, it is the contractor's problem || الانتظار فهي مشكلة المقاول || The client will not see it that way in four weeks. || لن يراها العميل كذلك بعد أربعة أسابيع. -> weak +0
@@ -295,13 +295,13 @@ next: deliver-handover
 > Finish three more sheets instead || إنهاء ثلاث لوحات أخرى بدلًا من ذلك || Three sheets are finished, and the knowledge leaves with you. || انتهت ثلاث لوحات وتغادر المعرفة معك. -> confused +0
 @ confused: Mina writes: "Which plan is current? Who decides on the west gate?" || تكتب مينا: «أي مسقط حالي؟ ومن يقرر البوابة الغربية؟»
 > Sit down with her for an hour, using a one-page list || الجلوس معها ساعة بقائمة من صفحة || Good repair. Half the day is gone. || إصلاح جيد، وضاع نصف اليوم. -> files +1
-> "Everything is in the emails." || «كله في الإيميلات.» || She will write to you on the beach. || ستكتب لك وأنت على الشاطئ. -> weak +0
+> "Everything is in the emails." || «كل شيء في رسائل البريد.» || She will write to you on the beach. || ستكتب لك وأنت على الشاطئ. -> weak +0
 @ files: What do you do with old files? || ماذا تفعل بالملفات القديمة؟
 > Move them to the archive and mark the current set || نقلها للأرشيف وتحديد المجموعة الحالية || One current set. No guessing. || مجموعة حالية واحدة دون تخمين. -> test +2
 > Leave them, maybe she needs them || تركها فربما تحتاجها || She compares two versions of the pool for an hour. || تقارن نسختين من المسبح ساعة كاملة. -> test +0
 @ test: One hour is left. || بقيت ساعة.
 > Ask Mina to explain the next step and open the files herself || طلب أن تشرح مينا الخطوة التالية وتفتح الملفات بنفسها || She finds one missing contact. You add it now, not in three weeks. || وجدت جهة اتصال ناقصة، وأضفتها الآن وليس بعد ثلاثة أسابيع. -> good +2
-> Ask "Is everything clear?" || سؤال «كله واضح؟» || She says yes. People usually do. || تقول نعم، كما يفعل الناس عادة. -> partly +0
+> Ask "Is everything clear?" || سؤال «هل كل شيء واضح؟» || She says yes. People usually do. || تقول نعم، كما يفعل الناس عادة. -> partly +0
 @ good!: No call in three weeks. When you return, both decisions are closed. || لا مكالمة خلال ثلاثة أسابيع، وعند عودتك أُغلق القراران.
 @ partly!: Three calls in the first week, all about small gaps. Test the handover, do not only ask. || ثلاث مكالمات في الأسبوع الأول عن نواقص صغيرة. اختبر التسليم ولا تكتفِ بالسؤال.
 @ weak!: Work stops for four days. A handover is finished when the next person can start. || توقف العمل أربعة أيام. ينتهي التسليم عندما يستطيع الشخص التالي البدء.
@@ -322,10 +322,10 @@ next: connect-negotiate
 @ start: What do you say first? || ماذا تقول أولًا؟
 > "What happens in two weeks?" || «ماذا سيحدث بعد أسبوعين؟» || A bank meeting. The client needs to show the project, not to receive bids. || اجتماع مع البنك. العميل يحتاج عرض المشروع وليس استلام عروض. -> offer +2
 > "Impossible." || «مستحيل.» || The client hears no and calls your director. || يسمع العميل رفضًا ويتصل بمديرك. -> pressure +0
-> "We will manage." || «هنتصرف.» || You have promised something your team cannot check. || وعدت بشيء لا يستطيع فريقك مراجعته. -> rush +0
-@ pressure: Your director asks: "Is there really no way?" || يسأل مديرك: «فعلًا مفيش أي حل؟»
+> "We will manage." || «سنتدبر الأمر.» || You have promised something your team cannot check. || وعدت بشيء لا يستطيع فريقك مراجعته. -> rush +0
+@ pressure: Your director asks: "Is there really no way?" || يسأل مديرك: «ألا يوجد أي حل فعلًا؟»
 > "Let me ask what they need on that day." || «دعني أسأل ما يحتاجونه ذلك اليوم.» || Good question, one round late. || سؤال جيد متأخر جولة. -> offer +1
-> "Not with this team." || «مش بالفريق ده.» || The team hears about it. Trust falls inside the office, too. || يعرف الفريق بذلك وتنخفض الثقة داخل المكتب أيضًا. -> weak +0
+> "Not with this team." || «ليس بهذا الفريق.» || The team hears about it. Trust falls inside the office, too. || يعرف الفريق بذلك وتنخفض الثقة داخل المكتب أيضًا. -> weak +0
 @ rush: One week later coordination has not started. || بعد أسبوع لم يبدأ التنسيق.
 > Tell the client now and offer a partial package || إبلاغ العميل الآن وعرض حزمة جزئية || Hard, but honest. You still have a week. || صعب لكنه صادق وما زال لديك أسبوع. -> offer +1
 > Skip the check to save the date || تجاوز المراجعة لإنقاذ الموعد || Bidders send 90 questions. Tender moves by a month. || يرسل المتقدمون 90 سؤالًا ويتأخر الطرح شهرًا. -> weak +0
@@ -523,7 +523,7 @@ level: L2
 skills: security responsible-ai
 title: Protect confidential data || حماية بيانات سرية
 summary: A quick AI summary would need a confidential file. Find a safe way. || ملخص سريع بالأداة يحتاج ملفًا سريًا. ابحث عن طريقة آمنة.
-background: Your lead needs a summary of a fee dispute letter in 30 minutes. A colleague opens a free AI website and says: "Just paste it." || يحتاج قائدك ملخص خطاب خلاف على الأتعاب خلال 30 دقيقة. يفتح زميل موقعًا مجانيًا ويقول: «الصقه هنا وخلاص».
+background: Your lead needs a summary of a fee dispute letter in 30 minutes. A colleague opens a free AI website and says: "Just paste it." || يحتاج قائدك ملخص خطاب خلاف على الأتعاب خلال 30 دقيقة. يفتح زميل موقعًا مجانيًا ويقول: «الصقه هنا فقط».
 objective: Deliver the summary without sending client data outside. || تسليم الملخص دون إرسال بيانات العميل للخارج.
 info: The letter has client name, amounts and a claim. || يحتوي الخطاب على اسم العميل ومبالغ ومطالبة.
 info: You do not know if an approved AI tool exists. || لا تعرف هل توجد أداة معتمدة.
@@ -533,8 +533,8 @@ reflect: What makes you skip a rule: time, habit or people? || ما الذي ي�
 next: ai-data-classes
 @ start: Your colleague is waiting. What do you say? || زميلك ينتظر. ماذا تقول؟
 > "This is confidential. I will not put it into a free tool." || «هذا سري. لن أضعه في أداة مجانية.» || Clear and polite. Now you need another way. || واضح ومهذب. وتحتاج الآن طريقة أخرى. -> way +2
-> "Fine, but delete the client's name." || «ماشي بس شيل اسم العميل.» || Amounts, project and dispute still identify the client. || المبالغ والمشروع والخلاف ما زالت تكشف العميل. -> pasted +0
-> "Go ahead, quickly." || «يلا بسرعة.» || The text has left the company. || خرج النص من الشركة. -> pasted +0
+> "Fine, but delete the client's name." || «حسنًا، لكن احذف اسم العميل.» || Amounts, project and dispute still identify the client. || المبالغ والمشروع والخلاف ما زالت تكشف العميل. -> pasted +0
+> "Go ahead, quickly." || «هيا، بسرعة.» || The text has left the company. || خرج النص من الشركة. -> pasted +0
 @ pasted: The text is in the free tool. || النص الآن داخل الأداة المجانية.
 > Stop and report it to IT and your lead now || التوقف وإبلاغ تقنية المعلومات وقائدك الآن || It is uncomfortable and right. They can still act. || غير مريح لكنه صحيح، وما زال بإمكانهم التصرف. -> way +1
 > Delete the chat and say nothing || حذف المحادثة والصمت || You do not know what the service has stored. || لا تعرف ما الذي حفظته الخدمة. -> weak +0
@@ -565,16 +565,16 @@ next: soft-present
 @ start: How do you begin? || كيف تبدأ؟
 > With the effect: "The lowest floor would sit in water all year." || بالأثر: «أدنى دور سيكون داخل المياه طوال العام.» || The owner sees the picture at once. || يرى المالك الصورة فورًا. -> options +2
 > With the soil report, page 1 || بتقرير التربة من صفحة 1 || After five minutes the owner looks at the clock. || بعد خمس دقائق ينظر المالك إلى الساعة. -> lost +0
-> With "Do not worry, but we have a problem" || بـ«متقلقش بس عندنا مشكلة» || Now the owner is worried and does not know why. || أصبح المالك قلقًا ولا يعرف السبب. -> lost +0
-@ lost: "What does that mean for me?" asks the owner. || يسأل المالك: «يعني إيه بالنسبة لي؟»
+> With "Do not worry, but we have a problem" || بـ«لا تقلق، لكن لدينا مشكلة» || Now the owner is worried and does not know why. || أصبح المالك قلقًا ولا يعرف السبب. -> lost +0
+@ lost: "What does that mean for me?" asks the owner. || يسأل المالك: «ماذا يعني ذلك لي؟»
 > Draw a quick section with the water line || رسم قطاع سريع بمنسوب المياه || One sketch does what ten pages could not. || رسم واحد أنجز ما لم تنجزه عشر صفحات. -> options +1
 > Explain the test method || شرح طريقة الاختبار || The ten minutes are over. || انتهت الدقائق العشر. -> weak +0
 @ options: He understands. What do you show now? || فهم المالك. ماذا تعرض الآن؟
 > Two options with cost, spaces and time side by side || بديلان جنبًا إلى جنب بالتكلفة والمواقف والوقت || He compares by himself. || يقارن بنفسه. -> ask +2
-> Your favorite only || البديل المفضل لديك فقط || "Is there no cheaper way?" You lose trust and time. || «مفيش حل أرخص؟» فتخسر الثقة والوقت. -> partly +0
+> Your favorite only || البديل المفضل لديك فقط || "Is there no cheaper way?" You lose trust and time. || «ألا يوجد حل أرخص؟» فتخسر الثقة والوقت. -> partly +0
 @ ask: Two minutes are left. || بقيت دقيقتان.
 > Ask: "Parking or budget: what matters more?" and give your advice || سؤاله: «المواقف أم الميزانية: أيهما أهم؟» مع نصيحتك || He chooses the spaces. You write the decision down. || اختار المواقف وسجّلت القرار. -> good +2
-> "Think about it, no hurry." || «فكر براحتك، مفيش استعجال.» || On Monday the team has no basement depth. || يوم الاثنين لا يعرف الفريق عمق البدروم. -> partly +0
+> "Think about it, no hurry." || «فكّر على مهلك، لا داعي للعجلة.» || On Monday the team has no basement depth. || يوم الاثنين لا يعرف الفريق عمق البدروم. -> partly +0
 @ good!: One decision, one owner who feels informed and a design that continues on Monday. || قرار واحد ومالك يشعر أنه فهم وتصميم يستمر يوم الاثنين.
 @ partly!: The risk is clear, but the decision is not. End with a question and a date. || الخطر واضح لكن القرار لا. اختم بسؤال وموعد.
 @ weak!: The owner remembers only that something is wrong. Start with the effect and a sketch. || يتذكر المالك فقط أن هناك مشكلة. ابدأ بالأثر ورسم.

@@ -1,0 +1,43 @@
+// One search index over everything a person may open. It is built once, when it is first needed.
+import {catalog,details,loadDetails,loadFile} from "../core/content.mjs";
+import {prepare,search} from "../core/search.mjs";
+import {T,tr} from "../core/store.mjs";
+import {NAV} from "./shell.mjs";
+
+let lessonIndex=null,lessonCount=0,fullIndex=null;
+const both=pair=>pair?`${pair.en} ${pair.ar}`:"";
+function lessonDocs(){
+  return catalog.lessons.map(l=>{const a=catalog.academies.find(x=>x.id===l.academy),m=a?.modules.find(x=>x.id===l.module);
+    return {type:"lesson",id:l.id,path:`/lesson/${l.id}`,title:l.title,note:a?.title,text:[both(l.summary),l.keywords,both(a?.title),both(m?.title),...l.skills.map(s=>both(catalog.skills.find(x=>x.id===s)?.title))].join(" ")};});
+}
+export function findLessons(text){
+  if(!text.trim())return catalog.lessons;
+  if(!lessonIndex||lessonCount!==catalog.lessons.length){lessonIndex=prepare(lessonDocs());lessonCount=catalog.lessons.length;}
+  return search(lessonIndex,text,{limit:200}).map(d=>catalog.lessons.find(l=>l.id===d.id));
+}
+const TYPES={page:["Pages","الصفحات","arrow-right"],academy:["Academies","الأكاديميات","library"],lesson:["Lessons","الدروس","book-open"],sim:["Simulations","المحاكاة","flask-conical"],prompt:["Prompts","الأوامر","brain-circuit"],template:["Templates","النماذج","clipboard-list"],guide:["Guides","الأدلة","file-text"],article:["Company knowledge","معرفة الشركة","folder"],term:["Glossary","المصطلحات","type"],skill:["Skills","المهارات","target"],sector:["Sectors","القطاعات","building-2"],department:["Departments","الأقسام","users"],video:["Video lessons","دروس الفيديو","video"],faq:["Help","المساعدة","life-buoy"]};
+export const typeInfo=type=>({label:T(TYPES[type][0],TYPES[type][1]),icon:TYPES[type][2]});
+export async function buildIndex(){
+  if(fullIndex&&lessonCount===catalog.lessons.length)return fullIndex;
+  await loadDetails();const knowledge=await loadFile("knowledge.json");lessonCount=catalog.lessons.length;
+  const docs=[
+    ...catalog.academies.map(a=>({type:"academy",id:a.id,path:`/academies/${a.id}`,title:a.title,note:a.summary,weight:4,text:`${both(a.summary)} ${a.modules.map(m=>both(m.title)).join(" ")}`})),
+    ...lessonDocs(),
+    ...catalog.simulations.map(s=>({type:"sim",id:s.id,path:`/practice/sim/${s.id}`,title:s.title,note:s.summary,text:both(s.summary)})),
+    ...details.prompts.map(p=>({type:"prompt",id:p.id,path:`/ai/prompts/${p.id}`,title:p.title,note:p.purpose,weight:-2,text:`${both(p.purpose)} prompt أمر`})),
+    ...details.templates.map(t=>({type:"template",id:t.id,path:`/resources/${t.id}`,title:t.title,note:t.purpose,text:both(t.purpose)})),
+    ...details.articles.map(a=>({type:"guide",id:a.id,path:`/knowledge/guide/${a.id}`,title:a.title,note:a.summary,text:both(a.summary)})),
+    ...knowledge.glossary.map(g=>({type:"term",id:g.id,path:`/knowledge/glossary?term=${g.id}`,title:g.title,note:g.meaning,weight:2,text:both(g.meaning)})),
+    ...catalog.skills.map(s=>({type:"skill",id:s.id,path:`/skills/${s.id}`,title:s.title,note:s.summary,weight:-1,text:both(s.summary)})),
+    ...catalog.sectors.map(s=>({type:"sector",id:s.id,path:`/knowledge/sectors/${s.id}`,title:s.title,note:s.intro,text:`${both(s.intro)} ${s.words||""}`})),
+    ...catalog.departments.map(d=>({type:"department",id:d.id,path:`/knowledge/departments/${d.id}`,title:d.title,note:d.focus,text:both(d.focus)})),
+    ...details.videos.lessons.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:{en:v.source,ar:v.source},weight:-3,text:""})),
+    ...knowledge.faq.map(f=>({type:"faq",id:f.id,path:`/help?q=${f.id}`,title:f.title,note:f.answer,weight:-1,text:both(f.answer)}))
+  ];
+  return fullIndex=prepare(docs);
+}
+export async function findAll(text,{limit=60,types=null}={}){
+  const index=await buildIndex(),pages=NAV().flatMap(([,items])=>items).map(([path,,label])=>({type:"page",id:path,path,title:{en:label,ar:label},note:null,text:""}));
+  return [...search(prepare(pages),text,{limit:4,types}),...search(index,text,{limit,types})];
+}
+export const noteText=doc=>{const t=tr(doc.note);return t?t.slice(0,140):"";};

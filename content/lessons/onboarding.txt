@@ -76,7 +76,7 @@ step: Week 1: meet people, get access and read the project brief. || الأسب�
 step: Week 2: complete one small task with a review. || الأسبوع 2: أنجز مهمة صغيرة مع مراجعة.
 step: Week 3: improve it from the comments, and write what you learned. || الأسبوع 3: حسّنها من الملاحظات واكتب ما تعلمته.
 step: Week 4: agree the next two goals with your manager. || الأسبوع 4: اتفق على الهدفين التاليين مع مديرك.
-weak: "Everything is fine, thanks." (every week) || «كله تمام، شكرًا.» (كل أسبوع)
+weak: "Everything is fine, thanks." (every week) || «كل شيء جيد، شكرًا.» (كل أسبوع)
 strong: "I understand the naming now. I am still unsure who approves a shared model. Could you check my first upload with me?" || «فهمت التسمية الآن. ما زلت غير متأكد ممن يعتمد النموذج المشترك. هل يمكنك مراجعة أول ملف أرفعه معي؟»
 diff: "Fine" gives nobody a chance to help. The strong message shows progress, one gap and one request. || «تمام» لا تعطي أحدًا فرصة للمساعدة. أما الرسالة القوية فتظهر تقدمًا وفجوة وطلبًا.
 mistake: Copying an old file with its old mistakes || نسخ ملف قديم بأخطائه القديمة
@@ -133,7 +133,7 @@ step: Send your question and one example the day before. || أرسل سؤالك 
 step: Explain what you tried and where you stopped. || اشرح ما جربته وأين توقفت.
 step: Agree one step and a date. || اتفقا على خطوة وموعد.
 step: Come back with the result, even if it failed. || عُد بالنتيجة حتى لو لم تنجح.
-weak: "So… any advice for me?" || «يعني… عندك نصيحة ليا؟»
+weak: "So… any advice for me?" || «هل لديك… نصيحة لي؟»
 strong: "My section sheets come back with many comments. Here are two versions. Which three things would you check first?" || «لوحات القطاعات تعود إليّ بملاحظات كثيرة. هذه نسختان. ما أول ثلاثة أشياء تراجعها؟»
 diff: A general question gets general advice. Two versions and a number bring out real experience. || السؤال العام يحصل على نصيحة عامة. أما نسختان ورقم فتُخرجان خبرة حقيقية.
 mistake: Asking the mentor to solve a conflict with your manager || طلب حل خلافك مع مديرك من المرشد

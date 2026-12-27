@@ -215,7 +215,7 @@ goal: Spot improvement opportunities in daily work || اكتشاف فرص الت
 goal: Compare ideas by value and effort || مقارنة الأفكار بالقيمة والجهد
 why: Useful innovation in an office is rarely a big invention. It is the form that no longer comes back. || الابتكار المفيد في المكتب نادرًا ما يكون اختراعًا كبيرًا، بل نموذج لم يعد يرجع للتصحيح.
 case: The suggestion box contains 60 ideas: from "better coffee" to "our own AI". Nobody knows where to begin. || صندوق الاقتراحات به 60 فكرة من «قهوة أفضل» إلى «ذكاء اصطناعي خاص بنا»، ولا أحد يعرف من أين يبدأ.
-idea: Watch for sentences like "every time…", "again…", "I always have to…". || انتبه لجمل مثل «كل مرة…» و«تاني…» و«لازم دايمًا…».
+idea: Watch for sentences like "every time…", "again…", "I always have to…". || انتبه لجمل مثل «كل مرة…» و«مرة أخرى…» و«يجب دائمًا…».
 idea: Describe the problem without the solution. || صف المشكلة دون الحل.
 idea: Value = people affected × how often × how much it hurts. || القيمة = عدد المتأثرين × التكرار × حجم الألم.
 idea: Quick wins build trust for larger ideas. || المكاسب السريعة تبني الثقة للأفكار الأكبر.
@@ -223,7 +223,7 @@ step: Keep a list of annoyances for one week. || احتفظ بقائمة إزع�
 step: Choose one and measure it five times. || اختر واحدة وقِسها خمس مرات.
 step: Ask three people if they have it, too. || اسأل ثلاثة أشخاص هل يواجهونها أيضًا.
 step: Write it as: who, what, how often, cost. || اكتبها: من وماذا وكم مرة والتكلفة.
-weak: "We need an app." || «محتاجين تطبيق.»
+weak: "We need an app." || «نحتاج إلى تطبيق.»
 strong: "Site engineers type the same photo notes twice, about 25 minutes a day for 6 people. That is roughly 50 hours a month." || «يكتب مهندسو الموقع ملاحظات الصور مرتين، نحو 25 دقيقة يوميًا لـ6 أشخاص، أي حوالي 50 ساعة شهريًا.»
 diff: "An app" is a solution that looks for a problem. The strong statement shows who loses how much, and leaves the solution open. || «تطبيق» حل يبحث عن مشكلة. أما العبارة القوية فتوضح من يخسر وكم وتترك الحل مفتوحًا.
 mistake: Falling in love with the first idea || التعلق بأول فكرة
@@ -336,7 +336,7 @@ step: Write your assumptions and circle the riskiest. || اكتب افتراضا
 step: Choose the cheapest test for it. || اختر أرخص اختبار له.
 step: Set the number that means yes. || حدد الرقم الذي يعني «نعم».
 step: Test, then continue, change or stop. || اختبر ثم استمر أو عدّل أو توقف.
-weak: "First we program it, and then we show it to people." || «نبرمجها الأول وبعدين نوريها للناس.»
+weak: "First we program it, and then we show it to people." || «لنبرمجها أولًا ثم نعرضها على الناس.»
 strong: "Riskiest assumption: colleagues will share details. Test: a shared folder for two weeks. Yes means at least 15 details from 6 people. We got 4 from 2 people, so we first ask why." || «أخطر افتراض: الزملاء سيشاركون التفاصيل. الاختبار: مجلد مشترك لأسبوعين. نعم تعني 15 تفصيلة من 6 أشخاص على الأقل. حصلنا على 4 من شخصين، لذلك نسأل أولًا عن السبب.»
 diff: The weak plan learns after the money is spent. The strong one learns in two weeks with a folder. || الخطة الضعيفة تتعلم بعد إنفاق المال. أما القوية فتتعلم خلال أسبوعين بمجلد.
 mistake: Testing with friends who want to be nice || الاختبار مع أصدقاء يجاملون
@@ -391,7 +391,7 @@ step: Write five sentences: problem, proof, proposal, cost, request. || اكتب
 step: Prepare answers for "too expensive", "no time", "we tried that". || جهّز ردودًا على «مكلف» و«لا وقت» و«جربناه من قبل».
 step: Practice with a colleague who likes to say no. || تدرّب مع زميل يحب الرفض.
 step: After the decision, report the result, good or bad. || بعد القرار اعرض النتيجة سواء كانت جيدة أو سيئة.
-weak: "I have a great idea that will change the company…" (12 slides, no request) || «عندي فكرة هتغيّر الشركة…» (12 شريحة دون طلب)
+weak: "I have a great idea that will change the company…" (12 slides, no request) || «لدي فكرة ستغيّر الشركة…» (12 شريحة دون طلب)
 strong: "Six engineers type photo notes twice, about 50 hours a month. In a one-week test with two people this fell by half. I ask for four weeks with all six and two hours of IT time. On 30 June I will show the numbers." || «يكتب ستة مهندسين ملاحظات الصور مرتين، نحو 50 ساعة شهريًا. وفي تجربة أسبوع مع شخصين انخفضت إلى النصف. أطلب أربعة أسابيع مع الستة وساعتين من تقنية المعلومات. وأعرض الأرقام يوم 30 يونيو.»
 diff: The weak pitch asks for admiration. The strong one asks for four weeks and two hours. || العرض الضعيف يطلب الإعجاب. أما القوي فيطلب أربعة أسابيع وساعتين.
 mistake: Presenting an estimate as a saving that has been reached || عرض التقدير كأنه توفير محقق
