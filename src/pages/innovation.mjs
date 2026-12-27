@@ -11,7 +11,7 @@ export const FIELDS=()=>[["problem",T("Which problem do you see?","ما المش
 export const EFFORT=()=>({small:T("Small: days","صغير: أيام"),medium:T("Medium: weeks","متوسط: أسابيع"),large:T("Large: months","كبير: أشهر")});
 let stage="",writing=false,editId="";
 const KEY="idea";
-export const page={
+export const page={feature:"ideas",
   details:true,title:()=>T("Innovation hub","مركز الابتكار"),
   async load(p,query){writing=query.get("new")==="1";editId=query.get("edit")||"";return signedIn()?request("GET","/ideas"):null;},
   view(p,data){

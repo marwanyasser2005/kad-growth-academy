@@ -2,8 +2,8 @@
 import {catalog,details,loadDetails,loadFile} from "../core/content.mjs";
 import {prepare,search} from "../core/search.mjs";
 import {T,tr} from "../core/store.mjs";
-import {can,request,team} from "../core/team.mjs";
-import {NAV} from "./shell.mjs";
+import {request,team} from "../core/team.mjs";
+import {NAV,allowed} from "./shell.mjs";
 
 let lessonIndex=null,lessonCount=0,fullIndex=null;
 const both=pair=>pair?`${pair.en} ${pair.ar}`:"";
@@ -45,7 +45,7 @@ async function companyArticles(text){
   try{return (await request("GET",`/knowledge?q=${encodeURIComponent(text.trim().slice(0,200))}`)).items.slice(0,8).map(a=>({type:"article",id:a.id,path:`/knowledge/article/${a.id}`,title:{en:a.title,ar:a.title},note:{en:a.summary,ar:a.summary}}));}catch{return [];}
 }
 export async function findAll(text,{limit=60,types=null}={}){
-  const [index,articles]=await Promise.all([buildIndex(),types?[]:companyArticles(text)]),pages=NAV().flatMap(([,items])=>items).filter(x=>!x[4]||[].concat(x[4]).some(can)).map(([path,,label])=>({type:"page",id:path,path,title:{en:label,ar:label},note:null,text:""}));
+  const [index,articles]=await Promise.all([buildIndex(),types?[]:companyArticles(text)]),pages=NAV().flatMap(([,items])=>items).filter(allowed).map(([path,,label])=>({type:"page",id:path,path,title:{en:label,ar:label},note:null,text:""}));
   const found=search(index,text,{limit,types});
   return [...search(prepare(pages),text,{limit:4,types,strict:true}),...found.slice(0,3),...articles,...found.slice(3)];
 }

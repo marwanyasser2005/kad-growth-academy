@@ -4,7 +4,7 @@ import {catalog,skill} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {buildPlan,HORIZONS,weekPlan} from "../core/recommend.mjs";
 import {T,count,dateText,myDepartment,myStage,nLessons,nMinutes,nTime,number,persist,recommendations,state,statuses,tr,weekMinutes} from "../core/store.mjs";
-import {request,signedIn} from "../core/team.mjs";
+import {available,request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,button,check,closeDialog,confirmDialog,empty,field,fieldError,iconButton,input,linkButton,openDialog,pageHead,row,rows,section,segments,select,tabs,tag,textLink,textarea,toast} from "../ui/components.mjs";
 import {kindTag,lessonRow,reasonText} from "../ui/learning.mjs";
@@ -13,7 +13,7 @@ import {timeOptions} from "./welcome.mjs";
 const horizonName=h=>({"7":T("7 days","7 أيام"),"30":T("30 days","30 يومًا"),"60":T("60 days","60 يومًا"),"90":T("90 days","90 يومًا"),quarter:T("Quarter","ربع سنة"),year:T("Year","سنة")}[h]);
 const note=text=>{state.plan.history=[{at:new Date().toISOString(),text:text.slice(0,300)},...state.plan.history].slice(0,200);persist();};
 const nWeeks=n=>count(n,["week","weeks"],["أسبوع","أسبوعان","أسابيع","أسبوعًا"]);
-const TABS=()=>[["/plan",T("My plan","خطتي")],["/plan?tab=goals",T("Goals","الأهداف"),state.plan.goals.filter(g=>!g.done).length],["/plan?tab=list",T("All suggestions","كل الاقتراحات")],["/career",T("Career paths","المسارات المهنية")],["/onboarding",T("Onboarding","التأهيل")],["/mentoring",T("Mentoring","الإرشاد")]];
+const TABS=()=>[["/plan",T("My plan","خطتي")],["/plan?tab=goals",T("Goals","الأهداف"),state.plan.goals.filter(g=>!g.done).length],["/plan?tab=list",T("All suggestions","كل الاقتراحات")],["/career",T("Career paths","المسارات المهنية")],["/onboarding",T("Onboarding","التأهيل")],...(available("mentoring")?[["/mentoring",T("Mentoring","الإرشاد")]]:[])];
 export const planTabs=current=>tabs(TABS(),current,T("Development plan","خطة التطوير"));
 const manage=(id,pinned)=>`<span class="above nowrap">${iconButton(pinned?"pin-off":"pin",pinned?T("Remove from my plan","أزل من خطتي"):T("Move to the top","انقل للأعلى"),{action:"plan-pin",attrs:`data-id="${id}"`,pressed:pinned,small:true})}${iconButton("eye-off",T("Not relevant for me","لا يناسبني"),{action:"plan-hide",attrs:`data-id="${id}"`,small:true})}</span>`;
 

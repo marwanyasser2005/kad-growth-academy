@@ -1,8 +1,8 @@
 import {esc} from "../core/dom.mjs";
-import {catalog,lessonCard,simulationCard} from "../core/content.mjs";
+import {academy,academyLessons,catalog,details,lessonCard,simulationCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {findRisks} from "../core/prompt-check.mjs";
-import {T,number,persist,state,tr} from "../core/store.mjs";
+import {T,nLessons,number,persist,state,tr} from "../core/store.mjs";
 import {can,feature,request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,confirmDialog,copyText,field,pageHead,row,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
@@ -27,10 +27,10 @@ export const page={
   view(p,status){
     const head=`${pageHead(T("AI workspace","مساحة الذكاء الاصطناعي"),T("Use AI for drafts and ideas. You check the result and stay responsible for it.","استخدم الذكاء الاصطناعي للمسودات والأفكار، وراجع أنت النتيجة وتبقى مسؤولًا عنها."))}<div>${aiTabs("/ai")}`;
     const works=section(T("Works now, without an AI service","يعمل الآن دون خدمة ذكاء اصطناعي"),rows([
-      row({path:"/ai/prompts",title:T("Prompt library","مكتبة الأوامر"),text:T("78 texts for real tasks. Copy them into the tool that your company allows.","78 نصًا لمهام حقيقية. انسخها إلى الأداة التي تسمح بها شركتك."),mark:icon("library","s"),end:icon("chevron-right","s")}),
+      row({path:"/ai/prompts",title:T("Prompt library","مكتبة الأوامر"),text:T(`${number(details.prompts.length)} texts for real tasks. Copy them into the tool that your company allows.`,`${number(details.prompts.length)} نصًا لمهام حقيقية. انسخها إلى الأداة التي تسمح بها شركتك.`),mark:icon("library","s"),end:icon("chevron-right","s")}),
       row({path:"/ai/checker",title:T("Prompt checker","مدقق الأوامر"),text:T("Finds missing parts and data that should not leave the company.","يكتشف الأجزاء الناقصة والبيانات التي يجب ألا تخرج من الشركة."),mark:icon("search-check","s"),end:icon("chevron-right","s")}),
       ...catalog.simulations.filter(s=>s.group==="ai").slice(0,2).map(s=>row({path:`/practice/sim/${s.id}`,title:esc(tr(s.title)),text:esc(tr(s.summary)),mark:icon("flask-conical","s"),end:icon("chevron-right","s")})),
-      row({path:"/academies/ai",title:T("AI essentials","أساسيات الذكاء الاصطناعي"),text:T("22 lessons, no technical background needed.","22 درسًا دون حاجة إلى خلفية تقنية."),mark:icon("graduation-cap","s"),end:icon("chevron-right","s")})]));
+      row({path:"/academies/ai",title:T("AI essentials","أساسيات الذكاء الاصطناعي"),text:`${nLessons(academyLessons(academy("ai")).length)}. ${T("No technical background needed.","دون حاجة إلى خلفية تقنية.")}`,mark:icon("graduation-cap","s"),end:icon("chevron-right","s")})]));
     if(!status?.enabled)return `<div class="page">${head}<div class="stack l">${alert("",T("No AI service is connected","لا توجد خدمة ذكاء اصطناعي متصلة"),signedIn()?T("Your administrator can connect an approved provider. Until then nothing you write here is sent anywhere.","يستطيع مسؤول النظام ربط مزود معتمد. وحتى ذلك الحين لا يُرسل أي شيء تكتبه هنا."):T("An AI service needs Team mode and a provider that the company has approved. Nothing you write here is sent anywhere.","تحتاج خدمة الذكاء الاصطناعي إلى وضع الفريق ومزود اعتمدته الشركة. ولا يُرسل أي شيء تكتبه هنا."))}
       ${works}${rules()}${section(T("Available after connection","يتاح بعد الربط"),`<ul class="rows">${TOOLS().map(([,name,title,text])=>`<li class="row lead"><span class="row-mark">${icon(name,"s")}</span><div class="row-main"><span class="row-title">${title}</span><span class="row-text">${text}</span></div><div class="end">${tag(T("Not connected","غير متصل"),"line")}</div></li>`).join("")}</ul>`)}</div></div></div>`;
     const [id,,title,text,hint]=TOOLS().find(([x])=>x===current),list=talk(),left=status.limit-status.used,sim=context.sim&&simulationCard(context.sim),lesson=context.lesson&&lessonCard(context.lesson);

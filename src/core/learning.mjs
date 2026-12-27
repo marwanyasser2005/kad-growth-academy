@@ -5,7 +5,7 @@ import {catalog,lessonCard,loadFile,loadKeys,loadLesson} from "./content.mjs";
 import {uid} from "./dom.mjs";
 import {UNIT_APPLICATION_MIN} from "./engine.mjs";
 import {addActivity,isDone,persist,state,upsertProgress} from "./store.mjs";
-import {TeamError,enqueue,flushQueue,refreshTeam,request,signedIn,team} from "./team.mjs";
+import {TeamError,enqueue,flushQueue,mark,refreshTeam,request,signedIn} from "./team.mjs";
 
 function finish(id,before){
   if(!before&&isDone(id)){const p=upsertProgress(id);p.completedAt??=new Date().toISOString();addActivity("lesson",lessonCard(id)?.minutes||15);}
@@ -28,10 +28,10 @@ export async function submitLessonCheck(lesson,answers){
   if(signedIn()){
     try{
       const r=await request("POST",`/quizzes/${encodeURIComponent(lesson.id)}/attempts`,{answers,requestId:uid("quiz")});
-      result={percent:r.score,passed:r.passed,correct:r.correct,total:r.total,revealed:r.revealed,items:r.results.map(x=>({id:x.id,correct:x.correct,why:x.explanation,...(x.answer!==undefined?{answer:x.answer}:{})}))};team.offline=false;
+      result={percent:r.score,passed:r.passed,correct:r.correct,total:r.total,revealed:r.revealed,items:r.results.map(x=>({id:x.id,correct:x.correct,why:x.explanation,...(x.answer!==undefined?{answer:x.answer}:{})}))};mark("offline",false);
     }catch(error){
       if(error.code!=="OFFLINE")throw error;
-      team.offline=true;enqueue("quiz",lesson.id,{answers});return {queued:true};
+      mark("offline",true);enqueue("quiz",lesson.id,{answers});return {queued:true};
     }
   }else{
     const keys=await loadKeys([lesson.id]),g=grade(lesson.check,keys,answers),attempts=(state.unitProgress[lesson.id]?.attempts?.length||0)+1;

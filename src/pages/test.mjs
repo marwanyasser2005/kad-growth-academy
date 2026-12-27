@@ -18,7 +18,7 @@ function info(kind,ref){
   return null;
 }
 const ABOUT={
-  module:()=>T("It covers every lesson of the module. Questions you missed before come back first. You need 80% to pass.","يغطي كل دروس الوحدة. تعود الأسئلة التي أخطأت فيها أولًا. تحتاج 80% للنجاح."),
+  module:()=>T("It covers every lesson of the module. Questions you missed last time come back together with new ones. You need 80% to pass.","يغطي كل دروس الوحدة. تعود الأسئلة التي أخطأت فيها آخر مرة مع أسئلة جديدة. تحتاج 80% للنجاح."),
   final:()=>T("Twelve questions from the whole academy. You need 80% to pass.","اثنا عشر سؤالًا من الأكاديمية كلها. تحتاج 80% للنجاح."),
   base:()=>T("It shows what you already know and what to study first. There is no pass mark, and the answers are not shown, so that the final test stays fair.","يوضح ما تعرفه بالفعل وما تدرسه أولًا. لا توجد درجة نجاح ولا تظهر الإجابات حتى يبقى الاختبار النهائي عادلًا."),
   review:()=>T("Three questions from a lesson you passed. Your completed lesson stays complete, whatever the result.","ثلاثة أسئلة من درس اجتزته. يبقى الدرس مكتملًا مهما كانت النتيجة.")

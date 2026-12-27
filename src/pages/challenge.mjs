@@ -1,7 +1,6 @@
 import {validateTextFields} from "../core/engine.mjs";
-import {debounce} from "../core/dom.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,dateText,persist,state,tr} from "../core/store.mjs";
+import {T,dateText,persist,persistSoon,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {button,check,field,fieldError,linkButton,pageHead,tag,textarea,ticks,toast} from "../ui/components.mjs";
 const FIELDS=[
@@ -23,7 +22,7 @@ export const page={
     <aside class="stack l"><section class="card stack"><h2 style="font-size:var(--t-card)">${T("Status","الحالة")}</h2><p>${done?`${tag(T("Finished","منتهٍ"),"ok")} <span class="tiny muted">${dateText(c.submittedAt)}</span>`:tag(T("Draft","مسودة"),"line")}</p>${ticks([{en:"Choose something you can really influence.",ar:"اختر شيئًا تستطيع التأثير فيه فعلًا."},{en:"A result that failed is also useful, if you say why.",ar:"النتيجة التي لم تنجح مفيدة أيضًا إذا ذكرت السبب."}])}${done?linkButton("/achievements",T("My achievements","إنجازاتي"),{small:true}):""}</section></aside></div></div>`;
   }
 };
-const save=debounce(()=>persist(),400);
+const save=persistSoon;
 on({
   "input challenge-field":el=>{state.capstone.fields[el.dataset.id]=el.value.slice(0,4000);save();fieldError(el.id,"");},
   "change challenge-honest":el=>{state.capstone.honest=el.checked;persist();},

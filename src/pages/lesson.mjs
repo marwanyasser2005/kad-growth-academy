@@ -1,10 +1,10 @@
 import {answered} from "../core/assess.mjs";
-import {debounce,esc,uid} from "../core/dom.mjs";
+import {esc,uid} from "../core/dom.mjs";
 import {catalog,details,lessonCard,loadLesson,moduleOf} from "../core/content.mjs";
 import {UNIT_APPLICATION_MIN} from "../core/engine.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {confirmRead,saveApplication,submitLessonCheck} from "../core/learning.mjs";
-import {T,isDone,myDepartment,nMinutes,nQuestions,number,persist,progressOf,remember,state,tr} from "../core/store.mjs";
+import {T,isDone,myDepartment,nMinutes,nQuestions,number,persist,persistSoon,progressOf,remember,state,tr} from "../core/store.mjs";
 import {can,request,signedIn} from "../core/team.mjs";
 import {activityMarkup} from "../ui/activity.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -52,7 +52,7 @@ export const page={
     <div class="side-extra stack"><div><h3 class="small">${T("To complete this lesson","لإكمال هذا الدرس")}</h3><ul class="steps-done small">${[[T("Confirm the reading","أكد القراءة"),p.readConfirmed],[T("Score 80% or more","احصل على 80% أو أكثر"),(p.bestScore||0)>=80],[T("Save an application","احفظ تطبيقًا"),(p.application||"").trim().length>=UNIT_APPLICATION_MIN]].map(([t,d])=>`<li class="${d?"is-done":""}">${icon(d?"circle-check":"circle-dot")}<span>${t}</span></li>`).join("")}</ul></div>${l.skills.length>1?`<div><h3 class="small">${T("Skills","المهارات")}</h3><div class="chips">${l.skills.map(s=>`<a class="tag" href="#/skills/${s}">${skillName(s)}</a>`).join("")}</div></div>`:""}</div></aside></div></div>`;
   },
   after({id},l){
-    if(!l)return;setAnswers("lesson",{questions:l.check,answers:draft(id).answers??={},seed:seed(id)});if(state.recent[0]?.id!==id)remember("lesson",id);state.lastLesson=id;watchSections();
+    if(!l)return;setAnswers("lesson",{questions:l.check,answers:draft(id).answers??={},seed:seed(id)});remember("lesson",id);state.lastLesson=id;watchSections();
   },
   leave(){results.clear();seeds=new Map();observer?.disconnect();}
 };
@@ -74,7 +74,7 @@ function watchSections(){
   observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){for(const a of links.values())a.removeAttribute("aria-current");links.get(e.target.id)?.setAttribute("aria-current","true");}},{rootMargin:"-20% 0px -65% 0px"});
   for(const id of links.keys()){const el=document.getElementById(id);if(el)observer.observe(el);}
 }
-const saveDraft=debounce(()=>persist(),400);
+const saveDraft=persistSoon;
 on({
   "click jump":el=>{const t=document.getElementById(el.dataset.value);t?.scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});const h=t?.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}},
   "click confirm-read":()=>{confirmRead(lesson.id);toast(T("Reading confirmed.","تم تأكيد القراءة."));return refresh({focus:"#activity h2"});},

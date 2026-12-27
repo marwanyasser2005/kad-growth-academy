@@ -1,9 +1,9 @@
 // Editor for lessons and academies. The document lives in memory, every field knows its path in it.
-import {debounce,esc} from "../core/dom.mjs";
+import {esc} from "../core/dom.mjs";
 import {academy,catalog,details} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {AI_FIELDS,LEVELS,splitLesson} from "../core/lesson-schema.mjs";
-import {T,dateText,number,persist,state,tr} from "../core/store.mjs";
+import {T,dateText,number,persist,persistSoon,state,tr} from "../core/store.mjs";
 import {request} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,check,closeDialog,confirmDialog,field,iconButton,levelName,openDialog,pageHead,section,select,tag,textarea,toast} from "../ui/components.mjs";
@@ -68,7 +68,7 @@ export const page={
   after(){if(!meta.can.edit)for(const el of document.querySelectorAll("#main .split .stack input,#main .split .stack textarea,#main .split .stack select,#main [data-action='ed-add'],#main [data-action='ed-remove']"))el.disabled=true;},
   leave(){doc=null;dirty=false;}
 };
-const save=debounce(()=>persist(),500);
+const save=persistSoon;
 function touch(redraw){dirty=true;state.drafts[key()]=JSON.stringify({version:meta.version,doc});save();if(redraw){const open=[...document.querySelectorAll("details[data-box]")].map(d=>d.open);return refresh({fields:false}).then(()=>{[...document.querySelectorAll("details[data-box]")].forEach((d,i)=>{d.open=open[i]??d.open;});});}}
 on({
   "input ed":el=>{set(el.dataset.path,el.value);touch(false);},

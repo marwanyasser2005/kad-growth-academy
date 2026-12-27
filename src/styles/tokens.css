@@ -15,7 +15,7 @@
   /* functional */
   --info:#1f5a93;--info-soft:#e9f0f7;--ok:#0f6b5c;--ok-soft:#e4f1ee;--warn:#8a5300;--warn-soft:#fbf1df;--danger:#b3261e;--danger-soft:#fbebe9;
   /* chart colors, checked for contrast and color-blind separation; see docs/DESIGN_SYSTEM.md */
-  --c1:#1f5a93;--c2:#c2571a;--c3:#0a8068;--c4:#7a4a9e;--c5:#8a857d;--seq-0:#eef2f6;--seq-1:#c9d8e8;--seq-2:#94b4d3;--seq-3:#5587b6;--seq-4:#1f5a93;
+  --c1:#1f5a93;--c2:#c2571a;--c3:#0a8068;--c4:#7a4a9e;--c5:#8a857d;--seq-0:#eef2f6;--seq-1:#c9d8e8;--seq-2:#94b4d3;--seq-3:#3f72a3;--seq-4:#154473;
   /* type */
   --font-en:"Plus Jakarta Sans",system-ui,"Segoe UI",Roboto,sans-serif;--font-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
   --font:var(--font-en);--mono:ui-monospace,"Cascadia Code",Consolas,monospace;

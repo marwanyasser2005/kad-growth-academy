@@ -11,7 +11,7 @@ import {planTabs} from "./plan.mjs";
 
 const STATUS=()=>({requested:[T("Requested","مطلوب"),"info"],active:[T("Active","نشط"),"ok"],declined:[T("Declined","لم يُقبل"),"line"],ended:[T("Completed","مكتمل"),"line"]});
 const guide=()=>section(T("Make the first meeting useful","اجعل اللقاء الأول مفيدًا"),`<div class="grid two"><div class="card"><h3>${T("Before","قبل اللقاء")}</h3>${ticks([{en:"Write one situation you want to handle better.",ar:"اكتب موقفًا واحدًا تريد التعامل معه بشكل أفضل."},{en:"Say what you have already tried.",ar:"اذكر ما جربته بالفعل."},{en:"Ask for 30 minutes, not for “help”.",ar:"اطلب 30 دقيقة وليس «مساعدة» عامة."}])}</div><div class="card"><h3>${T("After","بعد اللقاء")}</h3>${ticks([{en:"Write down one thing you will try, with a date.",ar:"اكتب شيئًا واحدًا ستجربه مع موعد."},{en:"Tell your mentor what happened, also when it failed.",ar:"أخبر مرشدك بما حدث حتى لو لم ينجح."},{en:"Agree the next meeting before you leave.",ar:"اتفق على اللقاء التالي قبل أن تنصرف."}])}</div></div>`);
-export const page={
+export const page={feature:"mentoring",
   details:true,title:()=>T("Mentoring","الإرشاد"),crumbs:()=>[[T("Development plan","خطة التطوير"),"/plan"],[T("Mentoring","الإرشاد")]],
   async load(){return signedIn()?request("GET","/mentoring"):null;},
   view(p,data){

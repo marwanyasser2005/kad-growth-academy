@@ -1,7 +1,7 @@
 import {debounce,esc} from "../core/dom.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {checkPrompt} from "../core/prompt-check.mjs";
-import {T,number,persist,state,tr} from "../core/store.mjs";
+import {T,number,persist,persistSoon,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,copyText,field,pageHead,rows,section,textarea,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
@@ -28,7 +28,7 @@ export const page={
     ${section(T("Learn the method","تعلّم الطريقة"),rows(["ai-prompt-parts","ai-prompt-examples","ai-prompt-steps","ai-data-classes"].map(id=>lessonRow(id)).filter(Boolean)))}</div></div>`;
   }
 };
-const save=debounce(()=>persist(),400),draw=debounce(text=>{const el=document.getElementById("check-result");if(el)el.innerHTML=resultMarkup(text);},150),box=()=>document.getElementById("check-text");
+const save=persistSoon,draw=debounce(text=>{const el=document.getElementById("check-result");if(el)el.innerHTML=resultMarkup(text);},150),box=()=>document.getElementById("check-text");
 on({
   "input check-text":el=>{state.drafts[KEY]=el.value.slice(0,12000);save();draw(el.value);},
   "click check-add":el=>{const area=box();area.value=`${area.value.trimEnd()}\n${el.dataset.value}`;state.drafts[KEY]=area.value;persist();draw(area.value);area.focus();area.setSelectionRange(area.value.length,area.value.length);},

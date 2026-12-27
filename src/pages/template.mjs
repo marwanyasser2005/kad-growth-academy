@@ -1,7 +1,7 @@
-import {debounce,downloadFile,esc,safeFilename,today} from "../core/dom.mjs";
+import {downloadFile,esc,safeFilename,today} from "../core/dom.mjs";
 import {loadFile} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,dateText,persist,remember,state,tr} from "../core/store.mjs";
+import {T,dateText,persist,persistSoon,remember,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {button,confirmDialog,copyText,field,pageHead,textarea,ticks,toast} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
@@ -21,9 +21,9 @@ export const page={
     return `<div class="page">${pageHead(esc(tr(t.title)),esc(tr(t.purpose)),{above:`<div><span class="tag">${GROUPS()[t.group][0]}</span></div>`,actions:markButton("template",id,false)})}<div class="split"><form class="card form" data-form="template" novalidate>${t.fields.map((f,i)=>field({id:`f${i+1}`,label:esc(tr(f)),control:textarea({id:`f${i+1}`,value:v[`f${i+1}`]||"",rows:3,attrs:`data-input="template-field" data-id="f${i+1}"`})})).join("")}<p class="hint">${icon("cloud-check")} ${T("Saved on this device while you type.","يُحفظ على هذا الجهاز أثناء الكتابة.")}</p></form>
     <aside class="stack l no-print"><section class="card stack"><h2 style="font-size:var(--t-card)">${T("Use it","استخدمه")}</h2>${button(T("Copy as text","انسخ كنص"),{action:"template-copy",icon:"copy",variant:"primary"})}${button(T("Download for Word","نزّل لبرنامج Word"),{action:"template-word",icon:"download"})}${button(T("Print or save as PDF","اطبع أو احفظ PDF"),{action:"print",icon:"printer"})}${button(T("Clear all fields","مسح كل الحقول"),{action:"template-clear",variant:"quiet"})}</section>
     ${t.tips?.length?`<section class="card stack"><h2 style="font-size:var(--t-card)">${T("Tips","نصائح")}</h2>${ticks(t.tips,"lightbulb","small")}</section>`:""}<p class="hint">${T("Do not enter confidential client data on a shared device.","لا تكتب بيانات عملاء سرية على جهاز مشترك.")}</p></aside></div></div>`;
-  },after({id},t){if(t&&state.recent[0]?.id!==id)remember("template",id);}
+  },after({id},t){if(t)remember("template",id);}
 };
-const save=debounce(()=>persist(),400);
+const save=persistSoon;
 on({
   "input template-field":el=>{values(open.id)[el.dataset.id]=el.value.slice(0,4000);save();},
   "click template-copy":()=>copyText(asText()),"click template-word":()=>{downloadFile(`${safeFilename(open.id)}-${today()}.doc`,`\ufeff${asWord()}`,"application/msword");toast(T("Downloaded.","تم التنزيل."));},

@@ -1,8 +1,8 @@
 import {validateTextFields} from "../core/engine.mjs";
-import {debounce,esc} from "../core/dom.mjs";
+import {esc} from "../core/dom.mjs";
 import {details,loadFile} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,persist,state,tr} from "../core/store.mjs";
+import {T,persist,persistSoon,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,check,field,fieldError,section,tag,textarea,toast} from "../ui/components.mjs";
 import {missing} from "./missing.mjs";
@@ -23,7 +23,7 @@ export const page={
     <aside class="stack l"><section class="card stack"><h2 style="font-size:var(--t-card)">${T("Status","الحالة")}</h2><p>${done?tag(T("Finished","منتهية"),"ok"):tag(T("Draft","مسودة"),"line")}</p><p class="small soft">${T("Make the next action, the owner and the limits of your authority clear. You review this case yourself; nobody approves it.","وضّح الخطوة التالية والمسؤول وحدود صلاحيتك. تراجع هذه الحالة بنفسك ولا يعتمدها أحد.")}</p></section>${alert("",T("No real project data","دون بيانات مشروعات حقيقية"),T("Do not enter client or employee names.","لا تكتب أسماء عملاء أو موظفين."))}</aside></div></div>`;
   }
 };
-const save=debounce(()=>persist(),400);
+const save=persistSoon;
 on({
   "input case-field":el=>{const p=record(open.id);p.fields[el.dataset.id]=el.value.slice(0,4000);save();fieldError(el.id,"");},
   "change case-rubric":el=>{const p=record(open.id),i=Number(el.dataset.value);p.rubric=el.checked?[...new Set([...(p.rubric||[]),i])]:(p.rubric||[]).filter(x=>x!==i);persist();},

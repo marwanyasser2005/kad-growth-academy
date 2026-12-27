@@ -1,10 +1,10 @@
 import {answered,PASS} from "../core/assess.mjs";
-import {debounce,esc} from "../core/dom.mjs";
+import {esc} from "../core/dom.mjs";
 import {details,loadFile} from "../core/content.mjs";
 import {REFLECTION_MIN,validYoutubeId} from "../core/engine.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {gradeCheck} from "../core/learning.mjs";
-import {T,addActivity,dateText,number,persist,remember,state,tr} from "../core/store.mjs";
+import {T,addActivity,dateText,number,persist,persistSoon,remember,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,external,field,fieldError,rows,row,section,textarea,ticks,toast} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
@@ -32,11 +32,11 @@ export const page={
     ${section(T("Your next step","خطوتك التالية"),`<div class="stack">${field({id:"video-reflect",label:T("What will you try, where, and how will you know that it helped?","ماذا ستجرب؟ وأين؟ وكيف ستعرف أنه أفاد؟"),hint:`${icon("lock")} ${T(`Private, on this device. At least ${number(REFLECTION_MIN)} characters.`,`خاص وعلى هذا الجهاز. ${number(REFLECTION_MIN)} حرفًا على الأقل.`)}`,control:textarea({id:"video-reflect",value:text,rows:4,hint:true,attrs:'data-input="video-reflect"'})})}<div>${button(T("Save","حفظ"),{action:"video-save",variant:"primary",icon:"save"})}</div></div>`)}
     ${next?rows([row({path:`/knowledge/video/${next.id}`,title:esc(tr(next.title)),text:T("Next video lesson","درس الفيديو التالي"),mark:icon("video","s"),done:videoDone(next.id),end:icon("chevron-right","s")})]):""}</div>`;
   },
-  after({id},v){if(!v)return;setAnswers("video",{questions:v.questions,answers:draft(id).answers,seed:`${id}:${state.progress[id]?.attempts?.length||0}`});if(state.recent[0]?.id!==id)remember("video",id);},
+  after({id},v){if(!v)return;setAnswers("video",{questions:v.questions,answers:draft(id).answers,seed:`${id}:${state.progress[id]?.attempts?.length||0}`});remember("video",id);},
   leave(){result=null;}
 };
 const finish=(id,before)=>{if(!before&&videoDone(id)){progress(id).completedAt??=new Date().toISOString();addActivity("lesson",12);}};
-const save=debounce(()=>persist(),400);
+const save=persistSoon;
 on({
   "click video-play":()=>{document.getElementById("video-slot").outerHTML=`<iframe id="video-slot" style="width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r3);background:#000" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId(open))}?autoplay=1&rel=0" title="${esc(tr(open.title))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;document.getElementById("video-slot").focus();},
   "submit video-quiz":async()=>{

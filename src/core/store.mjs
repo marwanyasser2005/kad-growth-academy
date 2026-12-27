@@ -49,8 +49,12 @@ let snapshotTimer=null;
 const listeners=new Set();
 export const onSave=fn=>listeners.add(fn);
 export function flushSnapshot(){if(!snapshotTimer)return;clearTimeout(snapshotTimer);snapshotTimer=null;writeSnapshot(recordKey,state).catch(()=>{});}
+// While somebody types, saving waits for a short pause. What still waits is saved when the page is hidden or closed.
+let typing=null;
+export function persistSoon(){clearTimeout(typing);typing=setTimeout(persist,400);}
+export function flushRecord(){if(typing)persist();flushSnapshot();}
 export function persist(){
-  if(!state.language)return true;
+  clearTimeout(typing);typing=null;if(!state.language)return true;
   const ok=saveState(state,null,recordKey);for(const fn of listeners)fn(ok);
   clearTimeout(snapshotTimer);snapshotTimer=setTimeout(flushSnapshot,400);
   return ok;
@@ -158,7 +162,10 @@ export function weekStreak(){
   for(let i=0;i<520;i++){const d=new Date(start);d.setDate(d.getDate()-7*i);if(weekDays(d).some(x=>x.minutes>0))weeks++;else if(i>0)break;}
   return weeks;
 }
-export function remember(type,id){state.recent=[{type,id,at:new Date().toISOString()},...state.recent.filter(r=>!(r.type===type&&r.id===id))].slice(0,20);persist();}
+// Notes the page that a person opened. A redraw of the same page writes nothing: otherwise two open tabs would
+// answer each other’s changes for ever.
+let opened="";
+export function remember(type,id){if(opened===`${type}:${id}`)return;opened=`${type}:${id}`;state.recent=[{type,id,at:new Date().toISOString()},...state.recent.filter(r=>!(r.type===type&&r.id===id))].slice(0,20);persist();}
 export const isMarked=(type,id)=>state.marks.some(m=>m.type===type&&m.id===id);
 export function toggleMark(type,id){
   const on=!isMarked(type,id);state.marks=on?[{type,id,at:new Date().toISOString()},...state.marks]:state.marks.filter(m=>!(m.type===type&&m.id===id));

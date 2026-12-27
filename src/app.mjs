@@ -2,8 +2,8 @@
 import {esc} from "./core/dom.mjs";
 import {ContentError,loadCatalog,loadDetails} from "./core/content.mjs";
 import {handlers,navigate as go,on,setFrame} from "./core/kit.mjs";
-import {T,adoptExternalChange,flushSnapshot,onSave,openRecord,persist,rememberedAccount,route,setJourneys,setRoute,state,toggleMark} from "./core/store.mjs";
-import {connect,flushQueue,refreshTeam,team} from "./core/team.mjs";
+import {T,adoptExternalChange,flushRecord,onSave,openRecord,persist,rememberedAccount,route,setJourneys,setRoute,state,toggleMark} from "./core/store.mjs";
+import {connect,feature,flushQueue,onTeamChange,refreshTeam,saveLanguage,signedIn,team} from "./core/team.mjs";
 import {alert,applyAppearance,button,closeDialog,dialogOpen,skeleton,toast} from "./ui/components.mjs";
 import {accountMenu,banner,shell} from "./ui/shell.mjs";
 
@@ -62,7 +62,8 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   try{
     module=await route.row.load();
     const page=module.page;
-    if(page.team&&!team.user){html=needSignIn();trail=[[T("Sign in","تسجيل الدخول")]];title=T("Sign in","تسجيل الدخول");}
+    if(page.feature&&signedIn()&&!feature(page.feature)){html=switchedOff();trail=[[T("Not available","غير متاح")]];title=T("Not available","غير متاح");}
+    else if(page.team&&!team.user){html=needSignIn();trail=[[T("Sign in","تسجيل الدخول")]];title=T("Sign in","تسجيل الدخول");}
     else{
       if(page.details)setJourneys((await loadDetails()).journeys);
       const data=local&&same&&current===page?current.data:page.load?await page.load(route.params,route.query):undefined;if(mine!==ticket)return;
@@ -86,7 +87,11 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   for(const el of document.querySelectorAll(".tabs [aria-current],#side [aria-current]")){const box=el.closest(".tabs,.side-nav");if(!box)continue;const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.left<b.left||a.right>b.right)box.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top+a.height/2-(b.top+b.height/2);}
 }
 const needSignIn=()=>`<div class="page read">${alert("",T("This page needs Team mode","هذه الصفحة تحتاج وضع الفريق"),team.available?T("Sign in with your company account to open it.","سجّل الدخول بحساب الشركة لفتحها."):T("Your company has not connected the team service here. Everything in Personal mode keeps working.","لم تربط الشركة خدمة الفريق هنا. كل ما في الوضع الشخصي يعمل كالمعتاد."),{actions:team.available?`<a class="btn primary" href="#/signin">${T("Sign in","تسجيل الدخول")}</a>`:`<a class="btn" href="#/help">${T("What is Team mode?","ما هو وضع الفريق؟")}</a>`})}</div>`;
+const switchedOff=()=>`<div class="page read"><h1 class="sr" tabindex="-1">${T("Not available","غير متاح")}</h1>${alert("",T("Your company has switched this part off","أوقفت شركتك هذا الجزء"),T("Ask your administrator if you need it for your work.","اسأل مسؤول النظام إذا كنت تحتاجه لعملك."),{actions:`<a class="btn" href="#/">${T("Home","الرئيسية")}</a>`})}</div>`;
 function failure(error){
+  // After a new release the files of the open version are gone. Reloading brings the new ones.
+  const updated=navigator.onLine!==false&&(/module script|dynamically imported/i.test(error.message)||(error instanceof ContentError&&error.message==="404"));
+  if(updated)return `<div class="page read">${alert("",T("The academy was updated","تم تحديث الأكاديمية"),T("Reload the page to continue. Your saved work is safe.","أعد تحميل الصفحة للمتابعة. عملك المحفوظ آمن."),{actions:button(T("Reload","أعد التحميل"),{action:"reload",variant:"primary",icon:"rotate-ccw"})})}</div>`;
   const offline=error instanceof ContentError||error.code==="OFFLINE",denied=error.status===403;
   return `<div class="page read">${alert("danger",offline?T("This page could not be loaded","تعذر تحميل هذه الصفحة"):denied?T("You do not have access to this page","لا تملك صلاحية لهذه الصفحة"):T("Something went wrong","حدث خطأ"),offline?T("Check your connection. Pages that you opened before also work offline.","تحقق من اتصالك. الصفحات التي فتحتها من قبل تعمل دون اتصال أيضًا."):denied?T("Ask your administrator if you need it for your work.","اسأل مسؤول النظام إذا كنت تحتاجها لعملك."):T("Your saved work is safe. Try again, or go back to Home.","عملك المحفوظ آمن. حاول مرة أخرى أو ارجع إلى الرئيسية."),{actions:`${button(T("Try again","حاول مرة أخرى"),{action:"retry",variant:"primary"})}<a class="btn" href="#/">${T("Home","الرئيسية")}</a>`})}${offline||denied?"":`<p class="tiny muted ltr">${esc(error.message||"")}</p>`}</div>`;
 }
@@ -112,12 +117,12 @@ export function report(error){
   else if(error.status)toast(error.message);else{console.error(error);toast(T("Something went wrong. Please try again.","حدث خطأ. حاول مرة أخرى."));}
 }
 on({
-  "click skip":()=>main()?.focus(),"click retry":()=>render(),
+  "click skip":()=>main()?.focus(),"click retry":()=>render(),"click reload":()=>location.reload(),
   "click open-menu":()=>{document.body.classList.add("nav-open");document.querySelector('[data-action="open-menu"]')?.setAttribute("aria-expanded","true");document.querySelector("#side a.nav")?.focus();},
   "click close-menu":(el,event)=>{event.stopPropagation();document.body.classList.remove("nav-open");document.querySelector(".menu-btn")?.focus();},
   "click toggle-sidebar":()=>{state.prefs.sidebar=state.prefs.sidebar==="mini"?"open":"mini";persist();render({keep:true,focus:'[data-action="toggle-sidebar"]'});},
   "click account-menu":el=>{const menu=document.getElementById("account-menu"),open=menu.hidden;menu.innerHTML=accountMenu();menu.hidden=!open;el.setAttribute("aria-expanded",String(open));if(open)menu.querySelector("a,button").focus();},
-  "click language":()=>{state.language=state.language==="ar"?"en":"ar";persist();return render({keep:true});},
+  "click language":()=>{state.language=state.language==="ar"?"en":"ar";persist();saveLanguage();return render({keep:true});},
   "click theme":()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";persist();return render({keep:true});},
   "click close-dialog":()=>closeDialog(),
   "click palette":async()=>(await import("./ui/palette.mjs")).openPalette(),
@@ -136,8 +141,10 @@ document.addEventListener("keydown",event=>{
 });
 window.addEventListener("hashchange",()=>{closeDialog();render();});
 window.addEventListener("storage",event=>{if(event.key==="kad-growth.active-account"){if(event.newValue!==(rememberedAccount()||null))location.reload();return;}if(adoptExternalChange(event))redraw();});
-window.addEventListener("pagehide",flushSnapshot);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushSnapshot();else if(team.user)refreshTeam().then(()=>{const slot=document.getElementById("banner");if(slot)slot.innerHTML=banner();}).catch(()=>{});});
+window.addEventListener("pagehide",flushRecord);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushRecord();else if(team.user)refreshTeam().then(drawBanner).catch(()=>{});});
+const drawBanner=()=>{const slot=document.getElementById("banner");if(slot&&slot.innerHTML!==banner())slot.innerHTML=banner();};
+onTeamChange(drawBanner);
 window.addEventListener("online",()=>{if(team.available)connect().then(()=>redraw());});
 let warned=false;
 onSave(ok=>{if(!ok&&!warned){warned=true;toast(T("This browser cannot save. Export a backup in Settings before you leave.","لا يستطيع هذا المتصفح الحفظ. صدّر نسخة من الإعدادات قبل المغادرة."));}});

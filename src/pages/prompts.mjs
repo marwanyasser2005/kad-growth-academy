@@ -2,6 +2,7 @@ import {esc,uid} from "../core/dom.mjs";
 import {details} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,isMarked,myDepartment,number,persist,state,tr} from "../core/store.mjs";
+import {available} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {button,check,closeDialog,confirmDialog,copyText,empty,field,fieldError,iconButton,input,linkButton,openDialog,pageHead,row,rows,searchBox,section,select,tabs,tag,textarea,toast} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
@@ -10,7 +11,7 @@ export const GROUPS=()=>({communication:T("Email and messages","البريد و�
 export const DATA=()=>({public:[T("Public data","بيانات عامة"),"ok"],internal:[T("Internal: approved tool only","داخلي: أداة معتمدة فقط"),"warn"],confidential:[T("Confidential: approved tool and permission","سري: أداة معتمدة وإذن"),"danger"]});
 const view={text:"",group:"",data:"",mine:false};
 let find=null;
-export const aiTabs=current=>tabs([["/ai",T("Workspace","مساحة العمل")],["/ai/prompts",T("Prompt library","مكتبة الأوامر"),details?.prompts.length],["/ai/checker",T("Prompt checker","مدقق الأوامر")],["/ai/documents",T("Ask documents","اسأل المستندات")]],current,T("AI workspace","مساحة الذكاء الاصطناعي"));
+export const aiTabs=current=>tabs([["/ai",T("Workspace","مساحة العمل")],["/ai/prompts",T("Prompt library","مكتبة الأوامر"),details?.prompts.length],["/ai/checker",T("Prompt checker","مدقق الأوامر")],...(available("documents")?[["/ai/documents",T("Ask documents","اسأل المستندات")]]:[])],current,T("AI workspace","مساحة الذكاء الاصطناعي"));
 export const page={
   details:true,title:()=>T("Prompt library","مكتبة الأوامر"),crumbs:()=>[[T("AI workspace","مساحة الذكاء الاصطناعي"),"/ai"],[T("Prompt library","مكتبة الأوامر")]],
   async load(){if(!find){const [{prepare,search}]=await Promise.all([import("../core/search.mjs")]);const index=prepare(details.prompts.map(p=>({type:"prompt",id:p.id,title:p.title,text:`${p.purpose.en} ${p.purpose.ar} ${GROUPS()[p.group]}`})));find=text=>search(index,text,{limit:200}).map(d=>details.prompts.find(p=>p.id===d.id));}},

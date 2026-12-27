@@ -8,6 +8,8 @@
 :root[lang="ar"]{--font-ar:"IBM Plex Sans Arabic","Plus Jakarta Sans","Segoe UI",Tahoma,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 1rem)}
+/* What has the focus is never hidden behind a bar at the bottom. */
+html:has(.sticky-foot){scroll-padding-bottom:6.5rem}
 body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-body)/var(--lh) var(--font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}

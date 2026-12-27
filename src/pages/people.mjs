@@ -9,7 +9,7 @@ import {alert,empty,field,linkButton,pageHead,row,rows,searchBox,select} from ".
 import {initials} from "../ui/shell.mjs";
 import {knowledgeTabs} from "./knowledge.mjs";
 const view={text:"",skill:""};
-export const page={
+export const page={feature:"directory",
   details:true,title:()=>T("People","الزملاء"),crumbs:()=>[[T("Knowledge hub","مركز المعرفة"),"/knowledge"],[T("People","الزملاء")]],
   async load(){return signedIn()?request("GET","/people"):null;},
   view(p,data){

@@ -12,7 +12,7 @@ import {aiError,confirmRisks} from "./ai.mjs";
 let answer=null,asking=false,embeddings="";
 const size=n=>n>1048576?`${number(Math.round(n/104857.6)/10)} MB`:`${number(Math.max(1,Math.round(n/1024)))} KB`;
 const STATUS=()=>({draft:[T("Draft","مسودة"),"line"],review:[T("Under review","قيد المراجعة"),"info"],approved:[T("Approved","معتمد"),"ok"],archived:[T("Archived","مؤرشف"),"line"]});
-export const page={
+export const page={feature:"documents",
   details:true,title:()=>T("Ask documents","اسأل المستندات"),crumbs:()=>[[T("AI workspace","مساحة الذكاء الاصطناعي"),"/ai"],[T("Ask documents","اسأل المستندات")]],
   async load(){const data=signedIn()?await request("GET","/documents"):null;embeddings=data?.embeddings||"";return data;},
   view(p,data){

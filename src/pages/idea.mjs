@@ -6,7 +6,7 @@ import {button,closeDialog,confirmDialog,field,fieldError,input,linkButton,openD
 import {EFFORT,FIELDS,STAGES} from "./innovation.mjs";
 import {missing} from "./missing.mjs";
 let open=null;
-export const page={
+export const page={feature:"ideas",
   title:(p,i)=>i?.title||T("Not found","غير موجود"),crumbs:(p,i)=>[[T("Innovation hub","مركز الابتكار"),"/innovation"],[i?.title||"—"]],
   async load({id}){if(signedIn())return request("GET",`/ideas/${encodeURIComponent(id)}`);const i=state.ideas.find(x=>x.id===id);return i?{id,at:i.at,stage:"",mine:true,...i.fields,events:[],can:{edit:true,next:[]}}:null;},
   view({id},i){

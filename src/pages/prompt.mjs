@@ -1,7 +1,7 @@
-import {debounce,esc} from "../core/dom.mjs";
+import {esc} from "../core/dom.mjs";
 import {details,loadFile} from "../core/content.mjs";
 import {navigate,on,refresh} from "../core/kit.mjs";
-import {T,persist,remember,state,tr} from "../core/store.mjs";
+import {T,persist,persistSoon,remember,state,tr} from "../core/store.mjs";
 import {feature,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,copyText,field,levelName,pageHead,rows,section,segments,textarea,ticks} from "../ui/components.mjs";
@@ -30,9 +30,9 @@ export const page={
     <section class="card stack"><h2 style="font-size:var(--t-card)">${T("If the answer is not good","إذا لم تكن الإجابة جيدة")}</h2>${ticks([].concat(x.improve||[]),"arrow-right","small")}</section>
     <p class="tiny muted">${T("Level","المستوى")}: ${levelName(x.level)}. ${T("Which AI tools you may use is decided by your company.","الأدوات المسموح بها تحددها شركتك.")}</p></aside></div></div>`;
   },
-  after({id},x){if(x&&state.recent[0]?.id!==id)remember("prompt",id);},leave(){language="";}
+  after({id},x){if(x)remember("prompt",id);},leave(){language="";}
 };
-const save=debounce(()=>persist(),400),draw=()=>{document.getElementById("prompt-preview").innerHTML=preview();},text=()=>filledText(item,language||state.language,state.prompts.values[item.id]);
+const save=persistSoon,draw=()=>{document.getElementById("prompt-preview").innerHTML=preview();},text=()=>filledText(item,language||state.language,state.prompts.values[item.id]);
 on({
   "input prompt-slot":el=>{values(item.id)[el.dataset.id]=el.value;save();draw();},
   "change prompt-lang":el=>{language=el.value;return refresh();},

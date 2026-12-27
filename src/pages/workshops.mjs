@@ -8,7 +8,7 @@ import {icon} from "../ui/icons.mjs";
 import {alert,button,check,closeDialog,confirmDialog,empty,field,fieldError,input,openDialog,pageHead,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
 import {knowledgeTabs} from "./knowledge.mjs";
 let items=[];
-export const page={
+export const page={feature:"workshops",
   details:true,title:()=>T("Workshops","ورش العمل"),crumbs:()=>[[T("Knowledge hub","مركز المعرفة"),"/knowledge"],[T("Workshops","ورش العمل")]],
   async load(){return signedIn()?request("GET","/workshops"):null;},
   view(p,data){

@@ -1,8 +1,8 @@
 import {shuffled} from "../core/assess.mjs";
-import {debounce,esc} from "../core/dom.mjs";
+import {esc} from "../core/dom.mjs";
 import {lessonCard,loadFile,simulationCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,addActivity,number,persist,remember,state,tr} from "../core/store.mjs";
+import {T,addActivity,number,persist,persistSoon,remember,state,tr} from "../core/store.mjs";
 import {feature,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {button,levelName,linkButton,rows,section,textarea,ticks} from "../ui/components.mjs";
@@ -34,7 +34,7 @@ export const page={
     </div><aside class="stack l"><section class="card stack"><h2 style="font-size:var(--t-card)">${T("Case file","ملف الحالة")}</h2><div><h3 class="small">${T("Your goal","هدفك")}</h3><p class="small soft">${esc(tr(s.objective))}</p></div>${s.info?.length?`<div><h3 class="small">${T("What you know","ما تعرفه")}</h3>${ticks(s.info,"info","small")}</div>`:""}${s.constraints?.length?`<div><h3 class="small">${T("Limits","القيود")}</h3>${ticks(s.constraints,"lock","small")}</div>`:""}</section>
     ${own.draft.length&&!now.done?`<div>${button(T("Start again","ابدأ من جديد"),{action:"sim-restart",small:true,variant:"quiet",icon:"rotate-ccw"})}</div>`:""}</aside></div></div>`;
   },
-  after({id},s){if(s&&state.recent[0]?.id!==id)remember("sim",id);}
+  after({id},s){if(s)remember("sim",id);}
 };
 function endView(s,now,own){
   const share=now.points/s.max,weak=now.turns.filter(t=>t.choice.points<2);
@@ -45,7 +45,7 @@ function endView(s,now,own){
   <div class="actions">${button(T("Try again","حاول مرة أخرى"),{action:"sim-restart",variant:share<.8?"primary":"",icon:"rotate-ccw"})}${linkButton("/practice",T("More simulations","محاكاة أخرى"),{variant:share>=.8?"primary":""})}${signedIn()&&feature("ai")?linkButton(`/ai?tool=roleplay&sim=${s.id}`,T("Discuss with the AI coach","ناقش مع مدرب الذكاء الاصطناعي"),{icon:"message-circle-question"}):""}</div>
   ${lessonCard(s.next)?section(T("Go deeper","تعمق أكثر"),rows([lessonRow(s.next,{showAcademy:true})])):""}`;
 }
-const save=debounce(()=>persist(),400);
+const save=persistSoon;
 on({
   "click sim-choose":el=>{
     const own=record(sim.id);own.draft=[...own.draft,Number(el.dataset.value)];const now=follow(sim,own.draft);

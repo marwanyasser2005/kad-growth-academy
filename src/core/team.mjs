@@ -6,18 +6,25 @@ import {serverNotices} from "./notices.mjs";
 
 export const team={available:false,checked:false,user:null,permissions:[],data:null,csrf:"",expired:false,offline:false,features:{},company:null};
 export class TeamError extends Error{constructor(code,message,status=0,details=null){super(message);this.code=code;this.status=status;this.details=details;}}
+// Tells the frame that the connection or the session changed.
+const watchers=new Set();
+export const onTeamChange=fn=>watchers.add(fn);
+export function mark(flag,value){if(team[flag]===value)return;team[flag]=value;for(const fn of watchers)fn();}
 export async function request(method,path,body){
   let response;
   try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",headers:{Accept:"application/json","Accept-Language":state.language||"ar",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
   catch{throw new TeamError("OFFLINE","The team service cannot be reached");}
   let data=null;try{data=await response.json();}catch{}
   if(!data)throw new TeamError("UNAVAILABLE","The team service is not available here",response.status);
-  if(!response.ok){if(response.status===401&&data.error?.code==="AUTH_REQUIRED"&&team.user)team.expired=true;throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}
+  if(!response.ok){if(response.status===401&&data.error?.code==="AUTH_REQUIRED"&&team.user)mark("expired",true);throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}
   return data;
 }
 export const can=permission=>Boolean(team.user&&!team.user.mustChangePassword&&team.permissions.includes(permission));
 export const signedIn=()=>Boolean(team.user&&!team.user.mustChangePassword);
 export const feature=name=>Boolean(team.features?.[name]);
+// In personal mode every part is visible and explains itself. In Team mode the company decides.
+export const available=name=>!name||!signedIn()||feature(name);
+export function saveLanguage(){if(signedIn())request("PUT","/preferences",{language:state.language}).catch(()=>{});}
 
 function mergeServerProgress(rows){
   // The server copy wins, except for work on this device that is still waiting to be sent.
@@ -38,7 +45,7 @@ function applyMe(me){
 }
 export async function refreshTeam(){
   const me=await request("GET","/me");
-  if(!me.user){if(team.user)team.expired=true;throw new TeamError("AUTH_REQUIRED","Sign in first",401);}
+  if(!me.user){if(team.user)mark("expired",true);throw new TeamError("AUTH_REQUIRED","Sign in first",401);}
   if(!me.user.mustChangePassword&&rememberedAccount()!==me.user.id)await openRecord(me.user.id);
   applyMe(me);if(me.user.mustChangePassword)return;
   if(!state.profile.name)state.profile.name=me.user.name;
@@ -89,9 +96,9 @@ async function drain(){
     try{
       if(item.kind==="quiz")await request("POST",`/quizzes/${encodeURIComponent(item.unitId)}/attempts`,{...item.payload,requestId:item.id});
       else await request("PUT",`/progress/${encodeURIComponent(item.unitId)}`,item.payload);
-      team.offline=false;
+      mark("offline",false);
     }catch(error){
-      delete item.sending;if(error.status===401)team.expired=true;if(error.code==="OFFLINE")team.offline=true;
+      delete item.sending;if(error.status===401)mark("expired",true);if(error.code==="OFFLINE")mark("offline",true);
       // Keep the item unless the server says that this exact request can never succeed.
       if(![400,404,409,413].includes(error.status)){persist();return false;}
     }
