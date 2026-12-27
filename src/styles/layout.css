@@ -103,3 +103,5 @@ mark{background:var(--warn-soft);color:inherit;border-radius:2px;padding:0 .1em}
   .app{display:block}.main{padding:0}.page{max-width:none;gap:1rem}body{background:#fff;color:#000;font-size:11pt}
   .card,.rows,.table-wrap{border-color:#999;break-inside:avoid;box-shadow:none}a{text-decoration:none}
 }
+/* Many roles mean many menu entries: use less height on ordinary laptop screens. */
+@media (min-width:1025px) and (max-height:1000px){.side-nav{gap:var(--s3)}.side .nav{min-height:2.125rem}.side-group h2{margin-block:0 var(--s1)}}

@@ -3,7 +3,7 @@ import {catalog,details} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,academyState,isDone,isStarted,nHours,nLessons,number,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {bar,button,chips,empty,field,levelName,pageHead,row,rows,searchBox,section,select} from "../ui/components.mjs";
+import {bar,button,empty,field,levelName,pageHead,row,rows,searchBox,section,select} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 
 const view={text:"",level:"",skill:"",status:"",time:""};

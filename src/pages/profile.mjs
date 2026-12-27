@@ -1,10 +1,10 @@
 import {esc} from "../core/dom.mjs";
 import {catalog} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,myDepartment,myStage,persist,state,tr} from "../core/store.mjs";
-import {refreshTeam,request,signedIn,team} from "../core/team.mjs";
+import {T,myStage,persist,state,tr} from "../core/store.mjs";
+import {request,signedIn,team} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,check,field,fieldError,input,pageHead,section,select,textarea,toast,toggle} from "../ui/components.mjs";
+import {button,check,field,fieldError,input,pageHead,section,select,textarea,toast,toggle} from "../ui/components.mjs";
 import {departmentOptions,stageOptions,timeOptions} from "./welcome.mjs";
 export const ROLE_NAMES=()=>({employee:T("Employee","موظف"),mentor:T("Mentor","مرشد"),manager:T("Manager","مدير"),head:T("Department head","رئيس قسم"),author:T("Content author","كاتب محتوى"),reviewer:T("Content reviewer","مراجع محتوى"),hr:T("HR and learning","الموارد البشرية والتعلم"),admin:T("System administrator","مسؤول النظام")});
 export const page={

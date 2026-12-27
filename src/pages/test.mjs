@@ -3,7 +3,7 @@ import {esc} from "../core/dom.mjs";
 import {academy,catalog,lessonCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {startTest,submitTest,testQuestions,weakLessons} from "../core/learning.mjs";
-import {T,dateText,isDone,nMinutes,nQuestions,number,persist,state,testOf,toggleMark,tr} from "../core/store.mjs";
+import {T,dateText,isDone,nMinutes,nQuestions,number,persist,state,testOf,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,button,confirmDialog,linkButton,pageHead,rows,section,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";

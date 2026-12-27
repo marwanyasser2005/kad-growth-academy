@@ -2,6 +2,7 @@
 import {debounce,esc} from "../core/dom.mjs";
 import {navigate} from "../core/kit.mjs";
 import {T,state,tr} from "../core/store.mjs";
+import {can} from "../core/team.mjs";
 import {handlers} from "../core/kit.mjs";
 import {icon} from "./icons.mjs";
 import {findAll,noteText,typeInfo} from "./finder.mjs";
@@ -20,7 +21,7 @@ export function openPalette(){
     list.innerHTML=items.length?groups.filter(([,rows])=>rows.length).map(([title,rows])=>`<h3>${title}</h3>${rows.map(r=>{n++;return `<a class="palette-item" id="pi-${n}" role="option" href="#${esc(r.path||"")}" data-n="${n}" aria-selected="${n===0}">${icon(r.icon)}<span><b>${esc(r.title)}</b>${r.note?`<small>${esc(r.note)}</small>`:""}</span>${icon("arrow-right","s")}</a>`;}).join("")}`).join(""):`<p style="padding:var(--s5)" class="soft">${T("Nothing found. Try another word, in Arabic or English.","لا توجد نتائج. جرّب كلمة أخرى بالعربية أو الإنجليزية.")}</p>`;
     input.setAttribute("aria-activedescendant",items.length?"pi-0":"");
   };
-  const start=()=>draw([[T("Go to","انتقل إلى"),NAV().flatMap(([,x])=>x).filter(x=>!x[4]).slice(0,9).map(([path,name,label])=>({path,icon:name,title:label}))],[T("Commands","أوامر سريعة"),COMMANDS().map(([c,i,t])=>({command:c,icon:i,title:t}))]]);
+  const start=()=>draw([[T("Go to","انتقل إلى"),NAV().flatMap(([,x])=>x).filter(x=>!x[4]||[].concat(x[4]).some(can)).slice(0,14).map(([path,name,label])=>({path,icon:name,title:label}))],[T("Commands","أوامر سريعة"),COMMANDS().map(([c,i,t])=>({command:c,icon:i,title:t}))]]);
   const select=i=>{at=(i+items.length)%items.length;for(const x of list.querySelectorAll(".palette-item")){const on=Number(x.dataset.n)===at;x.setAttribute("aria-selected",String(on));if(on)x.scrollIntoView({block:"nearest"});}input.setAttribute("aria-activedescendant",`pi-${at}`);};
   const go=i=>{const item=items[i];if(!item)return;close();if(item.command)handlers.click[item.command]?.(input);else navigate(item.path);};
   const look=debounce(async()=>{

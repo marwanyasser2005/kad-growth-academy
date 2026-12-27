@@ -13,7 +13,8 @@ export function stableHash(text){
   hash^=hash>>>15;hash=Math.imul(hash,0x2c1b3c6d);hash^=hash>>>12;
   return hash>>>0;
 }
-function mixed(id,texts){return texts.map((_,i)=>i).sort((x,y)=>stableHash(`${id}:${x}:${texts[x].en}`)-stableHash(`${id}:${y}:${texts[y].en}`));}
+// The order depends only on the texts, so opening and saving a lesson in the studio changes nothing.
+function mixed(id,texts){const place=texts.map(t=>stableHash(`${id}:${t.en}`));return texts.map((_,i)=>i).sort((x,y)=>place[x]-place[y]||x-y);}
 
 // Turns an authored question (right answers first) into a public question and its private key.
 export function buildQuestion(id,item){
@@ -121,4 +122,36 @@ export function lessonMinutes(lesson){
 export function splitLesson(lesson){
   const {questions,...rest}=lesson,built=questions.map((q,i)=>buildQuestion(`${lesson.id}-q${i+1}`,q));
   return {lesson:{...rest,minutes:lesson.minutes||lessonMinutes(lesson),check:built.map(b=>b.question)},keys:Object.fromEntries(built.map(b=>[b.question.id,b.key]))};
+}
+// The opposite of splitLesson: gives an editor the authored form with the right answers first.
+export function joinLesson(lesson,keys){
+  const {check=[],minutes:_,...rest}=lesson;
+  return {...rest,questions:check.map(q=>{
+    const key=keys[q.id]||{},text=id=>q.options.find(o=>o.id===id)?.text,base={type:q.type,prompt:q.prompt,why:key.why};
+    if(q.type==="order")return {...base,items:key.answer.map(text)};
+    if(q.type==="match")return {...base,pairs:q.left.map(l=>({left:l.text,right:q.right.find(r=>r.id===key.answer[l.id])?.text}))};
+    const right=[].concat(key.answer);return {...base,correct:right.map(text),wrong:q.options.filter(o=>!right.includes(o.id)).map(o=>o.text)};
+  })};
+}
+export function academyProblems(a,{builtIn=[]}={}){
+  const out=[];
+  if(!/^[a-z][a-z0-9-]{1,30}$/.test(a?.id||""))out.push("id: use small letters, numbers and hyphens");
+  if(!/^[A-Z0-9]{2,5}$/.test(a?.code||""))out.push("code: use 2 to 5 capital letters");
+  for(const key of ["title","summary","audience"])if(!filled(a?.[key]))out.push(`${key}: English and Arabic are required`);
+  if(!(a?.outcomes?.length>=1)||!a.outcomes.every(filled))out.push("outcomes: at least 1 required");
+  const modules=a?.modules||[];if(!modules.length)out.push("modules: at least 1 required");
+  modules.forEach((m,i)=>{if(!/^[a-z][a-z0-9-]{1,30}$/.test(m?.id||""))out.push(`module ${i+1}: use small letters, numbers and hyphens`);if(!filled(m?.title))out.push(`module ${i+1}: English and Arabic are required`);});
+  if(new Set(modules.map(m=>m.id)).size!==modules.length)out.push("modules: a short name repeats");
+  for(const id of builtIn)if(!modules.some(m=>m.id===id))out.push(`modules: keep the module ${id}, because people have learned in it`);
+  return out;
+}
+const FIELD_AR={id:"الرمز",code:"الكود",title:"العنوان",summary:"الملخص",audience:"الفئة المستهدفة",outcomes:"النتائج",modules:"الوحدات",module:"الوحدة",level:"المستوى",skills:"المهارات",goals:"الأهداف",steps:"الخطوات",mistakes:"الأخطاء الشائعة",tips:"النصائح",take:"الخلاصة",why:"لماذا هو مهم",case:"الموقف",weak:"المثال الضعيف",strong:"المثال الأفضل",diff:"الفرق",apply:"التطبيق",reflect:"التأمل",learn:"الفكرة",activity:"النشاط",questions:"الأسئلة",question:"السؤال",pre:"الدروس السابقة",refs:"المصادر","ai.inputs":"قواعد الأداة: المدخلات","ai.outputs":"قواعد الأداة: المخرجات","ai.use":"قواعد الأداة: الاستخدام","ai.fail":"قواعد الأداة: الأخطاء","ai.check":"قواعد الأداة: المراجعة","ai.privacy":"قواعد الأداة: السرية","ai.approve":"قواعد الأداة: الاعتماد"};
+const MESSAGE_AR=[["English and Arabic are required","مطلوب بالعربية والإنجليزية"],["use small letters, numbers and hyphens","استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطات"],["use 2 to 5 capital letters","استخدم من 2 إلى 5 حروف إنجليزية كبيرة"],["choose L1 to L5","اختر من L1 إلى L5"],["link at least one competency","اربط مهارة واحدة على الأقل"],[/^at least (\d+) required$/,"المطلوب $1 على الأقل"],["explain the idea in at least two paragraphs or points","اشرح الفكرة في فقرتين أو نقطتين على الأقل"],["at least three required","المطلوب ثلاثة على الأقل"],["a prompt repeats","سؤال مكرر"],["a short name repeats","رمز مكرر"],["the Arabic text has no Arabic letters","النص العربي لا يحتوي على حروف عربية"],[/^unknown lesson (.+)$/,"درس غير معروف: $1"],[/^unknown competency (.+)$/,"مهارة غير معروفة: $1"],[/^unknown source (.+)$/,"مصدر غير معروف: $1"],[/^keep the module (.+), because people have learned in it$/,"احتفظ بالوحدة $1 لأن موظفين تعلموا فيها"],
+  ["an interactive activity is required","النشاط التفاعلي مطلوب"],["unknown activity type","نوع نشاط غير معروف"],["the instruction needs English and Arabic","التعليمات مطلوبة بالعربية والإنجليزية"],["use at least two named groups","استخدم مجموعتين مسميتين على الأقل"],["use at least four items, each in a known group","استخدم أربعة عناصر على الأقل وكل منها في مجموعة"],["use at least three complete pairs","استخدم ثلاثة أزواج مكتملة على الأقل"],["use at least four parts, and explain every weak one","استخدم أربعة أجزاء على الأقل واشرح كل جزء ضعيف"],["mix weak and sound parts","امزج بين أجزاء ضعيفة وأخرى سليمة"],["use at least three steps","استخدم ثلاث خطوات على الأقل"],["give a weak text and an improved one","اكتب نصًا ضعيفًا ونسخة محسّنة"],["give at least two review criteria","اكتب معيارين للمراجعة على الأقل"],
+  ["unknown question type","نوع سؤال غير معروف"],["the prompt needs English and Arabic","نص السؤال مطلوب بالعربية والإنجليزية"],["the explanation needs English and Arabic","التفسير مطلوب بالعربية والإنجليزية"],["an ordering question needs 3 to 7 steps","سؤال الترتيب يحتاج من 3 إلى 7 خطوات"],["every step needs English and Arabic","كل خطوة مطلوبة بالعربية والإنجليزية"],["steps repeat","خطوات مكررة"],["a matching question needs 3 to 6 pairs","سؤال المطابقة يحتاج من 3 إلى 6 أزواج"],["every pair needs English and Arabic","كل زوج مطلوب بالعربية والإنجليزية"],["pairs repeat","أزواج مكررة"],["exactly one correct answer is required","مطلوب إجابة صحيحة واحدة"],["at least two correct answers are required","مطلوب إجابتان صحيحتان على الأقل"],["at least one wrong option is required","مطلوب خيار خاطئ واحد على الأقل"],["use 3 to 6 options","استخدم من 3 إلى 6 خيارات"],["every option needs English and Arabic","كل خيار مطلوب بالعربية والإنجليزية"],["options repeat","خيارات مكررة"]];
+export function problemText(problem,language){
+  if(language!=="ar")return problem;
+  const [,field="",number="",message]=/^(?:([a-z.]+)(?: (\d+))?: )?(.*)$/s.exec(problem)||[],name=FIELD_AR[field];
+  let text=message;for(const [from,to] of MESSAGE_AR){if(typeof from==="string"?from===message:from.test(message)){text=typeof from==="string"?to:message.replace(from,to);break;}}
+  return `${name?`${name}${number?` ${number}`:""}: `:field?`${field}: `:""}${text}`;
 }

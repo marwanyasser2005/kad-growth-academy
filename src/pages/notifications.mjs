@@ -1,10 +1,10 @@
 import {esc} from "../core/dom.mjs";
 import {navigate,on,refresh} from "../core/kit.mjs";
 import {NOTICE_TYPES,notices,serverNotices} from "../core/notices.mjs";
-import {T,dateText,number,persist,state} from "../core/store.mjs";
-import {request,signedIn,team} from "../core/team.mjs";
+import {T,dateText,persist,state} from "../core/store.mjs";
+import {request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,empty,pageHead,section,tabs,tag,toggle,toast} from "../ui/components.mjs";
+import {button,empty,pageHead,tabs,tag,toggle,toast} from "../ui/components.mjs";
 const ICONS={assignment:"clipboard-check",review:"history",plan:"route",feedback:"message-square-text",content:"book-open",workshop:"calendar",certificate:"award",idea:"lightbulb",mentoring:"messages-square"};
 export const page={
   title:()=>T("Notifications","الإشعارات"),

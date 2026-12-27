@@ -2,10 +2,10 @@ import {esc} from "../core/dom.mjs";
 import {catalog,skill} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {SCALE} from "../core/skills.mjs";
-import {T,dateText,myDepartment,myStage,number,persist,state,statuses,teamFacts,tr} from "../core/store.mjs";
+import {T,myDepartment,myStage,number,persist,state,statuses,teamFacts,tr} from "../core/store.mjs";
 import {radar} from "../ui/charts.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,chips,empty,levelBar,linkButton,pageHead,section,segments,table,tabs,tag,toast} from "../ui/components.mjs";
+import {alert,chips,empty,levelBar,linkButton,pageHead,section,segments,table,tabs,tag,toast} from "../ui/components.mjs";
 
 export const GROUPS=()=>({people:T("People","الناس"),leadership:T("Leadership","القيادة"),digital:T("Digital","الرقمي"),ai:T("AI","الذكاء الاصطناعي"),data:T("Data","البيانات"),engineering:T("Engineering","الهندسة"),project:T("Projects","المشروعات"),security:T("Security","الأمن"),business:T("Business","الأعمال")});
 export const confidenceText=c=>({high:T("High: verified in the last year","عالية: تم التحقق خلال العام الماضي"),medium:T("Medium: verified more than a year ago","متوسطة: تم التحقق منذ أكثر من عام"),low:T("Low: tests and practice only","منخفضة: اختبارات وتطبيق فقط"),none:T("Not confirmed yet","غير مؤكد بعد")}[c]);

@@ -1,6 +1,6 @@
 import {esc} from "../core/dom.mjs";
 import {catalog,department,loadFile} from "../core/content.mjs";
-import {T,dateText,number,tr} from "../core/store.mjs";
+import {T,dateText,tr} from "../core/store.mjs";
 import {can,team} from "../core/team.mjs";
 import {alert,external,linkButton,pageHead,section,ticks} from "../ui/components.mjs";
 export const page={

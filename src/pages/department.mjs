@@ -4,7 +4,7 @@ import {on,refresh} from "../core/kit.mjs";
 import {T,isDone,myDepartment,number,persist,shareDone,state,tr} from "../core/store.mjs";
 import {signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {bar,button,linkButton,pageHead,rows,section,tag,ticks,toast} from "../ui/components.mjs";
+import {bar,button,pageHead,rows,section,tag,ticks,toast} from "../ui/components.mjs";
 import {lessonRow,skillName} from "../ui/learning.mjs";
 import {statusTag} from "./departments.mjs";
 import {missing} from "./missing.mjs";

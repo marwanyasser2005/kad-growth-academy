@@ -1,7 +1,7 @@
 import {esc} from "../core/dom.mjs";
 import {catalog,department,skill} from "../core/content.mjs";
-import {on,refresh} from "../core/kit.mjs";
-import {T,nPeople,number,state,tr} from "../core/store.mjs";
+import {on,redraw} from "../core/kit.mjs";
+import {T,tr} from "../core/store.mjs";
 import {request,signedIn} from "../core/team.mjs";
 import {normalize} from "../core/search.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -20,4 +20,4 @@ export const page={
     ${list.length?rows(list.map(x=>row({title:esc(x.name),text:`${[esc(x.title||""),department(x.department)?esc(tr(department(x.department).title)):""].filter(Boolean).join(" · ")}${x.about?`<br>${esc(x.about)}`:""}${x.skills.length?`<br><span class="tiny">${T("Ask about","اسأل عن")}: ${x.skills.map(s=>esc(tr(skill(s)?.title||s))).join(T(", ","، "))}</span>`:""}`,mark:`<b>${esc(initials(x.name))}</b>`,end:x.email?`<a class="btn small above" href="mailto:${esc(x.email)}">${icon("mail")}${T("Email","بريد")}</a>`:""}))):empty("users",T("Nobody found","لا يوجد أحد"),T("Colleagues appear here after they switch on “Show me in the directory” in their profile.","يظهر الزملاء هنا بعد تفعيل «أظهرني في الدليل» من ملفهم الشخصي."),linkButton("/profile",T("Offer my help","أعرض مساعدتي"),{small:true}))}</div></div></div>`;
   }
 };
-const set=el=>{view[el.dataset.key]=el.value;return refresh({fields:false});};on({"input people-filter":set,"change people-filter":set});
+const set=el=>{view[el.dataset.key]=el.value;return redraw({fields:false});};on({"input people-filter":set,"change people-filter":set});

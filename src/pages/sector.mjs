@@ -5,7 +5,7 @@ import {on,refresh} from "../core/kit.mjs";
 import {gradeCheck} from "../core/learning.mjs";
 import {T,dateText,number,persist,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {button,external,pageHead,rows,section,tag,ticks,toast} from "../ui/components.mjs";
+import {button,external,pageHead,rows,section,ticks,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 import {questionMarkup,setAnswers} from "../ui/questions.mjs";
 import {missing} from "./missing.mjs";

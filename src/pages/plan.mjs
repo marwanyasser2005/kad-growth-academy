@@ -3,7 +3,7 @@ import {addDays,downloadFile,esc,localDay,today,uid} from "../core/dom.mjs";
 import {catalog,skill} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {buildPlan,HORIZONS,weekPlan} from "../core/recommend.mjs";
-import {T,count,dateText,isDone,myDepartment,myStage,nLessons,nMinutes,nTime,number,persist,recommendations,state,statuses,teamFacts,tr,weekMinutes} from "../core/store.mjs";
+import {T,count,dateText,myDepartment,myStage,nLessons,nMinutes,nTime,number,persist,recommendations,state,statuses,tr,weekMinutes} from "../core/store.mjs";
 import {request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,button,check,closeDialog,confirmDialog,empty,field,fieldError,iconButton,input,linkButton,openDialog,pageHead,row,rows,section,segments,select,tabs,tag,textLink,textarea,toast} from "../ui/components.mjs";
@@ -48,7 +48,7 @@ export const page={
 };
 function shareView(server){
   return `<section class="card stack"><h2 style="font-size:var(--t-card)">${T("Share with my manager","المشاركة مع مديري")}</h2><p class="small soft">${server?.shared?T(`Your manager can see your goals and dates since ${dateText(server.sharedAt)}.`,`يرى مديرك أهدافك ومواعيدك منذ ${dateText(server.sharedAt)}.`):T("Your plan is private now. If you share it, your manager sees your goals, dates and target role. Self-ratings and notes always stay private.","خطتك خاصة الآن. إذا شاركتها يرى مديرك أهدافك ومواعيدك ودورك المستهدف. وتبقى تقييماتك الذاتية وملاحظاتك خاصة دائمًا.")}</p><div class="actions">${server?.shared?`${button(T("Send the latest version","أرسل آخر نسخة"),{action:"plan-share",small:true})}${button(T("Stop sharing","إيقاف المشاركة"),{action:"plan-unshare",small:true,variant:"quiet"})}`:button(T("Share my plan","شارك خطتي"),{action:"plan-share",small:true,icon:"share-2"})}</div>
-  ${server?.comments?.length?`<h3 class="small">${T("Comments","التعليقات")}</h3><ul class="stack s">${server.comments.map(c=>`<li class="small"><b>${esc(c.author)}</b> <span class="tiny muted">${dateText(c.at)}</span><br>${esc(c.text)}</li>`).join("")}</ul>`:""}</section>`;
+  ${server?.comments?.length?`<h3 class="small">${T("Comments","التعليقات")}</h3><ul class="stack s">${server.comments.map(c=>`<li class="small"><b>${esc(c.author)}</b> <span class="tiny muted">${dateText(c.at)}</span><p class="pre">${esc(c.text)}</p></li>`).join("")}</ul>`:""}</section>`;
 }
 function goalsView(){
   const open=state.plan.goals.filter(g=>!g.done).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),done=state.plan.goals.filter(g=>g.done);

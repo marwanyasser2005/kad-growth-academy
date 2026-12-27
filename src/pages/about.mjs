@@ -1,5 +1,5 @@
 import {catalog,details} from "../core/content.mjs";
-import {T,dateText,nHours,number} from "../core/store.mjs";
+import {T,nHours,number} from "../core/store.mjs";
 import {team} from "../core/team.mjs";
 import {linkButton,pageHead,section,ticks} from "../ui/components.mjs";
 /* global __VERSION__ */

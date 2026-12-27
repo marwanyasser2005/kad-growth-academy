@@ -1,5 +1,5 @@
 import {esc} from "../core/dom.mjs";
-import {catalog,details,simulationCard} from "../core/content.mjs";
+import {catalog,details} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,myDepartment,nMinutes,number,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";

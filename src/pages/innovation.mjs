@@ -1,9 +1,9 @@
-import {debounce,downloadFile,esc,today,uid} from "../core/dom.mjs";
-import {on,navigate,refresh} from "../core/kit.mjs";
+import {debounce,esc,today,uid} from "../core/dom.mjs";
+import {on,navigate,redraw} from "../core/kit.mjs";
 import {T,addActivity,dateText,number,persist,state} from "../core/store.mjs";
-import {can,request,signedIn} from "../core/team.mjs";
+import {request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,chips,confirmDialog,empty,field,fieldError,iconButton,input,linkButton,pageHead,row,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
+import {alert,button,chips,empty,field,fieldError,input,linkButton,pageHead,row,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 
 export const STAGES=()=>({submitted:[T("Submitted","مُرسلة"),"info"],review:[T("Under review","قيد المراجعة"),"info"],info:[T("Needs information","تحتاج معلومات"),"warn"],pilot:[T("Approved for pilot","معتمدة للتجربة"),"ok"],progress:[T("In progress","قيد التنفيذ"),"ok"],implemented:[T("Implemented","مُنفذة"),"ok"],declined:[T("Declined","لم تُقبل"),"line"],archived:[T("Archived","مؤرشفة"),"line"]});
@@ -36,7 +36,7 @@ const val=id=>document.getElementById(id)?.value.trim()||"";
 const collect=()=>({title:val("idea-title"),...Object.fromEntries(FIELDS().map(([k])=>[k,val(`idea-${k}`)])),effort:val("idea-effort"),saving:val("idea-saving")});
 const keep=debounce(()=>{state.drafts[`${KEY}:${editId}`]=JSON.stringify(collect()).slice(0,20000);persist();},400);
 on({
-  "click idea-stage":el=>{stage=el.dataset.value;return refresh();},"input idea-draft":keep,"change idea-draft":keep,
+  "click idea-stage":el=>{stage=el.dataset.value;return redraw();},"input idea-draft":keep,"change idea-draft":keep,
   "submit idea":async()=>{
     const v=collect();let ok=fieldError("idea-title",v.title.length<5?T("Write at least 5 characters.","اكتب 5 أحرف على الأقل."):"");for(const [k,,,min] of FIELDS())ok=fieldError(`idea-${k}`,v[k].length<min?T(`Write at least ${number(min)} characters.`,`اكتب ${number(min)} حرفًا على الأقل.`):"")&&ok;
     if(!ok)return document.querySelector('[aria-invalid="true"]')?.focus();keep.cancel();let id=editId;

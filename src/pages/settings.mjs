@@ -1,12 +1,12 @@
-import {downloadFile,esc,today} from "../core/dom.mjs";
+import {downloadFile,today} from "../core/dom.mjs";
 import {lessonCard} from "../core/content.mjs";
 import {requestPersistence,storageHealth} from "../core/idb.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {backupPayload,validateImport} from "../core/state.mjs";
 import {T,dateText,number,persist,recordKey,replaceState,resetRecord,state,timeText,tr} from "../core/store.mjs";
-import {signedIn,team} from "../core/team.mjs";
+import {signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,applyAppearance,button,confirmDialog,linkButton,pageHead,section,segments,toast,toggle} from "../ui/components.mjs";
+import {alert,applyAppearance,button,confirmDialog,pageHead,section,segments,toast,toggle} from "../ui/components.mjs";
 const kb=n=>number(Math.max(1,Math.round(n/1024)));
 let health=null;
 export const page={

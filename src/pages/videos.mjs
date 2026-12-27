@@ -4,7 +4,7 @@ import {lessonComplete} from "../core/engine.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,nQuestions,number,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,bar,empty,field,linkButton,pageHead,row,rows,section,select,tag} from "../ui/components.mjs";
+import {alert,bar,empty,field,pageHead,row,rows,section,select,tag} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
 import {knowledgeTabs} from "./knowledge.mjs";
 const view={language:"",status:""};

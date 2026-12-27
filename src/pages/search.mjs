@@ -1,6 +1,6 @@
-import {debounce,esc} from "../core/dom.mjs";
-import {on,refresh} from "../core/kit.mjs";
-import {T,number,route,tr} from "../core/store.mjs";
+import {esc} from "../core/dom.mjs";
+import {on,redraw} from "../core/kit.mjs";
+import {T,number,tr} from "../core/store.mjs";
 import {empty,pageHead,row,rows,searchBox} from "../ui/components.mjs";
 import {findAll,noteText,typeInfo} from "../ui/finder.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -15,4 +15,4 @@ export const page={
     ${list.length?rows(list.map(d=>row({path:d.path,title:esc(tr(d.title)),text:esc(noteText(d)),mark:icon(typeInfo(d.type).icon,"s"),end:`<span class="tiny">${typeInfo(d.type).label}</span>`}))):text?empty("search",T("Nothing found","لا توجد نتائج"),T("Check the spelling, or try a related word in Arabic or English.","راجع الكتابة أو جرّب كلمة قريبة بالعربية أو الإنجليزية.")):""}</div>`;
   },leave(){filter="";}
 };
-on({"submit search":()=>{location.hash=`#/search?q=${encodeURIComponent(document.getElementById("q").value.trim())}`;},"click search-type":el=>{filter=el.dataset.value;return refresh();}});
+on({"submit search":()=>{location.hash=`#/search?q=${encodeURIComponent(document.getElementById("q").value.trim())}`;},"click search-type":el=>{filter=el.dataset.value;return redraw();}});

@@ -29,6 +29,10 @@ export const nHours=n=>count(n,["hour","hours"],["ساعة واحدة","ساعت
 export const nTime=minutes=>minutes<90?nMinutes(minutes):`${T("about","نحو")} ${nHours(Math.round(minutes/60))}`;
 export const nDays=n=>count(n,["day","days"],["يوم واحد","يومان","أيام","يومًا"]);
 export const nMissed=n=>count(n,["wrong answer","wrong answers"],["إجابة خاطئة واحدة","إجابتان خاطئتان","إجابات خاطئة","إجابة خاطئة"]);
+export const nSessions=n=>count(n,["session","sessions"],["جلسة واحدة","جلستان","جلسات","جلسة"]);
+export const nAccounts=n=>count(n,["account","accounts"],["حساب واحد","حسابان","حسابات","حسابًا"]);
+export const nDrafts=n=>count(n,["draft","drafts"],["مسودة واحدة","مسودتان","مسودات","مسودة"]);
+export const nIdeas=n=>count(n,["idea","ideas"],["فكرة واحدة","فكرتان","أفكار","فكرة"]);
 export const nPeople=n=>count(n,["person","people"],["شخص واحد","شخصان","أشخاص","شخصًا"]);
 export function dateText(value,options={day:"numeric",month:"short",year:"numeric"}){
   if(!value)return "—";const d=/^\d{4}-\d{2}-\d{2}$/.test(value)?new Date(`${value}T12:00:00`):new Date(value);
@@ -122,7 +126,8 @@ export function journeyLessons(){
   const current=state.onboarding.journey&&journeys.find(j=>j.id===state.onboarding.journey);if(!current)return [];
   return current.phases.flatMap(p=>p.tasks).filter(t=>t.lesson&&!state.onboarding.done[t.id]).slice(0,4).map(t=>t.lesson);
 }
-let journeys=[];export const setJourneys=list=>{journeys=list||[];};
+let journeys=[];
+export const setJourneys=list=>{journeys=list||[];};
 export function recommendations(){
   const order=catalog.academies.flatMap(a=>a.modules.flatMap(m=>m.lessons));
   return recommend({lessons:catalog.lessons,progress:state.unitProgress,department:myDepartment(),stage:myStage(),statuses:myStage()||Object.keys(state.selfSkills).length?statuses():{},

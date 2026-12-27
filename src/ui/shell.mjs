@@ -13,12 +13,12 @@ export const NAV=()=>[
   [T("Practice","التطبيق"),[["/practice","flask-conical",T("Practice lab","معمل التطبيق")],["/ai","brain-circuit",T("AI workspace","مساحة الذكاء الاصطناعي")]]],
   [T("Find","المعرفة"),[["/knowledge","folder",T("Knowledge hub","مركز المعرفة")],["/resources","clipboard-list",T("Templates","النماذج")],["/innovation","lightbulb",T("Innovation hub","مركز الابتكار")]]],
   [T("My record","سجلي"),[["/progress","chart-column",T("My progress","تقدمي")],["/achievements","award",T("Achievements","الإنجازات"),["/certificate"]]]],
-  [T("Manage","الإدارة"),[["/team","users",T("My team","فريقي"),[],"team"],["/analytics","chart-line",T("Analytics","التحليلات"),[],"analytics"],["/studio","pencil",T("Content studio","استوديو المحتوى"),[],"content"],["/admin","settings",T("Administration","إدارة النظام"),[],"admin"]]]
+  [T("Manage","الإدارة"),[["/team","users",T("My team","فريقي"),[],"team"],["/analytics","chart-line",T("Analytics","التحليلات"),[],"analytics"],["/studio","pencil",T("Content studio","استوديو المحتوى"),[],"content"],["/admin","settings",T("Administration","إدارة النظام"),[],["admin","company"]]]]
 ];
 const active=([path,,,also=[]])=>path==="/"?route.path==="/":[path,...also].some(p=>route.path===p||route.path.startsWith(`${p}/`));
 const link=item=>`<a class="nav" href="#${item[0]}"${active(item)?' aria-current="page"':""}${state.prefs.sidebar==="mini"?` title="${esc(item[2])}"`:""}>${icon(item[1])}<span>${item[2]}</span></a>`;
 export function sidebar(){
-  const groups=NAV().map(([title,items])=>[title,items.filter(i=>!i[4]||can(i[4]))]).filter(([,items])=>items.length);
+  const groups=NAV().map(([title,items])=>[title,items.filter(i=>!i[4]||[].concat(i[4]).some(can))]).filter(([,items])=>items.length);
   const mini=state.prefs.sidebar==="mini";
   return `<a class="side-brand" href="#/" aria-label="KAD ELEVATE Academy"><img src="assets/kad-wordmark.png" alt="" width="77" height="30"><span>ELEVATE<br>${T("Academy","أكاديمية")}</span><button type="button" class="icon-btn small side-close" data-action="close-menu" aria-label="${T("Close menu","إغلاق القائمة")}">${icon("x")}</button></a>
   <nav class="side-nav" aria-label="${T("Main navigation","التنقل الرئيسي")}">${groups.map(([title,items])=>`<div class="side-group">${title?`<h2>${title}</h2>`:""}${items.map(link).join("")}</div>`).join("")}</nav>

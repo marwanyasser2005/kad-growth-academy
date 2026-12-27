@@ -1,6 +1,6 @@
 import {esc} from "../core/dom.mjs";
 import {academy,academyLessons,details} from "../core/content.mjs";
-import {on,refresh} from "../core/kit.mjs";
+import {on} from "../core/kit.mjs";
 import {T,academyRecordReady,dateText,nHours,nLessons,number,requiredModules,state,testOf,tr} from "../core/store.mjs";
 import {request,signedIn,team} from "../core/team.mjs";
 import {alert,button,copyText,empty,linkButton,pageHead} from "../ui/components.mjs";

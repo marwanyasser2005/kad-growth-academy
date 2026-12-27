@@ -5,8 +5,7 @@ import {findRisks} from "../core/prompt-check.mjs";
 import {T,number,persist,state,tr} from "../core/store.mjs";
 import {can,feature,request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,confirmDialog,copyText,empty,field,linkButton,pageHead,row,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
-import {lessonRow} from "../ui/learning.mjs";
+import {alert,button,confirmDialog,copyText,field,pageHead,row,rows,section,select,tag,textarea,toast} from "../ui/components.mjs";
 import {richText} from "../ui/rich.mjs";
 import {aiTabs} from "./prompts.mjs";
 

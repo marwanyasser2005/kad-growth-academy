@@ -20,7 +20,17 @@ export async function verifyPassword(password,stored){
   return timingSafeEqual(actual,expected);
  }catch{return false;}
 }
-export function validPassword(value){return typeof value==="string"&&value.length>=12&&value.length<=128&&/\p{L}/u.test(value)&&/\d/.test(value)&&/[^\p{L}\d]/u.test(value);}
+const COMMON=/^(?:.*(?:password|passw0rd|qwerty|123456|letmein|welcome1|kadelevate|kadesigns).*)$/i;
+// Length matters most (NIST SP 800-63B). Signs and digits are welcome but not required.
+export function passwordProblem(value,personal=[]){
+ if(typeof value!=="string"||value.length<12)return {en:"Use at least 12 characters",ar:"استخدم 12 حرفًا على الأقل"};
+ if(value.length>128)return {en:"Use at most 128 characters",ar:"استخدم 128 حرفًا بحد أقصى"};
+ if(new Set(value.toLowerCase()).size<5)return {en:"Use more different characters",ar:"استخدم أحرفًا أكثر تنوعًا"};
+ if(COMMON.test(value.replace(/[\s._-]/g,"")))return {en:"This password is too easy to guess",ar:"كلمة المرور سهلة التخمين"};
+ if(personal.some(word=>word&&word.length>=4&&value.toLowerCase().includes(word.toLowerCase())))return {en:"Do not use your name or email",ar:"لا تستخدم اسمك أو بريدك"};
+ return null;
+}
+export const validPassword=value=>!passwordProblem(value);
 // Easy to read aloud: no 0/O or 1/l/I.
 export function temporaryPassword(){
  const alphabet="abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -31,7 +41,6 @@ function decodeCookie(value){try{return decodeURIComponent(value);}catch{return 
 export function parseCookies(header=""){
  return Object.fromEntries(String(header).split(";").map(part=>part.trim()).filter(Boolean).map(part=>{const i=part.indexOf("=");return [decodeCookie(i<0?part:part.slice(0,i)),decodeCookie(i<0?"":part.slice(i+1))];}));
 }
-export function safeText(value,max=4000){return typeof value==="string"?value.trim().slice(0,max):"";}
 export function validEmail(value){return typeof value==="string"&&value.length<=254&&/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(value);}
 
 // Counts events in a fixed window. Login failures are counted; successful sign-ins are not.

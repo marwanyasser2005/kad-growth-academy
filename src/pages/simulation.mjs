@@ -5,7 +5,7 @@ import {on,refresh} from "../core/kit.mjs";
 import {T,addActivity,number,persist,remember,state,tr} from "../core/store.mjs";
 import {feature,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {bar,button,levelName,linkButton,rows,section,textarea,ticks} from "../ui/components.mjs";
+import {button,levelName,linkButton,rows,section,textarea,ticks} from "../ui/components.mjs";
 import {lessonRow,markButton,skillName} from "../ui/learning.mjs";
 import {GROUPS} from "./practice.mjs";
 import {missing} from "./missing.mjs";

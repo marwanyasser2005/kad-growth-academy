@@ -1,6 +1,6 @@
 import {esc} from "../core/dom.mjs";
 import {details} from "../core/content.mjs";
-import {T,nLessons} from "../core/store.mjs";
+import {T} from "../core/store.mjs";
 import {alert,external,pageHead,section} from "../ui/components.mjs";
 export const page={
   details:true,title:()=>T("Sources","المصادر"),

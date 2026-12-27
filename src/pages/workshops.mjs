@@ -1,5 +1,5 @@
 import {calendarFile} from "../core/calendar.mjs";
-import {downloadFile,esc,safeFilename,today} from "../core/dom.mjs";
+import {downloadFile,esc,safeFilename} from "../core/dom.mjs";
 import {catalog,lessonCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,dateText,nMinutes,number,timeText,tr} from "../core/store.mjs";

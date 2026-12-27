@@ -1,5 +1,5 @@
 import {validateTextFields} from "../core/engine.mjs";
-import {debounce,esc} from "../core/dom.mjs";
+import {debounce} from "../core/dom.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,dateText,persist,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";

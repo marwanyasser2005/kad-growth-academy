@@ -1,11 +1,11 @@
 import {addDays,downloadFile,esc,localDay,today} from "../core/dom.mjs";
 import {academy,catalog,details,lessonCard,moduleOf} from "../core/content.mjs";
-import {on,refresh} from "../core/kit.mjs";
+import {on} from "../core/kit.mjs";
 import {T,academyState,dateText,isDone,isStarted,missedLessons,nMinutes,nMissed,number,state,tr,weekStart} from "../core/store.mjs";
 import {toCsv} from "../core/csv.mjs";
 import {columns,hbars,stats} from "../ui/charts.mjs";
 import {icon} from "../ui/icons.mjs";
-import {button,empty,linkButton,pageHead,row,rows,section,table,tag,toast} from "../ui/components.mjs";
+import {button,empty,linkButton,pageHead,rows,section,table,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 const testName=key=>{const [kind,ref]=key.split(":");if(kind==="review"){const [id,days]=ref.split(".");return `${tr(lessonCard(id)?.title||id)} · ${T(`${days}-day review`,`مراجعة ${days} يومًا`)}`;}const [a,m]=ref.split("."),x=academy(a);return `${tr(m?x?.modules.find(i=>i.id===m)?.title:x?.title)||ref} · ${{module:T("module test","اختبار الوحدة"),final:T("final test","الاختبار النهائي"),base:T("starting check","اختبار البداية")}[kind]}`;};
 export const page={

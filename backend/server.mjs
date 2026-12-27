@@ -1,61 +1,76 @@
+// Team mode: serves the built application and the API from one address.
 import {createServer} from "node:http";
 import {createHash} from "node:crypto";
-import {gzipSync} from "node:zlib";
 import {readFile} from "node:fs/promises";
-import {resolve,extname,sep} from "node:path";
+import {extname,resolve,sep} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
+import {gzipSync} from "node:zlib";
+import {ApiError,createApi} from "./api.mjs";
 import {openDatabase} from "./db.mjs";
-import {createApi,ApiError} from "./api.mjs";
+import {aiConfig} from "./lib/ai.mjs";
+import {createOidc,oidcConfig} from "./lib/oidc.mjs";
 
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".woff2":"font/woff2",".txt":"text/plain; charset=utf-8",".webmanifest":"application/manifest+json; charset=utf-8"};
-const csp="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const baseHeaders={"Content-Security-Policy":csp,"Cross-Origin-Opener-Policy":"same-origin","Cross-Origin-Resource-Policy":"same-origin","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Referrer-Policy":"strict-origin-when-cross-origin","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","X-Robots-Tag":"noindex, nofollow"};
-const distRoot=resolve(fileURLToPath(new URL("../dist",import.meta.url)));
+const defaultDist=resolve(fileURLToPath(new URL("../dist",import.meta.url)));
 
-export function createTeamServer({dataDir,secureCookie=false,origin="",trustProxy=false,log=console.error}={}){
- const database=openDatabase(dataDir),api=createApi(database,{secureCookie,origin,trustProxy});
- const headers=secureCookie?{...baseHeaders,"Strict-Transport-Security":"max-age=15552000"}:baseHeaders;
- const files=new Map();
- function sendJson(res,status,data,extra={}){res.writeHead(status,{...headers,"Cache-Control":"no-store","Content-Type":"application/json; charset=utf-8",...extra});res.end(JSON.stringify(data));}
- async function loadFile(relative){
-  if(files.has(relative))return files.get(relative);
-  const file=resolve(distRoot,relative);if(!file.startsWith(distRoot+sep))return null;
-  let data;try{data=await readFile(file);}catch(error){if(["ENOENT","EISDIR"].includes(error.code))return null;throw error;}
-  const type=mime[extname(file)]||"application/octet-stream",entry={data,type,etag:`"${createHash("sha256").update(data).digest("base64url").slice(0,22)}"`,gzip:/text|json|javascript|svg/.test(type)?gzipSync(data):null};
-  files.set(relative,entry);return entry;
- }
- async function serveStatic(req,res,url){
-  if(!["GET","HEAD"].includes(req.method)){res.writeHead(405,{...headers,Allow:"GET, HEAD"});res.end();return;}
-  let relative;try{relative=decodeURIComponent(url.pathname.slice(1))||"index.html";}catch{return sendJson(res,400,{error:{code:"PATH",message:"Invalid path"}});}
-  if(relative.includes("\0"))return sendJson(res,400,{error:{code:"PATH",message:"Invalid path"}});
-  const entry=await loadFile(relative);
-  if(!entry)return sendJson(res,404,{error:{code:"NOT_FOUND",message:"Not found"}});
-  const cache=relative.startsWith("fonts/")?"public, max-age=31536000, immutable":relative.startsWith("assets/")?"public, max-age=86400":"no-cache";
-  const reply={...headers,"Content-Type":entry.type,"Cache-Control":cache,ETag:entry.etag,Vary:"Accept-Encoding"};
-  if(req.headers["if-none-match"]===entry.etag){res.writeHead(304,reply);res.end();return;}
-  const zipped=entry.gzip&&/\bgzip\b/.test(String(req.headers["accept-encoding"]||"")),body=zipped?entry.gzip:entry.data;
-  res.writeHead(200,{...reply,"Content-Length":body.length,...(zipped?{"Content-Encoding":"gzip"}:{})});res.end(req.method==="HEAD"?undefined:body);
- }
- const server=createServer(async(req,res)=>{
-  try{
-   let url;try{url=new URL(req.url||"/","http://localhost");}catch{return sendJson(res,400,{error:{code:"PATH",message:"Invalid path"}});}
-   if(!url.pathname.startsWith("/api/"))return await serveStatic(req,res,url);
-   const result=await api.handle(req,url);sendJson(res,result.status||200,result.body,result.headers);
-  }catch(error){
-   if(res.headersSent){res.end();return;}
-   if(error instanceof ApiError)return sendJson(res,error.status,{error:{code:error.code,message:error.message}});
-   log(error);sendJson(res,500,{error:{code:"INTERNAL",message:"Unexpected server error"}});
+export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,origin="",trustProxy=false,ai,oidc=null,log=error=>console.error(error),access=null}={}){
+  const database=openDatabase(dataDir),api=createApi(database,{secureCookie,origin,trustProxy,ai,oidc,log}),distRoot=resolve(dist),files=new Map(),hits=new Map();
+  const headers=secureCookie?{...baseHeaders,"Strict-Transport-Security":"max-age=15552000"}:baseHeaders;let active=0,closing=false;
+  function sendJson(res,status,data,extra={}){res.writeHead(status,{...headers,"Cache-Control":"no-store","Content-Type":"application/json; charset=utf-8",Vary:"Accept-Language, Cookie",...extra});res.end(status===204?undefined:JSON.stringify(data));}
+  const sendError=(res,status,code,message,details=null)=>sendJson(res,status,{error:{code,message,...(details?{details}:{})}});
+  async function loadFile(name){
+    if(files.has(name))return files.get(name);const file=resolve(distRoot,name);if(!file.startsWith(distRoot+sep))return null;
+    let data;try{data=await readFile(file);}catch(error){if(["ENOENT","EISDIR","ENOTDIR"].includes(error.code))return null;throw error;}
+    // The browser talks to an API only when the page says that there is one.
+    if(name==="index.html")data=Buffer.from(data.toString("utf8").replace('name="kad-mode" content="personal"','name="kad-mode" content="team"'));
+    const type=mime[extname(file)]||"application/octet-stream",entry={data,type,etag:`"${createHash("sha256").update(data).digest("base64url").slice(0,22)}"`,gzip:/text|json|javascript|svg/.test(type)?gzipSync(data):null};files.set(name,entry);return entry;
   }
- });
- server.requestTimeout=30000;
- const timer=setInterval(()=>{try{api.housekeeping();}catch(error){log(error);}},10*60000);timer.unref();
- return {server,database,close:()=>new Promise(done=>{clearInterval(timer);server.close(()=>{database.close();done();});server.closeAllConnections();})};
+  async function serveStatic(req,res,url){
+    if(!["GET","HEAD"].includes(req.method)){res.writeHead(405,{...headers,Allow:"GET, HEAD"});res.end();return;}
+    let name;try{name=decodeURIComponent(url.pathname.slice(1))||"index.html";}catch{return sendError(res,400,"PATH","Invalid path");}
+    // Answer keys never leave a team server: tests are graded here. Source maps are not served either.
+    if(name.includes("\0")||/(^|\/)keys\//.test(name)||name.endsWith(".map"))return sendError(res,404,"NOT_FOUND","Not found");
+    const entry=await loadFile(name);if(!entry)return sendError(res,404,"NOT_FOUND","Not found");
+    const cache=/^(js|css|fonts|content)\//.test(name)?"public, max-age=31536000, immutable":name.startsWith("assets/")?"public, max-age=86400":"no-cache",reply={...headers,"Content-Type":entry.type,"Cache-Control":cache,ETag:entry.etag,Vary:"Accept-Encoding"};
+    if(req.headers["if-none-match"]===entry.etag){res.writeHead(304,reply);res.end();return;}
+    const zipped=entry.gzip&&/\bgzip\b/.test(String(req.headers["accept-encoding"]||"")),body=zipped?entry.gzip:entry.data;
+    res.writeHead(200,{...reply,"Content-Length":body.length,...(zipped?{"Content-Encoding":"gzip"}:{})});res.end(req.method==="HEAD"?undefined:body);
+  }
+  // A simple brake against runaway scripts: 1,500 API calls a minute from one address.
+  function flooded(ip){const minute=Math.floor(Date.now()/60000),h=hits.get(ip);if(h?.minute===minute)return ++h.count>1500;if(hits.size>10000)hits.clear();hits.set(ip,{minute,count:1});return false;}
+  const server=createServer(async(req,res)=>{
+    const started=Date.now();active++;res.on("close",()=>{active--;if(access&&req.url?.startsWith("/api/"))access({time:new Date().toISOString(),method:req.method,path:req.url.split("?")[0].replace(/[a-z]+_[0-9a-f-]{36}/g,":id"),status:res.statusCode,ms:Date.now()-started});});
+    try{
+      let url;try{url=new URL(req.url||"/","http://localhost");}catch{return sendError(res,400,"PATH","Invalid path");}
+      if(!url.pathname.startsWith("/api/"))return await serveStatic(req,res,url);
+      if(flooded(api.context.address(req)))return sendJson(res,429,{error:{code:"RATE_LIMIT",message:"Too many requests"}},{"Retry-After":"60"});
+      const result=await api.handle(req,url);
+      if(result.raw){res.writeHead(200,{...headers,"Cache-Control":"no-store","Content-Type":result.type,"Content-Length":result.raw.length,"Content-Disposition":`attachment; filename="${result.file.replace(/[^\w.-]+/g,"_")}"; filename*=UTF-8''${encodeURIComponent(result.file)}`});res.end(result.raw);return;}
+      sendJson(res,result.status||200,result.body,result.headers);
+    }catch(error){
+      if(res.headersSent){res.end();return;}
+      if(error instanceof ApiError){if(error.status===413)res.setHeader("Connection","close");return sendError(res,error.status,error.code,error.message,error.details);}
+      log(error);sendError(res,500,"INTERNAL","Unexpected server error");
+    }
+  });
+  server.requestTimeout=60000;server.headersTimeout=20000;
+  const timer=setInterval(()=>{try{api.housekeeping();}catch(error){log(error);}},10*60000);timer.unref();
+  // Stops new requests, lets running ones finish, then closes the database.
+  async function close(patience=10000){
+    if(closing)return;closing=true;clearInterval(timer);const done=new Promise(resolve=>server.close(resolve));server.closeIdleConnections();
+    const end=Date.now()+patience;while(active>0&&Date.now()<end)await new Promise(r=>setTimeout(r,25));server.closeAllConnections();await done;database.close();
+  }
+  return {server,database,api,close};
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- const host=process.env.KAD_TEAM_HOST||"127.0.0.1",port=Number(process.env.KAD_TEAM_PORT||process.env.PORT||3000),secureCookie=process.env.KAD_COOKIE_SECURE==="true";
- const team=createTeamServer({secureCookie,origin:(process.env.KAD_ORIGIN||"").replace(/\/+$/,""),trustProxy:process.env.KAD_TRUST_PROXY==="true"});
- if(!["127.0.0.1","localhost","::1"].includes(host)&&!secureCookie)console.warn("Warning: the service accepts outside connections without secure cookies. Put it behind HTTPS and set KAD_COOKIE_SECURE=true.");
- team.server.listen(port,host,()=>console.log(`KAD ELEVATE Team listening on http://${host}:${port}\nDatabase: ${team.database.databasePath}`));
- for(const signal of ["SIGINT","SIGTERM"])process.once(signal,()=>team.close().then(()=>process.exit(0)));
+  const env=process.env,host=env.KAD_TEAM_HOST||"127.0.0.1",port=Number(env.KAD_TEAM_PORT||env.PORT||3000),secureCookie=env.KAD_COOKIE_SECURE==="true",origin=(env.KAD_ORIGIN||"").replace(/\/+$/,"");
+  await readFile(resolve(defaultDist,"index.html")).catch(()=>{console.error("dist/ is missing. Run: npm ci && npm run build");process.exit(1);});
+  const oidc=await createOidc(oidcConfig(env,origin)),team=createTeamServer({secureCookie,origin,trustProxy:env.KAD_TRUST_PROXY==="true",ai:aiConfig(env),oidc,access:env.KAD_LOG==="off"?null:entry=>console.log(JSON.stringify(entry))});
+  if(!["127.0.0.1","localhost","::1"].includes(host)&&!secureCookie)console.warn("Warning: the service accepts outside connections without secure cookies. Put it behind HTTPS and set KAD_COOKIE_SECURE=true.");
+  if(team.database.upgradedFrom!==null)console.log(`The database was upgraded from version ${team.database.upgradedFrom}. The copy from before the upgrade is ${team.database.upgradeCopy}`);
+  team.server.listen(port,host,()=>console.log(`KAD ELEVATE Team: http://${host}:${port}\nDatabase: ${team.database.databasePath}`));
+  for(const signal of ["SIGINT","SIGTERM"])process.once(signal,()=>team.close().then(()=>process.exit(0)));
 }

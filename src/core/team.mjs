@@ -1,6 +1,6 @@
 // Browser side of Team mode. The server is the source of truth for team records; work done while
 // the connection is down waits in the account record and is sent later.
-import {addTeamContent,lessonCard} from "./content.mjs";
+import {addTeamContent,applyDepartments,lessonCard} from "./content.mjs";
 import {forgetAccountRecord,openRecord,persist,rememberedAccount,state,teamFacts,upsertProgress} from "./store.mjs";
 import {serverNotices} from "./notices.mjs";
 
@@ -8,11 +8,11 @@ export const team={available:false,checked:false,user:null,permissions:[],data:n
 export class TeamError extends Error{constructor(code,message,status=0,details=null){super(message);this.code=code;this.status=status;this.details=details;}}
 export async function request(method,path,body){
   let response;
-  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",headers:{Accept:"application/json",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
+  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",headers:{Accept:"application/json","Accept-Language":state.language||"ar",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
   catch{throw new TeamError("OFFLINE","The team service cannot be reached");}
   let data=null;try{data=await response.json();}catch{}
   if(!data)throw new TeamError("UNAVAILABLE","The team service is not available here",response.status);
-  if(!response.ok){if(response.status===401&&team.user&&path!=="/auth/login")team.expired=true;throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}
+  if(!response.ok){if(response.status===401&&data.error?.code==="AUTH_REQUIRED"&&team.user)team.expired=true;throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}
   return data;
 }
 export const can=permission=>Boolean(team.user&&!team.user.mustChangePassword&&team.permissions.includes(permission));
@@ -33,10 +33,12 @@ function applyMe(me){
   teamFacts.active=true;teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];
   teamFacts.assignments=(me.assignments||[]).map(a=>({id:a.id,lesson:lessonCard(a.unit_id)?a.unit_id:"",due:a.due_at||"",by:a.assigned_by,status:a.status,at:a.created_at}));
   serverNotices.items=(me.notifications||[]).map(n=>({id:n.id,type:n.kind,title:n.title,text:n.body,path:n.link||"/",at:n.created_at,read:Boolean(n.read_at)}));
-  if(me.content?.length)addTeamContent(me.content,async id=>(await request("GET",`/content/lessons/${encodeURIComponent(id)}`)).lesson);
+  applyDepartments(me.departments);
+  if(me.content?.length||me.academies?.length)addTeamContent(me.content,async id=>(await request("GET",`/content/lessons/${encodeURIComponent(id)}`)).lesson,me.academies);
 }
 export async function refreshTeam(){
   const me=await request("GET","/me");
+  if(!me.user){if(team.user)team.expired=true;throw new TeamError("AUTH_REQUIRED","Sign in first",401);}
   if(!me.user.mustChangePassword&&rememberedAccount()!==me.user.id)await openRecord(me.user.id);
   applyMe(me);if(me.user.mustChangePassword)return;
   if(!state.profile.name)state.profile.name=me.user.name;

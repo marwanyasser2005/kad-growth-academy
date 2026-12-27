@@ -1,8 +1,8 @@
 import {esc} from "../core/dom.mjs";
 import {academy,academyLessons,catalog} from "../core/content.mjs";
-import {T,academyRecordReady,academyState,dateText,isDone,nHours,nLessons,nQuestions,number,requiredModules,state,testOf,tr} from "../core/store.mjs";
+import {T,academyRecordReady,academyState,dateText,isDone,nHours,nLessons,nQuestions,number,requiredModules,testOf,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {bar,levelName,linkButton,meta,row,rows,section,tag,ticks} from "../ui/components.mjs";
+import {levelName,linkButton,meta,row,rows,section,tag,ticks} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 import {missing} from "./missing.mjs";
 

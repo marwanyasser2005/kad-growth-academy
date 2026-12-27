@@ -1,9 +1,9 @@
 import {debounce,esc} from "../core/dom.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {checkPrompt} from "../core/prompt-check.mjs";
-import {T,count,number,persist,state,tr} from "../core/store.mjs";
+import {T,number,persist,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,copyText,field,iconButton,pageHead,rows,section,textarea,toast} from "../ui/components.mjs";
+import {alert,button,copyText,field,pageHead,rows,section,textarea,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 import {aiTabs,ownDialog} from "./prompts.mjs";
 const KEY="prompt-check";

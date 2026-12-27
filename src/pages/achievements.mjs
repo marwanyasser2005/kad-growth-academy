@@ -3,11 +3,11 @@ import {catalog,details} from "../core/content.mjs";
 import {badgeFacts,badgeStatus} from "../core/badges.mjs";
 import {canIssueRecord} from "../core/engine.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,academyRecordReady,academyState,count,dateText,isDone,nMinutes,number,persist,state,testPassed,totalPoints,tr,weekDays,weekMinutes,weekStreak} from "../core/store.mjs";
-import {request,signedIn,team} from "../core/team.mjs";
+import {T,academyRecordReady,academyState,dateText,isDone,nMinutes,number,persist,state,testPassed,totalPoints,tr,weekMinutes,weekStreak} from "../core/store.mjs";
+import {request,signedIn} from "../core/team.mjs";
 import {stats} from "../ui/charts.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,bar,button,closeDialog,confirmDialog,empty,field,fieldError,input,openDialog,pageHead,row,rows,section,select,tag,toast,toggle} from "../ui/components.mjs";
+import {bar,button,closeDialog,confirmDialog,field,fieldError,input,openDialog,pageHead,row,rows,section,select,tag,toast,toggle} from "../ui/components.mjs";
 export const foundationReady=()=>canIssueRecord(details.videos.lessons,details.cases,state);
 let server=null;
 export const page={

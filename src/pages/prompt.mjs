@@ -4,7 +4,7 @@ import {navigate,on,refresh} from "../core/kit.mjs";
 import {T,persist,remember,state,tr} from "../core/store.mjs";
 import {feature,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,copyText,field,levelName,linkButton,pageHead,rows,section,segments,textarea,ticks} from "../ui/components.mjs";
+import {alert,button,copyText,field,levelName,pageHead,rows,section,segments,textarea,ticks} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
 import {missing} from "./missing.mjs";
 import {DATA,GROUPS,ownDialog} from "./prompts.mjs";

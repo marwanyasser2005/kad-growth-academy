@@ -50,7 +50,7 @@ const SHAPE={
   marks:list(object({type:str(30),id,at:str(40),title:maybe(str(300))}),1000),recent:list(object({type:str(30),id,at:str(40)}),60),onboarding:object({journey:str(60),startedAt:str(40),done:map(str(40),200)}),
   activity:map(object({minutes:num(0,1440),points:num(0,5000)}),4000),notices:object({read:list(str(200),2000),off:list(str(40),40)}),
   prefs:object({sidebar:one("open","mini"),textSize:one("normal","large"),streak:bool,setup:bool}),
-  ideas:list(object({id,at:str(40),status:str(30),fields:map(str(LONG),20)}),300),drafts:map(str(LONG),500)
+  ideas:list(object({id,at:str(40),status:str(30),fields:map(str(LONG),20)}),300),drafts:map(str(200000),500)
 };
 // Release 3 kept a career stage as "emerging" and so on. The names below are the closest new stages.
 const STAGES={emerging:"junior",experienced:"senior",leader:"team-leader",manager:"department-manager"};
@@ -66,8 +66,10 @@ export function migrate(data){
     const profile={...(isObject(next.profile)?next.profile:{})},reviews={};
     if(STAGES[profile.role])profile.role=STAGES[profile.role];
     if(DEPARTMENTS[profile.department])profile.department=DEPARTMENTS[profile.department];
+    // Option IDs changed in release 4, so half-finished quiz answers start again. Written applications stay.
+    const unitDrafts=Object.fromEntries(Object.entries(isObject(next.unitDrafts)?next.unitDrafts:{}).map(([key,d])=>[key,typeof d?.application==="string"?{application:d.application}:{}]));
     for(const [key,p] of Object.entries(isObject(next.unitProgress)?next.unitProgress:{}))if(p?.bestScore>=80)reviews[key]={at:p.completedAt||p.attempts?.at?.(-1)?.at||next.updatedAt||new Date().toISOString()};
-    next={...next,profile,reviews,schemaVersion:3,marks:(Array.isArray(next.saved)?next.saved:[]).filter(x=>typeof x==="string").map(x=>({type:"video",id:x,at:next.updatedAt||""})),
+    next={...next,profile,reviews,unitDrafts,schemaVersion:3,marks:(Array.isArray(next.saved)?next.saved:[]).filter(x=>typeof x==="string").map(x=>({type:"video",id:x,at:next.updatedAt||""})),
       // Someone who already used the academy does not need the first-visit questions again.
       prefs:{...freshState().prefs,setup:Boolean(profile.department||profile.role||Object.keys(next.unitProgress||{}).length)},
       migrationAudit:[...(Array.isArray(next.migrationAudit)?next.migrationAudit:[]),{at:new Date().toISOString(),from:"schema-2",to:"schema-3"}].slice(-50)};

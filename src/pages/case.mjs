@@ -2,9 +2,9 @@ import {validateTextFields} from "../core/engine.mjs";
 import {debounce,esc} from "../core/dom.mjs";
 import {details,loadFile} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,number,persist,state,tr} from "../core/store.mjs";
+import {T,persist,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,check,field,fieldError,linkButton,section,tag,textarea,toast} from "../ui/components.mjs";
+import {alert,button,check,field,fieldError,section,tag,textarea,toast} from "../ui/components.mjs";
 import {missing} from "./missing.mjs";
 
 let open=null;

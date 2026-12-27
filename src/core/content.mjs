@@ -23,7 +23,7 @@ export async function loadCatalog(){Object.assign(catalog,await loadFile("catalo
 export async function loadDetails(){
   if(details)return details;
   const file=await loadFile("details.json");
-  for(const [kind,rows] of [["lessons",file.lessons],["skills",file.skills],["departments",file.departments],["sectors",file.sectors],["simulations",file.simulations]])for(const [id,row] of Object.entries(rows)){const item=maps[kind].get(id);if(item)Object.assign(item,row);}
+  for(const [kind,rows] of [["lessons",file.lessons],["skills",file.skills],["departments",file.departments],["sectors",file.sectors],["simulations",file.simulations]])for(const [id,row] of Object.entries(rows)){const item=maps[kind].get(id);if(item&&!item.team)Object.assign(item,row);}
   details=file;return details;
 }
 export const academy=id=>maps.academies?.get(id);
@@ -36,16 +36,31 @@ export const sector=id=>maps.sectors?.get(id);
 export const simulationCard=id=>maps.simulations?.get(id);
 export const moduleOf=lesson=>catalog.modules.get(`${lesson.academy}.${lesson.module}`);
 export const academyLessons=a=>a.modules.flatMap(m=>m.lessons).map(lessonCard).filter(Boolean);
-// Lessons that an organization wrote in the content studio. They live on the team server only.
+// Academies and lessons that an organization published in the content studio. They live on the team server only.
 let extraLesson=null;
-export function addTeamContent(items,loader){
+export function addTeamContent(items,loader,academies=[]){
   extraLesson=loader;
+  for(const own of academies){
+    const old=academy(own.id);if(!old){catalog.academies.push({...own,team:true});continue;}
+    Object.assign(old,{title:own.title,summary:own.summary,audience:own.audience,outcomes:own.outcomes,code:own.code,icon:own.icon,modules:own.modules});
+  }
+  index();
   for(const item of items){
     const target=academy(item.academy),module=target?.modules.find(m=>m.id===item.module);if(!module)continue;
-    const {summary,keywords,...card}=item;
-    if(!maps.lessons.has(item.id)){catalog.lessons.push({...card,summary,keywords,team:true});module.lessons.push(item.id);}
-    else Object.assign(maps.lessons.get(item.id),{...card,summary,keywords,team:true});
+    for(const a of catalog.academies)for(const m of a.modules)if(m!==module&&m.lessons.includes(item.id))m.lessons=m.lessons.filter(x=>x!==item.id);
+    if(!module.lessons.includes(item.id))module.lessons.push(item.id);
+    if(!maps.lessons.has(item.id))catalog.lessons.push({...item,team:true});else Object.assign(maps.lessons.get(item.id),{...item,team:true});
   }
+  index();
+}
+// Department names and additions that the company confirmed in Administration.
+let applied="";const originals=new Map();
+export function applyDepartments(config){
+  if(!config||JSON.stringify(config)===applied)return;applied=JSON.stringify(config);
+  if(!originals.size)for(const d of catalog.departments)originals.set(d.id,{title:d.title,status:d.status});
+  catalog.departments=catalog.departments.filter(d=>originals.has(d.id));
+  for(const d of catalog.departments){const c=config.changes?.[d.id]||{},o=originals.get(d.id);d.title=c.title||o.title;d.hidden=Boolean(c.hidden);d.status=c.confirmed?"company":o.status;}
+  for(const d of config.added||[])catalog.departments.push({icon:"briefcase",family:"support",habits:[],interfaces:{en:"",ar:""},lens:null,...d,status:"company"});
   index();
 }
 export async function loadLesson(id){

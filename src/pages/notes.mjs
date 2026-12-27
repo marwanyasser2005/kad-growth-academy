@@ -2,9 +2,9 @@ import {downloadFile,esc,today,uid} from "../core/dom.mjs";
 import {catalog,lessonCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {normalize} from "../core/search.mjs";
-import {T,dateText,number,persist,state,tr} from "../core/store.mjs";
+import {T,dateText,persist,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
-import {button,closeDialog,confirmDialog,empty,field,fieldError,iconButton,openDialog,pageHead,searchBox,section,select,textarea,toast} from "../ui/components.mjs";
+import {button,closeDialog,confirmDialog,empty,field,fieldError,iconButton,openDialog,pageHead,searchBox,select,textarea,toast} from "../ui/components.mjs";
 let text="";
 export const page={
   title:()=>T("Notes","ملاحظاتي"),

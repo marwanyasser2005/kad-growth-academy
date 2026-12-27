@@ -2,11 +2,11 @@ import {daysBetween,esc,today} from "../core/dom.mjs";
 import {catalog,details,lessonCard,simulationCard,skill} from "../core/content.mjs";
 import {on} from "../core/kit.mjs";
 import {weekPlan} from "../core/recommend.mjs";
-import {T,academyState,count,dateText,isDone,isStarted,mySectors,myDepartment,myStage,nLessons,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,tr,weekDays,weekMinutes} from "../core/store.mjs";
+import {T,academyState,count,dateText,isDone,isStarted,myDepartment,myStage,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,tr,weekDays,weekMinutes} from "../core/store.mjs";
 import {team} from "../core/team.mjs";
 import {notices} from "../core/notices.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,bar,levelBar,linkButton,meta,row,rows,section,tag,textLink} from "../ui/components.mjs";
+import {alert,bar,levelBar,linkButton,meta,row,rows,section,textLink} from "../ui/components.mjs";
 import {kindTag,lessonCode,lessonRow,reasonText} from "../ui/learning.mjs";
 
 // The one thing to do now: a late duty, a due review, the lesson in progress, then the best recommendation.

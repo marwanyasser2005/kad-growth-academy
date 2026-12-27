@@ -7,5 +7,7 @@ let frame={render(){},navigate(){}};
 export const setFrame=next=>{frame=next;};
 // Draws the current page again. Form values, focus and scroll position stay.
 export const refresh=options=>frame.render({keep:true,...options});
+// The same without loading again: for filters, sorting and other changes that need no new data.
+export const redraw=options=>frame.render({keep:true,local:true,...options});
 export const navigate=(path,options)=>frame.navigate(path,options);
 export const href=path=>`#${path}`;

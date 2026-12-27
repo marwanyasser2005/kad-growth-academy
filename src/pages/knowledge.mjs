@@ -1,10 +1,10 @@
 import {esc} from "../core/dom.mjs";
-import {catalog,details,loadFile} from "../core/content.mjs";
-import {on,refresh} from "../core/kit.mjs";
-import {T,count,dateText,number,state,tr} from "../core/store.mjs";
+import {details} from "../core/content.mjs";
+import {on,redraw} from "../core/kit.mjs";
+import {T,dateText,tr} from "../core/store.mjs";
 import {can,request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,chips,empty,field,linkButton,pageHead,row,rows,searchBox,section,select,tabs,tag} from "../ui/components.mjs";
+import {alert,empty,field,linkButton,pageHead,row,rows,searchBox,section,select,tabs,tag} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
 
 export const knowledgeTabs=current=>tabs([["/knowledge",T("Overview","نظرة عامة")],["/knowledge/glossary",T("Glossary","المصطلحات")],["/knowledge/sectors",T("Sectors","القطاعات")],["/knowledge/departments",T("Departments","الأقسام")],["/knowledge/videos",T("Video lessons","دروس الفيديو")],["/knowledge/workshops",T("Workshops","ورش العمل")],["/knowledge/people",T("People","الزملاء")]],current,T("Knowledge hub","مركز المعرفة"));
@@ -27,4 +27,4 @@ export const page={
     </div></div></div>`;
   }
 };
-on({"submit hub-search":()=>{location.hash=`#/search?q=${encodeURIComponent(document.getElementById("hub-q").value.trim())}`;},"change k-filter":el=>{view[el.dataset.key]=el.value;return refresh({fields:false});}});
+on({"submit hub-search":()=>{location.hash=`#/search?q=${encodeURIComponent(document.getElementById("hub-q").value.trim())}`;},"change k-filter":el=>{view[el.dataset.key]=el.value;return redraw({fields:false});}});

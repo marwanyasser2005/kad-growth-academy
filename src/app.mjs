@@ -49,7 +49,7 @@ function formValues(){return [...document.querySelectorAll("#main input[id],#mai
 function restoreForm(values){for(const [id,value] of values){const el=document.getElementById(id);if(!el)continue;if(typeof value==="boolean")el.checked=value;else if(el.value!==value&&!(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===value)))el.value=value;}}
 
 let current=null,ticket=0,drawn="",main=()=>document.getElementById("main");
-async function render({keep=false,fields=true,focus=""}={}){
+async function render({keep=false,fields=true,focus="",local=false}={}){
   const next=parse();
   if(next.moved!==undefined){location.replace(`#${next.moved}`);return;}
   if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
@@ -65,7 +65,7 @@ async function render({keep=false,fields=true,focus=""}={}){
     if(page.team&&!team.user){html=needSignIn();trail=[[T("Sign in","تسجيل الدخول")]];title=T("Sign in","تسجيل الدخول");}
     else{
       if(page.details)setJourneys((await loadDetails()).journeys);
-      const data=page.load?await page.load(route.params,route.query):undefined;if(mine!==ticket)return;
+      const data=local&&same&&current===page?current.data:page.load?await page.load(route.params,route.query):undefined;if(mine!==ticket)return;
       html=page.view(route.params,data,route.query);title=page.title?.(route.params,data)||"";trail=page.crumbs?.(route.params,data)||[[title]];
       current=page;current.data=data;
     }
@@ -83,7 +83,7 @@ async function render({keep=false,fields=true,focus=""}={}){
   if(!problem)current?.after?.(route.params,current.data);
   const target=(focus&&document.querySelector(focus))||(key&&document.querySelector(key));
   if(target)target.focus({preventScroll:!focus});else if(!same&&history.state!=="first")document.querySelector("#main h1")?.focus({preventScroll:true});
-  document.querySelector(".tabs [aria-current]")?.scrollIntoView({block:"nearest",inline:"center"});
+  for(const el of document.querySelectorAll(".tabs [aria-current],#side [aria-current]")){const box=el.closest(".tabs,.side-nav");if(!box)continue;const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.left<b.left||a.right>b.right)box.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top+a.height/2-(b.top+b.height/2);}
 }
 const needSignIn=()=>`<div class="page read">${alert("",T("This page needs Team mode","هذه الصفحة تحتاج وضع الفريق"),team.available?T("Sign in with your company account to open it.","سجّل الدخول بحساب الشركة لفتحها."):T("Your company has not connected the team service here. Everything in Personal mode keeps working.","لم تربط الشركة خدمة الفريق هنا. كل ما في الوضع الشخصي يعمل كالمعتاد."),{actions:team.available?`<a class="btn primary" href="#/signin">${T("Sign in","تسجيل الدخول")}</a>`:`<a class="btn" href="#/help">${T("What is Team mode?","ما هو وضع الفريق؟")}</a>`})}</div>`;
 function failure(error){

@@ -113,7 +113,7 @@
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
 .split{display:grid;gap:var(--s8);grid-template-columns:minmax(0,1fr) 19rem;align-items:start}
 .muted{color:var(--text-3)}.soft{color:var(--text-2)}.small{font-size:var(--t-small)}.tiny{font-size:var(--t-meta)}
-.center{text-align:center}.num{font-variant-numeric:tabular-nums}.nowrap{white-space:nowrap}.pre{white-space:pre-line;unicode-bidi:plaintext}
+.center{text-align:center}.num{font-variant-numeric:tabular-nums}.nowrap{white-space:nowrap}.pre{white-space:pre-line;unicode-bidi:plaintext}[dir="rtl"] .pre{text-align:right}[dir="ltr"] .pre{text-align:left}
 /* rows: the usual way to show a list of things to open */
 .rows{border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow:hidden}
 .rows>li+li,.rows>.row+.row{border-block-start:1px solid var(--line)}
@@ -137,6 +137,7 @@ a.row:hover,button.row:hover,.row:has(>.row-main>a.cover:hover){background:var(-
 .table td.num,.table th.num{text-align:end}
 .table th button{font-weight:inherit;display:inline-flex;gap:.25em;align-items:center;min-height:1.5rem}
 .table a{font-weight:600}
+.table .actions{flex-wrap:nowrap;gap:var(--s1)}
 /* ---- Dialog, side panel, menu, tooltip, toast ---- */
 dialog{border:0;padding:0;color:inherit;background:transparent;max-width:none;max-height:none}
 dialog::backdrop{background:var(--overlay)}
@@ -182,6 +183,7 @@ dialog::backdrop{background:var(--overlay)}
 .disclosure>summary>.icon{transition:transform var(--fast) var(--ease);color:var(--text-3)}
 .disclosure[open]>summary>.icon{transform:rotate(180deg)}
 .disclosure>div{padding-block-end:var(--s5);color:var(--text-2)}
+.card.disclosure{border:1px solid var(--line);padding-block:0}.card.disclosure>summary{font-size:var(--t-small)}
 .rich{display:grid;gap:var(--s4);line-height:var(--lh-long);overflow-wrap:anywhere}
 .rich h3{margin-block-start:var(--s3)}
 .rich ul,.rich ol{display:grid;gap:var(--s2);padding-inline-start:1.5rem}.rich ul{list-style:disc}.rich ol{list-style:decimal}

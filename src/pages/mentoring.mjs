@@ -2,10 +2,10 @@ import {calendarFile} from "../core/calendar.mjs";
 import {downloadFile,esc,today} from "../core/dom.mjs";
 import {catalog,skill} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,dateText,number,timeText,tr} from "../core/store.mjs";
+import {T,dateText,timeText,tr} from "../core/store.mjs";
 import {can,request,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,closeDialog,confirmDialog,empty,field,fieldError,input,openDialog,pageHead,row,rows,section,select,tag,textarea,ticks,toast} from "../ui/components.mjs";
+import {alert,button,closeDialog,confirmDialog,empty,field,fieldError,input,openDialog,pageHead,row,rows,section,tag,textarea,ticks,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
 import {planTabs} from "./plan.mjs";
 

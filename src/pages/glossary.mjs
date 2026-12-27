@@ -1,6 +1,6 @@
 import {esc} from "../core/dom.mjs";
 import {lessonCard,loadFile} from "../core/content.mjs";
-import {on,refresh} from "../core/kit.mjs";
+import {on,redraw} from "../core/kit.mjs";
 import {T,number,state,tr} from "../core/store.mjs";
 import {chips,empty,pageHead,searchBox} from "../ui/components.mjs";
 import {prepare,search} from "../core/search.mjs";
@@ -16,4 +16,4 @@ export const page={
     <p class="sr" role="status">${T(`${number(found.length)} terms`,`عدد المصطلحات: ${number(found.length)}`)}</p>${found.length?`<dl class="rows">${found.map(x=>`<div class="row" style="grid-template-columns:minmax(0,1fr)"><div><dt class="row-title">${esc(tr(x.title))} <span class="muted small" lang="${other}" dir="${other==="ar"?"rtl":"ltr"}" style="font-weight:500;unicode-bidi:isolate">${esc(x.title[other])}</span></dt><dd class="row-text">${esc(tr(x.meaning))}${x.lessons?.length?` <span class="tiny">${x.lessons.map(l=>lessonCard(l)?`<a href="#/lesson/${l}">${esc(tr(lessonCard(l).title))}</a>`:"").filter(Boolean).join(T(", ","، "))}</span>`:""}</dd></div></div>`).join("")}</dl>`:empty("search",T("No term found","لا يوجد مصطلح"),T("Try the English or the Arabic form.","جرّب الصيغة العربية أو الإنجليزية."))}</div></div></div>`;
   },leave(){view.text="";view.group="";}
 };
-on({"input glossary-text":el=>{view.text=el.value;return refresh({fields:false});},"click glossary-group":el=>{view.group=el.dataset.value;return refresh({fields:false});}});
+on({"input glossary-text":el=>{view.text=el.value;return redraw({fields:false});},"click glossary-group":el=>{view.group=el.dataset.value;return redraw({fields:false});}});
