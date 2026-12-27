@@ -16,7 +16,7 @@
   --night:#10122f;--night-2:#1a1d49;--night-3:#2b2f73;--on-night:#ffffff;--on-night-2:#c9cdf0;--on-night-3:#a0a5d8;--night-line:#2d3169;
   /* the color of the course on screen; .hue wrappers replace these six, see src/ui/hues.mjs */
   --a:#3d41dd;--a2:#6f7bff;--a3:#b3bbff;--ad:#1b1e66;--p:#3d41dd;--po:#ffffff;
-  --a-text:var(--a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff);
+  --a-text:color-mix(in oklab,var(--a) 84%,#14163a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff);
   /* functional */
   --info:#3339c9;--info-soft:#e8eafd;--ok:#08714f;--ok-soft:#dcf5ea;--ok-2:#1fb283;--warn:#8a5000;--warn-soft:#fff0cf;--danger:#b5182a;--danger-soft:#fde8ea;--gold:#ffc247;--gold-soft:#fff3d6;--gold-text:#7a4d00;
   /* chart colors, checked for contrast and color-blind separation; see docs/DESIGN_SYSTEM.md */
@@ -54,7 +54,7 @@
   --shadow:none;--shadow-up:0 18px 40px -14px rgb(0 0 0/.6);--shadow-pop:0 18px 48px rgb(0 0 0/.6);
 }
 /* A part of a page that belongs to one course. */
-.hue{--a-text:var(--a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff)}
+.hue{--a-text:color-mix(in oklab,var(--a) 84%,#14163a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff)}
 :root[data-theme="dark"] .hue{--a-text:var(--a3);--a-soft:color-mix(in oklab,var(--a) 24%,#161938);--a-line:color-mix(in oklab,var(--a) 48%,#161938)}
 :root.high-contrast{--line:#7c80a3;--line-2:#44476a;--text-2:#24264d;--text-3:#33365c;--control-line:#44476a;--shadow:none}
 :root.high-contrast[data-theme="dark"]{--line:#8086bd;--line-2:#c8ccec;--text-2:#f3f4ff;--text-3:#dde0fa;--control-line:#c8ccec}

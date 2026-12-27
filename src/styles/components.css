@@ -75,7 +75,7 @@ fieldset>legend.label{margin-block-end:var(--s2)}
 .tabs>a:hover,.tabs>button:hover{color:var(--text);background:var(--a-soft)}
 .tabs>[aria-current],.tabs>[aria-selected="true"]{color:#fff;background:var(--a);box-shadow:none}
 .tabs>[aria-current]:hover,.tabs>[aria-selected="true"]:hover{color:#fff;background:var(--a)}
-.tabs .n{opacity:.75;font-weight:500}
+.tabs .n{font-weight:500}
 .filters{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:end;margin-block-end:var(--s5)}
 .filters .field{flex:0 1 12rem}.filters .search{flex:1 1 15rem}
 .chips{display:flex;flex-wrap:wrap;gap:var(--s2)}

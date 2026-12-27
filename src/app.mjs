@@ -63,7 +63,7 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:String(next.query)?`${next.path}?${next.query}`:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
   else setRoute(next);
   const mine=++ticket,same=keep&&drawn===location.hash;document.body.classList.remove("nav-open");
-  const moved=!same&&!keep;if(moved){leavePlace();current?.leave?.();current=null;}
+  const moved=!same&&!keep;if(moved){closeDialog();leavePlace();current?.leave?.();current=null;}
   let module,html,trail=[],title="KAD ELEVATE Academy",problem=null;
   const wait=!same&&setTimeout(()=>{if(mine===ticket&&main())main().innerHTML=`<div class="page">${skeleton()}</div>`;},180);
   if(route.row.pattern==="/lesson/:id")loadLesson(route.params.id).catch(()=>{});
@@ -92,10 +92,13 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   if(same)restoreForm(values);
   window.scrollTo(0,same?scroll:place?.y||0);drawn=location.hash;
   if(!problem)current?.after?.(route.params,current.data);
+  if(moved&&!problem&&!module?.page?.bare)celebrate();
   const target=(focus&&document.querySelector(focus))||(key&&document.querySelector(key))||(moved&&!first&&place?.focus&&document.querySelector(place.focus));
   if(target){target.focus({preventScroll:!focus});if(at&&target.id===at[0])target.setSelectionRange?.(at[1],at[2]);}else if(!same&&!first)document.querySelector("#main h1")?.focus({preventScroll:true});
   for(const el of document.querySelectorAll(".tabs [aria-current],#side [aria-current]")){const box=el.closest(".tabs,.side-nav");if(!box)continue;const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();if(a.left<b.left||a.right>b.right)box.scrollLeft+=a.left+a.width/2-(b.left+b.width/2);if(a.top<b.top||a.bottom>b.bottom)box.scrollTop+=a.top+a.height/2-(b.top+b.height/2);}
 }
+// A certificate that became ready, here or on another device, is shown once.
+function celebrate(){if(state.language&&route.row.pattern!=="/certificate/:id")loadDetails().then(()=>import("./ui/celebrate.mjs")).then(m=>{if(!dialogOpen())m.celebrateAwards();}).catch(()=>{});}
 const needSignIn=()=>`<div class="page read">${alert("",T("This page needs Team mode","هذه الصفحة تحتاج وضع الفريق"),team.available?T("Sign in with your company account to open it.","سجّل الدخول بحساب الشركة لفتحها."):T("Your company has not connected the team service here. Everything in Personal mode keeps working.","لم تربط الشركة خدمة الفريق هنا. كل ما في الوضع الشخصي يعمل كالمعتاد."),{actions:team.available?`<a class="btn primary" href="#/signin">${T("Sign in","تسجيل الدخول")}</a>`:`<a class="btn" href="#/help">${T("What is Team mode?","ما هو وضع الفريق؟")}</a>`})}</div>`;
 const switchedOff=()=>`<div class="page read"><h1 class="sr" tabindex="-1">${T("Not available","غير متاح")}</h1>${alert("",T("Your company has switched this part off","أوقفت شركتك هذا الجزء"),T("Ask your administrator if you need it for your work.","اسأل مسؤول النظام إذا كنت تحتاجه لعملك."),{actions:`<a class="btn" href="#/">${T("Home","الرئيسية")}</a>`})}</div>`;
 function failure(error){

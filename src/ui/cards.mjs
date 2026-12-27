@@ -15,7 +15,7 @@ export function ring(value,label,{size=88,text=`${number(Math.round(value))}%`,s
 }
 export function courseCard(a,{note=""}={}){
   const s=academyState(a),ready=academyRecordReady(a),h=hue(a.id);
-  return `<article class="ccard hue" style="${hueStyle(a.id)}"><div class="ccard-art${h.o==="#FFFFFF"?"":" pale"}"><span class="ccard-code">${esc(a.code)}</span>${buildingSvg(a.id,{mode:"model",progress:s.done?heightOf(a):1})}${ready?`<span class="ccard-seal">${icon("award")}</span>`:""}</div>
+  return `<article class="ccard hue" style="${hueStyle(a.id)}"><div class="ccard-art${h.o==="#FFFFFF"?"":" pale"}" data-code="${esc(a.code)}">${buildingSvg(a.id,{mode:"model",progress:s.done?heightOf(a):1})}${ready?`<span class="ccard-seal">${icon("award")}</span>`:""}</div>
   <div class="ccard-body"><h3><a class="cover-link" href="#/academies/${a.id}">${esc(tr(a.title))}</a></h3><p class="ccard-text">${note||esc(tr(a.summary))}</p><div class="ccard-foot"><span class="meta"><span>${icon("book-open")}${nLessons(s.lessons)}</span><span>${icon("clock")}${nTime(s.minutes)}</span></span>${s.done?`<span class="progress-line">${bar(s.percent,tr(a.title))}<span>${ready?T("Certificate ready","الشهادة جاهزة"):`${number(s.percent)}%`}</span></span>`:""}</div></div></article>`;
 }
 export function trackCard(t){
@@ -40,7 +40,7 @@ export function specState(s){
 export const specTown=(s,{links=false,mode="night",u=20}={})=>town(s.courses.map(academy).filter(Boolean).map(a=>({id:a.id,title:esc(tr(a.title)),progress:heightOf(a),...(links?{path:`/academies/${a.id}`,note:esc(tr(a.title))}:{})})),{columns:s.courses.length,mode,u});
 export function specCard(s,{badge="",big=false}={}){
   const x=specState(s);
-  return `<article class="${cls("scard hue",big&&"big")}" style="${hueStyle(s.hue)}"><div class="scard-art">${specTown(s)}</div><div class="scard-body">${badge?tag(badge,"gold","sparkles"):""}<h3><a class="cover-link" href="#/specializations/${s.id}">${esc(tr(s.title))}</a></h3><p>${esc(tr(s.short))}</p><ul class="scard-list">${x.courses.map(c=>`<li class="${c.ready?"is-done":""}" style="${hueStyle(c.a.id)}">${icon(c.ready?"circle-check":c.a.icon,"s")}<span>${esc(tr(c.a.title))}</span></li>`).join("")}</ul><div class="scard-foot"><span class="meta"><span>${icon("building-2")}${nCourses(x.courses.length)}</span><span>${icon("clock")}${nTime(x.minutes)}</span></span>${x.done?`<span class="progress-line">${bar(x.percent,tr(s.title))}<span>${number(x.percent)}%</span></span>`:""}</div></div></article>`;
+  return `<article class="${cls("scard hue",big&&"big")}" style="${hueStyle(s.hue)}"><div class="scard-art">${specTown(s)}</div><div class="scard-body">${badge?tag(badge,"gold","sparkles"):""}<h3><a class="cover-link" href="#/specializations/${s.id}">${esc(tr(s.title))}</a></h3><p>${esc(tr(s.short))}</p><ul class="scard-list">${x.courses.map(c=>`<li class="hue${c.ready?" is-done":""}" style="${hueStyle(c.a.id)}">${icon(c.ready?"circle-check":c.a.icon,"s")}<span>${esc(tr(c.a.title))}</span></li>`).join("")}</ul><div class="scard-foot"><span class="meta"><span>${icon("building-2")}${nCourses(x.courses.length)}</span><span>${icon("clock")}${nTime(x.minutes)}</span></span>${x.done?`<span class="progress-line">${bar(x.percent,tr(s.title))}<span>${number(x.percent)}%</span></span>`:""}</div></div></article>`;
 }
 // The specialization that fits best: what somebody has started, then the career stage, then the courses of the suggestions.
 export function bestSpecialization(stageId,suggested=[]){
