@@ -36,7 +36,7 @@ export const checks={
     await answer(page,"test",questions(second));await page.click('form[data-form="test"] [type="submit"]');await settle(page);assert.match(await page.locator("#main").innerText(),/100%/);
   },
   async "the lesson player: guess, ideas, steps, quick round, questions, plan, finish"({open}){
-    const page=await open(site.url),l=lesson("connect-listen"),next=async()=>{await page.click('[data-action="play-next"]');await settle(page);},on=()=>page.evaluate(()=>document.querySelector(".play").className.match(/on-(\w+)/)[1]);
+    const page=await open(site.url),l=lesson("connect-listen"),next=async()=>{await page.click('[data-action="play-next"]');await settle(page);},on=async()=>(await page.getAttribute(".play","class")).match(/on-(\w+)/)[1];
     await go(page,"/play/connect-listen");assert.equal(await on(),"cover");await next();assert.equal(await on(),"case");assert.match(await text(page,".play-quote"),new RegExp(l.case.en.slice(0,30).replace(/[^\w ]/g,".")));await next();
     await next();assert.equal(await on(),"guess","a choice comes first");assert.match(await toast(page),/Choose/);await page.click('[data-action="play-guess"][data-value="strong"]');await settle(page);assert.match(await text(page,".play-note"),/Good eye/);await next();assert.equal(await on(),"why");await next();
     while(await on()==="learn")await next();for(let i=1;i<=l.ideas.length;i++){assert.equal(await page.locator(".play-list li").count(),i);await next();}for(let i=1;i<=l.steps.length;i++){assert.equal(await page.locator(".play-list li").count(),i);await next();}
@@ -47,7 +47,7 @@ export const checks={
     if(await on()==="video")await next();assert.equal(await on(),"activity");assert.equal((await saved(page)).unitProgress["connect-listen"].readConfirmed,true);await next();
     for(const [i,q] of l.check.entries()){assert.equal(await on(),"question");if(i===0){await next();assert.equal(await on(),"question","an open question is not skipped");}await answer(page,"play",[q]);await next();}
     assert.equal(await on(),"result");assert.match(await text(page,".play-score"),/100%[\s\S]*passed/i);await next();assert.equal(await on(),"plan");await next();assert.equal(await on(),"plan","the plan needs its four answers");
-    for(const name of ["step","when","who","sign"])await page.locator(`[data-action="play-plan"][data-name="${name}"]`).nth(1).click();assert.match(await text(page,"#plan-text"),/^My plan:/);await page.fill("#plan-own","I will try it with the lobby comments");await next();
+    for(const name of ["step","when","who","sign"])await page.locator(`[data-action="play-plan"][data-name="${name}"]`).nth(1).click();await settle(page);assert.match(await text(page,"#plan-text"),/^My plan:/);await page.fill("#plan-own","I will try it with the lobby comments");await next();
     assert.equal(await on(),"finish");assert.match(await text(page,"#play-h"),/completed/);const p=(await saved(page)).unitProgress["connect-listen"];assert(p.completedAt&&p.bestScore===100);assert.match(p.application,/lobby comments/);assert(p.application.length>=80);assert.equal((await saved(page)).drafts["play:connect-listen"],undefined);
     assert((await page.locator(".play-art .fl.new").count())>=0);await page.locator('.play-start a[href^="#/play/"]').click();await settle(page);assert.equal(await on(),"cover");await page.keyboard.press("ArrowRight");await settle(page);assert.equal(await on(),"case","arrow keys turn the pages");await page.keyboard.press("ArrowLeft");await settle(page);assert.equal(await on(),"cover");
   },

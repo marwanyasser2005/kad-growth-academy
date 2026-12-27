@@ -68,7 +68,7 @@
 .play-dots{display:flex;gap:.375rem;align-items:center;font-weight:700;font-size:var(--t-small);min-height:1rem}.play-dots i{width:.625rem;height:.625rem;border-radius:50%;background:color-mix(in srgb,var(--on) 34%,transparent)}.play-dots i.on{background:var(--on)}
 .confetti{position:fixed;inset:0;z-index:var(--z-toast);pointer-events:none}
 /* The new certificate */
-.award{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:var(--s6);align-items:center}.award-art{background:var(--p);border-radius:var(--r3);padding:var(--s3);display:grid;place-items:center}.award-art.night{background:var(--night)}.award h3{font-size:1.5rem;margin-block:var(--s2)}
+.award{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:var(--s6);align-items:center}.award-art{background:var(--p);border-radius:var(--r3);padding:var(--s3);display:grid;place-items:center}.award-art.night{background:#10122f}.award h3{font-size:1.5rem;margin-block:var(--s2)}
 @media (prefers-reduced-motion:no-preference){
   :root:not(.reduced-motion) .play-card>*{animation:rise .42s var(--ease) both}
   :root:not(.reduced-motion) .play-card>:nth-child(2){animation-delay:50ms}:root:not(.reduced-motion) .play-card>:nth-child(n+3){animation-delay:100ms}

@@ -13,7 +13,7 @@
   --brand:#c81f31;--brand-2:#a51526;--brand-soft:#fdeaec;--brand-text:#b01a2b;--corner:#d7263d;
   --ink:#14163a;--ink-2:#2c3069;
   /* the night: sidebar, heroes, the player */
-  --night:#10122f;--night-2:#1a1d49;--night-3:#2b2f73;--on-night:#ffffff;--on-night-2:#c9cdf0;--on-night-3:#a0a5d8;--night-line:#2d3169;
+  --night:#10122f;--night-2:#1a1d49;--night-3:#2b2f73;--hero:#10122f;--on-night:#ffffff;--on-night-2:#c9cdf0;--on-night-3:#a0a5d8;--night-line:#2d3169;
   /* the color of the course on screen; .hue wrappers replace these six, see src/ui/hues.mjs */
   --a:#3d41dd;--a2:#6f7bff;--a3:#b3bbff;--ad:#1b1e66;--p:#3d41dd;--po:#ffffff;
   --a-text:color-mix(in oklab,var(--a) 84%,#14163a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff);
@@ -25,7 +25,7 @@
   --font-en:"Plus Jakarta Sans",system-ui,"Segoe UI",Roboto,sans-serif;--font-ar:"Alexandria","Plus Jakarta Sans","Segoe UI",Tahoma,sans-serif;--font-ar-text:"IBM Plex Sans Arabic","Plus Jakarta Sans","Segoe UI",Tahoma,sans-serif;
   --font:var(--font-en);--font-text:var(--font-en);--mono:ui-monospace,"Cascadia Code",Consolas,monospace;
   --t-display:2.75rem;--t-page:2rem;--t-section:1.4375rem;--t-card:1.125rem;--t-body:1rem;--t-small:.9375rem;--t-meta:.84375rem;
-  --lh-tight:1.25;--lh:1.6;--lh-long:1.75;
+  --lh-tight:1.25;--lh:1.6;--lh-long:1.7;
   /* space: 4px steps */
   --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;
   /* shape */
@@ -47,7 +47,7 @@
   --text:#f3f4ff;--text-2:#c8ccec;--text-3:#a0a5d0;--on-ink:#14163a;--on-brand:#ffffff;
   --brand:#e23a4d;--brand-2:#c82b3d;--brand-soft:#3d1a2c;--brand-text:#ff9aa5;--corner:#e8364c;
   --ink:#f3f4ff;--ink-2:#d5d9f8;
-  --night:#0a0c20;--night-2:#161938;--night-3:#262b66;--night-line:#292e5b;
+  --night:#0a0c20;--hero:#161a48;--night-2:#161938;--night-3:#262b66;--night-line:#292e5b;
   --a:#5a5fee;--a2:#7f8aff;--a3:#b3bbff;--ad:#1b1e66;--p:#3d41dd;--a-text:var(--a3);--a-soft:color-mix(in oklab,var(--a) 24%,#161938);--a-line:color-mix(in oklab,var(--a) 48%,#161938);
   --info:#aab2ff;--info-soft:#23285c;--ok:#74dcb6;--ok-soft:#143c36;--ok-2:#2bbd8e;--warn:#ffcd70;--warn-soft:#3c2f1c;--danger:#ff9ca6;--danger-soft:#451b2d;--gold:#ffc247;--gold-soft:#3f3220;--gold-text:#ffd98a;
   --c1:#5f9ad8;--c2:#d97f3f;--c3:#2fa58c;--c4:#b487dc;--c5:#a0a5d0;--seq-0:#1f2349;--seq-1:#2b4157;--seq-2:#3c6288;--seq-3:#5b8cbc;--seq-4:#8ab8e6;
@@ -61,5 +61,5 @@
 :root[data-size="large"]{font-size:112.5%}
 @media (max-width:720px){
   :root{--t-display:1.875rem;--t-page:1.5625rem;--t-section:1.25rem;--t-card:1.0625rem;--head:3.5rem;--r4:20px}
-  :root[lang="ar"]{--t-display:1.75rem;--t-page:1.5rem;--t-section:1.1875rem}
+  :root[lang="ar"]{--t-display:1.75rem;--t-page:1.5rem;--t-section:1.25rem}
 }
