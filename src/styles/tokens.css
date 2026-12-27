@@ -1,55 +1,65 @@
 /* Design tokens. Components use these names only, never raw colors or sizes.
-   Brand red, ink, charcoal and paper were observed on kadesigns-eg.com and in the KAD logo.
-   Blue, green and amber are functional colors of this application, not official brand colors. */
+   Red, white and black belong to KADesigns (kadesigns-eg.com). Night blue, the course colors and the functional
+   colors are the palette of this academy, not official brand colors. */
 :root{
   color-scheme:light;
   /* surfaces */
-  --bg:#f7f6f3;--surface:#ffffff;--surface-2:#f2f0ec;--surface-3:#e9e6e0;--overlay:rgb(30 28 27/.45);
+  --bg:#f3f4fb;--surface:#ffffff;--surface-2:#eceffa;--surface-3:#dde1f3;--overlay:rgb(12 14 40/.5);
   /* lines */
-  --line:#e2dfd9;--line-2:#c9c5bd;--control-line:#8a857d;
+  --line:#e2e5f3;--line-2:#c6cae1;--control-line:#7c80a3;
   /* text */
-  --text:#1e1c1b;--text-2:#4a4846;--text-3:#66625e;--on-ink:#ffffff;--on-brand:#ffffff;
+  --text:#14163a;--text-2:#44476a;--text-3:#5f6388;--on-ink:#ffffff;--on-brand:#ffffff;
   /* brand and ink */
-  --brand:#be1e2d;--brand-2:#9e1824;--brand-soft:#fbedee;--brand-text:#a81a28;
-  --ink:#1e1c1b;--ink-2:#383533;
+  --brand:#c81f31;--brand-2:#a51526;--brand-soft:#fdeaec;--brand-text:#b01a2b;--corner:#d7263d;
+  --ink:#14163a;--ink-2:#2c3069;
+  /* the night: sidebar, heroes, the player */
+  --night:#10122f;--night-2:#1a1d49;--night-3:#2b2f73;--on-night:#ffffff;--on-night-2:#c9cdf0;--on-night-3:#a0a5d8;--night-line:#2d3169;
+  /* the color of the course on screen; .hue wrappers replace these six, see src/ui/hues.mjs */
+  --a:#3d41dd;--a2:#6f7bff;--a3:#b3bbff;--ad:#1b1e66;--p:#3d41dd;--po:#ffffff;
+  --a-text:var(--a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff);
   /* functional */
-  --info:#1f5a93;--info-soft:#e9f0f7;--ok:#0f6b5c;--ok-soft:#e4f1ee;--warn:#8a5300;--warn-soft:#fbf1df;--danger:#b3261e;--danger-soft:#fbebe9;
+  --info:#3339c9;--info-soft:#e8eafd;--ok:#08714f;--ok-soft:#dcf5ea;--ok-2:#1fb283;--warn:#8a5000;--warn-soft:#fff0cf;--danger:#b5182a;--danger-soft:#fde8ea;--gold:#ffc247;--gold-soft:#fff3d6;--gold-text:#7a4d00;
   /* chart colors, checked for contrast and color-blind separation; see docs/DESIGN_SYSTEM.md */
-  --c1:#1f5a93;--c2:#c2571a;--c3:#0a8068;--c4:#7a4a9e;--c5:#8a857d;--seq-0:#eef2f6;--seq-1:#c9d8e8;--seq-2:#94b4d3;--seq-3:#3f72a3;--seq-4:#154473;
-  /* type */
-  --font-en:"Plus Jakarta Sans",system-ui,"Segoe UI",Roboto,sans-serif;--font-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
-  --font:var(--font-en);--mono:ui-monospace,"Cascadia Code",Consolas,monospace;
-  --t-display:2.5rem;--t-page:1.875rem;--t-section:1.375rem;--t-card:1.125rem;--t-body:1rem;--t-small:.9375rem;--t-meta:.84375rem;
-  --lh-tight:1.25;--lh:1.6;--lh-long:1.7;
+  --c1:#1f5a93;--c2:#c2571a;--c3:#0a8068;--c4:#7a4a9e;--c5:#7d819c;--seq-0:#eceffa;--seq-1:#c9d8e8;--seq-2:#94b4d3;--seq-3:#3f72a3;--seq-4:#154473;
+  /* type: Arabic headings and controls use Alexandria, long Arabic text IBM Plex Sans Arabic */
+  --font-en:"Plus Jakarta Sans",system-ui,"Segoe UI",Roboto,sans-serif;--font-ar:"Alexandria","Plus Jakarta Sans","Segoe UI",Tahoma,sans-serif;--font-ar-text:"IBM Plex Sans Arabic","Plus Jakarta Sans","Segoe UI",Tahoma,sans-serif;
+  --font:var(--font-en);--font-text:var(--font-en);--mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  --t-display:2.75rem;--t-page:2rem;--t-section:1.4375rem;--t-card:1.125rem;--t-body:1rem;--t-small:.9375rem;--t-meta:.84375rem;
+  --lh-tight:1.25;--lh:1.6;--lh-long:1.75;
   /* space: 4px steps */
   --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;
   /* shape */
-  --r1:3px;--r2:6px;--r3:10px;--r-full:999px;
-  --shadow:0 1px 2px rgb(30 28 27/.05);--shadow-pop:0 12px 32px rgb(30 28 27/.16),0 2px 6px rgb(30 28 27/.08);
+  --r1:6px;--r2:11px;--r3:18px;--r4:26px;--r-full:999px;
+  --shadow:0 1px 2px rgb(20 22 58/.05),0 8px 24px -8px rgb(20 22 58/.1);--shadow-up:0 2px 4px rgb(20 22 58/.06),0 18px 40px -14px rgb(20 22 58/.24);--shadow-pop:0 16px 44px rgb(12 14 40/.24),0 2px 6px rgb(12 14 40/.1);
   /* motion */
-  --fast:140ms;--mid:200ms;--slow:260ms;--ease:cubic-bezier(.2,.7,.3,1);
+  --fast:140ms;--mid:220ms;--slow:320ms;--ease:cubic-bezier(.2,.7,.3,1);--spring:cubic-bezier(.3,1.5,.5,1);
   /* sizes */
-  --side:16rem;--side-mini:4.25rem;--head:3.75rem;--page:72rem;--read:43rem;--control:2.75rem;--icon:1.25rem;
+  --side:15.5rem;--side-mini:4.5rem;--head:4rem;--page:74rem;--read:44rem;--control:2.875rem;--icon:1.25rem;
   /* layers */
   --z-side:20;--z-head:30;--z-pop:60;--z-dialog:80;--z-toast:90;
   --focus:0 0 0 2px var(--bg),0 0 0 4px var(--info);
 }
-:root[lang="ar"]{--font:var(--font-ar);--lh-tight:1.45;--lh:1.85;--lh-long:1.95;--t-display:2.375rem}
+:root[lang="ar"]{--font:var(--font-ar);--font-text:var(--font-ar-text);--lh-tight:1.5;--lh:1.8;--lh-long:1.95;--t-display:2.5rem;--t-page:1.875rem;--t-section:1.375rem}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#131211;--surface:#1b1a19;--surface-2:#242220;--surface-3:#2f2c2a;--overlay:rgb(0 0 0/.6);
-  --line:#33302e;--line-2:#4a4643;--control-line:#7d7770;
-  --text:#f4f2ef;--text-2:#cbc7c1;--text-3:#a39d96;--on-ink:#1e1c1b;--on-brand:#ffffff;
-  --brand:#d8394a;--brand-2:#c22e3e;--brand-soft:#3a1d20;--brand-text:#f28b95;
-  --ink:#f4f2ef;--ink-2:#d9d5cf;
-  --info:#8ab8e6;--info-soft:#1b2936;--ok:#6cc7b4;--ok-soft:#17302b;--warn:#e5b25d;--warn-soft:#352815;--danger:#f1948c;--danger-soft:#3b1f1c;
-  --c1:#5f9ad8;--c2:#d97f3f;--c3:#2fa58c;--c4:#b487dc;--c5:#a39d96;--seq-0:#20262d;--seq-1:#2b4157;--seq-2:#3c6288;--seq-3:#5b8cbc;--seq-4:#8ab8e6;
-  --shadow:none;--shadow-pop:0 16px 40px rgb(0 0 0/.55);
+  --bg:#0c0e24;--surface:#161938;--surface-2:#1f2349;--surface-3:#2d3266;--overlay:rgb(4 5 18/.7);
+  --line:#292e5b;--line-2:#454b85;--control-line:#8086bd;
+  --text:#f3f4ff;--text-2:#c8ccec;--text-3:#a0a5d0;--on-ink:#14163a;--on-brand:#ffffff;
+  --brand:#e23a4d;--brand-2:#c82b3d;--brand-soft:#3d1a2c;--brand-text:#ff9aa5;--corner:#e8364c;
+  --ink:#f3f4ff;--ink-2:#d5d9f8;
+  --night:#0a0c20;--night-2:#161938;--night-3:#262b66;--night-line:#292e5b;
+  --a:#5a5fee;--a2:#7f8aff;--a3:#b3bbff;--ad:#1b1e66;--p:#3d41dd;--a-text:var(--a3);--a-soft:color-mix(in oklab,var(--a) 24%,#161938);--a-line:color-mix(in oklab,var(--a) 48%,#161938);
+  --info:#aab2ff;--info-soft:#23285c;--ok:#74dcb6;--ok-soft:#143c36;--ok-2:#2bbd8e;--warn:#ffcd70;--warn-soft:#3c2f1c;--danger:#ff9ca6;--danger-soft:#451b2d;--gold:#ffc247;--gold-soft:#3f3220;--gold-text:#ffd98a;
+  --c1:#5f9ad8;--c2:#d97f3f;--c3:#2fa58c;--c4:#b487dc;--c5:#a0a5d0;--seq-0:#1f2349;--seq-1:#2b4157;--seq-2:#3c6288;--seq-3:#5b8cbc;--seq-4:#8ab8e6;
+  --shadow:none;--shadow-up:0 18px 40px -14px rgb(0 0 0/.6);--shadow-pop:0 18px 48px rgb(0 0 0/.6);
 }
-:root.high-contrast{--line:#8a857d;--line-2:#4a4846;--text-2:#2b2927;--text-3:#3c3937;--control-line:#4a4846}
-:root.high-contrast[data-theme="dark"]{--line:#8a857d;--line-2:#cbc7c1;--text-2:#f4f2ef;--text-3:#dedad4;--control-line:#cbc7c1}
+/* A part of a page that belongs to one course. */
+.hue{--a-text:var(--a);--a-soft:color-mix(in oklab,var(--a) 9%,#fff);--a-line:color-mix(in oklab,var(--a) 26%,#fff)}
+:root[data-theme="dark"] .hue{--a-text:var(--a3);--a-soft:color-mix(in oklab,var(--a) 24%,#161938);--a-line:color-mix(in oklab,var(--a) 48%,#161938)}
+:root.high-contrast{--line:#7c80a3;--line-2:#44476a;--text-2:#24264d;--text-3:#33365c;--control-line:#44476a;--shadow:none}
+:root.high-contrast[data-theme="dark"]{--line:#8086bd;--line-2:#c8ccec;--text-2:#f3f4ff;--text-3:#dde0fa;--control-line:#c8ccec}
 :root[data-size="large"]{font-size:112.5%}
 @media (max-width:720px){
-  :root{--t-display:1.75rem;--t-page:1.5rem;--t-section:1.25rem;--t-card:1.0625rem;--t-small:.9375rem;--t-meta:.84375rem;--head:3.5rem}
-  :root[lang="ar"]{--t-display:1.75rem}
+  :root{--t-display:1.875rem;--t-page:1.5625rem;--t-section:1.25rem;--t-card:1.0625rem;--head:3.5rem;--r4:20px}
+  :root[lang="ar"]{--t-display:1.75rem;--t-page:1.5rem;--t-section:1.1875rem}
 }

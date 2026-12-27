@@ -2,6 +2,7 @@
 title: Find contributing causes || تحديد الأسباب المساهمة
 summary: Root-cause work tests a chain of evidence and avoids blaming the nearest person. || يختبر تحليل السبب الجذري سلسلة أدلة ويتجنب لوم أقرب شخص.
 level: L2
+icon: shovel
 skills: problem-solving quality
 pre: solve-frame
 keys: root cause five whys analysis السبب الجذري لماذا تحليل
@@ -70,6 +71,7 @@ refs: asq-rca
 title: Review the decision || مراجعة القرار
 summary: A decision review separates outcome luck from process quality and converts surprise into learning. || تفصل مراجعة القرار حظ النتيجة عن جودة العملية وتحول المفاجأة إلى تعلم.
 level: L4
+icon: history
 skills: problem-solving risk-change
 keys: lessons learned review decision دروس مستفادة مراجعة قرار
 goal: Judge a decision by its process and its result || تقييم القرار بطريقته ونتيجته
@@ -139,6 +141,7 @@ take: A lesson counts when something changes. || الدرس يُحتسب عند�
 title: Run safe experiments || إجراء تجارب آمنة
 summary: A useful experiment has a hypothesis, bounded risk, signal, owner and stop rule. || للتجربة المفيدة فرضية ومخاطر محدودة وإشارة ومسؤول وقاعدة توقف.
 level: L4
+icon: flask-conical
 skills: innovation process-improvement
 keys: experiment pilot measure تجربة قياس فرضية
 goal: Write a testable expectation || كتابة توقع قابل للاختبار
@@ -209,6 +212,7 @@ take: Safety and promises are not test material. || السلامة والوعو�
 title: Find a problem worth solving || ابحث عن مشكلة تستحق الحل
 summary: Look for work that is repeated, slow or often wrong, and measure it before you propose anything. || ابحث عن عمل متكرر أو بطيء أو كثير الأخطاء وقِسه قبل أي اقتراح.
 level: L2
+icon: gem
 skills: innovation process-improvement
 keys: innovation opportunity problem idea ابتكار فرصة تحسين مشكلة فكرة
 goal: Spot improvement opportunities in daily work || اكتشاف فرص التحسين في العمل اليومي
@@ -266,6 +270,7 @@ take: Who, how often, what cost. || من وكم مرة وما التكلفة.
 title: Design thinking for office problems || التفكير التصميمي لمشكلات العمل
 summary: Watch users, define their need, create many options, build something simple and test it. || راقب المستخدمين وحدد حاجتهم وأنتج بدائل كثيرة وابنِ شيئًا بسيطًا واختبره.
 level: L3
+icon: lightbulb
 skills: innovation problem-solving
 pre: inv-opportunity
 keys: design thinking user empathy brainstorming تفكير تصميمي مستخدم عصف ذهني
@@ -321,6 +326,7 @@ take: Test early with few people. || اختبر مبكرًا مع عدد قلي�
 title: Prototype and check feasibility || النموذج الأولي ودراسة الإمكانية
 summary: Build the smallest thing that answers your biggest doubt. || ابنِ أصغر شيء يجيب عن أكبر شك لديك.
 level: L3
+icon: hammer
 skills: innovation
 pre: inv-design-thinking
 keys: prototype feasibility test pilot learning from failure نموذج أولي جدوى اختبار فشل
@@ -376,6 +382,7 @@ take: Cheap failure is learning. || الفشل الرخيص تعلم.
 title: Pitch an improvement || اعرض فكرة تحسين
 summary: Problem, proof, proposal, price and the small step you ask for, in three minutes. || المشكلة والدليل والاقتراح والتكلفة والخطوة الصغيرة المطلوبة في ثلاث دقائق.
 level: L3
+icon: megaphone
 skills: innovation presenting
 pre: inv-prototype soft-present
 keys: pitch idea business case management عرض الفكرة إقناع الإدارة مبرر

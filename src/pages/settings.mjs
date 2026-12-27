@@ -1,11 +1,13 @@
 import {downloadFile,today} from "../core/dom.mjs";
 import {lessonCard} from "../core/content.mjs";
+import {device,setDevice} from "../core/device.mjs";
 import {requestPersistence,storageHealth} from "../core/idb.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {backupPayload,validateImport} from "../core/state.mjs";
 import {T,dateText,number,persist,recordKey,replaceState,resetRecord,state,timeText,tr} from "../core/store.mjs";
 import {saveLanguage,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
+import {play} from "../ui/sound.mjs";
 import {alert,applyAppearance,button,confirmDialog,pageHead,section,segments,toast,toggle} from "../ui/components.mjs";
 const kb=n=>number(Math.max(1,Math.round(n/1024)));
 let health=null;
@@ -16,6 +18,7 @@ export const page={
     return `<div class="page read">${pageHead(T("Settings","الإعدادات"),"",{help:"storage"})}
     ${section(T("Appearance and reading","المظهر والقراءة"),`<div class="card form"><div class="stack s"><span class="label">${T("Language","اللغة")}</span>${segments({name:"set-language",label:T("Language","اللغة"),value:state.language,options:[["ar","العربية"],["en","English"]],attrs:'data-change="set-language"'})}</div><div class="stack s"><span class="label">${T("Theme","المظهر")}</span>${segments({name:"set-theme",label:T("Theme","المظهر"),value:state.theme,options:[["system",T("As on my device","حسب الجهاز")],["light",T("Light","فاتح")],["dark",T("Dark","داكن")]],attrs:'data-change="set-theme"'})}</div><div class="stack s"><span class="label">${T("Text size","حجم النص")}</span>${segments({name:"set-size",label:T("Text size","حجم النص"),value:state.prefs.textSize,options:[["normal",T("Normal","عادي")],["large",T("Large","كبير")]],attrs:'data-change="set-size"'})}</div>
       ${toggle({id:"set-contrast",label:T("Stronger contrast","تباين أقوى"),hint:T("Darker secondary text and lines","نصوص ثانوية وخطوط أغمق"),checked:state.highContrast,attrs:'data-change="set-flag" data-value="highContrast"'})}${toggle({id:"set-motion",label:T("Less motion","حركة أقل"),hint:T("Your device setting is always respected, too","يُحترم إعداد جهازك أيضًا دائمًا"),checked:state.reducedMotion,attrs:'data-change="set-flag" data-value="reducedMotion"'})}</div>`)}
+    ${section(T("Sound and voice","الصوت والشرح"),`<div class="card form">${toggle({id:"set-sound",label:T("Short sounds","أصوات قصيرة"),hint:T("For answers, finished lessons and certificates","للإجابات والدروس المكتملة والشهادات"),checked:device().sound,attrs:'data-change="set-sound"'})}<div class="stack s"><span class="label">${T("Speed of the voice","سرعة الشرح الصوتي")}</span>${segments({name:"set-rate",label:T("Speed of the voice","سرعة الشرح الصوتي"),value:device().rate,options:[[.8,"0.8×"],[1,"1×"],[1.2,"1.2×"],[1.5,"1.5×"]],attrs:'data-change="set-rate"'})}</div><p class="hint">${T("The voice comes from your device or browser. Choose it with the gear inside a lesson. These settings stay on this device.","الصوت من جهازك أو متصفحك، وتختاره من الترس داخل الدرس. تبقى هذه الإعدادات على هذا الجهاز.")}</p></div>`)}
     ${section(T("Your data","بياناتك"),`<div class="card stack"><p>${signedIn()?T("Progress is saved on your company’s server and in this browser. Notes, drafts, reflections and self-ratings exist only in this browser, so export them before you change device.","يُحفظ تقدمك على خادم شركتك وفي هذا المتصفح. أما الملاحظات والمسودات والتأملات والتقييم الذاتي فتوجد في هذا المتصفح فقط، لذلك صدّرها قبل تغيير الجهاز."):T("Everything is saved in this browser only. Export a backup before you change device or clear the browser data.","يُحفظ كل شيء في هذا المتصفح فقط. صدّر نسخة قبل تغيير الجهاز أو مسح بيانات المتصفح.")}</p>
       <div class="actions">${button(T("Export backup","صدّر نسخة احتياطية"),{action:"backup-export",variant:"primary",icon:"download"})}<label class="btn">${icon("upload")}<span>${T("Import backup","استورد نسخة")}</span><input type="file" id="backup-file" class="sr" accept=".json,application/json" data-change="backup-import"></label>${signedIn()?`<a class="btn" href="api/me/export">${icon("download")}${T("My data on the company server","بياناتي على خادم الشركة")}</a>`:""}${state.issues.length?button(T(`Export my ${number(state.issues.length)} content reports`,`صدّر بلاغات المحتوى (${number(state.issues.length)})`),{action:"issues-export"}):""}</div>
       <dl class="facts"><div><dt>${T("Last saved","آخر حفظ")}</dt><dd>${state.updatedAt?`${dateText(state.updatedAt)} ${timeText(state.updatedAt)}`:"—"}</dd></div><div><dt>${T("Second copy in this browser","نسخة ثانية في المتصفح")}</dt><dd>${h?.indexedDB?T("Working","تعمل"):T("Not available","غير متاحة")}</dd></div><div><dt>${T("Space used","المساحة المستخدمة")}</dt><dd>${h?.usage?`${kb(h.usage)} KB`:"—"}</dd></div><div><dt>${T("Protected from automatic clean-up","محمية من الحذف التلقائي")}</dt><dd>${h?.persisted?T("Yes","نعم"):`<button type="button" class="link" data-action="persist-ask">${T("Ask the browser","اطلب من المتصفح")}</button>`}</dd></div></dl></div>`)}
@@ -24,6 +27,7 @@ export const page={
   }
 };
 on({
+  "change set-sound":el=>{setDevice({sound:el.checked});play("right");return refresh();},"change set-rate":el=>setDevice({rate:Number(el.value)}),
   "change set-language":el=>{state.language=el.value;persist();saveLanguage();return refresh();},"change set-theme":el=>{state.theme=el.value;persist();return refresh();},"change set-size":el=>{state.prefs.textSize=el.value;persist();applyAppearance();},
   "change set-flag":el=>{state[el.dataset.value]=el.checked;persist();applyAppearance();},
   "click backup-export":()=>{downloadFile(`kad-elevate-backup-${today()}.json`,JSON.stringify(backupPayload(state)),"application/json");toast(T("Backup exported. Keep it private.","صُدّرت النسخة. احتفظ بها في مكان خاص."));},

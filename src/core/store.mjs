@@ -13,32 +13,36 @@ export let route={path:"/",params:{},query:new URLSearchParams()};
 export const setRoute=next=>{route=next;};
 export const T=(en,ar)=>state.language==="ar"?ar:en;
 export const tr=pair=>typeof pair==="string"?pair:(pair?.[state.language]??pair?.en??"");
-export const locale=()=>state.language==="ar"?"ar-EG-u-nu-latn":"en-GB";
+export const locale=(language=state.language)=>language==="ar"?"ar-EG-u-nu-latn":"en-GB";
 export const number=n=>Number(n).toLocaleString(locale());
+// "3 of 12". Two numbers around a slash change places in Arabic, words do not.
+export const outOf=(n,total)=>T(`${number(n)} of ${number(total)}`,`${number(n)} من ${number(total)}`);
 export const percent=n=>`${number(Math.round(n))}%`;
 // Arabic counts: 1, 2, 3–10 and 11 or more take different noun forms. Returns number and noun together.
-export function count(n,[one,many],[single,two,few,rest]){
-  if(state.language!=="ar")return `${number(n)} ${n===1?one:many}`;
+export function count(n,[one,many],[single,two,few,rest],language=state.language){
+  if(language!=="ar")return `${number(n)} ${n===1?one:many}`;
   if(n===1)return single;if(n===2)return two;
   return `${number(n)} ${n%100>=3&&n%100<=10?few:rest}`;
 }
-export const nLessons=n=>count(n,["lesson","lessons"],["درس واحد","درسان","دروس","درسًا"]);
+export const nLessons=(n,language)=>count(n,["lesson","lessons"],["درس واحد","درسان","دروس","درسًا"],language);
 export const nQuestions=n=>count(n,["question","questions"],["سؤال واحد","سؤالان","أسئلة","سؤالًا"]);
 export const nMinutes=n=>count(n,["min","min"],["دقيقة","دقيقتان","دقائق","دقيقة"]);
-export const nHours=n=>count(n,["hour","hours"],["ساعة واحدة","ساعتان","ساعات","ساعة"]);
+export const nHours=(n,language)=>count(n,["hour","hours"],["ساعة واحدة","ساعتان","ساعات","ساعة"],language);
 export const nTime=minutes=>minutes<90?nMinutes(minutes):`${T("about","نحو")} ${nHours(Math.round(minutes/60))}`;
 export const nDays=n=>count(n,["day","days"],["يوم واحد","يومان","أيام","يومًا"]);
 export const nMissed=n=>count(n,["wrong answer","wrong answers"],["إجابة خاطئة واحدة","إجابتان خاطئتان","إجابات خاطئة","إجابة خاطئة"]);
 export const nSessions=n=>count(n,["session","sessions"],["جلسة واحدة","جلستان","جلسات","جلسة"]);
 export const nAccounts=n=>count(n,["account","accounts"],["حساب واحد","حسابان","حسابات","حسابًا"]);
 export const nDrafts=n=>count(n,["draft","drafts"],["مسودة واحدة","مسودتان","مسودات","مسودة"]);
+export const nPoints=n=>count(n,["point","points"],["نقطة واحدة","نقطتان","نقاط","نقطة"]);
+export const nCourses=(n,language)=>count(n,["course","courses"],["كورس واحد","كورسان","كورسات","كورسًا"],language);
 export const nIdeas=n=>count(n,["idea","ideas"],["فكرة واحدة","فكرتان","أفكار","فكرة"]);
 // Characters that are still missing: "add 5 more characters".
 export const nMoreLetters=n=>count(n,["more character","more characters"],["حرفًا واحدًا","حرفين","أحرف أخرى","حرفًا آخر"]);
 export const nPeople=n=>count(n,["person","people"],["شخص واحد","شخصان","أشخاص","شخصًا"]);
-export function dateText(value,options={day:"numeric",month:"short",year:"numeric"}){
+export function dateText(value,options={day:"numeric",month:"short",year:"numeric"},language=state.language){
   if(!value)return "—";const d=/^\d{4}-\d{2}-\d{2}$/.test(value)?new Date(`${value}T12:00:00`):new Date(value);
-  return Number.isNaN(d.getTime())?"—":d.toLocaleDateString(locale(),options);
+  return Number.isNaN(d.getTime())?"—":d.toLocaleDateString(locale(language),options);
 }
 export const timeText=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleTimeString(locale(),{hour:"numeric",minute:"2-digit"});};
 

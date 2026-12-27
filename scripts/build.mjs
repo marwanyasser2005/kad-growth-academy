@@ -32,7 +32,7 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
       for(const [,name] of source.matchAll(/\b(?:icon:|iconButton\(|empty\()"([a-z0-9-]+)"/g))if(!known.has(name))missing.add(`${name} (${folder}/${file})`);
     }
   }
-  for(const list of [files["catalog.json"].academies,files["catalog.json"].tracks,files["catalog.json"].departments,files["catalog.json"].sectors])for(const item of list)if(item.icon&&!known.has(item.icon))missing.add(`${item.icon} (content: ${item.id})`);
+  for(const list of [files["catalog.json"].academies,files["catalog.json"].tracks,files["catalog.json"].departments,files["catalog.json"].sectors,files["catalog.json"].specializations,files["catalog.json"].lessons])for(const item of list)if(item.icon&&!known.has(item.icon))missing.add(`${item.icon} (content: ${item.id})`);
   if(missing.size)throw new Error(`Icons that are not in public/assets/icons.svg: ${[...missing].join(", ")}`);
 
   const define={__VERSION__:JSON.stringify(VERSION),__CONTENT__:JSON.stringify(`content/${contentHash}/`),__ICONS__:JSON.stringify(iconPath)};
@@ -49,7 +49,7 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
 
   for(const name of ["icon-192.png","icon-512.png","kad-logo.png","kad-wordmark.png"])await cp(resolve(root,"public/assets",name),resolve(outdir,"assets",name));
   for(const name of ["robots.txt","manifest.webmanifest","_headers"])await cp(resolve(root,"public",name),resolve(outdir,name));
-  await writeFile(resolve(outdir,"fonts/LICENSES.txt"),`Plus Jakarta Sans\n\n${await readFile(resolve(root,"src/styles/fonts/LICENSE-Plus-Jakarta-Sans.txt"),"utf8")}\n\nIBM Plex Sans Arabic\n\n${await readFile(resolve(root,"src/styles/fonts/LICENSE-IBM-Plex-Sans-Arabic.txt"),"utf8")}`);
+  await writeFile(resolve(outdir,"fonts/LICENSES.txt"),`Plus Jakarta Sans\n\n${await readFile(resolve(root,"src/styles/fonts/LICENSE-Plus-Jakarta-Sans.txt"),"utf8")}\n\nAlexandria\n\n${await readFile(resolve(root,"src/styles/fonts/LICENSE-Alexandria.txt"),"utf8")}\n\nIBM Plex Sans Arabic\n\n${await readFile(resolve(root,"src/styles/fonts/LICENSE-IBM-Plex-Sans-Arabic.txt"),"utf8")}`);
 
   const head=[
     `<link rel="stylesheet" href="${styles}">`,
@@ -58,7 +58,7 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
     `<link rel="preload" href="content/${contentHash}/catalog.json" as="fetch" crossorigin="anonymous">`
   ].join("\n  ");
   const page=(await readFile(resolve(root,"index.html"),"utf8")).replace("<!--build:head-->",head).replace("<!--build:script-->",`<script type="module" src="${entry.path}"></script>`)
-    .replace("%FONT_AR%",font("plex-arabic-400")).replace("%FONT_AR_TITLE%",font("plex-arabic-700")).replace("%FONT_EN%",font("jakarta-latin-")||font("jakarta-latin"));
+    .replace("%FONT_AR%",font("alexandria-arabic")).replace("%FONT_AR_TEXT%",font("plex-arabic-400")).replace("%FONT_EN%",font("jakarta-latin-")||font("jakarta-latin"));
   await writeFile(resolve(outdir,"index.html"),page);
 
   // Offline copy: the shell and every page chunk are stored at install, lessons when they are first opened.

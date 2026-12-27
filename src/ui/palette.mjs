@@ -4,16 +4,17 @@ import {navigate} from "../core/kit.mjs";
 import {T,state,tr} from "../core/store.mjs";
 import {handlers} from "../core/kit.mjs";
 import {icon} from "./icons.mjs";
+import {answerCard,quickAnswer} from "./answer.mjs";
 import {findAll,noteText,typeInfo} from "./finder.mjs";
-import {NAV,allowed} from "./shell.mjs";
+import {NAV,allowed} from "./nav.mjs";
 import {itemOf,recentItems} from "./learning.mjs";
 
 const COMMANDS=()=>[["language","languages",state.language==="ar"?"Switch to English":"التبديل إلى العربية"],["theme","sun",T("Change light or dark theme","تغيير المظهر الفاتح أو الداكن")]];
 export function openPalette(){
   if(document.querySelector(".palette[open]"))return;
   const el=document.createElement("dialog");el.className="dialog palette";el.setAttribute("aria-label",T("Search","بحث"));
-  el.innerHTML=`<label class="search">${icon("search")}<span class="sr">${T("Search lessons, prompts, templates and pages","ابحث في الدروس والأوامر والنماذج والصفحات")}</span><input class="input" id="palette-input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="${T("Search lessons, prompts, templates and pages","ابحث في الدروس والأوامر والنماذج والصفحات")}"></label><div class="palette-list" id="palette-list" role="listbox" aria-label="${T("Results","النتائج")}"></div><div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> ${T("move","تنقل")}</span><span><kbd>Enter</kbd> ${T("open","فتح")}</span><span><kbd>Esc</kbd> ${T("close","إغلاق")}</span></div>`;
-  document.body.appendChild(el);const input=el.querySelector("input"),list=el.querySelector(".palette-list");let items=[],at=0,run=0;
+  el.innerHTML=`<label class="search">${icon("search")}<span class="sr">${T("Search lessons, prompts, templates and pages","ابحث في الدروس والأوامر والنماذج والصفحات")}</span><input class="input" id="palette-input" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" placeholder="${T("Ask or search: what is an RFI?","اسأل أو ابحث: ما هو RFI؟")}"></label><div class="palette-answer" id="palette-answer" aria-live="polite"></div><div class="palette-list" id="palette-list" role="listbox" aria-label="${T("Results","النتائج")}"></div><div class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> ${T("move","تنقل")}</span><span><kbd>Enter</kbd> ${T("open","فتح")}</span><span><kbd>Esc</kbd> ${T("close","إغلاق")}</span></div>`;
+  document.body.appendChild(el);const input=el.querySelector("input"),list=el.querySelector(".palette-list"),answer=el.querySelector(".palette-answer");let items=[],at=0,run=0;
   const close=()=>{el.close();};
   el.addEventListener("close",()=>el.remove());el.addEventListener("click",event=>{if(event.target===el)close();});
   const draw=groups=>{
@@ -25,16 +26,18 @@ export function openPalette(){
   const select=i=>{at=(i+items.length)%items.length;for(const x of list.querySelectorAll(".palette-item")){const on=Number(x.dataset.n)===at;x.setAttribute("aria-selected",String(on));if(on)x.scrollIntoView({block:"nearest"});}input.setAttribute("aria-activedescendant",`pi-${at}`);};
   const go=i=>{const item=items[i];if(!item)return;close();if(item.command)handlers.click[item.command]?.(input);else navigate(item.path);};
   const look=debounce(async()=>{
-    const text=input.value.trim(),mine=++run;if(!text){start();return;}
+    const text=input.value.trim(),mine=++run;if(!text){answer.innerHTML="";start();return;}
     let found;try{found=await findAll(text,{limit:24});}catch{found=[];}
     if(mine!==run)return;
     // Results stay in order of relevance: a group appears where its best result stands.
     const groups=new Map();for(const d of found){const info=typeInfo(d.type);if(!groups.has(info.label))groups.set(info.label,[]);if(groups.get(info.label).length<6)groups.get(info.label).push({path:d.path,icon:info.icon,title:tr(d.title),note:noteText(d)});}
     const all=[...groups];if(found.length>=20)all.push([T("More","المزيد"),[{path:`/search?q=${encodeURIComponent(text)}`,icon:"search",title:T(`All results for “${text}”`,`كل النتائج عن «${text}»`)}]]);
     draw(all);
+    const best=await quickAnswer(text,found);if(mine===run)answer.innerHTML=best?answerCard(best):"";
   },90);
   input.addEventListener("input",look);
   el.addEventListener("keydown",event=>{if(event.key==="ArrowDown"){event.preventDefault();select(at+1);}else if(event.key==="ArrowUp"){event.preventDefault();select(at-1);}else if(event.key==="Enter"){event.preventDefault();go(at);}});
   list.addEventListener("click",event=>{const a=event.target.closest(".palette-item");if(a){event.preventDefault();go(Number(a.dataset.n));}});
+  answer.addEventListener("click",event=>{const a=event.target.closest("[data-path]");if(a){event.preventDefault();close();navigate(a.dataset.path);}});
   start();el.showModal();input.focus();
 }

@@ -9,7 +9,7 @@ export function stem(word){
   if(/[\u0600-\u06ff]/.test(word)){
     let w=word;
     for(const prefix of ["وبال","وال","بال","كال","فال","لل","ال"])if(w.startsWith(prefix)&&w.length-prefix.length>=3){w=w.slice(prefix.length);break;}
-    for(const suffix of ["يات","ات","ين","ون","يه","ها","هم","ه","ي"])if(w.endsWith(suffix)&&w.length-suffix.length>=3){w=w.slice(0,-suffix.length);break;}
+    for(const suffix of ["اتنا","اتهم","اتي","اتك","يات","ات","ين","ون","يه","ها","هم","ه","ي"])if(w.endsWith(suffix)&&w.length-suffix.length>=3){w=w.slice(0,-suffix.length);break;}
     return w;
   }
   return word.length>4&&word.endsWith("ies")?`${word.slice(0,-3)}y`:word.length>3&&word.endsWith("s")&&!word.endsWith("ss")?word.slice(0,-1):word;
@@ -26,7 +26,7 @@ const GROUPS=[
   ["data","بيانات"],["excel","اكسل","spreadsheet","جداول"],["dashboard","لوحه متابعه","power bi","باور بي اي"],["automation","automate","اتمته","power automate","n8n"],["report","reports","تقرير","تقارير"],
   ["client","customer","عميل","عملاء"],["presentation","present","عرض","عروض"],["proposal","proposals","عرض فني","عطاء","مناقصه"],["tender","طرح","مناقصات"],["cost","تكلفه","تكاليف"],["drawing","drawings","رسم","رسومات","لوحه","لوحات"],
   ["site","موقع"],["design","تصميم"],["conflict","خلاف","نزاع","صراع"],["problem","مشكله","مشكلات","مشاكل"],["decision","قرار","قرارات"],["learning","تعلم","تعليم"],["summary","summarize","تلخيص","ملخص"],["translation","translate","ترجمه"],
-  ["junior","beginner","intern","trainee","مبتدئ","متدرب","حديث التخرج"],["remote","hybrid","عن بعد","هجين"],["mentor","mentoring","مرشد","ارشاد"],["onboarding","تاهيل","موظف جديد"],["innovation","ابتكار"],["sustainability","استدامه"],["ethics","اخلاقيات"],["coordination","تنسيق"],["handover","تسليم"]
+  ["junior","beginner","intern","trainee","مبتدئ","متدرب","حديث التخرج"],["remote","hybrid","عن بعد","هجين"],["mentor","mentoring","مرشد","ارشاد"],["onboarding","تاهيل","موظف جديد"],["innovation","ابتكار"],["sustainability","استدامه"],["ethics","اخلاقيات"],["coordination","تنسيق"],["handover","تسليم"],["organize","ترتيب","تنظيم","ارتب","انظم","رتب"],["file","files","folder","ملف","ملفات","فولدر"],["angry","غاضب","زعلان","متضايق"],["cloud","سحابه","سحابي","onedrive","sharepoint"],["statistics","احصاء","متوسط"],["stress","pressure","ضغط","ضغوط","توتر"],["trust","ثقه"],["contract","عقد","عقود"]
 ].map(group=>[...new Set(group.map(normalize))]);
 const WORDS=new Map(),PHRASES=[];
 GROUPS.forEach((group,i)=>group.forEach(term=>{const parts=term.split(" ").map(stem);if(parts.length===1)WORDS.set(parts[0],[...(WORDS.get(parts[0])||[]),i]);else PHRASES.push([parts.join(" "),i]);}));
@@ -50,9 +50,12 @@ const near=(a,b)=>{ // one typing error in words of five letters or more
   while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++miss>1)return false;if(a.length>b.length)i++;else if(a.length<b.length)j++;else{i++;j++;}}
   return miss+(a.length-i)+(b.length-j)<=1;
 };
+// People ask in sentences: "what is an RFI" or «إزاي أكتب محضر اجتماع». These words carry no topic.
+const EMPTY=new Set("ما ماذا كيف لماذا ليه متي امتي اين فين هل هو هي ده دي ايه يعني ازاي عايز عاوز عايزه اعرف اريد ممكن لو ان في من علي عن الي مع او هذا هذه التي الذي اللي بين معني يعني تعريف اشرح what whats meaning mean means define explain how why when where which who is are was the a an to of for in on and or do does did i we you my our can should could with about me it this that please".split(" "));
+export function essence(query){const words=normalize(query).split(" ").filter(Boolean),rest=words.filter(w=>!EMPTY.has(w));return (rest.length?rest:words).join(" ");}
 // strict: every word must be found as it is written. Used for the names of pages.
 export function search(index,query,{limit=50,types=null,strict=false}={}){
-  const wanted=terms(query),text=normalize(query),line=` ${wanted.words.join(" ")} `;if(!text)return [];
+  const text=strict?normalize(query):essence(query),wanted=terms(text),line=` ${wanted.words.join(" ")} `;if(!text)return [];
   // Each need is one word of the query, or one phrase that stands for a synonym group.
   const covered=new Set(),needs=[];
   for(const [phrase,i] of PHRASES)if(wanted.marks.has(`#${i}`)&&line.includes(` ${phrase} `)){phrase.split(" ").forEach(w=>covered.add(w));if(!needs.some(n=>n.mark===`#${i}`))needs.push({mark:`#${i}`,word:""});}

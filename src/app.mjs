@@ -6,11 +6,13 @@ import {T,adoptExternalChange,flushRecord,onSave,openRecord,persist,rememberedAc
 import {connect,feature,flushQueue,onTeamChange,refreshTeam,saveLanguage,signedIn,team} from "./core/team.mjs";
 import {alert,applyAppearance,button,closeDialog,dialogOpen,skeleton,toast} from "./ui/components.mjs";
 import {accountMenu,banner,shell} from "./ui/shell.mjs";
+import {setDevice,soundOn} from "./core/device.mjs";
+import {play} from "./ui/sound.mjs";
 
 const app=document.getElementById("app");
 const PAGES={
   "/":()=>import("./pages/home.mjs"),"/welcome":()=>import("./pages/welcome.mjs"),"/signin":()=>import("./pages/signin.mjs"),
-  "/learning":()=>import("./pages/learning.mjs"),"/academies":()=>import("./pages/academies.mjs"),"/academies/:id":()=>import("./pages/academy.mjs"),"/tracks/:id":()=>import("./pages/track.mjs"),
+  "/learning":()=>import("./pages/learning.mjs"),"/academies":()=>import("./pages/academies.mjs"),"/academies/:id":()=>import("./pages/academy.mjs"),"/tracks/:id":()=>import("./pages/track.mjs"),"/specializations":()=>import("./pages/specializations.mjs"),"/specializations/:id":()=>import("./pages/specialization.mjs"),"/play/:id":()=>import("./pages/play.mjs"),
   "/lesson/:id":()=>import("./pages/lesson.mjs"),"/test/:kind/:ref":()=>import("./pages/test.mjs"),
   "/plan":()=>import("./pages/plan.mjs"),"/skills":()=>import("./pages/skills.mjs"),"/skills/:id":()=>import("./pages/skill.mjs"),"/career":()=>import("./pages/career.mjs"),"/onboarding":()=>import("./pages/onboarding.mjs"),"/mentoring":()=>import("./pages/mentoring.mjs"),
   "/practice":()=>import("./pages/practice.mjs"),"/practice/sim/:id":()=>import("./pages/simulation.mjs"),"/practice/case/:id":()=>import("./pages/case.mjs"),"/practice/challenge":()=>import("./pages/challenge.mjs"),
@@ -132,6 +134,7 @@ on({
   "click account-menu":el=>{const menu=document.getElementById("account-menu"),open=menu.hidden;menu.innerHTML=accountMenu();menu.hidden=!open;el.setAttribute("aria-expanded",String(open));if(open)menu.querySelector("a,button").focus();},
   "click language":()=>{state.language=state.language==="ar"?"en":"ar";persist();saveLanguage();return render({keep:true});},
   "click theme":()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";persist();return render({keep:true});},
+  "click sound":()=>{setDevice({sound:!soundOn()});play("right");toast(soundOn()?T("Sound is on.","الصوت يعمل."):T("Sound is off.","الصوت متوقف."));return render({keep:true});},
   "click close-dialog":()=>closeDialog(),
   "click palette":async()=>(await import("./ui/palette.mjs")).openPalette(),
   "click mark":el=>{const added=toggleMark(el.dataset.type,el.dataset.id);toast(added?T("Saved. Find it in My learning.","تم الحفظ. تجده في «تعلمي»."):T("Removed from saved items.","أُزيل من المحفوظات."));return render({keep:true});},

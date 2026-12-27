@@ -1,0 +1,79 @@
+// Professional specializations: a few courses that belong together. Finishing all of them gives the large certificate.
+// courses: ids from academies.txt, in the best order. hue: the colour family. for: the career stages and department families it suits.
+=== team-leadership
+hue: lead
+icon: flag
+title: Engineering team leadership || قيادة الفرق الهندسية
+short: Lead people, talk clearly and deliver together || قُد الأفراد وتواصل بوضوح وسلّم مع فريقك
+summary: For everyone who leads a team or is about to. You learn to delegate, coach, decide and keep a project on course. || لكل من يقود فريقًا أو يستعد لذلك. تتعلم التفويض والتوجيه واتخاذ القرار والحفاظ على مسار المشروع.
+outcome: Delegate results with clear limits and follow up without micromanaging || تفويض النتائج بحدود واضحة ومتابعتها دون تدخل زائد
+outcome: Hold fair feedback, conflict and performance talks || إجراء محادثات عادلة عن الملاحظات والخلاف والأداء
+outcome: Plan the work and lead a team through change || تخطيط العمل وقيادة الفريق خلال التغيير
+courses: soft lead pm
+stages: senior team-leader section-head department-manager director
+=== project-delivery
+hue: pm
+icon: calendar-range
+title: Engineering project delivery || إدارة وتسليم المشروعات الهندسية
+short: From the brief to a clean handover || من الموجز إلى تسليم نظيف
+summary: For project engineers and coordinators. Plan, control and hand over a project with numbers that people can trust. || لمهندسي المشروعات والمنسقين. خطط للمشروع وتابعه وسلّمه بأرقام يثق بها الجميع.
+outcome: Build a realistic programme, budget and risk list || إعداد برنامج وميزانية وقائمة مخاطر واقعية
+outcome: Coordinate, check and issue documents without surprises || تنسيق المستندات ومراجعتها وإصدارها دون مفاجآت
+outcome: Report progress so that people can decide || عرض التقدم بطريقة تساعد على القرار
+courses: practice pm data
+stages: intermediate senior team-leader
+=== digital-transformation
+hue: digital
+icon: workflow
+title: Digital transformation in design offices || التحول الرقمي في مكاتب التصميم
+short: Better processes, clean data, safe systems || عمليات أفضل وبيانات نظيفة وأنظمة آمنة
+summary: For people who improve how the office works. Remove waste, automate wisely, measure honestly and protect information. || لمن يطور طريقة عمل المكتب. أزل الهدر وأتمت بحكمة وقس بأمانة واحمِ المعلومات.
+outcome: Map a process and remove waste before adding tools || رسم العملية وإزالة الهدر قبل إضافة الأدوات
+outcome: Turn office data into a dashboard that leads to action || تحويل بيانات المكتب إلى لوحة متابعة تقود إلى تصرف
+outcome: Test an improvement small and roll it out safely || تجربة التحسين على نطاق صغير ثم تعميمه بأمان
+courses: digital data security innovation
+stages: intermediate senior team-leader section-head
+=== ai-engineering
+hue: ai
+icon: brain-circuit
+title: AI for engineering and architecture || الذكاء الاصطناعي للهندسة والعمارة
+short: Use AI well, check it and stay responsible || استخدم الذكاء الاصطناعي بكفاءة وراجعه وابقَ مسؤولًا
+summary: For designers, engineers and support teams. Use AI for research, documents and drafts while every decision stays with a person. || للمصممين والمهندسين وفرق الدعم. استخدم الذكاء الاصطناعي في البحث والمستندات والمسودات مع بقاء كل قرار للإنسان.
+outcome: Write prompts that give usable drafts || كتابة أوامر تعطي مسودات قابلة للاستخدام
+outcome: Find mistakes in AI answers before they cause harm || اكتشاف أخطاء الأداة قبل أن تسبب ضررًا
+outcome: Keep client data and responsibility where they belong || الحفاظ على بيانات العميل وبقاء المسؤولية في مكانها
+courses: ai aieng security
+stages: junior intermediate senior
+=== design-practice
+hue: practice
+icon: ruler
+title: Professional design practice || الممارسة المهنية للتصميم
+short: Coordinate, check and draw with care || نسّق وراجع وارسم بعناية
+summary: For architects and engineers in the disciplines. Work from a clear brief through coordination and checking to the site. || للمعماريين والمهندسين في التخصصات. اعمل من موجز واضح مرورًا بالتنسيق والمراجعة حتى الموقع.
+outcome: Turn a brief into criteria that a design can be checked against || تحويل الموجز إلى معايير يمكن مراجعة التصميم عليها
+outcome: Catch coordination problems before the drawings leave the office || اكتشاف مشكلات التنسيق قبل خروج اللوحات من المكتب
+outcome: Support tender and site with consistent documents || دعم الطرح والموقع بمستندات متسقة
+courses: practice aieng business
+stages: junior intermediate senior
+=== client-growth
+hue: business
+icon: handshake
+title: Client service and business growth || خدمة العميل وتطوير الأعمال
+short: Understand clients, propose well, improve always || افهم العميل واعرض جيدًا وحسّن باستمرار
+summary: For everyone who meets clients or writes proposals. Listen, negotiate, present value and keep improving the service. || لكل من يقابل العملاء أو يكتب العروض. استمع وتفاوض واعرض القيمة وحسّن الخدمة باستمرار.
+outcome: Find the need behind a request || الوصول إلى الاحتياج الحقيقي وراء الطلب
+outcome: Write a proposal that answers what the client asks || كتابة عرض يجيب عما يسأل عنه العميل
+outcome: Turn complaints and ideas into better service || تحويل الشكاوى والأفكار إلى خدمة أفضل
+courses: soft business innovation
+stages: senior team-leader section-head department-manager director
+=== career-launch
+hue: onboarding
+icon: rocket
+title: Strong start for new engineers || انطلاقة المهندس الجديد
+short: Settle in, work safely, be easy to work with || اندمج واعمل بأمان وكن زميلًا يُعتمد عليه
+summary: For trainees, new colleagues and first jobs. Know the office, the people skills and the digital habits that count from day one. || للمتدربين والزملاء الجدد ومن يبدأ أول وظيفة. اعرف المكتب والمهارات والعادات الرقمية المهمة من اليوم الأول.
+outcome: Understand how a design consultancy works || فهم كيف يعمل المكتب الاستشاري
+outcome: Write, listen and handle feedback like a professional || الكتابة والاستماع والتعامل مع الملاحظات باحتراف
+outcome: Protect accounts, files and client information || حماية الحسابات والملفات ومعلومات العميل
+courses: onboarding security soft
+stages: intern junior

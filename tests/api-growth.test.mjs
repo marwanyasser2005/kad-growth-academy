@@ -46,6 +46,16 @@ test("a completion record needs every lesson and the final test on the server; i
   const seen=await t.guest().get(`/api/verify/${code.toLowerCase()}`);assert.equal(seen.data.valid,true);assert(!seen.raw.toString("utf8").includes("Employee Person"));assert.equal((await t.guest().get("/api/verify/KAD-AAAA-BBBB-CCCC")).data.valid,false);
   t.run("UPDATE certificates SET revoked_at='2026-12-27T00:00:00.000Z'");assert.deepEqual((await t.guest().get(`/api/verify/${code}`)).data,{valid:false,revoked:true});
 });
+test("a track needs all its lessons, a specialization needs every course with its final test",async()=>{
+  const m=t.as.manager||mentor,track=t.library.base.tracks.find(x=>x.id==="solve"),spec=t.library.base.specializations.find(x=>x.id==="career-launch"),required=id=>t.library.academy(id).modules.filter(x=>x.id!=="advanced").flatMap(x=>x.lessons);
+  for(const bad of ["track:nothing","spec:nothing","other:soft","track:","nothing"])assert.equal((await m.post("/api/certificates",{academy:bad})).status,404,bad);
+  for(const lesson of track.lessons.slice(1))await t.finish(m,lesson);assert.equal((await m.post("/api/certificates",{academy:"track:solve"})).code,"NOT_READY");
+  await t.finish(m,track.lessons[0]);const first=(await m.post("/api/certificates",{academy:"track:solve"}));assert.equal(first.status,201);assert.equal((await m.post("/api/certificates",{academy:"track:solve"})).data.code,first.data.code,"one certificate per track");
+  assert.deepEqual((({kind,title,valid})=>({kind,title,valid}))((await t.guest().get(`/api/verify/${first.data.code}`)).data),{kind:"track",title:track.title,valid:true});
+  for(const id of spec.courses){for(const lesson of required(id))await t.finish(m,lesson);assert.equal((await m.post("/api/certificates",{academy:"spec:career-launch"})).code,"NOT_READY",`the final test of ${id} is still open`);const final=(await m.post("/api/tests",{kind:"final",ref:id})).data;await m.post(`/api/tests/${final.id}/submit`,{answers:t.answersTo(final.questions)});}
+  const big=(await m.post("/api/certificates",{academy:"spec:career-launch"})).data,seen=(await t.guest().get(`/api/verify/${big.code}`)).data;assert.equal(seen.kind,"spec");assert.deepEqual(seen.title,spec.title);assert.notEqual(big.code,first.data.code);
+  assert.deepEqual((await m.get("/api/achievements")).data.certificates.map(c=>c.academy).sort(),["spec:career-launch","track:solve"]);
+});
 test("ideas: the author cannot decide, reasons are required, measured results stand apart from estimates",async()=>{
   const idea={title:"One form for door comments",problem:"Door comments arrive in emails, photos and marked files.",current:"Somebody copies them by hand.",proposal:"One shared form with door number, floor and photo.",benefits:"Fewer lost comments",effort:"small",saving:6};
   assert.equal((await e.post("/api/ideas",{...idea,problem:"short"})).code,"INVALID_TEXT");const {id}=(await e.post("/api/ideas",idea)).data;
