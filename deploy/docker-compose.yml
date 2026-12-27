@@ -1,0 +1,35 @@
+# Team mode with automatic HTTPS. Set ACADEMY_HOST to a domain that points to this server, then:
+#   ACADEMY_HOST=academy.example.com docker compose -f deploy/docker-compose.yml up -d --build
+#   docker compose -f deploy/docker-compose.yml exec academy node backend/bootstrap.mjs you@example.com "Your Name"
+#   docker compose -f deploy/docker-compose.yml exec academy node backend/backup.mjs --keep 30
+# Optional settings for AI, single sign-on and others go into the file .env beside package.json.
+services:
+  academy:
+    build: ..
+    restart: unless-stopped
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      KAD_ORIGIN: https://${ACADEMY_HOST:?Set ACADEMY_HOST}
+      KAD_COOKIE_SECURE: "true"
+      KAD_TRUST_PROXY: "true"
+      KAD_TEAM_HOST: 0.0.0.0
+      KAD_TEAM_PORT: "3000"
+      KAD_DATA_DIR: /data
+    volumes: [academy-data:/data]
+    stop_grace_period: 15s
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [academy]
+    command: caddy reverse-proxy --from ${ACADEMY_HOST:?Set ACADEMY_HOST} --to academy:3000
+    ports: ["80:80", "443:443"]
+    volumes: [caddy-data:/data]
+volumes:
+  academy-data:
+  caddy-data:

@@ -1,0 +1,41 @@
+// The public shape of the content. The browser build and the team server both use it, so an answer key
+// can never slip into a public file in one place and not in the other: keys are always written apart.
+import {loadContent} from "./content-source.mjs";
+
+// What a list needs to show a lesson. Summaries and search words travel in details.json.
+export const lessonCard=lesson=>({id:lesson.id,title:lesson.title,level:lesson.level,minutes:lesson.minutes,academy:lesson.academy,module:lesson.module,skills:lesson.skills,
+  ...(lesson.pre?.length?{pre:lesson.pre}:{}),...(lesson.review?{review:lesson.review}:{}),...(lesson.tool?{tool:lesson.tool}:{}),...(lesson.pass?{pass:lesson.pass}:{}),...(lesson.stages?.length?{stages:lesson.stages}:{}),...(lesson.depts?.length?{depts:lesson.depts}:{}),checks:lesson.check.length});
+const pick=(list,...keys)=>list.map(item=>Object.fromEntries(keys.filter(key=>item[key]!==undefined).map(key=>[key,item[key]])));
+
+export function contentFiles(options){
+  const c=loadContent(options),files={},lessons=c.lessons.map(l=>l.lesson);
+  const {modules,lessons:videos}=c.library;
+  // Loaded before the first page. Keep it small.
+  files["catalog.json"]={
+    release:"4.0",academies:c.academies,tracks:c.tracks,lessons:lessons.map(lessonCard),skills:pick(c.skills,"id","group","title"),
+    departments:pick(c.departments,"id","title","icon","family","status","skills","technical","digital","ai"),stages:c.stages,
+    sectors:pick(c.sectors,"id","icon","title","lessons"),simulations:pick(c.simulations,"id","title","group","level","skills","next","max")
+  };
+  // Loaded in the background, or when a page asks for it.
+  files["details.json"]={
+    lessons:Object.fromEntries(lessons.map(l=>[l.id,{summary:l.summary,...(l.keywords?{keywords:l.keywords}:{})}])),
+    skills:Object.fromEntries(c.skills.map(({id,summary,behaviors})=>[id,{summary,behaviors}])),
+    departments:Object.fromEntries(c.departments.map(({id,focus,interfaces,habits,lens})=>[id,{focus,interfaces,habits,lens:lens||null}])),
+    sectors:Object.fromEntries(c.sectors.map(({id,intro,words})=>[id,{intro,words}])),simulations:Object.fromEntries(c.simulations.map(({id,summary})=>[id,{summary}])),
+    careers:c.careers,journeys:c.journeys,prompts:pick(c.prompts,"id","title","purpose","group","level","data","input","format","tool","depts"),templates:pick(c.templates,"id","title","purpose","group"),
+    articles:pick(c.articles,"id","title","summary","group"),videos:{modules,lessons:pick(videos,"id","moduleId","title","language","difficulty","questionCount","source")},
+    cases:pick(c.cases,"id","title","summary","moduleId","minutes"),sources:c.sources
+  };
+  // One file per module: small enough for a slow phone, and the rest of the module is ready for the next lesson.
+  for(const academy of c.academies)for(const module of academy.modules){
+    const own=c.lessons.filter(l=>l.lesson.academy===academy.id&&l.lesson.module===module.id),name=`${academy.id}.${module.id}.json`;
+    files[`lessons/${name}`]={lessons:own.map(l=>l.lesson)};files[`keys/${name}`]=Object.assign({},...own.map(l=>l.keys));
+  }
+  files["company.json"]=c.company;files["simulations.json"]=c.simulations;files["prompts.json"]=c.prompts;files["templates.json"]=c.templates;
+  files["knowledge.json"]={glossary:c.glossary,faq:c.faq,articles:c.articles};
+  files["sectors.json"]=c.sectors;files["keys/sectors.json"]=c.sectorKeys;
+  files["library.json"]={videos,cases:c.cases,
+    questions:Object.fromEntries(Object.entries(c.libraryQuestions).map(([id,list])=>[id,list.map(x=>x.question)]))};
+  files["keys/library.json"]=Object.fromEntries(Object.values(c.libraryQuestions).flat().map(x=>[x.question.id,x.key]));
+  return files;
+}

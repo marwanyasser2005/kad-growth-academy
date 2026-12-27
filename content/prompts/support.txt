@@ -1,0 +1,84 @@
+=== reply-request
+group: support
+level: L1
+data: internal
+input: notes
+format: email
+title: Answer an incomplete request || الرد على طلب ناقص
+purpose: Say what is missing and when it will be ready. || توضيح الناقص وموعد الجاهزية.
+when: A colleague's request cannot be processed yet. || عندما لا يمكن تنفيذ طلب زميل بعد.
+prompt.en: Write a friendly reply. Request: {request}. Missing: {missing}. If it arrives by {deadline}, it is ready by {ready}. Maximum 60 words. Do not quote rules; say how to finish.
+prompt.ar: اكتب ردًا وديًا. الطلب: {request}. الناقص: {missing}. إذا وصل قبل {deadline} يكون جاهزًا في {ready}. 60 كلمة بحد أقصى. لا تقتبس القواعد ووضّح كيف يكتمل.
+slot: request || Request || الطلب || employment letter || خطاب إثبات عمل
+slot: missing || Missing || الناقص || purpose and language || الغرض واللغة
+slot: deadline || Deadline || آخر موعد || 13:00 || 13:00
+slot: ready || Ready || الجاهزية || 15:00 today || اليوم 15:00
+output: A short, helpful answer || رد قصير مفيد
+check: You can keep the time || تستطيع الالتزام بالوقت
+check: No personal data in the text || لا بيانات شخصية في النص
+mistake: Writing only "incomplete" || كتابة «غير مكتمل» فقط
+improve: Add this field to the form. || أضف هذا الحقل إلى النموذج.
+depts: hr finance support it
+
+=== announcement
+group: support
+level: L1
+data: internal
+input: notes
+format: text
+title: Announce a change || أعلن عن تغيير
+purpose: Answer why, what changes, what stays, who helps. || الإجابة عن لماذا وما يتغير وما يبقى ومن يساعد.
+when: A process, tool or date changes for many people. || عند تغيير إجراء أو أداة أو موعد لكثيرين.
+prompt.en: Write an internal announcement in Arabic and English, maximum 110 words each. Change: {change}. Reason: {reason}. From: {date}. What stays: {stays}. Help: {help}. Begin with what people must do. No slogans.
+prompt.ar: اكتب إعلانًا داخليًا بالعربية والإنجليزية، 110 كلمات بحد أقصى لكل لغة. التغيير: {change}. السبب: {reason}. بدءًا من: {date}. ما يبقى: {stays}. المساعدة: {help}. ابدأ بما يجب على الناس فعله. دون شعارات.
+slot: change || Change || التغيير || leave requests through the form || طلبات الإجازة عبر النموذج
+slot: reason || Reason || السبب || emails were lost || ضاعت رسائل بريد
+slot: date || Date || التاريخ || 1 June || 1 يونيو
+slot: stays || What stays || ما يبقى || approval by your manager || موافقة مديرك
+slot: help || Help || المساعدة || HR desk, 10–12 || مكتب الموارد البشرية 10–12
+output: A bilingual announcement || إعلان باللغتين
+check: Both versions say the same || النسختان متطابقتان في المعنى
+check: The owner has approved it || اعتمده المسؤول
+mistake: Hiding the action in the last line || إخفاء المطلوب في آخر سطر
+improve: Test it on one colleague. || جرّبه على زميل.
+depts: hr support it
+
+=== policy-questions
+group: support
+level: L2
+data: internal
+input: text
+format: list
+tool: files
+title: Turn a policy into questions and answers || حوّل سياسة إلى أسئلة وأجوبة
+purpose: Help staff understand an approved text. || مساعدة الموظفين على فهم نص معتمد.
+when: A policy has been approved by the company. || بعد اعتماد السياسة من الشركة.
+prompt.en: From this approved text write eight questions and short answers for employees: {text}\nUse simple words. Each answer names the section it comes from. If the text does not answer a usual question, write "not covered: ask HR". Do not add rules.
+prompt.ar: من هذا النص المعتمد اكتب ثمانية أسئلة وإجابات قصيرة للموظفين: {text}\nبكلمات بسيطة. وتذكر كل إجابة القسم الذي جاءت منه. وإذا لم يجب النص عن سؤال معتاد فاكتب «غير مذكور: اسأل الموارد البشرية». ولا تضف قواعد.
+slot: text || Approved text || النص المعتمد || Section 2: Laptops are locked… || القسم 2: تُغلق الأجهزة…
+output: Questions and answers with sections || أسئلة وإجابات بأرقام الأقسام
+check: The policy owner has read it || قرأها مسؤول السياسة
+check: No answer goes beyond the text || لا إجابة تتجاوز النص
+mistake: Publishing it as a new policy || نشرها كسياسة جديدة
+improve: Add the date of the policy. || أضف تاريخ السياسة.
+depts: hr it finance
+
+=== invoice-reminder
+group: support
+level: L2
+data: confidential
+input: notes
+format: email
+title: Remind about a payment || تذكير بدفعة
+purpose: Ask politely and exactly. || طلب مهذب ودقيق.
+when: A payment date has passed. || بعد مرور موعد الدفع.
+prompt.en: Write a payment reminder, step {step} of 3. Leave [client], [invoice], [amount], [date] as placeholders. Relationship: {relationship}. Maximum 80 words. Ask whether something is missing on our side. No legal threats.
+prompt.ar: اكتب تذكيرًا بدفعة، الخطوة {step} من 3. اترك [العميل] و[الفاتورة] و[المبلغ] و[التاريخ] كأماكن تعبئة. العلاقة: {relationship}. 80 كلمة بحد أقصى. اسأل هل ينقص شيء من جهتنا. دون تهديدات قانونية.
+slot: step || Step || الخطوة || 1 || 1
+slot: relationship || Relationship || العلاقة || long-term client || عميل دائم
+output: A polite reminder with placeholders || تذكير مهذب بأماكن تعبئة
+check: Finance confirmed that it is unpaid || أكدت المالية عدم السداد
+check: Real data is added outside the tool || تُضاف البيانات الحقيقية خارج الأداة
+mistake: Entering amounts and names in a public tool || إدخال المبالغ والأسماء في أداة عامة
+improve: Call before step three. || اتصل قبل الخطوة الثالثة.
+depts: finance

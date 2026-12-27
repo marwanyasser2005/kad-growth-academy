@@ -1,0 +1,115 @@
+=== agenda-decision
+group: meetings
+level: L1
+data: internal
+input: notes
+format: list
+title: Plan a meeting that decides || خطط لاجتماع ينتهي بقرار
+purpose: Build a short agenda around one decision. || بناء جدول قصير حول قرار واحد.
+when: Before you send an invitation. || قبل إرسال الدعوة.
+prompt.en: I need a meeting about {topic}. The decision is: {decision}. Time: {minutes} minutes.\nSuggest: a title that names the decision, who must attend and why (roles only), what to read before, an agenda with minutes, and the question for the last five minutes. If this could be solved in writing, say so first.
+prompt.ar: أحتاج اجتماعًا عن {topic}. القرار: {decision}. المدة: {minutes} دقيقة.\nاقترح: عنوانًا يذكر القرار، ومن يجب حضوره ولماذا (أدوار فقط)، وما يُقرأ مسبقًا، وجدولًا بالدقائق، وسؤال آخر خمس دقائق. وإذا أمكن حله كتابيًا فقل ذلك أولًا.
+slot: topic || Topic || الموضوع || façade options || بدائل الواجهة
+slot: decision || Decision needed || القرار المطلوب || choose option A or B || اختيار البديل A أو B
+slot: minutes || Length || المدة || 30 || 30
+output: Invitation text and timed agenda || نص الدعوة وجدول بالدقائق
+check: The decision maker is on the list || صاحب القرار ضمن القائمة
+check: The material exists || المادة موجودة
+mistake: Inviting everyone who might be interested || دعوة كل من قد يهتم
+improve: Add the comparison table to the invitation. || أضف جدول المقارنة إلى الدعوة.
+
+=== minutes-lists
+group: meetings
+level: L1
+data: internal
+input: notes
+format: table
+title: Turn notes into minutes || حوّل الملاحظات إلى محضر
+purpose: Separate decisions, actions and open points. || فصل القرارات والإجراءات والنقاط المفتوحة.
+when: Right after the meeting. || بعد الاجتماع مباشرة.
+prompt.en: From these notes make three lists: decisions; actions (task, owner, date); open points (question, who answers).\nCopy the words from the notes that support each line. Write "not stated" if an owner or date is missing. Do not turn suggestions into decisions.\n\nNotes:\n{notes}
+prompt.ar: من هذه الملاحظات اكتب ثلاث قوائم: القرارات، والإجراءات (المهمة والمسؤول والموعد)، والنقاط المفتوحة (السؤال ومن يجيب).\nانسخ من الملاحظات الكلمات التي تدعم كل سطر. اكتب «غير مذكور» إذا نقص المسؤول أو الموعد. لا تحوّل الاقتراحات إلى قرارات.\n\nالملاحظات:\n{notes}
+slot: notes || Notes without client names || الملاحظات دون أسماء العملاء || Rana: maybe move pump room. Karim checks level by Tuesday. || رنا: ربما ننقل غرفة المضخات. كريم يراجع المنسوب قبل الثلاثاء.
+output: Three lists with supporting words || ثلاث قوائم مع الكلمات الداعمة
+check: Each action has an owner or "not stated" || لكل إجراء مسؤول أو «غير مذكور»
+check: Someone who attended has read it || قرأه شخص حضر الاجتماع
+mistake: Accepting an owner the tool has guessed || قبول مسؤول خمّنته الأداة
+improve: Ask for a version in the second language. || اطلب نسخة باللغة الثانية.
+
+=== action-followup
+group: meetings
+level: L1
+data: internal
+input: table
+format: email
+title: Follow up open actions || متابعة الإجراءات المفتوحة
+purpose: Write short reminders that are friendly and exact. || كتابة تذكيرات قصيرة ودية ودقيقة.
+when: One day before or after a due date. || قبل الموعد أو بعده بيوم.
+prompt.en: Write a reminder of at most 50 words for each of these actions: {actions}\nEach one: what is needed, by when, what waits for it, and an offer to help. No pressure words. Sort by the effect of a delay.
+prompt.ar: اكتب تذكيرًا بحد أقصى 50 كلمة لكل إجراء من هذه: {actions}\nفي كل تذكير: المطلوب والموعد وما ينتظره وعرض مساعدة. دون كلمات ضغط. رتبها حسب أثر التأخير.
+slot: actions || Actions with date and effect || الإجراءات مع الموعد والأثر || confirm lift size, 5 May, shaft drawing waits || تأكيد مقاس المصعد، 5 مايو، رسم المنور ينتظر
+output: One short reminder for each action || تذكير قصير لكل إجراء
+check: Dates match your list || المواعيد تطابق قائمتك
+check: Names go in only when you send it || تُضاف الأسماء عند الإرسال فقط
+mistake: Sending the same text to everybody || إرسال النص نفسه للجميع
+improve: Call after the second reminder. || اتصل بعد التذكير الثاني.
+
+=== one-to-one-questions
+group: meetings
+level: L3
+data: public
+input: notes
+format: list
+title: Questions for a one-to-one || أسئلة للقاء فردي
+purpose: Prepare open questions that help a team member to speak. || تجهيز أسئلة مفتوحة تساعد عضو الفريق على الحديث.
+when: Before a regular talk or a check-in with a new colleague. || قبل لقاء منتظم أو متابعة زميل جديد.
+prompt.en: Suggest eight open questions for a one-to-one with {role}. Occasion: {occasion}. Two about results, two about obstacles, two about learning, two about working together. Short, no yes-or-no questions, nothing about health, family, religion or politics.
+prompt.ar: اقترح ثمانية أسئلة مفتوحة للقاء فردي مع {role}. المناسبة: {occasion}. اثنان عن النتائج واثنان عن العوائق واثنان عن التعلم واثنان عن العمل معًا. قصيرة ودون أسئلة نعم أو لا، ولا شيء عن الصحة أو الأسرة أو الدين أو السياسة.
+slot: role || Role || الدور || a junior engineer in the first month || مهندس مبتدئ في شهره الأول
+slot: occasion || Occasion || المناسبة || 30-day check-in || متابعة 30 يومًا
+output: Eight short questions || ثمانية أسئلة قصيرة
+check: You are ready to act on the answers || أنت مستعد للتصرف بناءً على الإجابات
+check: No private topics || لا موضوعات خاصة
+mistake: Asking all eight || طرح الأسئلة الثمانية كلها
+improve: Choose three and listen longer. || اختر ثلاثة واستمع أكثر.
+depts: hr
+
+=== workshop-plan
+group: meetings
+level: L2
+data: public
+input: notes
+format: table
+title: Plan a 60-minute workshop || خطط لورشة عمل 60 دقيقة
+purpose: Design an active session instead of a lecture. || تصميم جلسة تفاعلية بدل المحاضرة.
+when: You train colleagues or collect ideas. || عند تدريب الزملاء أو جمع الأفكار.
+prompt.en: Plan a 60-minute workshop for {people} about {topic}. At the end they can: {result}.\nTable: minute, activity, what participants do, material. At least 60% of the time participants are active. Include a start question, one exercise on a real but anonymous case, and a closing step for the next working day.
+prompt.ar: خطط لورشة 60 دقيقة لـ{people} عن {topic}. في النهاية يستطيعون: {result}.\nجدول: الدقيقة والنشاط وما يفعله المشاركون والمادة. المشاركون نشطون 60% من الوقت على الأقل. أضف سؤال بداية وتمرينًا على حالة حقيقية مجهولة وخطوة ختامية ليوم العمل التالي.
+slot: people || Participants || المشاركون || 12 site engineers || 12 مهندس موقع
+slot: topic || Topic || الموضوع || writing clear RFIs || كتابة استفسارات واضحة
+slot: result || Result || النتيجة || write an RFI that is answered without a call || كتابة استفسار يُجاب دون مكالمة
+output: A timed plan with activities || خطة زمنية بالأنشطة
+check: The times add up to 60 minutes || مجموع الأوقات 60 دقيقة
+check: The example contains no client data || المثال دون بيانات عميل
+mistake: Filling 50 minutes with slides || ملء 50 دقيقة بالشرائح
+improve: Test the exercise with one colleague. || اختبر التمرين مع زميل.
+
+=== lessons-session
+group: meetings
+level: L3
+data: internal
+input: notes
+format: table
+title: Run a lessons-learned session || إدارة جلسة دروس مستفادة
+purpose: Move from complaints to changed methods. || الانتقال من الشكوى إلى تغيير الطريقة.
+when: At the end of a stage or project. || في نهاية مرحلة أو مشروع.
+prompt.en: Prepare a 45-minute lessons-learned session for {project_type}, stage {stage}. Known events: {events}.\nFor each event write four questions: what did we expect, what happened, why, what do we change (template, list or habit)? Add a rule for a safe talk and a table for owner and date. No blame words.
+prompt.ar: جهّز جلسة دروس مستفادة 45 دقيقة لـ{project_type}، مرحلة {stage}. الأحداث المعروفة: {events}.\nلكل حدث اكتب أربعة أسئلة: ماذا توقعنا؟ ماذا حدث؟ لماذا؟ ماذا نغيّر (نموذج أو قائمة أو عادة)؟ أضف قاعدة لحديث آمن وجدولًا للمسؤول والموعد. دون كلمات لوم.
+slot: project_type || Type of project || نوع المشروع || school extension || توسعة مدرسة
+slot: stage || Stage || المرحلة || tender || الطرح
+slot: events || Events || الأحداث || 55 bidder questions instead of 20 || 55 سؤال متقدمين بدل 20
+output: Questions and an action table || أسئلة وجدول إجراءات
+check: Every lesson ends in a change || كل درس ينتهي بتغيير
+check: Names of people are left out || أسماء الأشخاص محذوفة
+mistake: Collecting ten lessons and changing nothing || جمع عشرة دروس دون تغيير
+improve: Begin with one thing that went well. || ابدأ بشيء نجح.

@@ -1,0 +1,172 @@
+=== onb-consultancy
+title: How a design consultancy works || كيف يعمل المكتب الاستشاري
+summary: Many disciplines turn a client's need into drawings, documents and a building. Learn who does what and when. || تحوّل تخصصات كثيرة حاجة العميل إلى رسومات ومستندات ومبنى. تعرّف على من يفعل ماذا ومتى.
+level: L1
+skills: design-process collaboration
+keys: consultancy departments project stages new employee مكتب استشاري أقسام مراحل المشروع موظف جديد كاد
+goal: Name the main groups in a design office || تسمية المجموعات الرئيسية في المكتب
+goal: Follow a project from the first call to handover || تتبع المشروع من أول اتصال حتى التسليم
+goal: Know who depends on your work || معرفة من يعتمد على عملك
+why: Your first weeks are easier when you can see where your task sits in the whole project. || تصبح أسابيعك الأولى أسهل عندما ترى مكان مهمتك في المشروع كله.
+case: On your second day you are asked to update a door schedule. You do not know who made it, who needs it or why it is urgent. || في يومك الثاني طُلب منك تحديث جدول أبواب، ولا تعرف من أعده ومن يحتاجه ولماذا هو عاجل.
+learn: KADesigns describes itself as a consultancy founded in 2002 with an office in Cairo and one in Dubai. Its website lists architecture, urban planning, landscape, interiors, structure and MEP services, infrastructure, project management and site supervision. || يصف موقع كاد ديزاينز الشركة بأنها مكتب استشاري تأسس عام 2002 وله مكتب في القاهرة وآخر في دبي. ويعرض الموقع خدمات العمارة والتخطيط واللاندسكيب والديكور والإنشائي وMEP والبنية التحتية وإدارة المشروعات والإشراف.
+learn: A consultancy does not build. It gives advice, designs, checks and records. The contractor builds, the client decides and pays, and authorities give permits. || المكتب الاستشاري لا ينفذ البناء، بل يقدم المشورة ويصمم ويراجع ويوثق. المقاول ينفذ، والعميل يقرر ويدفع، والجهات تمنح التراخيص.
+idea: Design disciplines shape the project. Engineering disciplines make it safe and working. || تخصصات التصميم تشكل المشروع، والتخصصات الهندسية تجعله آمنًا وفعالًا.
+idea: Project management keeps scope, time and cost together. Supervision follows the work on site. || إدارة المشروعات تجمع النطاق والوقت والتكلفة، والإشراف يتابع العمل في الموقع.
+idea: Support teams keep people paid, systems running and documents in order. || الفرق المساندة تضمن الرواتب والأنظمة وترتيب المستندات.
+idea: Your real internal structure may differ. Ask your manager for the current chart. || الهيكل الداخلي الفعلي قد يختلف. اطلب من مديرك الهيكل الحالي.
+step: Ask which stage your project is in now. || اسأل في أي مرحلة مشروعك الآن.
+step: Find who gives you input and who uses your output. || اعرف من يعطيك المدخلات ومن يستخدم مخرجاتك.
+step: Open the current drawings list and find your part. || افتح قائمة الرسومات الحالية واعرف جزءك.
+step: Write five words you do not know, and ask about them the same day. || اكتب خمس كلمات لا تعرفها واسأل عنها في اليوم نفسه.
+weak: "They gave me a schedule to update. I just changed the numbers." || «أعطوني جدولًا لتحديثه. غيّرت الأرقام فقط.»
+strong: "This schedule goes to the quantity surveyor on Tuesday. The fire doors come from the fire strategy, so I checked them with MEP before updating." || «هذا الجدول يذهب إلى مهندس الكميات يوم الثلاثاء. وأبواب الحريق تأتي من استراتيجية الحريق، لذلك راجعتها مع MEP قبل التحديث.»
+diff: The weak version completes a task without its context. The strong one knows the user, the source and the date. || النسخة الضعيفة تنفذ مهمة دون سياقها. أما القوية فتعرف المستخدم والمصدر والموعد.
+mistake: Pretending to understand abbreviations || التظاهر بفهم الاختصارات
+mistake: Learning only your own discipline || الاكتفاء بتخصصك فقط
+tip: Draw the project team on one page with names. || ارسم فريق المشروع في صفحة مع الأسماء.
+tip: Read the last meeting minutes before your first meeting. || اقرأ آخر محضر قبل أول اجتماع لك.
+do order: Put the life of a project in the usual order. || رتب حياة المشروع بالترتيب المعتاد.
+> The client explains a need || يشرح العميل حاجته
+> The team agrees the brief || يتفق الفريق على الموجز
+> Concept and design development || الفكرة وتطوير التصميم
+> Tender documents and contractor selection || مستندات الطرح واختيار المقاول
+> Construction with site supervision || التنفيذ مع الإشراف
+> Handover to the operator || التسليم للمشغل
+p: Match each party with its main role. || وصّل كل طرف بدوره الرئيسي.
+= Client || العميل || Decides the need and pays || يحدد الحاجة ويدفع
+= Consultant || الاستشاري || Designs, advises and reviews || يصمم ويقدم المشورة ويراجع
+= Contractor || المقاول || Builds the project || ينفذ المشروع
+= Authority || الجهة المختصة || Gives permits || تمنح التراخيص
+? Each party has a different duty, so the same question may need a different person. || لكل طرف واجب مختلف، لذلك قد يحتاج السؤال نفسه إلى شخص مختلف.
+q: You do not know why a task is urgent. What do you ask first? || لا تعرف لماذا المهمة عاجلة. ما أول سؤال؟
++ "Who uses this, and what do they do with it?" || «من يستخدم هذا؟ وماذا يفعل به؟»
+- "Can someone else do it?" || «هل يمكن لغيري تنفيذه؟»
+- "Is it on the server?" || «هل هو على السيرفر؟»
+- "Which file did we use for this last year?" || «أي ملف استخدمناه لهذا العام الماضي؟»
+? The next user explains both the urgency and the quality that is needed. || المستخدم التالي يوضح العجلة ومستوى الجودة المطلوب.
+q: Where do you find the company's official structure and internal rules? || أين تجد الهيكل الرسمي للشركة وقواعدها الداخلية؟
++ From your manager or HR, in the current company documents || من مديرك أو الموارد البشرية في مستندات الشركة الحالية
+- In this academy's list of departments || في قائمة أقسام هذه الأكاديمية
+- From the website of another consultancy that has a good reputation || من موقع مكتب استشاري آخر له سمعة جيدة في المجال نفسه
+- From an AI assistant || من مساعد ذكاء اصطناعي
+? The academy shows common functions. Only company documents are official. || تعرض الأكاديمية وظائف شائعة، والرسمي هو مستندات الشركة فقط.
+apply: Draw your current project on one page: client, disciplines, contractor, stage and your task. Ask a colleague to correct it. || ارسم مشروعك الحالي في صفحة: العميل والتخصصات والمقاول والمرحلة ومهمتك. واطلب من زميل تصحيحها.
+reflect: Whose work would stop if yours were late? || عمل من سيتوقف إذا تأخر عملك؟
+take: Know the stage, the input and the user. || اعرف المرحلة والمدخلات والمستخدم.
+take: Consultants advise and check; contractors build. || الاستشاري يصمم ويراجع والمقاول ينفذ.
+take: Ask for the official documents. || اطلب المستندات الرسمية.
+refs: kad-about kad-projects
+
+=== onb-first-weeks
+title: A strong first month || شهر أول ناجح
+summary: Learn the people, the routine and the standard before you try to impress. || تعرّف على الناس والروتين والمستوى المطلوب قبل محاولة الإبهار.
+level: L1
+skills: self-management collaboration
+keys: first day first week onboarding new job أول يوم أول أسبوع تأهيل وظيفة جديدة
+goal: Plan the first 30 days in simple steps || تخطيط أول 30 يومًا بخطوات بسيطة
+goal: Deliver one small task to the right standard || تسليم مهمة صغيرة بالمستوى المطلوب
+why: The first month sets your habits and your name in the team. A small, clean delivery says more than big promises. || الشهر الأول يحدد عاداتك وصورتك في الفريق. والتسليم الصغير النظيف يقول أكثر من الوعود الكبيرة.
+case: You finished your first task quickly and moved on. A week later, you hear that three people had to fix the layers. || أنهيت أول مهمة بسرعة وانتقلت لغيرها. وبعد أسبوع عرفت أن ثلاثة أشخاص اضطروا لإصلاح الطبقات.
+idea: First weeks are for asking. The same question in month six sounds different. || الأسابيع الأولى وقت الأسئلة. السؤال نفسه في الشهر السادس يبدو مختلفًا.
+idea: Learn "how we do it here": naming, templates, checking, issuing. || تعلّم «كيف نعمل هنا»: التسمية والقوالب والمراجعة والإصدار.
+idea: A small task with a clear standard is the best test of your understanding. || المهمة الصغيرة بمستوى واضح أفضل اختبار لفهمك.
+idea: Ask for a short check-in every week. Do not wait for a formal review. || اطلب متابعة قصيرة كل أسبوع ولا تنتظر مراجعة رسمية.
+step: Week 1: meet people, get access and read the project brief. || الأسبوع 1: قابل الناس واحصل على الصلاحيات واقرأ موجز المشروع.
+step: Week 2: complete one small task with a review. || الأسبوع 2: أنجز مهمة صغيرة مع مراجعة.
+step: Week 3: improve it from the comments, and write what you learned. || الأسبوع 3: حسّنها من الملاحظات واكتب ما تعلمته.
+step: Week 4: agree the next two goals with your manager. || الأسبوع 4: اتفق على الهدفين التاليين مع مديرك.
+weak: "Everything is fine, thanks." (every week) || «كل شيء جيد، شكرًا.» (كل أسبوع)
+strong: "I understand the naming now. I am still unsure who approves a shared model. Could you check my first upload with me?" || «فهمت التسمية الآن. ما زلت غير متأكد ممن يعتمد النموذج المشترك. هل يمكنك مراجعة أول ملف أرفعه معي؟»
+diff: "Fine" gives nobody a chance to help. The strong message shows progress, one gap and one request. || «تمام» لا تعطي أحدًا فرصة للمساعدة. أما الرسالة القوية فتظهر تقدمًا وفجوة وطلبًا.
+mistake: Copying an old file with its old mistakes || نسخ ملف قديم بأخطائه القديمة
+mistake: Comparing everything aloud with your last company || مقارنة كل شيء بشركتك السابقة بصوت عالٍ
+tip: Keep one page called "How we do it here". || احتفظ بصفحة عنوانها «كيف نعمل هنا».
+tip: Write down what surprises you. New eyes see useful things. || اكتب ما يفاجئك، فالعين الجديدة ترى أشياء مفيدة.
+do sort: First week, or later? || الأسبوع الأول أم لاحقًا؟
+[a] First week || الأسبوع الأول
+[b] Later || لاحقًا
+a> Learn where the current drawings are || معرفة مكان الرسومات الحالية
+b> Propose a new folder system || اقتراح نظام مجلدات جديد
+a> Meet the people who review your work || مقابلة من يراجعون عملك
+b> Lead a client presentation || قيادة عرض للعميل
+a> Ask how to report a security problem || السؤال عن طريقة الإبلاغ عن مشكلة أمنية
+q: Your first task is ready. What do you do before you say it is finished? || أول مهمة جاهزة. ماذا تفعل قبل أن تقول إنها انتهت؟
++ Compare it with the office template and ask for one check || تقارنها بقالب المكتب وتطلب مراجعة واحدة
+- Send it to the whole team || ترسلها للفريق كله
+- Start the next task to show speed || تبدأ المهمة التالية لإظهار السرعة
+- Wait a few days to see whether someone finds a problem in it || تنتظر أيامًا قليلة لترى هل يجد أحد مشكلة فيها
+? The first task teaches you the standard, so use it for that. || المهمة الأولى تعلمك المستوى المطلوب، فاستفد منها.
+q: You are stuck for more than half an hour. What is best? || أنت متوقف منذ أكثر من نصف ساعة. ما الأفضل؟
++ Show what you tried and ask a precise question || توضح ما جربته وتطرح سؤالًا محددًا
+- Keep trying alone until evening || تستمر وحدك حتى المساء
+- Leave it and wait for the weekly meeting || تتركها وتنتظر الاجتماع الأسبوعي
+- Ask in the largest chat group || تسأل في أكبر مجموعة دردشة
+? A precise question saves your time and shows respect for theirs. || السؤال المحدد يوفر وقتك ويحترم وقتهم.
+m: Which habits help in the first month? || أي عادات تفيد في الشهر الأول؟
++ Writing down answers so you ask only once || كتابة الإجابات حتى تسأل مرة واحدة
++ Agreeing a weekly check-in || الاتفاق على متابعة أسبوعية
+- Promising to finish everything early || الوعد بإنهاء كل شيء مبكرًا
+- Hiding small mistakes || إخفاء الأخطاء الصغيرة
+? Notes and check-ins turn questions into knowledge. || الملاحظات والمتابعات تحول الأسئلة إلى معرفة.
+apply: Write your plan for the next four weeks: people to meet, one small task, its reviewer and a check-in time. Share it with your manager. || اكتب خطتك للأسابيع الأربعة القادمة: أشخاص تقابلهم ومهمة صغيرة ومراجعها وموعد متابعة. وشاركها مع مديرك.
+reflect: What did you find confusing that nobody noticed? || ما الذي وجدته مربكًا ولم يلاحظه أحد؟
+take: Ask early, write it down, ask once. || اسأل مبكرًا واكتب الإجابة واسأل مرة واحدة.
+take: Small, clean and checked. || صغير ونظيف ومراجع.
+take: A weekly check-in beats a surprise. || المتابعة الأسبوعية أفضل من المفاجأة.
+
+=== onb-mentor
+title: Get the most from a mentor || استفد من مرشدك
+summary: Bring one real question, agree one step and return with the result. || أحضر سؤالًا حقيقيًا واتفق على خطوة وعُد بالنتيجة.
+level: L1
+skills: coaching self-management
+keys: mentor mentoring support مرشد إرشاد توجيه دعم
+goal: Prepare a useful mentoring talk || التحضير لجلسة إرشاد مفيدة
+goal: Know what belongs to a mentor and what belongs to a manager || معرفة ما يخص المرشد وما يخص المدير
+why: Mentors give time from a full week. A prepared question makes them happy to give more. || يعطيك المرشد وقتًا من أسبوع مزدحم. والسؤال المُجهز يجعله سعيدًا بإعطاء المزيد.
+case: You have 30 minutes with a senior colleague next Tuesday. You do not know how to begin. || لديك 30 دقيقة مع زميل أقدم يوم الثلاثاء القادم ولا تعرف كيف تبدأ.
+idea: A mentor shares experience. A manager sets tasks and assesses work. || المرشد يشارك الخبرة، والمدير يحدد المهام ويقيّم العمل.
+idea: Bring work, not only feelings: a sheet, an email, a decision. || أحضر عملًا وليس مشاعر فقط: لوحة أو بريدًا أو قرارًا.
+idea: One step per meeting is enough. || خطوة واحدة في كل لقاء تكفي.
+idea: What you say stays private, except where safety or the law requires action. || ما تقوله يبقى خاصًا إلا إذا تطلبت السلامة أو القانون إجراءً.
+step: Send your question and one example the day before. || أرسل سؤالك ومثالًا قبلها بيوم.
+step: Explain what you tried and where you stopped. || اشرح ما جربته وأين توقفت.
+step: Agree one step and a date. || اتفقا على خطوة وموعد.
+step: Come back with the result, even if it failed. || عُد بالنتيجة حتى لو لم تنجح.
+weak: "So… any advice for me?" || «هل لديك… نصيحة لي؟»
+strong: "My section sheets come back with many comments. Here are two versions. Which three things would you check first?" || «لوحات القطاعات تعود إليّ بملاحظات كثيرة. هذه نسختان. ما أول ثلاثة أشياء تراجعها؟»
+diff: A general question gets general advice. Two versions and a number bring out real experience. || السؤال العام يحصل على نصيحة عامة. أما نسختان ورقم فتُخرجان خبرة حقيقية.
+mistake: Asking the mentor to solve a conflict with your manager || طلب حل خلافك مع مديرك من المرشد
+mistake: Disappearing after good advice || الاختفاء بعد نصيحة جيدة
+tip: Finish by asking, "Who else should I learn this from?" || اختم بسؤال: «ممن أيضًا يمكنني تعلم هذا؟»
+tip: Thank them with a result, not only with words. || اشكره بنتيجة وليس بالكلمات فقط.
+do sort: Mentor or manager? || المرشد أم المدير؟
+[a] Mentor || المرشد
+[b] Manager || المدير
+a> "How did you learn to run coordination meetings?" || «كيف تعلمت إدارة اجتماعات التنسيق؟»
+b> "Can I take leave next week?" || «هل يمكنني أخذ إجازة الأسبوع القادم؟»
+a> "Which mistakes do juniors make in details?" || «ما الأخطاء التي يقع فيها المبتدئون في التفاصيل؟»
+b> "Which of these two tasks has priority?" || «أي المهمتين لها الأولوية؟»
+b> "Can you approve my training budget?" || «هل يمكنك اعتماد ميزانية تدريبي؟»
+q: What is the best thing to send before a mentoring talk? || ما أفضل شيء ترسله قبل جلسة الإرشاد؟
++ One question with one example of your work || سؤال واحد مع مثال من عملك
+- Your full CV || سيرتك الذاتية كاملة
+- A list of twenty questions || قائمة من عشرين سؤالًا
+- Nothing, so that the talk stays natural || لا شيء حتى يبقى الحديث طبيعيًا
+? One example gives the mentor something real to respond to. || المثال الواحد يعطي المرشد شيئًا حقيقيًا يرد عليه.
+q: You tried the agreed step and it did not work. What do you do? || جربت الخطوة المتفق عليها ولم تنجح. ماذا تفعل؟
++ Tell your mentor what happened and what you learned || تخبر مرشدك بما حدث وما تعلمته
+- Cancel the next meeting || تلغي اللقاء القادم
+- Say it went well || تقول إنها نجحت
+- Ask for another mentor who has more experience with this || تطلب مرشدًا آخر لديه خبرة أكثر في هذا الأمر
+? A failed try is the best material for the next talk. || المحاولة غير الناجحة أفضل مادة للحديث التالي.
+q: Who should assess your performance formally? || من يقيّم أداءك رسميًا؟
++ Your manager, through the company's process || مديرك من خلال إجراء الشركة
+- Your mentor || مرشدك
+- This academy || هذه الأكاديمية
+- Your colleagues in a chat group, by majority || زملاؤك في مجموعة دردشة بالأغلبية
+? A mentor can be open because they do not assess you. || يستطيع المرشد أن يكون صريحًا لأنه لا يقيّمك.
+apply: Prepare one mentoring talk: your question, one example, what you tried. After it, write the agreed step and its result. || جهّز جلسة إرشاد: سؤالك ومثال وما جربته. وبعدها اكتب الخطوة المتفق عليها ونتيجتها.
+reflect: Which skill would you like to learn from a specific person here? || أي مهارة تود تعلمها من شخص محدد هنا؟
+take: One question, one example, one step. || سؤال واحد ومثال واحد وخطوة واحدة.
+take: Return with the result. || عُد بالنتيجة.

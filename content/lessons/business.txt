@@ -1,0 +1,345 @@
+=== deliver-internal-service
+title: Improve internal service || تحسين الخدمة الداخلية
+summary: Internal service quality depends on clear demand, response standards and feedback across teams. || تعتمد جودة الخدمة الداخلية على طلب واضح ومعايير استجابة وتغذية راجعة بين الفرق.
+level: L3
+skills: client-service process-improvement
+keys: internal service request HR finance IT خدمة داخلية طلبات دعم
+goal: Define "ready to use" with your internal customer || تعريف «جاهز للاستخدام» مع عميلك الداخلي
+goal: Agree a simple service promise || الاتفاق على وعد خدمة بسيط
+goal: Measure work that is right the first time || قياس العمل الصحيح من المرة الأولى
+why: A late payment letter or a missing license can stop a project as surely as a wrong drawing. || خطاب دفع متأخر أو ترخيص ناقص قد يوقف مشروعًا مثل لوحة خاطئة.
+case: A support team receives vague requests through five channels. || يتلقى فريق دعم طلبات غامضة عبر خمس قنوات.
+idea: The next team is your customer. Ask what “ready to use” means to them. || الفريق التالي هو عميلك. اسأله ماذا يعني «جاهز للاستخدام».
+idea: Agree a simple service promise: what to send, how fast you reply, and what you return. || اتفقوا على وعد خدمة بسيط: ما يُرسل، وسرعة الرد، وما يُعاد.
+idea: Measure rework, not only speed. Fast and wrong costs twice. || قِس إعادة العمل وليس السرعة فقط. السريع الخاطئ يكلف مرتين.
+idea: HR, finance, IT and admin deliver projects too, by removing obstacles. || الموارد البشرية والمالية والتقنية والإدارة تساهم في المشروعات بإزالة العوائق.
+step: Ask your internal customer what slows them down. || اسأل عميلك الداخلي عما يعطله.
+step: Agree inputs, reply time and the output. || اتفقا على المدخلات وزمن الرد والمخرج.
+step: Track returned or repeated requests for two weeks. || سجل الطلبات المعادة أو المكررة لمدة أسبوعين.
+step: Remove the most common cause. || أزل السبب الأكثر تكرارًا.
+weak: “You did not fill the form correctly. Rejected.” || «لم تملأ النموذج بشكل صحيح. مرفوض.»
+strong: “We need two things to finish today: the project code and the approval email. Send them by 2 and you will have it by 4.” || «نحتاج شيئين لننهي اليوم: كود المشروع وبريد الاعتماد. أرسلهما قبل 2 وسيكون جاهزًا الساعة 4.»
+diff: The weak reply protects a rule. The strong one protects the rule and tells the person how to finish today. || الرد الضعيف يحمي القاعدة. أما القوي فيحمي القاعدة ويخبر الشخص كيف ينهي الأمر اليوم.
+mistake: Measuring ticket closure without checking whether work can continue. || قياس إغلاق الطلب دون التحقق من قدرة العمل على الاستمرار.
+mistake: Measuring speed while requests keep coming back || قياس السرعة بينما تعود الطلبات مرارًا
+tip: Show one filled example next to every form. || ضع مثالًا معبأً بجوار كل نموذج.
+tip: Call the person when a request returns twice. || اتصل بالشخص عندما يعود الطلب مرتين.
+do rewrite: Rewrite this reply from a support team. || أعد صياغة هذا الرد من فريق مساند.
+* "Request rejected. Data incomplete." || «الطلب مرفوض. البيانات غير مكتملة.»
+# It names exactly what is missing || يحدد الناقص بالضبط
+# It gives a time for the result || يعطي وقتًا للنتيجة
+# It is respectful || محترم
+! "Thank you. Two items are missing: the project code and the approval email. If they arrive before 1 pm, the letter will be ready at 3 pm today." || «شكرًا لك. ينقص بندان: كود المشروع وبريد الاعتماد. إذا وصلا قبل الواحدة فسيكون الخطاب جاهزًا اليوم الساعة 3.»
+q: Requests to your department are often incomplete. What helps most? || الطلبات الواردة إلى قسمك غالبًا غير مكتملة. ما الأنفع؟
++ A short request form with one filled example || نموذج طلب قصير مع مثال معبأ
+- A strict reminder to everyone about following the company’s procedures || تذكير حازم للجميع بالالتزام بإجراءات الشركة
+- Rejecting all incomplete requests || رفض كل الطلبات الناقصة
+- Completing the missing data by guessing || استكمال البيانات الناقصة بالتخمين
+? Make the right way the easy way. || اجعل الطريقة الصحيحة هي الأسهل.
+q: Which measure best shows good internal service? || أي مقياس يوضح جودة الخدمة الداخلية بشكل أفضل؟
++ The share of requests completed right the first time || نسبة الطلبات المكتملة بشكل صحيح من المرة الأولى
+- The number of emails that were sent and answered each week || عدد الرسائل التي أُرسلت والتي تم الرد عليها في كل أسبوع
+- The number of hours worked || عدد ساعات العمل
+- How busy the team feels || مدى شعور الفريق بالانشغال
+? It captures both quality and speed for the user. || يجمع بين الجودة والسرعة للمستفيد.
+q: An engineer needs a payment certificate today, but one paper is missing. What do you do? || يحتاج مهندس شهادة دفع اليوم وتنقصه ورقة. ماذا تفعل؟
++ Say exactly what is missing and by when you need it || حدد الناقص بالضبط ومتى تحتاجه
+- Explain that rules are rules and that the request will be closed || وضّح أن القواعد هي القواعد وأن الطلب سيُغلق
+- Process it without the paper || أنجزه دون الورقة
+- Tell him to come back tomorrow || قل له أن يعود غدًا
+? Clear next steps respect both the control and the person. || الخطوة الواضحة تحترم الضوابط والشخص معًا.
+q: The BIM team gets “urgent” model fixes from everyone. What agreement would help? || يتلقى فريق BIM إصلاحات «عاجلة» من الجميع. أي اتفاق يساعد؟
++ Two levels: blocks a submission today, or by the next planned update || مستويان: يعطل تسليم اليوم، أو ضمن التحديث المخطط التالي
+- First come, first served in all cases, because that is fair to everybody || الأسبقية لمن يصل أولًا في كل الحالات لأن ذلك عادل للجميع بلا استثناء
+- Priority for the oldest employees || الأولوية للموظفين الأقدم
+- Every request must be called urgent only by email || ألا يُسمى الطلب عاجلًا إلا بالبريد
+? A shared definition replaces the loudest voice. || التعريف المشترك يحل محل الصوت الأعلى.
+q: Your team sent a fast answer, and it came back twice. What do you change? || أرسل فريقك ردًا سريعًا وأُعيد مرتين. ماذا تغيّر؟
++ Agree what “ready” means before you send || الاتفاق على معنى «جاهز» قبل الإرسال
+- Reply even faster so that corrections can also be finished in the same day || الرد أسرع حتى يمكن إنهاء التصحيحات في اليوم نفسه
+- Ask the other team to be patient || مطالبة الفريق الآخر بالصبر
+- Send it to their manager as well || إرساله إلى مديرهم أيضًا
+? Rework comes from an unclear definition of done. || إعادة العمل تأتي من غموض تعريف الإنجاز.
+apply: Define one request format, service expectation and outcome signal. || حدد صيغة طلب وتوقع خدمة ومؤشر نتيجة واحدًا.
+reflect: Which request returns to your desk most often, and why? || أي طلب يعود إلى مكتبك أكثر من غيره؟ ولماذا؟
+take: Ask what "ready" means. || اسأل عن معنى «جاهز».
+take: Right the first time beats fast twice. || الصحيح من أول مرة أفضل من السريع مرتين.
+
+=== biz-needs
+title: Understand what the client needs || افهم ما يحتاجه العميل
+summary: Behind a request there is a decision, a fear and a user. Ask about all three. || خلف كل طلب قرار ومخاوف ومستخدم. اسأل عن الثلاثة.
+level: L2
+skills: client-service listening
+pre: connect-listen
+keys: client needs expectations consultative questions احتياجات العميل توقعات أسئلة استشارية
+goal: Ask questions that reveal the real need || طرح أسئلة تكشف الحاجة الحقيقية
+goal: Confirm expectations in writing || تأكيد التوقعات كتابيًا
+why: A client who feels understood forgives a delay. A client who feels ignored questions every drawing. || العميل الذي يشعر أنه مفهوم يتسامح مع التأخير، ومن يشعر بالتجاهل يشكك في كل لوحة.
+case: "We want a glass façade like the tower across the street," says the owner of a clinic. || يقول مالك عيادة: «نريد واجهة زجاجية مثل البرج المقابل.»
+idea: Ask about the reason: image, light, view, resale? || اسأل عن السبب: صورة أم ضوء أم إطلالة أم إعادة بيع؟
+idea: Know the people: who pays, who uses, who operates, who can stop it? || اعرف الأشخاص: من يدفع ومن يستخدم ومن يشغّل ومن يستطيع إيقافه؟
+idea: Expectations about time, contact and changes matter as much as design. || توقعات الوقت والتواصل والتغييرات مهمة مثل التصميم.
+idea: Speak in the client's words, not in ours. || تحدث بكلمات العميل وليس بمصطلحاتنا.
+step: Prepare five open questions. || جهّز خمسة أسئلة مفتوحة.
+step: Listen for worries and repeat them. || استمع للمخاوف وأعد ذكرها.
+step: Agree how you will work: contact, reply time, decisions. || اتفقا على طريقة العمل: جهة الاتصال وزمن الرد والقرارات.
+step: Send a one-page summary, and ask for corrections. || أرسل ملخصًا في صفحة واطلب التصحيح.
+weak: "Glass? Of course. We will send you some examples." || «زجاج؟ بالطبع. سنرسل لك أمثلة.»
+strong: "What do you like about that façade? … So patients should see it from the main road and feel welcome. May I show you two ways to do that, one with less sun in the waiting room?" || «ما الذي يعجبك في هذه الواجهة؟ … إذن المهم أن يراها المرضى من الشارع ويشعروا بالترحيب. هل أعرض طريقتين لذلك إحداهما بشمس أقل في الانتظار؟»
+diff: The weak answer takes the order. The strong one finds the need and opens better solutions. || الإجابة الضعيفة تأخذ الطلب كما هو. أما القوية فتجد الحاجة وتفتح حلولًا أفضل.
+mistake: Presenting solutions in the first ten minutes || عرض الحلول في أول عشر دقائق
+mistake: Assuming that the person in the meeting decides || افتراض أن من في الاجتماع هو صاحب القرار
+tip: Ask: "What went wrong in your last project?" || اسأل: «ما الذي لم ينجح في مشروعك السابق؟»
+tip: Write down the client's exact words. Use them in your next presentation. || اكتب كلمات العميل كما قالها واستخدمها في عرضك القادم.
+do sort: Does the question open the need, or close the talk? || هل يفتح السؤال الحاجة أم يغلق الحديث؟
+[a] Opens || يفتح
+[b] Closes || يغلق
+a> "What should be different for your visitors?" || «ما الذي يجب أن يتغير لزوارك؟»
+b> "You want glass, right?" || «تريد زجاجًا، صحيح؟»
+a> "Who will clean and maintain it?" || «من سينظفها ويصونها؟»
+b> "Shall we start on Sunday?" || «هل نبدأ يوم الأحد؟»
+a> "What worries you most about this project?" || «ما أكثر ما يقلقك في هذا المشروع؟»
+q: A client asks for a solution. What do you explore first? || طلب عميل حلًا محددًا. ما أول ما تستكشفه؟
++ What the solution should achieve || ما الذي يجب أن يحققه الحل
+- The cheapest supplier || أرخص مورد
+- Whether we have drawn something like it before || هل رسمنا شيئًا مشابهًا له من قبل
+- The size of the logo || حجم الشعار
+? The aim may be reached in a better way. || قد يتحقق الهدف بطريقة أفضل.
+q: Which expectation causes trouble most often if nobody discusses it? || أي توقع يسبب مشكلات غالبًا إذا لم يناقش؟
++ How changes and extra rounds are handled || طريقة التعامل مع التغييرات والجولات الإضافية
+- The color of the folder || لون المجلد
+- How many people attend the first meeting with the client || عدد الأشخاص الذين يحضرون الاجتماع الأول مع العميل
+- The name of the server || اسم الخادم
+? Extra work without an agreement hurts both sides. || العمل الإضافي دون اتفاق يضر الطرفين.
+q: After the first meeting you send a one-page summary. Why? || بعد أول اجتماع ترسل ملخصًا في صفحة. لماذا؟
++ So the client can correct misunderstandings early || حتى يصحح العميل سوء الفهم مبكرًا
+- To show how much was discussed in a short time || لإظهار كثرة ما نوقش في وقت قصير
+- To replace the contract || ليحل محل العقد
+- To avoid further meetings || لتجنب اجتماعات أخرى
+? Ten minutes of correction now replaces weeks later. || عشر دقائق تصحيح الآن توفر أسابيع لاحقًا.
+apply: Prepare five questions for your next client or internal client. Record the need behind the request and one expectation you agreed. || جهّز خمسة أسئلة لعميلك القادم أو عميل داخلي. سجّل الحاجة خلف الطلب وتوقعًا اتفقتما عليه.
+reflect: Which client request did you follow without asking why? || أي طلب عميل نفذته دون سؤال عن السبب؟
+take: Request, reason, user. || الطلب والسبب والمستخدم.
+take: Agree how you will work together. || اتفقا على طريقة العمل.
+
+=== biz-complaints
+title: Turn a complaint into trust || حوّل الشكوى إلى ثقة
+summary: Listen, name the effect, solve what you can today and report back when it is done. || استمع واذكر الأثر وحل ما يمكن اليوم وعُد بالنتيجة.
+level: L2
+skills: client-service negotiation
+pre: soft-empathy
+keys: complaint difficult client service recovery شكوى عميل غاضب استعادة الثقة
+goal: Answer an angry client calmly || الرد بهدوء على عميل غاضب
+goal: Repair the cause and the relationship || إصلاح السبب والعلاقة
+why: Most unhappy clients say nothing and do not return. One who complains is giving you a chance. || معظم العملاء غير الراضين يصمتون ولا يعودون. ومن يشتكي يمنحك فرصة.
+case: The client calls: "For the third time the elevations have the wrong stone. Does anybody read my emails?" || يتصل العميل: «للمرة الثالثة الواجهات بالحجر الخطأ. هل يقرأ أحد رسائلي؟»
+idea: First the person, then the problem. || الشخص أولًا ثم المشكلة.
+idea: Apologize for what is true, without excuses. || اعتذر عما هو صحيح دون أعذار.
+idea: Promise only what you control, and give a time. || عِد فقط بما تتحكم فيه وحدد وقتًا.
+idea: Legal or cost claims go to the responsible manager before you admit anything. || المطالبات القانونية أو المالية تذهب للمدير المسؤول قبل أي إقرار.
+step: Let the client finish. Take notes. || دع العميل ينهي كلامه ودوّن.
+step: Repeat problem and effect in your words. || أعد المشكلة والأثر بكلماتك.
+step: Say what happens today, who does it and when you call back. || قل ما سيحدث اليوم ومن ينفذه ومتى تعاود الاتصال.
+step: Find the cause and tell the client what has changed. || اعرف السبب وأخبر العميل بما تغيّر.
+weak: "It was the draftsman's mistake. I will tell them." || «هذا خطأ الرسام، سأخبرهم.»
+strong: "You wrote this three times, and it is still wrong. I am sorry. You will have the corrected elevations by 4 pm. I will also check why your comments did not reach the drawing, and call you tomorrow at 11." || «كتبت لنا ثلاث مرات وما زال الخطأ موجودًا. أعتذر. ستصلك الواجهات المصححة قبل الساعة 4. وسأعرف لماذا لم تصل ملاحظاتك إلى الرسم وأتصل بك غدًا الساعة 11.»
+diff: The weak answer blames a colleague. The strong one takes responsibility and gives two times: for the drawing and for the cause. || الإجابة الضعيفة تلوم زميلًا. أما القوية فتتحمل المسؤولية وتعطي موعدين: للرسم وللسبب.
+mistake: Explaining our internal problems || شرح مشكلاتنا الداخلية
+mistake: Fixing the drawing and forgetting to call back || تصحيح الرسم ونسيان معاودة الاتصال
+tip: Lower your voice and slow down. The client usually follows. || اخفض صوتك وأبطئ، وغالبًا سيتبعك العميل.
+tip: Log complaints without blame. Three similar ones show a process problem. || سجّل الشكاوى دون لوم، فثلاث متشابهة تكشف مشكلة إجراء.
+do order: Put the answer to a complaint in order. || رتب الرد على الشكوى.
+> Listen to the end || الاستماع حتى النهاية
+> Repeat the problem and its effect || إعادة المشكلة وأثرها
+> Say sorry for what is true || الاعتذار عما هو صحيح
+> Promise one action with a time || الوعد بإجراء واحد مع وقت
+> Report back with result and cause || العودة بالنتيجة والسبب
+q: Which sentence calms the situation best? || أي جملة تهدئ الموقف أكثر؟
++ "This has cost you a week. Here is what I will do today." || «هذا كلفك أسبوعًا. وهذا ما سأفعله اليوم.»
+- "Please calm down." || «يرجى الهدوء.»
+- "This has never happened before in any of our other projects." || «لم يحدث هذا من قبل في أي من مشروعاتنا الأخرى.»
+- "You should have called earlier." || «كان يجب أن تتصل مبكرًا.»
+? It names the effect and moves to action. || تذكر الأثر وتنتقل للإجراء.
+q: The client demands compensation on the phone. What do you do? || يطلب العميل تعويضًا على الهاتف. ماذا تفعل؟
++ Note it, promise a call from the responsible manager with a time || تسجله وتعد باتصال من المدير المسؤول مع وقت محدد
+- Agree to a small amount, to keep the client happy and end the call || توافق على مبلغ صغير لإرضائه وإنهاء المكالمة
+- Refuse and end the call || ترفض وتنهي المكالمة
+- Change the subject || تغيّر الموضوع
+? Claims need the right person and the contract. || المطالبات تحتاج الشخص المناسب والعقد.
+q: The drawing is corrected. What still has to happen? || صُحح الرسم. ما الذي بقي؟
++ Tell the client, and explain what will prevent it next time || إخبار العميل وتوضيح ما سيمنع التكرار
+- Nothing, because the problem is solved and the client will see it || لا شيء، لأن المشكلة حُلت وسيراها العميل
+- Wait for a thank-you || انتظار الشكر
+- Delete the emails || حذف الرسائل
+? Trust returns when the client hears the result and the change. || تعود الثقة عندما يسمع العميل النتيجة والتغيير.
+apply: Take one complaint, from outside or from another department. Write effect, action, time, cause and what changed. || خذ شكوى من خارج الشركة أو من قسم آخر. اكتب الأثر والإجراء والوقت والسبب وما تغيّر.
+reflect: When did a company win you back after a mistake? How? || متى استعادتك شركة بعد خطأ؟ وكيف؟
+take: Person, problem, promise, proof. || الشخص ثم المشكلة ثم الوعد ثم الإثبات.
+take: Call back, even without being asked. || عاود الاتصال حتى دون طلب.
+
+=== biz-proposals
+title: Write proposals that win || اكتب عروضًا ناجحة
+summary: Answer the client's decision first, prove it with relevant evidence and state limits clearly. || أجب عن قرار العميل أولًا وأثبته بدليل مناسب ووضّح الحدود.
+level: L3
+skills: commercial communication
+pre: biz-needs soft-email
+keys: proposal tender offer scope fee عرض فني مالي مناقصة نطاق أتعاب
+goal: Structure a proposal around the client || بناء العرض حول العميل
+goal: Remove claims you cannot prove || حذف الادعاءات غير المثبتة
+why: Evaluators read many offers. They look for "do they understand us?" on page one. || يقرأ المقيّمون عروضًا كثيرة ويبحثون عن «هل فهمونا؟» في الصفحة الأولى.
+case: Your draft begins with four pages of company history. The client asked for an approach to phasing a working hospital. || تبدأ مسودتك بأربع صفحات عن تاريخ الشركة، بينما طلب العميل منهجية لتقسيم أعمال مستشفى يعمل.
+idea: Order: your situation, our approach, proof, team, programme, fee, limits. || الترتيب: موقفكم، منهجيتنا، الدليل، الفريق، البرنامج، الأتعاب، الحدود.
+idea: Relevant proof beats much proof: two similar projects, not twenty photos. || الدليل المناسب أفضل من الكثير: مشروعان مشابهان لا عشرون صورة.
+idea: Check every number, name and award before use. || راجع كل رقم واسم وجائزة قبل الاستخدام.
+idea: Follow the requested form exactly. Missing papers can exclude you. || اتبع الشكل المطلوب بالضبط، فالأوراق الناقصة قد تستبعدك.
+step: List all requirements in a table with the page of your answer. || اكتب كل المتطلبات في جدول مع صفحة إجابتك.
+step: Write page one: need, answer, benefit. || اكتب الصفحة الأولى: الحاجة والإجابة والفائدة.
+step: State what is included, excluded and assumed. || وضّح المشمول والمستثنى والافتراضات.
+step: Let someone outside the team score it with the client's criteria. || دع شخصًا من خارج الفريق يقيّمه بمعايير العميل.
+weak: "We are a leading, innovative company with the highest quality standards." || «نحن شركة رائدة ومبتكرة بأعلى معايير الجودة.»
+strong: "Your hospital must stay open during the works. We therefore propose three phases. The first moves the clinics in four weekends. Page 6 shows how a similar phasing worked, with a contact for reference." || «يجب أن يظل المستشفى مفتوحًا أثناء الأعمال، لذلك نقترح ثلاث مراحل. تنقل الأولى العيادات في أربع عطلات. وتعرض صفحة 6 تقسيمًا مشابهًا مع جهة اتصال للمراجعة.»
+diff: The weak sentence fits any company. The strong one could only be written for this client. || الجملة الضعيفة تناسب أي شركة. أما القوية فلا تُكتب إلا لهذا العميل.
+mistake: Copying an old proposal with the old client's name || نسخ عرض قديم باسم العميل السابق
+mistake: Hiding exclusions in small print || إخفاء الاستثناءات في خط صغير
+tip: Search the text for "leading", "best" and "world-class". Replace each with a fact. || ابحث عن «رائدة» و«الأفضل» و«عالمي» واستبدل كلًا منها بحقيقة.
+tip: Finish two days early. Upload portals fail at the last hour. || انتهِ قبل الموعد بيومين، فبوابات الرفع تتعطل في آخر ساعة.
+do rewrite: Turn this claim into evidence. || حوّل هذا الادعاء إلى دليل.
+* "We have extensive experience in schools." || «لدينا خبرة واسعة في المدارس.»
+# It gives a number or name that can be checked || يعطي رقمًا أو اسمًا يمكن التحقق منه
+# It links to this client's need || يرتبط بحاجة هذا العميل
+! "We designed [number] schools, two of them extended while classes continued, as yours will be. References are on page 8." || «صممنا [عدد] مدارس، اثنتان منها توسعتا أثناء الدراسة كما في حالتكم. المراجع في صفحة 8.»
+q: What belongs on the first page? || ما الذي يوضع في الصفحة الأولى؟
++ The client's need and your answer to it || حاجة العميل وإجابتك عنها
+- The founding year of the company || سنة تأسيس الشركة
+- All certificates || كل الشهادات
+- The CV of the director || السيرة الذاتية للمدير
+? The evaluator looks for understanding first. || يبحث المقيّم عن الفهم أولًا.
+q: You are not sure if an award in the old text is real. What do you do? || لست متأكدًا من صحة جائزة مذكورة في نص قديم. ماذا تفعل؟
++ Verify it, or leave it out || تتحقق منها أو تحذفها
+- Keep it, nobody will check || تبقيها فلن يراجع أحد
+- Write "award-winning" without a name || تكتب «حائزة على جوائز» دون اسم
+- Ask AI to describe it || تطلب من الأداة وصفها
+? One false claim can cost the tender and the name of the company. || ادعاء خاطئ واحد قد يكلف الطرح وسمعة الشركة.
+q: Why state exclusions clearly? || لماذا توضح الاستثناءات؟
++ Both sides know what the fee covers || حتى يعرف الطرفان ما تغطيه الأتعاب
+- To make the offer longer || لإطالة العرض
+- To frighten the client || لتخويف العميل
+- The law forbids any extra work after signature || لأن القانون يمنع أي عمل إضافي بعد التوقيع
+? Clear limits prevent the first dispute. || الحدود الواضحة تمنع أول خلاف.
+apply: Rewrite the first page of a proposal, or a short internal offer: need, answer, proof, limits. Ask someone to find a sentence that fits any company. || أعد كتابة الصفحة الأولى من عرض أو عرض داخلي قصير: الحاجة والإجابة والدليل والحدود. واطلب من شخص إيجاد جملة تصلح لأي شركة.
+reflect: Why did your last successful offer win? Do you know, or do you guess? || لماذا نجح آخر عرض لك؟ هل تعرف أم تخمن؟
+take: Client first, company second. || العميل أولًا ثم الشركة.
+take: Facts instead of adjectives. || حقائق بدل الأوصاف.
+take: Clear limits. || حدود واضحة.
+
+=== biz-commercial
+title: Commercial awareness || الوعي التجاري
+summary: Understand how the office earns money, what a decision costs and why cash matters. || افهم كيف يكسب المكتب وما تكلفة القرار ولماذا يهم التدفق النقدي.
+level: L3
+skills: commercial
+pre: deliver-scope
+keys: commercial awareness cost fee cash flow profit وعي تجاري تكلفة أرباح تدفق نقدي أتعاب
+goal: Explain fee, cost, margin and cash || شرح الأتعاب والتكلفة والهامش والسيولة
+goal: See the commercial side of design choices || رؤية الجانب التجاري لاختيارات التصميم
+why: A free extra option feels generous. Ten of them can cost one salary. || البديل المجاني الإضافي يبدو كرمًا، وعشرة منه قد تكلف راتبًا.
+case: The project is finished and the client is happy. Finance says that it lost money, and the last invoice was sent four months late. || انتهى المشروع والعميل سعيد، وتقول المالية إنه خسر وإن آخر فاتورة أُرسلت متأخرة أربعة أشهر.
+learn: Fee is what the client pays. Cost is mainly people's time, plus travel, software and subconsultants. Margin is what remains. Cash is money that has really arrived. A profitable project can still hurt the office if invoices go out late, because salaries are paid each month. || الأتعاب ما يدفعه العميل. والتكلفة أغلبها وقت الأشخاص مع السفر والبرامج والاستشاريين. والهامش ما يتبقى. والسيولة هي المال الذي وصل فعلًا. وقد يؤذي مشروع رابح المكتب إذا تأخرت الفواتير لأن الرواتب تُدفع شهريًا.
+idea: Know the milestones that release invoices. || اعرف المحطات التي تسمح بإصدار الفواتير.
+idea: Record extra work before you do it, even if it is free. || سجّل العمل الإضافي قبل تنفيذه حتى لو كان مجانيًا.
+idea: Rework is the most expensive kind of work. Nobody pays for it. || إعادة العمل أغلى أنواع العمل ولا يدفع ثمنها أحد.
+idea: Fair fees pay for checking and training. || الأتعاب العادلة تموّل المراجعة والتدريب.
+step: Ask for the milestones and payment terms of your project. || اسأل عن محطات مشروعك وشروط الدفع.
+step: Estimate the hours of a request before you agree. || قدّر ساعات أي طلب قبل الموافقة.
+step: Tell the project manager when a milestone is reached. || أخبر مدير المشروع عند تحقق محطة.
+step: Look at one finished project: planned and real hours. || راجع مشروعًا منتهيًا: الساعات المخططة والفعلية.
+weak: "Money is management's business. I only design." || «المال شأن الإدارة، أنا أصمم فقط.»
+strong: "The third layout takes about 20 hours and is not in our scope. We can offer it as extra, or improve option B within the scope. Milestone 2 was approved today, so the invoice can go out." || «المخطط الثالث يحتاج نحو 20 ساعة وليس ضمن النطاق. يمكن عرضه كعمل إضافي أو تحسين البديل B ضمن النطاق. واعتُمدت المحطة 2 اليوم فيمكن إصدار الفاتورة.»
+diff: The weak attitude hides costs until it is too late. The strong one gives the manager two facts to use today. || الموقف الضعيف يخفي التكلفة حتى يفوت الوقت. أما القوي فيعطي المدير حقيقتين يستخدمهما اليوم.
+mistake: Giving discounts by working at night || تقديم خصم بالعمل ليلًا
+mistake: Talking about fees with people who should not know them || الحديث عن الأتعاب مع من لا يحق لهم معرفتها
+tip: Ask finance to explain one project report to the team. || اطلب من المالية شرح تقرير مشروع للفريق.
+tip: Fees and salaries are confidential. Learn with invented numbers. || الأتعاب والرواتب سرية، فتعلّم بأرقام مبتكرة.
+do match: Match the word with its meaning. || وصّل الكلمة بمعناها.
+= Fee || الأتعاب || What the client pays || ما يدفعه العميل
+= Cost || التكلفة || Mostly people's hours || أغلبها ساعات الأشخاص
+= Margin || الهامش || What remains after costs || ما يتبقى بعد التكلفة
+= Cash || السيولة || Money that has arrived || المال الذي وصل
+q: The fee is 500,000 and the cost 460,000. The client pays in eight months. What is true? || الأتعاب 500,000 والتكلفة 460,000 ويدفع العميل بعد ثمانية أشهر. ما الصحيح؟
++ There is a margin of 40,000, but the office must finance eight months || الهامش 40,000 لكن على المكتب تمويل ثمانية أشهر
+- The project loses 40,000 || يخسر المشروع 40,000
+- There is no problem at all || لا توجد أي مشكلة
+- There is no problem, because the margin of 40,000 is certain from the first day || لا توجد مشكلة لأن الهامش البالغ 40,000 مضمون من اليوم الأول
+? Salaries cannot wait eight months. || الرواتب لا تنتظر ثمانية أشهر.
+q: Which work costs the office most? || أي عمل يكلف المكتب أكثر؟
++ Drawing the same thing twice || رسم الشيء نفسه مرتين
+- A coordination meeting with a clear question || اجتماع تنسيق بسؤال واضح
+- Checking before issue || المراجعة قبل الإصدار
+- A site visit with a report || زيارة موقع بتقرير
+? Nobody pays for the second time. || لا أحد يدفع ثمن المرة الثانية.
+q: The client asks for a "small" extra. What do you do first? || طلب العميل إضافة «صغيرة». ما أول ما تفعله؟
++ Estimate the hours and tell the project manager || تقدّر الساعات وتخبر مدير المشروع
+- Do it quickly and quietly, so that it stays a small thing || تنفذها بسرعة وهدوء حتى تبقى مسألة صغيرة
+- Refuse || ترفض
+- Hide the hours in another task || تخفي الساعات في مهمة أخرى
+? The manager can decide: free, paid or later. || يستطيع المدير القرار: مجانًا أو مدفوعًا أو لاحقًا.
+apply: Find out one payment milestone of your project and what must be ready for it. Record how your work helps to reach it. Do not write fees. || اعرف محطة دفع في مشروعك وما يجب تجهيزه لها. سجّل كيف يساعد عملك في تحقيقها. لا تكتب الأتعاب.
+reflect: Which free extra do you give most often? || أي إضافة مجانية تقدمها أكثر؟
+take: Fee, cost, margin, cash. || الأتعاب والتكلفة والهامش والسيولة.
+take: Estimate before you agree. || قدّر قبل أن توافق.
+take: Rework is unpaid work. || إعادة العمل عمل غير مدفوع.
+
+=== biz-network
+title: Build professional relationships || بناء علاقات مهنية
+summary: Give first, stay in touch with a reason and keep every small promise. || قدّم أولًا وتواصل بسبب والتزم بكل وعد صغير.
+level: L2
+skills: commercial communication
+keys: networking relationships business development events علاقات مهنية تواصل تطوير أعمال فعاليات
+goal: Start and continue a professional contact || بدء علاقة مهنية واستمرارها
+goal: Represent the company well at an event || تمثيل الشركة بشكل جيد في فعالية
+why: Many projects come from people who remember a reliable colleague, not from advertisements. || تأتي مشروعات كثيرة من أشخاص يتذكرون زميلًا يُعتمد عليه وليس من الإعلانات.
+case: At an exhibition you collect 40 cards. Three months later you do not remember one face. || في معرض جمعت 40 بطاقة، وبعد ثلاثة أشهر لا تتذكر وجهًا واحدًا.
+idea: Quality over number: three good talks are a success. || الجودة قبل العدد: ثلاثة أحاديث جيدة نجاح.
+idea: Ask about their work first. Then speak about yours in two sentences. || اسأل عن عملهم أولًا ثم تحدث عن عملك في جملتين.
+idea: Follow up within two days with something useful. || تابع خلال يومين بشيء مفيد.
+idea: Do not share project secrets to look interesting. || لا تشارك أسرار المشروعات لتبدو مهمًا.
+step: Before the event choose three people or topics. || قبل الفعالية اختر ثلاثة أشخاص أو موضوعات.
+step: Prepare your two sentences: what you do, for whom. || جهّز جملتيك: ماذا تفعل ولمن.
+step: Note one detail about each person right after the talk. || دوّن تفصيلة عن كل شخص بعد الحديث مباشرة.
+step: Send a short message with what you promised. || أرسل رسالة قصيرة بما وعدت به.
+weak: "Here is my card. We do everything. Call me!" || «هذه بطاقتي، نحن ننفذ كل شيء، اتصل بي!»
+strong: "You said that shading is your problem at the new school. Here is the public article we talked about. If it helps, I can introduce you to our façade specialist." || «ذكرت أن التظليل مشكلتكم في المدرسة الجديدة. هذا المقال المنشور الذي تحدثنا عنه. وإذا أفادك فيمكنني تعريفك بمتخصص الواجهات لدينا.»
+diff: The weak contact asks for something. The strong one remembers, gives and offers a small next step. || التواصل الضعيف يطلب شيئًا. أما القوي فيتذكر ويقدم ويعرض خطوة صغيرة.
+mistake: Talking only to colleagues you already know || الحديث مع زملاء تعرفهم فقط
+mistake: Writing only when you need a favor || الكتابة فقط عند الحاجة
+tip: Introduce two people who can help each other. || عرّف شخصين يستطيعان مساعدة بعضهما.
+tip: Check company rules before you post about events or clients. || راجع قواعد الشركة قبل النشر عن الفعاليات أو العملاء.
+do sort: Good follow-up or not? || متابعة جيدة أم لا؟
+[a] Good || جيدة
+[b] Not good || غير جيدة
+a> The article you promised, one day later || المقال الذي وعدت به بعد يوم
+b> The same sales text to all 40 contacts || نص مبيعات واحد لكل الأربعين
+a> A question about the topic you discussed || سؤال عن الموضوع الذي ناقشتماه
+b> Inside news about another client || أخبار داخلية عن عميل آخر
+a> An invitation to a public seminar || دعوة إلى ندوة عامة
+q: What is a good first question at an event? || ما أول سؤال جيد في فعالية؟
++ "What are you working on at the moment?" || «على ماذا تعمل حاليًا؟»
+- "How big is your budget?" || «كم ميزانيتكم؟»
+- "Can you give us a project in the next few weeks?" || «هل يمكنك إعطاؤنا مشروعًا خلال الأسابيع القادمة؟»
+- "Do you know who I am?" || «هل تعرف من أنا؟»
+? It opens a talk about their world. || يفتح حديثًا عن عالمهم.
+q: Someone asks about a confidential project. What do you say? || سألك أحدهم عن مشروع سري. ماذا تقول؟
++ "I cannot talk about that one, but this published project is similar." || «لا أستطيع الحديث عنه، لكن هذا المشروع المنشور مشابه.»
+- A few interesting details, but without the name of the client or the city || بعض التفاصيل المثيرة عن المشروع دون ذكر اسم العميل أو المدينة
+- "Keep it between us, but…" || «ليبقَ هذا بيننا، لكن…»
+- Nothing, and you walk away || لا شيء وتبتعد
+? Discretion is the best advertisement for a consultant. || التكتم أفضل إعلان للاستشاري.
+q: When should you follow up? || متى تتابع؟
++ Within about two days, with something useful || خلال يومين تقريبًا وبشيء مفيد
+- After a year || بعد سنة
+- Only if they write first || فقط إذا كتبوا أولًا
+- The same night with five messages and your brochure || في الليلة نفسها بخمس رسائل ومعها كتيب الشركة
+? They still remember you, and you show reliability. || ما زالوا يتذكرونك وتُظهر أنك تفي بوعدك.
+apply: Contact three people from your professional circle with something useful. Record what you gave and what came back. || تواصل مع ثلاثة أشخاص من دائرتك المهنية بشيء مفيد. سجّل ما قدمته وما عاد إليك.
+reflect: Who helped you in your career, and when did you last thank them? || من ساعدك في مسارك؟ ومتى شكرته آخر مرة؟
+take: Give first, promise little, keep it. || قدّم أولًا وعِد بالقليل والتزم.
+take: Never pay with secrets. || لا تدفع ثمن العلاقات بالأسرار.

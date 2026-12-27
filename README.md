@@ -1,64 +1,93 @@
-# KAD ELEVATE Academy 2.1
+# KAD ELEVATE Academy
 
-أكاديمية تطوير ثنائية اللغة تحول مفاهيم القيادة والتواصل وحل المشكلات والتسليم والتكيف إلى ممارسة موثقة داخل العمل.
+منصة تعلّم وتطوير مهني ثنائية اللغة لموظفي كاد ديزاينز (Kader & Associates Designs).
+**تعلّم. طبّق. ارتقِ.** · Learn. Apply. Elevate.
 
-## الإصدار 2.1
+12 أكاديمية، 160 درسًا قصيرًا، 567 سؤالًا، 19 محاكاة، 78 أمرًا جاهزًا للذكاء الاصطناعي، 27 نموذج عمل، و26 مسار قسم. كل نص موجود بالعربية والإنجليزية.
 
-| المجال | التسليم |
+- دليل الموظف: [docs/EMPLOYEE_GUIDE.md](docs/EMPLOYEE_GUIDE.md)
+- دليل المدير: [docs/MANAGER_GUIDE.md](docs/MANAGER_GUIDE.md)
+- دليل مسؤول النظام: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md)
+- ما الذي تحتاجه المنصة من الشركة: [docs/COMPANY_CONFIGURATION.md](docs/COMPANY_CONFIGURATION.md)
+
+## Two ways to run it
+
+| | Personal mode | Team mode |
+|---|---|---|
+| For | One person, no account | A company with accounts |
+| Needs | Any web server for static files | One Node.js process and a disk |
+| Records | In the browser of the learner | On the company server |
+| Adds | – | Assignments, evidence reviews, verified skills, company knowledge, workshops, mentoring, ideas, reports, content studio. Optional and off by default: AI, single sign-on, email, Teams |
+
+## Start on your computer
+
+Requires [Node.js](https://nodejs.org) 22.16 or newer. On Windows, double-click `START-WINDOWS.cmd`. Otherwise:
+
+```bash
+npm ci
+```
+
+```bash
+npm run build
+```
+
+```bash
+npm start
+```
+
+Open http://localhost:4173. While you change files, use `npm run dev` instead: it rebuilds after every change.
+
+## Try Team mode with invented people
+
+```bash
+npm run team:demo -- tmp/demo
+```
+
+```bash
+KAD_DATA_DIR=tmp/demo npm run team
+```
+
+Open http://localhost:3000 and sign in as `hr@example.com`, `manager@example.com`, `employee@example.com`, `author@example.com`, `head@example.com` or `admin@example.com`. The first command prints the password. For a real installation read [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Commands
+
+| Command | What it does |
 |---|---|
-| المسارات | 5 مسارات فعالة: LEAD, CONNECT, SOLVE, DELIVER, ADAPT |
-| الوحدات | 30 وحدة أصلية بالعربية والإنجليزية |
-| التقييم | 150 سؤالًا تدريبيًا مع تفسير الإجابات |
-| التطبيق | موقف كاد، خطأ شائع، مهمة ودليل تطبيق لكل وحدة |
-| المستويات | L1–L5 من قيادة الذات إلى مسؤولية المؤسسة |
-| Personal Mode | يعمل محليًا دون تسجيل ويحفظ البيانات في المتصفح |
-| Team Mode | Node.js + SQLite بحسابات وصلاحيات وتصحيح خادمي ومراجعات |
-| المحتوى المحفوظ | مكتبة الإصدار السابق: 20 درس فيديو و119 سؤالًا و9 حالات و9 أدوات |
+| `npm run dev` | Local site that rebuilds when a file changes |
+| `npm run build` | Writes the finished site to `dist/` |
+| `npm start` | Serves `dist/` in personal mode |
+| `npm run check` | Checks code, all content and the settings example |
+| `npm run curriculum` | Writes the curriculum map from the content |
+| `npm test` | Tests of content, rules, server and upgrades (about 6 seconds) |
+| `npm run test:e2e` | Browser, layout and accessibility tests. Needs `playwright` and `axe-core`, see [CONTRIBUTING](docs/CONTENT_GUIDELINES.md#before-you-send-a-change) |
+| `npm run team` | Team mode on port 3000 |
+| `npm run team:bootstrap -- you@example.com "Your Name"` | Creates the first administrator |
+| `npm run team:backup` | Checked copy of the live database |
+| `npm run team:restore -- file.sqlite --yes` | Puts a backup in place |
+| `npm run team:demo -- folder` | Fills an empty folder with invented people |
+| `npm run verify:sources` | Looks up all source pages and videos. Needs an internet connection |
 
-إكمال وحدة ELEVATE يتطلب إقرار القراءة، ودرجة 80% أو أكثر، وتطبيقًا مكتوبًا لا يقل عن 80 حرفًا. هذه أدلة تعلم تكوينية وليست اعتمادًا مهنيًا أو قرارًا آليًا للموارد البشرية.
+## Where things are
 
-فيديوهات يوتيوب مصادر اختيارية للاستزادة. الاختبارات متاحة مباشرة، ولا تدخل نسبة المشاهدة أو توافر التضمين في حساب الإكمال أو التقدم.
-
-## التشغيل
-
-Personal Mode، دون تثبيت حزم:
-
-```bash
-npm run dev
+```
+content/    All lessons, questions, prompts, glossary and company facts as plain text files
+src/        The browser application: core (rules, no page), ui (building blocks), pages, styles
+backend/    Team mode: server, database, routes, optional AI, documents and single sign-on
+scripts/    Build, local server and checks
+tests/      Unit, server and browser tests
+docs/       Guides and reports
 ```
 
-ثم افتح `http://127.0.0.1:4173`.
+## Documentation
 
-Team Mode:
+| For | Documents |
+|---|---|
+| People who use it | [Employee guide](docs/EMPLOYEE_GUIDE.md) · [Manager guide](docs/MANAGER_GUIDE.md) · [AI usage guidelines](docs/AI_USAGE_GUIDELINES.md) |
+| People who run it | [Administrator guide](docs/ADMIN_GUIDE.md) · [Deployment](docs/DEPLOYMENT.md) · [Backup and restore](docs/BACKUP_AND_RESTORE.md) · [Database upgrades](docs/DATABASE_MIGRATION.md) · [Company configuration](docs/COMPANY_CONFIGURATION.md) · [AI integration](docs/AI_INTEGRATION.md) |
+| People who write content | [Content guidelines](docs/CONTENT_GUIDELINES.md) · [Curriculum map](docs/CURRICULUM_MAP.md) · [Skills framework](docs/SKILLS_FRAMEWORK.md) · [Research and sources](docs/RESEARCH_SOURCES.md) |
+| People who develop it | [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) |
+| Status | [Changelog](CHANGELOG.md) · [Quality report](docs/QA_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Progress](docs/PROGRESS.md) |
 
-```bash
-npm run build
-npm run team:bootstrap -- --email admin@company.example --name "KAD Administrator"
-npm run team
-```
+## Please note
 
-ثم افتح `http://127.0.0.1:3000/#/login`. التفاصيل الأمنية والتشغيلية في [backend/README.md](backend/README.md).
-
-## أوامر الجودة
-
-```bash
-npm run check
-npm test
-npm run build
-```
-
-## بنية المشروع
-
-- `src/data/academy.mjs`: المسارات الخمسة والوحدات الثلاثون والأسئلة المئة والخمسون.
-- `src/app.mjs`: تجربة ELEVATE، التعلم الشخصي وواجهة الفريق.
-- `src/core`: قواعد الإكمال والتخزين والتحقق والاستعادة.
-- `backend`: خدمة الفريق، SQLite، الهوية والجلسات والصلاحيات.
-- `content`: صادرات المحتوى المنفصلة عن العرض.
-- `docs`: الهندسة والمصادر والتشغيل والخصوصية والجودة.
-- `dist`: Personal Mode ثابت وجاهز للنشر.
-
-## حدود النشر
-
-نشر Vercel يعرض Personal Mode الثابت. Team Mode يحتاج خدمة Node واحدة وقرصًا دائمًا لـSQLite وHTTPS ونسخًا احتياطية مشفرة واختبار استعادة. لا تنشر قاعدة البيانات على تخزين serverless مؤقت.
-
-المراجع الخارجية للاستزادة ولا تعني شراكة أو اعتمادًا أو ترخيص إعادة استخدام مؤسسي. المحتوى الأساسي داخل الوحدات مؤلف خصيصًا لـKAD ELEVATE ولا يعتمد على بقاء رابط خارجي متاحًا.
+The academy is not an official KAD policy, not an accredited training provider and not a source of engineering approval. Departments, career stages and skill targets are proposals until the company confirms them. Thirteen lessons are marked for review by a technical specialist. Names, logo and trademark belong to KADesigns; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md).

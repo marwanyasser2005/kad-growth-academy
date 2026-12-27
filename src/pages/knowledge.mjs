@@ -1,0 +1,30 @@
+import {esc} from "../core/dom.mjs";
+import {details} from "../core/content.mjs";
+import {on,redraw} from "../core/kit.mjs";
+import {T,dateText,tr} from "../core/store.mjs";
+import {available,can,request,signedIn} from "../core/team.mjs";
+import {icon} from "../ui/icons.mjs";
+import {alert,empty,field,linkButton,pageHead,row,rows,searchBox,section,select,tabs,tag} from "../ui/components.mjs";
+import {markButton} from "../ui/learning.mjs";
+
+export const knowledgeTabs=current=>tabs([["/knowledge",T("Overview","نظرة عامة")],["/knowledge/glossary",T("Glossary","المصطلحات")],["/knowledge/sectors",T("Sectors","القطاعات")],["/knowledge/departments",T("Departments","الأقسام")],["/knowledge/videos",T("Video lessons","دروس الفيديو")],...(available("workshops")?[["/knowledge/workshops",T("Workshops","ورش العمل")]]:[]),...(available("directory")?[["/knowledge/people",T("People","الزملاء")]]:[])],current,T("Knowledge hub","مركز المعرفة"));
+export const CATEGORIES=()=>({lesson:T("Lesson learned","درس مستفاد"),practice:T("Best practice","أفضل ممارسة"),procedure:T("Procedure","إجراء"),template:T("Template","نموذج"),reference:T("Technical reference","مرجع فني"),standard:T("Standard or code (reference)","معيار أو كود (إحالة)"),mistake:T("Common mistake","خطأ شائع"),case:T("Case study","دراسة حالة"),project:T("Project knowledge","معرفة مشروع"),software:T("Software guide","دليل برنامج"),ai:T("AI resource","مورد ذكاء اصطناعي"),faq:T("Question and answer","سؤال وجواب"),workshop:T("Workshop material","مادة ورشة"),recording:T("Recorded training","تدريب مسجل")});
+export const STATUS=()=>({draft:[T("Draft","مسودة"),"line"],review:[T("Under review","قيد المراجعة"),"info"],approved:[T("Approved","معتمد"),"ok"],published:[T("Published","منشور"),"ok"],archived:[T("Archived","مؤرشف"),"line"]});
+const GUIDE=()=>({practice:[T("Best practices","أفضل الممارسات"),"badge-check"],mistakes:[T("Common mistakes","أخطاء شائعة"),"triangle-alert"],lessons:[T("Lessons learned","دروس مستفادة"),"history"],software:[T("Software guides","أدلة البرامج"),"monitor"],standards:[T("Standards and references","المعايير والمراجع"),"scale"],ai:[T("AI resources","موارد الذكاء الاصطناعي"),"brain-circuit"]});
+const view={text:"",category:"",status:""};
+export const page={
+  details:true,title:()=>T("Knowledge hub","مركز المعرفة"),
+  async load(){return signedIn()?request("GET","/knowledge"):null;},
+  view(p,data){
+    const items=(data?.items||[]).filter(a=>(!view.category||a.category===view.category)&&(!view.status||a.status===view.status)),guides=GUIDE();
+    return `<div class="page">${pageHead(T("Knowledge hub","مركز المعرفة"),T("Short guides, terms and company knowledge in one searchable place.","أدلة قصيرة ومصطلحات ومعرفة الشركة في مكان واحد قابل للبحث."))}<div>${knowledgeTabs("/knowledge")}<div class="stack l">
+    <form data-form="hub-search" role="search">${searchBox({id:"hub-q",label:T("Search everything, in Arabic or English","ابحث في كل شيء بالعربية أو الإنجليزية")})}</form>
+    ${data?section(T("Company knowledge","معرفة الشركة"),`${data.items.length?`<div class="filters">${field({id:"k-cat",label:T("Category","التصنيف"),control:select({id:"k-cat",value:view.category,options:[["",T("All","الكل")],...Object.entries(CATEGORIES())],attrs:'data-change="k-filter" data-key="category"'})})}${data.items.some(a=>a.status!=="published")?field({id:"k-status",label:T("Status","الحالة"),control:select({id:"k-status",value:view.status,options:[["",T("All","الكل")],...Object.entries(STATUS()).map(([k,[l]])=>[k,l])],attrs:'data-change="k-filter" data-key="status"'})}):""}</div>${rows(items.map(a=>row({path:`/knowledge/article/${a.id}`,title:esc(a.title),text:`${esc(a.summary)}<br><span class="tiny muted">${CATEGORIES()[a.category]} · ${dateText(a.updatedAt)} · ${esc(a.author)}</span>`,mark:icon("file-text","s"),end:a.status==="published"?icon("chevron-right","s"):tag(...STATUS()[a.status])})))}`:empty("folder-open",T("Nothing published yet","لم يُنشر شيء بعد"),T("Write the first article. A lesson from a finished project is a good start.","اكتب أول مقال. درس من مشروع انتهى بداية جيدة."))}`,{actions:linkButton("/knowledge/write",T("Write an article","اكتب مقالًا"),{small:true,icon:"plus"})})
+    :alert("",T("Company articles need Team mode","مقالات الشركة تحتاج وضع الفريق"),T("Lessons learned, procedures and project knowledge are written, reviewed and published by your own colleagues on the company server.","الدروس المستفادة والإجراءات ومعرفة المشروعات يكتبها زملاؤك ويراجعونها وينشرونها على خادم الشركة."))}
+    ${Object.entries(guides).map(([g,[title]])=>[g,title,details.articles.filter(a=>a.group===g)]).filter(([,,l])=>l.length).map(([g,title,list])=>section(title,rows(list.map(a=>row({path:`/knowledge/guide/${a.id}`,title:esc(tr(a.title)),text:esc(tr(a.summary)),mark:icon(guides[g][1],"s"),end:`<span class="above">${markButton("guide",a.id)}</span>`})))))
+      .join("")}
+    ${section(T("More places to look","أماكن أخرى للبحث"),rows([row({path:"/knowledge/glossary",title:T("Glossary","المصطلحات"),text:T("Terms of the office in Arabic and English","مصطلحات المكتب بالعربية والإنجليزية"),mark:icon("type","s"),end:icon("chevron-right","s")}),row({path:"/resources",title:T("Templates","النماذج"),text:T("Forms that you can fill in and export","نماذج يمكنك تعبئتها وتصديرها"),mark:icon("clipboard-list","s"),end:icon("chevron-right","s")}),row({path:"/ai/documents",title:T("Company documents","مستندات الشركة"),text:T("Ask a question and get the passage with its source","اطرح سؤالًا واحصل على المقطع مع مصدره"),mark:icon("text-search","s"),end:icon("chevron-right","s")}),row({path:"/sources",title:T("Public standards and sources","المعايير والمصادر العامة"),text:T("Links to the official pages behind the lessons","روابط الصفحات الرسمية التي تعتمد عليها الدروس"),mark:icon("scale","s"),end:icon("chevron-right","s")})]))}
+    </div></div></div>`;
+  }
+};
+on({"submit hub-search":()=>{location.hash=`#/search?q=${encodeURIComponent(document.getElementById("hub-q").value.trim())}`;},"change k-filter":el=>{view[el.dataset.key]=el.value;return redraw({fields:false});}});

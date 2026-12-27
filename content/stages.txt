@@ -1,0 +1,53 @@
+// Career stages. "old" is the stage name used by releases 2 and 3. Titles are proposals, not an official KAD structure.
+=== intern
+rank: 1
+title: Intern || متدرب
+summary: Learns how the office works and completes guided tasks. || يتعلم طريقة عمل المكتب وينفذ مهام موجهة.
+levels: L1
+lessons: onb-consultancy onb-first-weeks onb-mentor connect-listen sec-phishing ai-what
+=== junior
+rank: 2
+old: emerging
+title: Junior || مبتدئ
+summary: Delivers defined tasks with regular review. || ينفذ مهام محددة مع مراجعة منتظمة.
+levels: L1 L2
+lessons: connect-listen connect-updates deliver-priorities soft-receive-feedback sec-phishing ai-prompt-parts
+=== intermediate
+rank: 3
+title: Intermediate || متوسط الخبرة
+summary: Works independently on usual tasks and supports others. || يعمل باستقلالية في المهام المعتادة ويساند الآخرين.
+levels: L2 L3
+lessons: connect-meetings soft-assertive solve-frame lead-feedback ai-summarize dig-process-map
+=== senior
+rank: 4
+old: experienced
+title: Senior || أول (Senior)
+summary: Leads complex work and reviews the work of others. || يقود الأعمال المعقدة ويراجع عمل الآخرين.
+levels: L2 L3
+lessons: connect-recommend lead-coach lead-conflict solve-judgment ai-accountability soft-influence
+=== team-leader
+rank: 5
+old: leader
+title: Team leader || قائد فريق
+summary: Delivers through a team and develops people. || يحقق النتائج من خلال فريق ويطور الأفراد.
+levels: L3 L4
+lessons: ldr-first-lead lead-delegate lead-coach ldr-safety ldr-capacity ldr-ai-adoption
+=== section-head
+rank: 6
+title: Section head || رئيس وحدة
+summary: Plans capacity and quality for several teams. || يخطط القدرات والجودة لعدة فرق.
+levels: L3 L4
+lessons: ldr-capacity ldr-performance lead-change dig-measure dat-kpi lead-succession
+=== department-manager
+rank: 7
+old: manager
+title: Department manager || مدير قسم
+summary: Sets direction, priorities and standards for a department. || يحدد اتجاه القسم وأولوياته ومعاييره.
+levels: L4 L5
+lessons: lead-strategy lead-change ldr-uncertainty dig-roadmap dig-case lead-succession
+=== director
+rank: 8
+title: Director || مدير عام أو تنفيذي
+summary: Shapes the company's focus, structure and future leaders. || يشكل تركيز الشركة وهيكلها وقادتها القادمين.
+levels: L4 L5
+lessons: lead-strategy lead-scale ldr-uncertainty dig-roadmap ai-feasibility lead-succession

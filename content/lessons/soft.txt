@@ -1,0 +1,1852 @@
+=== lead-trust
+title: Build dependable trust || بناء ثقة يمكن الاعتماد عليها
+summary: Trust grows when expectations, ownership and recovery after a miss are visible. || تنمو الثقة عندما تكون التوقعات والمسؤولية وإصلاح التعثر واضحة.
+level: L1
+skills: listening leading-people
+keys: reliability promise recovery ثقة التزام وعد
+video: P8ojeO9za84 Simon Sinek
+goal: Turn "soon" into a date, a standard and an owner || تحويل «قريبًا» إلى موعد ومستوى ومسؤول
+goal: Warn others early when a promise is at risk || تنبيه الآخرين مبكرًا عند تعرض الوعد للخطر
+goal: Repair trust after a miss || إصلاح الثقة بعد التعثر
+why: Every discipline builds on the work of another. One surprise can stop four teams. || كل تخصص يبني على عمل تخصص آخر. مفاجأة واحدة قد توقف أربعة فرق.
+case: A handover arrives late and the receiving team learns about it after the deadline. || وصل تسليم متأخرًا ولم يعرف الفريق المستلم إلا بعد الموعد.
+idea: People rely on you when your promises are specific: what, when and to what standard. || يعتمد الناس عليك عندما تكون وعودك محددة: ماذا ومتى وبأي مستوى.
+idea: Early bad news builds more trust than a late surprise. || الخبر السيئ المبكر يبني ثقة أكثر من المفاجأة المتأخرة.
+idea: After a miss, repair in three parts: own it, limit the damage, change the cause. || بعد التعثر أصلح على ثلاث خطوات: اعترف، وقلل الضرر، وغيّر السبب.
+idea: Trust in someone’s intent is different from trust in the check. Drawings still need review. || الثقة في نية الزميل لا تغني عن المراجعة. الرسومات تحتاج فحصًا دائمًا.
+step: Turn “soon” into a date, a standard and an owner. || حوّل كلمة «قريبًا» إلى موعد ومستوى ومسؤول.
+step: Set a checkpoint before the deadline, not on it. || حدد نقطة متابعة قبل الموعد وليس عنده.
+step: Warn the receiver as soon as risk appears. || حذّر الطرف المستلم فور ظهور الخطر.
+step: After a miss, say what will be different next time. || بعد التعثر، قل ما الذي سيختلف في المرة القادمة.
+weak: “Don’t worry, the MEP layouts will be with you soon.” || «لا تقلق، مخططات الـMEP ستصلك قريبًا.»
+strong: “You will get the level 1 duct layout Tuesday at 2 pm, coordinated with the ceiling. If the ceiling height changes I will tell you Monday.” || «ستصلك مخططات الدكت للدور الأول الثلاثاء الساعة 2 ظهرًا منسقة مع السقف. إذا تغير ارتفاع السقف سأبلغك يوم الاثنين.»
+diff: "Soon" cannot be planned around. A date, a standard and a warning trigger let the other team organize its week. || لا يمكن التخطيط بناءً على «قريبًا». الموعد والمستوى وإشارة التنبيه تسمح للفريق الآخر بتنظيم أسبوعه.
+mistake: Treating warmth or agreement as proof of reliability. || اعتبار الود أو الاتفاق دليلًا كافيًا على الموثوقية.
+mistake: Going silent because the news is bad || الصمت لأن الأخبار سيئة
+tip: Promise a little later than you hope and deliver on time. || عِد بموعد أبعد قليلًا مما تأمل ثم التزم به.
+tip: Keep one visible list of what you owe others. || احتفظ بقائمة واحدة ظاهرة بما عليك للآخرين.
+do sort: Can the receiver plan around it? || هل يستطيع المستلم التخطيط بناءً عليه؟
+[a] Dependable || يمكن الاعتماد عليه
+[b] Vague || غامض
+a> "Level 2 plans, checked, Sunday 11:00" || «مخططات الدور الثاني مراجعة، الأحد 11:00»
+b> "Almost finished" || «شبه منتهٍ»
+b> "As soon as possible" || «في أقرب وقت ممكن»
+a> "Draft Tuesday, final Thursday noon" || «مسودة الثلاثاء والنهائي ظهر الخميس»
+a> "I will tell you Monday if the date moves" || «سأبلغك الاثنين إذا تغير الموعد»
+q: On Monday you realize Wednesday’s structural drawings will be a day late. What do you do? || أدركت يوم الاثنين أن اللوحات الإنشائية المقررة الأربعاء ستتأخر يومًا. ماذا تفعل؟
++ Tell the architect now, with a new time and what is ready || أبلغ المعماري الآن بالموعد الجديد وما هو جاهز
+- Work late and speak up only if you are still behind on Wednesday morning || اعمل لوقت متأخر ولا تتحدث إلا إذا بقيت متأخرًا صباح الأربعاء
+- Send the incomplete drawings on time without any comment || أرسل اللوحات الناقصة في الموعد دون تعليق
+- Ask your manager to explain the delay after it happens || اطلب من مديرك شرح التأخير بعد حدوثه
+? Early notice gives the receiver time to re-plan. || الإبلاغ المبكر يمنح المستلم وقتًا لإعادة التخطيط.
+q: Which promise is most dependable? || أي وعد يمكن الاعتماد عليه أكثر؟
++ “Checked door schedule, by 11:00 Sunday.” || «جدول الأبواب مُراجع، الأحد 11 صباحًا.»
+- “I will do my very best to finish the door schedule as early as I can.” || «سأبذل أقصى جهدي لإنهاء جدول الأبواب في أقرب وقت أستطيعه.»
+- “The door schedule is almost done, just a few small items are left.” || «جدول الأبواب شبه منتهٍ، بقيت بنود صغيرة فقط.»
+- “The team is on it, you can count on us as always.” || «الفريق يعمل عليه، يمكنكم الاعتماد علينا كالعادة.»
+? It states the item, the standard and the time, so it can be verified. || يحدد البند والمستوى والموعد، فيمكن التحقق منه.
+q: You issued a plan with a wrong level and the site team noticed. What repairs trust best? || أصدرت مخططًا بمنسوب خاطئ واكتشفه فريق الموقع. ما أفضل ما يصلح الثقة؟
++ Correct it, tell everyone affected, and add a level check || صححه وأبلغ كل المتأثرين وأضف فحصًا للمناسيب
+- Correct the file and re-issue it without drawing attention to the mistake || صحح الملف وأعد إصداره دون لفت الانتباه إلى الخطأ
+- Explain that the workload that week made errors unavoidable || وضّح أن ضغط العمل ذلك الأسبوع جعل الأخطاء حتمية
+- Apologize several times to the site engineer in person || اعتذر عدة مرات لمهندس الموقع شخصيًا
+? Repair needs ownership, damage control and a changed cause. || الإصلاح يحتاج اعترافًا وتقليل ضرر وتغيير السبب.
+q: A trusted senior sends a drawing and says “no need to check it.” What is best? || أرسل زميل خبير موثوق لوحة وقال «لا داعي لمراجعتها». ما الأفضل؟
++ Do the agreed check and share what you find || أجرِ الفحص المتفق عليه وشارك النتيجة
+- Issue it immediately, since checking would show that you do not trust them || أصدرها فورًا لأن المراجعة توحي بأنك لا تثق به
+- Check it quietly and correct any errors yourself || راجعها بهدوء وصحح أي أخطاء بنفسك
+- Ask another department to take the responsibility || اطلب من قسم آخر أن يتحمل المسؤولية
+? Checks protect the project and the person; they are not a sign of distrust. || الفحص يحمي المشروع والشخص، وليس علامة عدم ثقة.
+q: A colleague missed two handovers to you. What should your next conversation aim for? || تأخر زميل في تسليمين لك. إلى ماذا ينبغي أن تهدف محادثتكما التالية؟
++ A clear promise with an earlier checkpoint || وعد واضح مع نقطة متابعة أبكر
+- Making sure the colleague understands how disappointed the whole team is || التأكد من أن الزميل يدرك مدى خيبة أمل الفريق بأكمله
+- Moving the tasks to yourself so you no longer depend on them || نقل المهام إليك حتى لا تعتمد عليه مجددًا
+- Copying managers on every future message to them || إضافة المديرين إلى كل رسالة قادمة له
+? Visible expectations and an early signal prevent the third miss. || التوقعات الواضحة والإشارة المبكرة تمنعان التعثر الثالث.
+apply: Agree one promise, owner, checkpoint and recovery action with a colleague. || اتفق مع زميل على وعد ومسؤول ونقطة متابعة وإجراء تعافٍ.
+reflect: Who is waiting for something from you now, and do they know when it will come? || من ينتظر شيئًا منك الآن؟ وهل يعرف متى سيصل؟
+take: A promise needs what, when and to what standard. || الوعد يحتاج: ماذا ومتى وبأي مستوى.
+take: Early bad news is good service. || الخبر السيئ المبكر خدمة جيدة.
+take: After a miss: own it, limit it, change the cause. || بعد التعثر: اعترف وقلل الضرر وغيّر السبب.
+refs: edmondson
+
+=== lead-feedback
+title: Give useful feedback || تقديم تغذية راجعة مفيدة
+summary: Describe the situation and behavior, explain its impact, then agree a next action. || صف الموقف والسلوك، واشرح الأثر، ثم اتفق على إجراء تالٍ.
+level: L2
+skills: coaching
+keys: SBI feedback review comments ملاحظات تغذية راجعة مراجعة
+video: MmkTKE5B7Q4 Harvard Business Review
+goal: Build a comment with situation, behavior and impact || بناء ملاحظة من الموقف والسلوك والأثر
+goal: Choose the right time and place || اختيار الوقت والمكان المناسبين
+goal: Give praise that people can repeat || تقديم ثناء يمكن تكراره
+why: Design work improves through review. When comments sound personal, people hide drawings until it is too late. || يتحسن التصميم بالمراجعة. وعندما تبدو الملاحظات شخصية يخفي الناس رسوماتهم حتى يفوت الوقت.
+case: A technically correct review note leaves its receiver defensive and unclear. || ملاحظة مراجعة صحيحة تقنيًا تركت متلقيها مدافعًا وغير واضح.
+idea: Use Situation–Behavior–Impact: when it was, what you saw, what it caused. || استخدم نموذج الموقف–السلوك–الأثر: متى حدث، وماذا رأيت، وما الذي نتج عنه.
+idea: Comment on the drawing or the action, never the person’s character. || علّق على اللوحة أو التصرف، وليس على شخصية الزميل.
+idea: End with one next action and a question. Feedback is a conversation. || اختم بإجراء واحد وسؤال. التغذية الراجعة حوار.
+idea: Give positive feedback with the same detail, so good practice is repeated. || قدّم الثناء بنفس التفصيل حتى تتكرر الممارسة الجيدة.
+step: Choose one specific, recent example. || اختر مثالًا واحدًا محددًا وحديثًا.
+step: Describe what you saw before you say what you think. || صف ما رأيته قبل أن تقول رأيك.
+step: Explain the impact on the user, site, cost or team. || اشرح الأثر على المستخدم أو الموقع أو التكلفة أو الفريق.
+step: Ask for their view and agree the next step. || اسأل عن رأيه واتفقا على الخطوة التالية.
+weak: “Your drawings are always careless. Pay more attention.” || «لوحاتك مهملة دائمًا. انتبه أكثر.»
+strong: “In yesterday’s section A-A, two beam depths differ from the structural plan. The contractor could order wrong formwork. Can we compare it together, then add this to your checklist?” || «في قطاع A-A أمس، عمق كمرتين مختلف عن المخطط الإنشائي، وقد يطلب المقاول شدة خاطئة. هل نقارنه معًا ثم نضيفه إلى قائمة الفحص؟»
+diff: The weak comment judges a person and gives no fact. The strong one names a sheet, a difference and a consequence, and offers help. || الملاحظة الضعيفة تحكم على شخص دون حقيقة. أما القوية فتذكر لوحة واختلافًا ونتيجة وتعرض المساعدة.
+mistake: Judging personality instead of describing observable behavior. || الحكم على الشخصية بدل وصف سلوك يمكن ملاحظته.
+mistake: Saving comments for the annual review || تأجيل الملاحظات إلى التقييم السنوي
+tip: Start with "In yesterday's..." to force a specific example. || ابدأ بعبارة «في ... أمس» لتلتزم بمثال محدد.
+tip: Say one thing. A list of ten is a verdict, not feedback. || قل شيئًا واحدًا. قائمة من عشر نقاط حكم وليست ملاحظة.
+do rewrite: Improve this comment. Then check it against the three criteria. || حسّن هذه الملاحظة ثم راجعها بالمعايير الثلاثة.
+* "You never check your sheets before sending them." || «أنت لا تراجع لوحاتك أبدًا قبل إرسالها.»
+# It names one real sheet and date || تذكر لوحة وتاريخًا محددين
+# It describes what was seen, not the person || تصف ما شوهد وليس الشخص
+# It states an effect and one next step || توضح أثرًا وخطوة تالية واحدة
+! "On sheet A-201 sent on Sunday, three door tags are missing. The contractor asked about them today. Can you run the door checklist before the next issue?" || «في اللوحة A-201 المرسلة الأحد تنقص ثلاثة أكواد أبواب، وسأل عنها المقاول اليوم. هل تستخدم قائمة فحص الأبواب قبل الإصدار القادم؟»
+q: Which comment follows Situation–Behavior–Impact? || أي ملاحظة تتبع نموذج الموقف–السلوك–الأثر؟
++ “In today’s review you skipped the ramp slope, so the client could not approve it.” || «في مراجعة اليوم تجاوزت ميل المنحدر، فلم يستطع العميل اعتماده.»
+- “You need to be more professional and better prepared when we have clients in the room.” || «يجب أن تكون أكثر احترافية واستعدادًا عندما يكون العملاء معنا في الاجتماع.»
+- “People are saying that your presentations are difficult to follow.” || «يقول البعض إن عروضك صعبة المتابعة.»
+- “Good job overall, just work on the small details.” || «عمل جيد عمومًا، فقط انتبه للتفاصيل الصغيرة.»
+? It names the moment, the action and the consequence. || تحدد اللحظة والتصرف والنتيجة.
+q: Your review comment was right, but the designer became defensive. What do you try next? || كانت ملاحظتك صحيحة لكن المصمم أصبح مدافعًا. ماذا تجرب بعد ذلك؟
++ Ask how they saw it, then return to the impact || اسأله كيف رأى الأمر ثم عد إلى الأثر
+- Repeat the comment more firmly so that the technical point is not lost || كرر الملاحظة بحزم أكبر حتى لا تضيع النقطة الفنية
+- Drop the topic and correct the drawing yourself later || اترك الموضوع وصحح اللوحة بنفسك لاحقًا
+- Send the comment to the whole team as a general reminder || أرسل الملاحظة للفريق كله كتذكير عام
+? Listening lowers the defense; the impact keeps the standard. || الاستماع يخفف الدفاع، والأثر يحافظ على المعيار.
+q: When is the best time to raise a serious error found in a team meeting? || متى يكون أفضل وقت لمناقشة خطأ جسيم اكتُشف في اجتماع الفريق؟
++ Fix the risk now, discuss the person’s part privately soon after || عالج الخطر الآن، وناقش دور الشخص على انفراد بعدها بقليل
+- Discuss everything in the meeting so everyone learns from the person’s mistake || ناقش كل شيء في الاجتماع ليتعلم الجميع من خطأ الشخص
+- Keep it for the annual performance review || احتفظ به لتقييم الأداء السنوي
+- Wait until the person asks for feedback || انتظر حتى يطلب الشخص الملاحظات
+? Safety and the project come first; dignity is protected by privacy. || المشروع والسلامة أولًا، والخصوصية تحفظ الكرامة.
+q: Which positive feedback is most likely to be repeated in future work? || أي ثناء يزيد احتمال تكرار السلوك الجيد؟
++ “Your clash list by zone saved us an hour in coordination.” || «قائمة التعارضات حسب المنطقة وفرت علينا ساعة في التنسيق.»
+- “You are honestly one of the most talented people we have in the office.” || «أنت بصراحة من أكثر الأشخاص موهبة لدينا في المكتب.»
+- “Everything was perfect, keep going exactly like that.” || «كل شيء كان مثاليًا، استمر هكذا تمامًا.»
+- “Thank you all for the great effort this month.” || «شكرًا لكم جميعًا على المجهود الرائع هذا الشهر.»
+? It names the behavior and its value, so it can be repeated. || تسمي السلوك وقيمته، فيمكن تكراره.
+q: You receive vague feedback: “the presentation was weak.” What is your best response? || تلقيت ملاحظة عامة: «العرض كان ضعيفًا». ما أفضل رد؟
++ “Which slide lost you, and what did you need there?” || «أي شريحة لم تكن واضحة؟ وماذا كنت تحتاج فيها؟»
+- “I had only one evening to prepare it, and the plans arrived very late.” || «كان لدي مساء واحد فقط للتحضير، ووصلت المخططات متأخرة جدًا.»
+- “Thank you, I will redesign all of the slides.” || «شكرًا، سأعيد تصميم كل الشرائح.»
+- “Other people told me that it was clear.” || «أخبرني آخرون أنه كان واضحًا.»
+? A specific question turns an opinion into something you can act on. || السؤال المحدد يحول الرأي إلى شيء يمكن العمل عليه.
+apply: Draft one SBI feedback conversation and one question that invites response. || اكتب محادثة تغذية راجعة وفق SBI وسؤالًا يفتح باب الرد.
+reflect: Which comment have you been avoiding, and what fact could start it? || ما الملاحظة التي تتجنبها؟ وما الحقيقة التي يمكن أن تبدأ بها؟
+take: Situation, behavior, impact. || الموقف ثم السلوك ثم الأثر.
+take: Comment on the work, not the person. || علّق على العمل وليس الشخص.
+take: End with one step and a question. || اختم بخطوة واحدة وسؤال.
+
+=== lead-conflict
+title: Work with disagreement || إدارة الاختلاف
+summary: Healthy conflict separates interests, evidence and constraints from personal judgment. || يفصل الخلاف الصحي بين المصالح والأدلة والقيود وبين الحكم الشخصي.
+level: L3
+skills: collaboration
+pre: connect-listen
+keys: conflict disagreement architecture structure MEP خلاف تعارض
+video: 53VDbPb2X0A Edraak
+goal: Separate positions from interests || التمييز بين المواقف والمصالح
+goal: Agree criteria before comparing solutions || الاتفاق على المعايير قبل مقارنة الحلول
+goal: Escalate a trade-off without blame || رفع المفاضلة للإدارة دون لوم
+why: In a multidisciplinary office disagreement is normal. Handled well, it finds the problem on paper and not on site. || الاختلاف طبيعي في مكتب متعدد التخصصات. وإذا أُدير جيدًا فإنه يكشف المشكلة على الورق لا في الموقع.
+case: Two disciplines defend different solutions to the same client constraint. || يدافع تخصصان عن حلين مختلفين لقيد واحد لدى العميل.
+idea: A position is what someone demands. An interest is why it matters to them. || الموقف هو ما يطلبه الشخص، والمصلحة هي سبب أهميته له.
+idea: Most design disputes are about unstated constraints, not about people. || معظم خلافات التصميم سببها قيود غير معلنة وليس الأشخاص.
+idea: Agree the criteria first, then compare the options against them. || اتفقوا على المعايير أولًا ثم قارنوا البدائل بها.
+idea: If you cannot agree, escalate the trade-off together, not a complaint about each other. || إذا لم تتفقا فارفعا المفاضلة معًا، لا شكوى أحدكما من الآخر.
+step: Say the shared aim aloud. || اذكر الهدف المشترك بصوت واضح.
+step: Ask each side what the constraint protects. || اسأل كل طرف عمّا يحميه القيد.
+step: Write the criteria before the solutions. || اكتب المعايير قبل الحلول.
+step: Test one reversible option, or escalate with both views. || اختبر بديلًا يمكن الرجوع عنه، أو ارفع الأمر بوجهتي النظر.
+weak: “Structure always ruins our design with their columns.” || «الإنشائي دائمًا يفسد تصميمنا بأعمدته.»
+strong: “We both need an open lobby that stands up safely. You need a shorter span, we need a clear entrance view. Can we test two column lines against cost and view?” || «كلانا يريد ردهة مفتوحة وآمنة. أنتم تحتاجون بحرًا أقصر ونحن نحتاج رؤية واضحة للمدخل. هل نختبر خطين للأعمدة من حيث التكلفة والرؤية؟»
+diff: The weak sentence attacks a team. The strong one states a shared aim, both needs and a test, so people solve the same problem. || الجملة الضعيفة تهاجم فريقًا. أما القوية فتذكر هدفًا مشتركًا واحتياجين واختبارًا، فيحل الجميع المشكلة نفسها.
+mistake: Forcing quick agreement before naming the real trade-off. || فرض اتفاق سريع قبل تسمية المفاضلة الحقيقية.
+mistake: Copying more managers instead of clarifying the constraint || إضافة مديرين أكثر إلى الرسائل بدل توضيح القيد
+tip: Draw both constraints on one section. A picture calms a debate. || ارسم القيدين على قطاع واحد، فالصورة تهدئ النقاش.
+tip: Ask "What would make this acceptable for you?" || اسأل: «ما الذي يجعل هذا مقبولًا لك؟»
+do match: Match the position with the interest behind it. || وصّل الموقف بالمصلحة التي وراءه.
+= "The duct must stay here." || «يجب أن يبقى الدكت هنا.» || Air has to reach the far rooms || يجب أن يصل الهواء إلى الغرف البعيدة
+= "No column in the lobby." || «لا عمود في الردهة.» || Guests should see the reception at once || يجب أن يرى النزلاء الاستقبال فورًا
+= "We need the drawings today." || «نحتاج الرسومات اليوم.» || The contractor orders steel tomorrow || يطلب المقاول الحديد غدًا
+= "This material is not acceptable." || «هذه المادة غير مقبولة.» || Cleaning costs must stay low || يجب أن تبقى تكلفة التنظيف منخفضة
+q: Architecture wants a 3.2 m ceiling and MEP says 2.8 m. What do you ask first? || يريد المعماري سقفًا 3.2 م ويقول الـMEP إن الممكن 2.8 م. ماذا تسأل أولًا؟
++ “What does each height protect?” || «ما الذي يحميه كل ارتفاع؟»
+- “Can both of you accept 3.0 m so that we can close this point today?” || «هل يمكنكما قبول 3.0 م لنغلق هذه النقطة اليوم؟»
+- “Which of you spoke to the client last?” || «من منكما تحدث مع العميل آخر مرة؟»
+- “Whose drawing was issued first?” || «أي لوحة صدرت أولًا؟»
+? Interests reveal options, such as rerouting ducts in one zone only. || المصالح تكشف بدائل، مثل تغيير مسار الدكت في منطقة واحدة فقط.
+q: Two leads repeat the same arguments for 20 minutes. What moves the discussion? || يكرر قائدان الحجج نفسها منذ 20 دقيقة. ما الذي يحرك النقاش؟
++ Agree criteria, then score both options || الاتفاق على معايير ثم تقييم البديلين
+- Give each side another ten minutes to present its full argument again || منح كل طرف عشر دقائق أخرى لعرض حجته كاملة من جديد
+- Vote quickly, since the majority is usually right || التصويت بسرعة لأن الأغلبية محقة عادة
+- End the meeting and let time solve it || إنهاء الاجتماع وترك الوقت يحل الأمر
+? Shared criteria turn a contest into a comparison. || المعايير المشتركة تحول المنافسة إلى مقارنة.
+q: You must escalate a disagreement. Which message is best? || عليك رفع خلاف للإدارة. أي رسالة أفضل؟
++ “Two options, their trade-offs, and we need a decision by Tuesday.” || «بديلان ومفاضلاتهما، ونحتاج قرارًا بحلول الثلاثاء.»
+- “The structural team is refusing to cooperate and this is delaying the project.” || «الفريق الإنشائي يرفض التعاون وهذا يؤخر المشروع.»
+- “Please join our next meeting, we have a small issue.” || «من فضلك احضر اجتماعنا القادم، لدينا مشكلة صغيرة.»
+- “We tried everything, please tell us what to do.” || «جربنا كل شيء، أخبرنا ماذا نفعل.»
+? It gives the decision maker what is needed, without blame. || تعطي صاحب القرار ما يحتاجه دون لوم.
+q: In a meeting a colleague says “your team never listens.” What is a useful reply? || قال زميل في اجتماع «فريقكم لا يستمع أبدًا». ما الرد المفيد؟
++ “Which point did we miss? Let’s look at it now.” || «أي نقطة فاتتنا؟ لننظر فيها الآن.»
+- “That is not true, we answered all of your comments within the last two weeks.” || «هذا غير صحيح، أجبنا عن كل ملاحظاتكم خلال الأسبوعين الماضيين.»
+- “Let’s keep this professional, please.” || «لنحافظ على المهنية من فضلك.»
+- “Your team does exactly the same thing.” || «فريقكم يفعل الشيء نفسه تمامًا.»
+? It turns a general accusation into a specific, solvable item. || يحول الاتهام العام إلى بند محدد يمكن حله.
+q: When is quick compromise the wrong choice? || متى يكون الحل الوسط السريع خيارًا خاطئًا؟
++ When it breaks a safety or code requirement || عندما يخالف اشتراط سلامة أو كود
+- When both of the teams have already spent a lot of time on the discussion || عندما يكون الفريقان قد أمضيا وقتًا طويلًا في النقاش
+- When one team is more senior than the other || عندما يكون أحد الفريقين أقدم من الآخر
+- When the two options cost about the same || عندما تكون تكلفة البديلين متقاربة
+? Non-negotiable requirements are criteria, not bargaining chips. || الاشتراطات الملزمة معايير وليست أوراق تفاوض.
+apply: Map the shared aim, each interest, the evidence and a reversible next test. || ارسم الهدف المشترك ومصلحة كل طرف والدليل واختبارًا تاليًا قابلًا للعكس.
+reflect: In your last disagreement, what was the other side trying to protect? || في آخر خلاف لك، ما الذي كان الطرف الآخر يحاول حمايته؟
+take: Ask what the constraint protects. || اسأل عمّا يحميه القيد.
+take: Criteria first, solutions second. || المعايير أولًا ثم الحلول.
+take: Safety and code are not negotiable. || السلامة والكود ليسا محل تفاوض.
+
+=== connect-listen
+title: Listen to understand || الاستماع للفهم
+summary: Useful listening tests meaning, emotion and missing context before offering a response. || يختبر الاستماع المفيد المعنى والشعور والسياق الناقص قبل تقديم الرد.
+level: L1
+skills: listening
+keys: active listening paraphrase client الاستماع الفعال الإنصات
+video: aDMtx5ivKK0 Harvard Business Review
+goal: Repeat a client's concern so that they confirm it || إعادة صياغة قلق العميل بحيث يؤكده
+goal: Ask one question that finds the need behind a request || طرح سؤال واحد يكشف الحاجة وراء الطلب
+goal: Record what you heard on the same day || توثيق ما سمعته في اليوم نفسه
+why: A concern that nobody understood comes back as a late change. Two minutes of listening cost less than a revised drawing set. || القلق الذي لم يفهمه أحد يعود كتعديل متأخر. دقيقتان من الاستماع أرخص من إعادة مجموعة رسومات.
+case: A client repeats a concern while the team keeps defending the solution. || كرر عميل مخاوفه بينما واصل الفريق الدفاع عن الحل.
+idea: Repeat the meaning, not the words: “So the main worry is noise at night?” || أعد المعنى وليس الكلمات: «إذن القلق الأساسي هو الضوضاء ليلًا؟»
+idea: A repeated complaint means the person does not feel understood yet. || الشكوى المتكررة تعني أن الشخص لا يشعر بعد بأنه مفهوم.
+idea: Clients often ask for a solution. Listen for the problem behind it. || كثيرًا ما يطلب العميل حلًا. استمع للمشكلة التي خلفه.
+idea: Confirm in writing what you heard, within the same day. || أكد كتابةً ما سمعته في اليوم نفسه.
+step: Let the person finish before you explain anything. || دع الشخص يكمل قبل أن تشرح أي شيء.
+step: Say the meaning back in one sentence. || أعد المعنى في جملة واحدة.
+step: Ask one clarifying question. || اسأل سؤالًا توضيحيًا واحدًا.
+step: Confirm the need and the next step in writing. || أكد الحاجة والخطوة التالية كتابةً.
+weak: Client: “The entrance feels small.” Designer: “It is 6 meters, that is above the standard.” || العميل: «المدخل يبدو صغيرًا.» المصمم: «عرضه 6 أمتار، وهذا أعلى من المعتاد.»
+strong: “When you say small, do you mean when arriving by car or walking in?” “By car.” “So visibility from the road matters most. Let me confirm that by email.” || «عندما تقول صغيرًا، هل تقصد عند الوصول بالسيارة أم عند الدخول؟» «بالسيارة.» «إذن الأهم هو الظهور من الطريق. سأؤكد ذلك بالبريد.»
+diff: The weak reply defends a number. The strong one finds out that "small" means "hard to see from the road", which changes the solution. || الرد الضعيف يدافع عن رقم. أما القوي فيكتشف أن «صغير» تعني «غير ظاهر من الطريق»، وهذا يغيّر الحل.
+mistake: Waiting silently for a chance to reply. || الانتظار بصمت لفرصة الرد.
+mistake: Offering a solution while the person is still explaining || تقديم حل والشخص ما زال يشرح
+tip: Write the client's own words in your notes, not your interpretation. || اكتب كلمات العميل كما قالها وليس تفسيرك لها.
+tip: If you feel the need to defend, ask a question first. || إذا شعرت برغبة في الدفاع فاسأل سؤالًا أولًا.
+do sort: Is each reply a paraphrase, a question or a defense? || هل كل رد إعادة صياغة أم سؤال أم دفاع؟
+[a] Paraphrase || إعادة صياغة
+[b] Clarifying question || سؤال توضيحي
+[c] Defense || دفاع
+a> "So the delivery entrance worries you more than the lobby." || «إذن مدخل التوريد يقلقك أكثر من الردهة.»
+b> "At what time of day does the queue start?" || «في أي وقت من اليوم يبدأ الطابور؟»
+c> "The standard allows this width." || «المواصفة تسمح بهذا العرض.»
+a> "You want fewer steps between the car and the reception." || «تريد خطوات أقل بين السيارة والاستقبال.»
+c> "We already explained that last month." || «شرحنا ذلك بالفعل الشهر الماضي.»
+b> "Which guests use this door most?" || «أي نزلاء يستخدمون هذا الباب أكثر؟»
+q: A client says for the third time that the parking “won’t work.” What do you do? || يقول العميل للمرة الثالثة إن الجراج «لن ينجح». ماذا تفعل؟
++ Ask him to describe the moment when it fails, then repeat back what you understood || اطلب منه وصف اللحظة التي يفشل فيها ثم أعد عليه ما فهمته
+- Show the parking calculation again || اعرض حسابات الجراج مرة أخرى
+- Assure him that the traffic consultant has already approved it and show the signed report || طمئنه بأن استشاري المرور اعتمده بالفعل واعرض عليه التقرير الموقع
+- Move on to the next item to save time || انتقل إلى البند التالي لتوفير الوقت
+? Repetition signals an unheard concern, not missing data. || التكرار دليل على قلق غير مسموع وليس نقصًا في البيانات.
+q: The client asks for “a glass façade like that tower.” What is the best question? || طلب العميل «واجهة زجاجية مثل ذلك البرج». ما أفضل سؤال؟
++ “What do you like most about it?” || «ما أكثر ما يعجبك فيها؟»
+- “Do you know how much a façade like that costs to build and clean?” || «هل تعرف تكلفة تنفيذ وتنظيف واجهة كهذه؟»
+- “Which glass supplier did they use?” || «أي مورد زجاج استخدموه؟»
+- “Should we copy it exactly?” || «هل ننسخها تمامًا؟»
+? The answer may be light, status or view, each with other solutions. || قد تكون الإجابة الضوء أو المكانة أو الإطلالة، ولكل منها حلول أخرى.
+q: Which sentence is a true paraphrase? || أي جملة تعد إعادة صياغة حقيقية؟
++ “So the school opening date is fixed, and phasing is acceptable. Is that right?” || «إذن موعد افتتاح المدرسة ثابت، والتنفيذ على مراحل مقبول. هل هذا صحيح؟»
+- “I hear you, and I completely understand.” || «أسمعك وأفهمك تمامًا.»
+- “Yes, but phasing always costs more.” || «نعم، لكن التنفيذ على مراحل يكلف أكثر دائمًا.»
+- “We had the same situation in another school project, and we solved it by working at night.” || «مررنا بالموقف نفسه في مشروع مدرسة آخر، وعالجناه وقتها بالعمل ليلًا شهرًا كاملًا.»
+? It restates the meaning and invites correction. || تعيد المعنى وتترك مجالًا للتصحيح.
+q: During a call you are already preparing your reply. What is the risk? || أثناء مكالمة بدأت تجهز ردك. ما الخطر؟
++ Missing the constraint that changes the answer || أن يفوتك القيد الذي يغير الإجابة
+- Looking less confident than the other consultants who are in the call || أن تبدو أقل ثقة من الاستشاريين الآخرين في المكالمة
+- Speaking too slowly || أن تتحدث ببطء
+- None, as long as you take notes || لا خطر ما دمت تدوّن الملاحظات
+? Preparing a reply takes attention from new information. || تجهيز الرد يسحب الانتباه من المعلومات الجديدة.
+q: After a long client meeting, what best protects both sides? || بعد اجتماع طويل مع العميل، ما الذي يحمي الطرفين أفضل؟
++ A same-day note of needs, decisions and open points, asking for corrections || ملخص في اليوم نفسه بالاحتياجات والقرارات والنقاط المفتوحة مع طلب التصحيح
+- A full recording that is kept on file || تسجيل كامل محفوظ في الملف
+- A verbal summary to your own team || ملخص شفهي لفريقك
+- Revised drawings sent to the client the same evening, so that they see fast progress || رسومات معدلة تُرسل إلى العميل في المساء نفسه حتى يرى تقدمًا سريعًا وملموسًا
+? Written confirmation exposes misunderstanding while it is cheap. || التأكيد المكتوب يكشف سوء الفهم وهو رخيص التكلفة.
+apply: Use paraphrase, one clarifying question and a confirmation of the real need. || استخدم إعادة الصياغة وسؤال توضيح وتأكيدًا للحاجة الحقيقية.
+reflect: Think of a comment you answered too quickly this month. What need was behind it? || تذكّر ملاحظة رددت عليها بسرعة هذا الشهر. ما الحاجة التي كانت وراءها؟
+take: Say the meaning back before you explain. || أعد المعنى قبل أن تشرح.
+take: A repeated complaint is a request to be understood. || الشكوى المتكررة طلب للفهم.
+take: Confirm in writing the same day. || أكد كتابةً في اليوم نفسه.
+
+=== connect-updates
+title: Write decision-ready updates || كتابة تحديثات تساعد على القرار
+summary: A strong update states status, evidence, risk, decision needed and next owner. || يذكر التحديث القوي الحالة والدليل والمخاطر والقرار المطلوب والمسؤول التالي.
+level: L1
+skills: communication
+keys: status update email report تحديث حالة تقرير رسالة
+goal: Put the status or decision in the first line || وضع الحالة أو القرار في السطر الأول
+goal: Support a status with one number || دعم الحالة برقم واحد
+goal: Ask for a decision with a date and a consequence || طلب قرار بموعد ونتيجة واضحة
+why: Managers read many updates on a phone. If the decision is in paragraph four, the project waits. || يقرأ المديرون تحديثات كثيرة على الهاتف. إذا كان القرار في الفقرة الرابعة فالمشروع ينتظر.
+case: A long project email describes activity but hides a blocked decision. || بريد مشروع طويل يصف النشاط لكنه يخفي قرارًا متعثرًا.
+idea: Put the decision or status in the first line. Many readers stop there. || ضع القرار أو الحالة في السطر الأول، فكثيرون يتوقفون عنده.
+idea: Five lines are enough: status, evidence, risk, ask, next step. || خمسة أسطر تكفي: الحالة، الدليل، الخطر، الطلب، الخطوة التالية.
+idea: “On track” needs proof: what was finished against what was planned. || عبارة «في المسار» تحتاج دليلًا: ما أُنجز مقابل ما خُطط.
+idea: Give a decision date and say what happens if there is no answer. || حدد موعد القرار ووضّح ما يحدث إذا لم يصل رد.
+step: Write the ask first, then build the message around it. || اكتب الطلب أولًا ثم ابنِ الرسالة حوله.
+step: Use one number as evidence. || استخدم رقمًا واحدًا كدليل.
+step: Name one owner and one date for the next step. || حدد مسؤولًا وموعدًا للخطوة التالية.
+step: Delete anything the reader does not need to decide. || احذف كل ما لا يحتاجه القارئ لاتخاذ القرار.
+weak: “Dear all, the team worked hard this week on many items and coordination is ongoing...” || «السادة الزملاء، بذل الفريق جهدًا كبيرًا هذا الأسبوع في بنود كثيرة والتنسيق مستمر...»
+strong: “Status: at risk. 14 of 20 sheets checked. Risk: lift supplier data is missing. Ask: choose supplier A or B by Tuesday. Next: Omar issues the core plans Thursday.” || «الحالة: معرضة للتأخير. روجعت 14 من 20 لوحة. الخطر: بيانات مورد المصاعد ناقصة. الطلب: اختيار المورد أ أو ب بحلول الثلاثاء. التالي: يصدر عمر مخططات النواة الخميس.»
+diff: The weak update describes effort. The strong one gives a status, a number, a risk, a choice and an owner, so someone can act. || التحديث الضعيف يصف المجهود. أما القوي فيقدم حالة ورقمًا وخطرًا واختيارًا ومسؤولًا، فيستطيع أحد أن يتصرف.
+mistake: Equating detail with clarity. || مساواة كثرة التفاصيل بالوضوح.
+mistake: Hiding a delay in a long list of activities || إخفاء التأخير داخل قائمة أنشطة طويلة
+tip: Read your first line only. Would the reader know what to do? || اقرأ السطر الأول فقط. هل سيعرف القارئ ماذا يفعل؟
+tip: Use the same five headings every week, so readers find things fast. || استخدم نفس العناوين الخمسة كل أسبوع ليجد القارئ ما يريد بسرعة.
+do spot: Select the parts of this update that hide the decision. || اختر أجزاء التحديث التي تخفي القرار.
+* The team worked very hard this week. || بذل الفريق مجهودًا كبيرًا هذا الأسبوع. || Effort is not a status. || المجهود ليس حالة.
+. 14 of 20 sheets are checked. || روجعت 14 لوحة من 20.
+* Coordination is ongoing on many points. || التنسيق مستمر في نقاط كثيرة. || It names no point, owner or date. || لا يذكر نقطة أو مسؤولًا أو موعدًا.
+. Lift data is missing, so the core cannot be issued. || بيانات المصاعد ناقصة، لذلك لا يمكن إصدار النواة.
+* We hope to receive some feedback soon. || نأمل في وصول بعض الملاحظات قريبًا. || Ask for a named decision by a date. || اطلب قرارًا محددًا بموعد.
+. Omar issues the core plans on Thursday. || يصدر عمر مخططات النواة يوم الخميس.
+q: What belongs in the first line of an update to a busy director? || ما الذي يوضع في السطر الأول من تحديث لمدير مشغول؟
++ The decision needed and its date || القرار المطلوب وموعده
+- A short thank-you to every department that contributed this week || شكر قصير لكل الأقسام التي ساهمت هذا الأسبوع
+- The project’s background || خلفية المشروع
+- The list of attached files || قائمة الملفات المرفقة
+? The reader should know at once what is expected. || يجب أن يعرف القارئ فورًا ما المتوقع منه.
+q: Which status line gives real evidence? || أي سطر حالة يقدم دليلًا حقيقيًا؟
++ “18 of 24 RFIs answered; 2 of the 6 open ones block concrete works.” || «أُجيب عن 18 من 24 استفسارًا، واثنان من الستة المفتوحة يوقفان أعمال الخرسانة.»
+- “RFIs are progressing well.” || «الاستفسارات تتقدم بشكل جيد.»
+- “The team is fully focused on RFIs.” || «الفريق يركز تمامًا على الاستفسارات.»
+- “Most of the RFIs are nearly complete, and the team is working very hard on the rest.” || «معظم الاستفسارات اكتملت تقريبًا، والفريق يعمل بجد كبير على إنهاء الباقي منها.»
+? Numbers plus impact let the reader judge urgency. || الأرقام مع الأثر تساعد القارئ على تقدير الأولوية.
+q: You need a client decision by Sunday or the tender slips. How do you write it? || تحتاج قرارًا من العميل بحلول الأحد وإلا تأخر الطرح. كيف تكتب ذلك؟
++ “Please confirm by Sunday; after that, tender moves by one week.” || «نرجو التأكيد بحلول الأحد، وبعده يتأخر الطرح أسبوعًا.»
+- “We would really appreciate your kind feedback whenever it is convenient for you.” || «سنقدر كثيرًا تفضلكم بإبداء الرأي في الوقت المناسب لكم.»
+- “URGENT!!! Reply immediately.” || «عاجل جدًا!!! الرد فورًا.»
+- “As we told you before, this is late.” || «كما أخبرناكم من قبل، هذا متأخر.»
+? Date plus consequence is clear and polite. || الموعد مع النتيجة واضح ومهذب.
+q: Your update is two pages long. What do you cut first? || تحديثك من صفحتين. ماذا تحذف أولًا؟
++ Activity that changes nothing for the reader, such as meetings attended || الأنشطة التي لا تغير شيئًا للقارئ مثل الاجتماعات التي حضرتها
+- The risk || الخطر
+- The date of the next step, because the reader can still ask for it later || موعد الخطوة التالية، لأن القارئ يستطيع أن يسأل عنه لاحقًا إذا احتاج
+- The name of the owner || اسم المسؤول
+? Activity is not progress; risk, owner and date drive action. || النشاط ليس تقدمًا، أما الخطر والمسؤول والموعد فتحرك العمل.
+q: The project is late, and you fear the reaction. What is the best update? || المشروع متأخر وتخشى رد الفعل. ما أفضل تحديث؟
++ State the delay, its cause and the recovery options || اذكر التأخير وسببه وخيارات التعافي
+- Report “on track” and try to recover the lost days during next week || اكتب «في المسار» وحاول تعويض الأيام الضائعة الأسبوع القادم
+- Skip the update this week || لا ترسل تحديثًا هذا الأسبوع
+- Mention it in the last paragraph only || اذكره في الفقرة الأخيرة فقط
+? Leaders can help only with a problem they can see. || لا يستطيع القادة المساعدة إلا في مشكلة يرونها.
+apply: Rewrite one update in five lines: status, evidence, risk, ask and next step. || أعد كتابة تحديث في خمسة أسطر: الحالة والدليل والمخاطر والطلب والخطوة التالية.
+reflect: Which of your regular updates could become five lines? || أي تحديث منتظم ترسله يمكن أن يصبح خمسة أسطر؟
+take: Decision first, details after. || القرار أولًا ثم التفاصيل.
+take: One number is worth a paragraph. || رقم واحد يغني عن فقرة.
+take: Say what happens if there is no answer. || وضّح ما يحدث إذا لم يصل رد.
+
+=== connect-meetings
+title: Design useful meetings || تصميم اجتماعات مفيدة
+summary: A meeting needs a purpose, prepared inputs, decision method and recorded ownership. || يحتاج الاجتماع هدفًا ومدخلات معدة وطريقة قرار ومسؤولية مسجلة.
+level: L2
+skills: communication collaboration
+keys: agenda minutes coordination meeting اجتماع محضر جدول أعمال
+goal: Decide whether a meeting is needed || تحديد ما إذا كان الاجتماع ضروريًا
+goal: Write an agenda item as a question to answer || صياغة بند جدول الأعمال كسؤال يحتاج إجابة
+goal: Close with actions, owners and dates || إنهاء الاجتماع بإجراءات ومسؤولين ومواعيد
+why: One hour with eight people is a full working day. It should end with a decision that eight people can use. || ساعة مع ثمانية أشخاص تساوي يوم عمل كامل. لذلك يجب أن تنتهي بقرار يستفيد منه الثمانية.
+case: Ten people join a weekly meeting to hear information that could be read. || يحضر عشرة أشخاص اجتماعًا أسبوعيًا لسماع معلومات يمكن قراءتها.
+idea: If there is no decision, problem or alignment to reach, send a note instead. || إذا لم يكن هناك قرار أو مشكلة أو توافق مطلوب فأرسل رسالة بدل الاجتماع.
+idea: Invite people who decide, people who know, and people who must act. No one else. || ادعُ من يقرر ومن يعرف ومن سينفذ فقط.
+idea: Send inputs a day before: the drawings, the options and the question. || أرسل المدخلات قبل يوم: الرسومات والبدائل والسؤال.
+idea: End by reading aloud each action, owner and date. || اختم بقراءة كل إجراء ومسؤوله وموعده بصوت مسموع.
+step: Write the question the meeting must answer. || اكتب السؤال الذي يجب أن يجيب عنه الاجتماع.
+step: Choose who is truly needed. || اختر من تحتاجهم فعلًا.
+step: Share the inputs a day earlier. || شارك المدخلات قبل يوم.
+step: Close with actions, owners and dates, then send them. || اختم بالإجراءات والمسؤولين والمواعيد ثم أرسلها.
+weak: “Weekly coordination meeting – all teams – 2 hours.” || «اجتماع التنسيق الأسبوعي – كل الفرق – ساعتان.»
+strong: “40 min, Zone B ceiling: choose the duct route. Read options 1–2 before. Needed: Architecture, MEP, Structure. We stop when the route is chosen.” || «40 دقيقة، سقف المنطقة ب: اختيار مسار الدكت. اقرأ البديلين 1 و2 قبل الحضور. المطلوب: المعماري والـMEP والإنشائي. ننتهي عند اختيار المسار.»
+diff: The weak invitation names a habit. The strong one names a decision, the people who can make it and when the meeting ends. || الدعوة الضعيفة تسمي عادة. أما القوية فتحدد قرارًا ومن يستطيع اتخاذه ومتى ينتهي الاجتماع.
+mistake: Using attendance as a substitute for preparation. || استخدام الحضور بديلًا عن التحضير.
+mistake: Inviting people "to keep them informed" || دعوة أشخاص «للعلم فقط»
+tip: Park side topics with an owner instead of discussing them. || سجل الموضوعات الجانبية مع مسؤول بدل مناقشتها.
+tip: Finish five minutes early to read the actions aloud. || أنهِ الاجتماع قبل موعده بخمس دقائق لقراءة الإجراءات بصوت مسموع.
+do order: Put the steps of a useful meeting in order. || رتب خطوات الاجتماع المفيد.
+> Write the question that needs an answer || كتابة السؤال الذي يحتاج إجابة
+> Choose who decides and who knows || اختيار من يقرر ومن يعرف
+> Send drawings and options a day before || إرسال الرسومات والبدائل قبل يوم
+> Discuss only the open choice || مناقشة الاختيار المفتوح فقط
+> Read actions, owners and dates aloud || قراءة الإجراءات والمسؤولين والمواعيد
+> Send the record the same day || إرسال المحضر في اليوم نفسه
+q: A weekly meeting is used only to read status aloud. What do you suggest? || اجتماع أسبوعي يُستخدم فقط لقراءة الحالة. ماذا تقترح؟
++ Replace the reading with a written update, and meet only for blocked decisions || استبدل القراءة بتحديث مكتوب واجتمعوا للقرارات المتعثرة فقط
+- Make it shorter by speaking faster || تقصيره بالتحدث أسرع
+- Invite more people, so that everyone hears the same status at the same time || دعوة مزيد من الأشخاص حتى يسمع الجميع الحالة نفسها في الوقت نفسه
+- Keep it, because it is a tradition || الإبقاء عليه لأنه تقليد
+? Reading time is cheaper alone; shared time is for decisions. || القراءة أرخص فرديًا، والوقت المشترك للقرارات.
+q: Which agenda item is best written? || أي بند جدول أعمال هو الأفضل صياغة؟
++ “Choose the façade grid: 6 m or 8 m” || «اختيار شبكة الواجهة: 6 م أو 8 م»
+- “Façade – general discussion and a review of all the latest developments” || «الواجهة – نقاش عام ومراجعة لكل المستجدات الأخيرة»
+- “Façade update” || «تحديث الواجهة»
+- “Any other business” || «ما يستجد من أعمال»
+? It names a decision and the options. || يحدد قرارًا وبدائله.
+q: The person who can decide does not attend. What do you do? || الشخص الذي يملك القرار لم يحضر. ماذا تفعل؟
++ Prepare a recommendation for them and agree when they will decide || جهّز توصية له واتفق على موعد قراره
+- Decide anyway, since everybody else is in the room || قرروا على أي حال ما دام الجميع حاضرين
+- Repeat the whole meeting next week || أعد الاجتماع كاملًا الأسبوع القادم
+- Continue the discussion until the time ends, because everybody knows the facts || واصل النقاش حتى ينتهي الوقت لأن الجميع يعرف الحقائق بالفعل
+? Use the time to make their decision easy. || استخدم الوقت لتسهيل قراره.
+q: A coordination meeting drifts to an unrelated issue. What do you say? || انحرف اجتماع التنسيق إلى موضوع آخر. ماذا تقول؟
++ “Let’s park it with an owner, and return to the duct route.” || «لنسجله مع مسؤول ونعد إلى مسار الدكت.»
+- “Please, everyone, let’s try to be more disciplined in our discussions.” || «من فضلكم، لنحاول جميعًا أن نكون أكثر انضباطًا في نقاشاتنا.»
+- “Interesting, let’s explore that now.” || «مثير للاهتمام، لنناقشه الآن.»
+- Nothing, so you do not appear rude || لا شيء، حتى لا تبدو غير مهذب
+? Parking respects the point and protects the purpose. || تأجيل النقطة يحترمها ويحمي هدف الاجتماع.
+q: Which meeting record is most useful to the team? || أي محضر اجتماع هو الأنفع للفريق؟
++ Decisions, actions, owners, dates || القرارات والإجراءات والمسؤولون والمواعيد
+- A detailed account of what each participant said during the discussion || سرد مفصل لما قاله كل مشارك أثناء النقاش
+- A photo of the attendance sheet || صورة من كشف الحضور
+- A message that says “great meeting” || رسالة تقول «اجتماع رائع»
+? People act on decisions and dates, not transcripts. || الناس تتحرك بالقرارات والمواعيد وليس بالتفريغ الحرفي.
+apply: Redesign one meeting with a decision, pre-read, roles and end condition. || أعد تصميم اجتماع بقرار ومادة مسبقة وأدوار وشرط انتهاء.
+reflect: Which recurring meeting could you shorten or replace with a note? || أي اجتماع متكرر يمكنك اختصاره أو استبداله برسالة؟
+take: No question, no meeting. || لا سؤال، لا اجتماع.
+take: Invite deciders, experts and doers only. || ادعُ من يقرر ومن يعرف ومن ينفذ فقط.
+take: A meeting ends when the actions are read. || ينتهي الاجتماع عند قراءة الإجراءات.
+
+=== connect-recommend
+title: Present a recommendation || عرض توصية
+summary: A credible recommendation links the problem, options, criteria, evidence and explicit ask. || تربط التوصية الموثوقة المشكلة والبدائل والمعايير والدليل والطلب الواضح.
+level: L2
+skills: presenting
+keys: recommendation options presentation توصية بدائل عرض
+goal: Open with the recommendation and the decision || البدء بالتوصية والقرار المطلوب
+goal: Compare two real options against the client's criteria || مقارنة بديلين حقيقيين بمعايير العميل
+goal: State what your option costs or gives up || توضيح ما يكلفه بديلك أو يتنازل عنه
+why: Clients pay for advice, not only drawings. Advice that hides its cost loses trust when the cost appears. || يدفع العميل مقابل المشورة وليس الرسومات فقط. والمشورة التي تخفي تكلفتها تفقد الثقة عندما تظهر التكلفة.
+case: Leadership sees polished slides but cannot tell what decision is requested. || شاهدت الإدارة عرضًا مصقولًا لكنها لم تعرف القرار المطلوب.
+idea: Start with the recommendation, then the reasons. Do not build suspense. || ابدأ بالتوصية ثم الأسباب، ولا تؤجل النتيجة للنهاية.
+idea: Compare at least two real options using the client’s criteria. || قارن بديلين حقيقيين على الأقل بمعايير العميل.
+idea: Say what your option costs or gives up. It makes you credible. || وضّح ما يكلفه بديلك أو ما يتنازل عنه، فهذا يزيد مصداقيتك.
+idea: Finish with a clear ask: approve, choose, fund or postpone. || اختم بطلب واضح: اعتماد أو اختيار أو تمويل أو تأجيل.
+step: Write the recommendation in one sentence. || اكتب التوصية في جملة واحدة.
+step: List the client’s three criteria. || اكتب ثلاثة معايير تهم العميل.
+step: Show two options against them, with trade-offs. || اعرض بديلين مقابلها مع المفاضلات.
+step: Ask for one clear decision. || اطلب قرارًا واحدًا واضحًا.
+weak: Forty slides about the site history, then “so, what do you think?” || أربعون شريحة عن تاريخ الموقع ثم «ما رأيكم؟»
+strong: “We recommend the courtyard plan. It gives 12% more shaded area for a 3% larger footprint. The compact plan is cheaper but loses sea views. We ask for approval today.” || «نوصي بمخطط الفناء. يمنح مساحة مظللة أكثر بنسبة 12% مقابل زيادة 3% في المسطح. المخطط المدمج أرخص لكنه يفقد إطلالة البحر. نطلب الاعتماد اليوم.»
+diff: The weak version makes the client search for the point. The strong one gives the choice, the gain, the price and the request in four sentences. || النسخة الضعيفة تترك العميل يبحث عن الفكرة. أما القوية فتقدم الاختيار والمكسب والثمن والطلب في أربع جمل.
+mistake: Leading with background instead of the decision. || البدء بالخلفية بدل القرار.
+mistake: Showing one option and calling it a recommendation || عرض بديل واحد وتسميته توصية
+tip: Practice the first sentence aloud until it takes ten seconds. || تدرب على الجملة الأولى بصوت مسموع حتى تستغرق عشر ثوانٍ.
+tip: Put the comparison on one page with the same units. || ضع المقارنة في صفحة واحدة بنفس الوحدات.
+do match: Match each part of a recommendation with its job. || وصّل كل جزء من التوصية بوظيفته.
+= Recommendation || التوصية || Tells the client what you advise || تخبر العميل بما تنصح به
+= Criteria || المعايير || Show how options were judged || توضح كيف قُيّمت البدائل
+= Trade-off || المفاضلة || Shows what the choice costs || توضح ما يكلفه الاختيار
+= Ask || الطلب || States the decision needed now || يحدد القرار المطلوب الآن
+q: How should a ten-minute concept presentation begin? || كيف تبدأ عرضًا للفكرة مدته عشر دقائق؟
++ With the option you recommend and the decision you need || بالبديل الذي توصي به والقرار المطلوب
+- With the history of the site and the climate analysis in full detail || بتاريخ الموقع وتحليل المناخ بكامل التفاصيل
+- With the team’s previous awards || بجوائز الفريق السابقة
+- With an apology for the short time || بالاعتذار عن ضيق الوقت
+? Listeners judge evidence better when they know its purpose. || يقيّم المستمعون الأدلة أفضل عندما يعرفون غرضها.
+q: You strongly prefer option A. How do you present option B? || تفضل البديل «أ» بشدة. كيف تعرض البديل «ب»؟
++ Fairly, including where it is better than A || بإنصاف، مع ذكر ما يتفوق فيه على «أ»
+- Briefly, with an unattractive image so that the client is guided to A || باختصار وبصورة غير جذابة لتوجيه العميل إلى «أ»
+- Not at all, to keep things simple || لا أعرضه إطلاقًا للتبسيط
+- As something the client asked for || كشيء طلبه العميل
+? A fair comparison keeps your advice trusted when costs appear later. || المقارنة المنصفة تحافظ على الثقة في مشورتك عند ظهور التكاليف.
+q: The client asks “why is this more expensive?” What is the best answer? || سأل العميل «لماذا هذا أغلى؟» ما أفضل إجابة؟
++ “It costs more to build and saves cooling every year. Here are both numbers.” || «تكلفة تنفيذه أعلى لكنه يوفر التبريد سنويًا. هذان هما الرقمان.»
+- “Quality always costs more.” || «الجودة تكلف أكثر دائمًا.»
+- “The contractor can probably reduce the price later, so please do not worry about it.” || «يستطيع المقاول غالبًا تخفيض السعر لاحقًا، فلا تقلق بشأنه.»
+- “It is only a small difference.” || «الفرق بسيط فقط.»
+? Show the trade-off with evidence and let the client weigh it. || اعرض المفاضلة بالأدلة ودع العميل يوازن.
+q: Which criteria should you use to compare hotel lobby options? || بأي معايير تقارن بدائل ردهة الفندق؟
++ Those the client agreed at the brief || المعايير المتفق عليها في موجز المشروع
+- Those that show the strengths of the option that the team has developed most || المعايير التي تبرز قوة البديل الذي طوره الفريق أكثر
+- The latest international design trends || أحدث اتجاهات التصميم العالمية
+- Whatever the client mentions on the day || ما يذكره العميل يوم العرض
+? Agreed criteria make the choice about needs, not taste. || المعايير المتفق عليها تجعل الاختيار مبنيًا على الاحتياج لا الذوق.
+q: The meeting ends with “nice work, we will think about it.” What do you do? || انتهى الاجتماع بعبارة «عمل جيد، سنفكر». ماذا تفعل؟
++ Ask what they need in order to decide, and agree a date || اسأل عما يحتاجونه لاتخاذ القرار واتفق على موعد
+- Celebrate, since the client liked it || احتفل لأن العمل أعجب العميل
+- Start detailed drawings to save time || ابدأ الرسومات التفصيلية لتوفير الوقت
+- Prepare three new options in case they are not happy || جهّز ثلاثة بدائل جديدة تحسبًا لعدم رضاهم
+? Praise is not approval. Find the missing piece. || الثناء ليس اعتمادًا. اعرف القطعة الناقصة.
+apply: Prepare a one-minute recommendation with two alternatives and trade-offs. || حضّر توصية في دقيقة تتضمن بديلين ومفاضلاتهما.
+reflect: In your last presentation, how long did the audience wait for the main point? || في عرضك الأخير، كم انتظر الحضور حتى سمعوا الفكرة الرئيسية؟
+take: Recommendation first, reasons second. || التوصية أولًا ثم الأسباب.
+take: Be fair to the option you did not choose. || كن منصفًا مع البديل الذي لم تختره.
+take: Finish with one clear ask. || اختم بطلب واحد واضح.
+
+=== connect-negotiate
+title: Negotiate interests || التفاوض حول المصالح
+summary: Good negotiation explores interests, constraints and alternatives before trading positions. || يستكشف التفاوض الجيد المصالح والقيود والبدائل قبل تبادل المواقف.
+level: L3
+skills: negotiation
+pre: connect-listen
+keys: negotiation BATNA fee deadline concession تفاوض تنازل أتعاب موعد
+video: OntE3tCaUR0 Harvard Business Review
+goal: Prepare interests, limits and a best alternative || تجهيز المصالح والحدود وأفضل بديل
+goal: Offer a trade instead of a concession || تقديم مبادلة بدل التنازل
+goal: Stay productive when the other side pushes || الحفاظ على حوار مثمر عند ضغط الطرف الآخر
+why: Small free extras feel friendly, then become the new normal. Clear trades protect the fee and the relationship. || الإضافات المجانية الصغيرة تبدو ودية ثم تصبح القاعدة. المبادلة الواضحة تحمي الأتعاب والعلاقة.
+case: Two teams argue about a deadline while both depend on scarce specialist time. || يتجادل فريقان حول موعد بينما يعتمد كلاهما على وقت متخصص نادر.
+idea: Prepare three things: your interests, your limits and your best alternative if talks fail (BATNA). || جهّز ثلاثة أشياء: مصالحك وحدودك وأفضل بديل إذا فشل التفاوض (BATNA).
+idea: Trade variables: scope, time, fee, sequence, detail level. || بادل المتغيرات: النطاق والوقت والأتعاب والترتيب ومستوى التفصيل.
+idea: Never give without asking. “If we do X, can you do Y?” || لا تتنازل دون مقابل: «إذا فعلنا كذا، هل يمكنكم كذا؟»
+idea: Stay calm under pressure: slow down, ask a question, and ask for a break if needed. || حافظ على هدوئك تحت الضغط: تمهل واسأل سؤالًا واطلب استراحة عند الحاجة.
+step: Write their likely interests before yours. || اكتب مصالحهم المتوقعة قبل مصالحك.
+step: Set your limit and your alternative. || حدد حدك وبديلك.
+step: Prepare three things you can trade. || جهّز ثلاثة أشياء يمكنك مبادلتها.
+step: Confirm the agreement in writing the same day. || أكد الاتفاق كتابةً في اليوم نفسه.
+weak: “OK, we will add the extra renderings for free this time.” || «حسنًا، سنضيف الصور الإضافية مجانًا هذه المرة.»
+strong: “We can add two renderings if we receive the material choices by Sunday, or add four for an extra fee. Which works for you?” || «يمكننا إضافة صورتين إذا وصلتنا اختيارات المواد بحلول الأحد، أو أربع مقابل أتعاب إضافية. أيهما يناسبكم؟»
+diff: The weak reply gives something for nothing. The strong one offers two choices, and each has a price or a condition. || الرد الضعيف يعطي دون مقابل. أما القوي فيقدم خيارين لكل منهما ثمن أو شرط.
+mistake: Making concessions without understanding what each side values. || تقديم تنازلات دون فهم ما يقدره كل طرف.
+mistake: Splitting the difference before you know why the number matters || تقسيم الفرق قبل معرفة سبب أهمية الرقم
+tip: Write "If we..., can you...?" on a card before the meeting. || اكتب «إذا فعلنا...، هل يمكنكم...؟» على ورقة قبل الاجتماع.
+tip: Ask for a short break before you agree to something new. || اطلب استراحة قصيرة قبل الموافقة على شيء جديد.
+do sort: Trade or concession? || مبادلة أم تنازل؟
+[a] Trade || مبادلة
+[b] Concession || تنازل
+a> "We issue Sunday if comments arrive by Wednesday." || «نصدر الأحد إذا وصلت الملاحظات قبل الأربعاء.»
+b> "Fine, we will add two more views." || «حسنًا، سنضيف لقطتين.»
+a> "We can cut the fee if the scope ends at tender." || «يمكننا خفض الأتعاب إذا انتهى النطاق عند الطرح.»
+b> "We will work the weekend to help you." || «سنعمل في العطلة لمساعدتكم.»
+a> "Four options need one more week." || «أربعة بدائل تحتاج أسبوعًا إضافيًا.»
+q: A client wants the fee cut by 15%. What is the best first response? || يريد العميل خفض الأتعاب 15%. ما أفضل رد أولي؟
++ “What is driving that number?” || «ما الذي يقف وراء هذا الرقم؟»
+- “We can meet in the middle at 7%, so that we both feel comfortable.” || «يمكننا الالتقاء في المنتصف عند 7% ليرتاح الطرفان.»
+- “Impossible, this is our final price.” || «مستحيل، هذا سعرنا النهائي.»
+- “Let me ask my manager.” || «دعني أسأل مديري.»
+? The reason may allow a change in scope or phasing instead of price. || قد يسمح السبب بتغيير النطاق أو المراحل بدل السعر.
+q: Which offer is a trade rather than a concession? || أي عرض يعد مبادلة وليس تنازلًا؟
++ “We deliver a week earlier if you review within two days.” || «نسلم قبل أسبوع إذا راجعتم خلال يومين.»
+- “We will deliver a week earlier to show our good will.” || «سنسلم قبل أسبوع لإظهار حسن النية.»
+- “We will see what we can do about the date.” || «سنرى ما يمكننا فعله بشأن الموعد.»
+- “We can deliver earlier, but quality may suffer.” || «يمكننا التسليم أبكر لكن الجودة قد تتأثر.»
+? Each side gives something the other values. || كل طرف يقدم شيئًا يقدّره الآخر.
+q: Two teams need the same BIM specialist this week. How do you open the discussion? || يحتاج فريقان إلى متخصص BIM نفسه هذا الأسبوع. كيف تبدأ النقاش؟
++ Ask both what the specialist must finish and by when || اسأل الفريقين عما يجب أن ينجزه المتخصص ومتى
+- Divide the week into two equal halves || قسّم الأسبوع نصفين متساويين
+- Give priority to the larger project || أعطِ الأولوية للمشروع الأكبر
+- Ask the specialist to work extra hours for both teams || اطلب من المتخصص العمل ساعات إضافية للفريقين
+? The real needs may be a day and two hours, not half a week each. || قد تكون الحاجة الفعلية يومًا وساعتين، وليس نصف أسبوع لكل فريق.
+q: What is your BATNA? || ما المقصود بـBATNA؟
++ What you will do if there is no deal || ما ستفعله إذا لم يتم الاتفاق
+- The lowest price that you are willing to accept in the negotiation || أقل سعر أنت مستعد لقبوله في التفاوض
+- Your opening offer || عرضك الافتتاحي
+- The other side’s weakness || نقطة ضعف الطرف الآخر
+? Knowing your alternative tells you when to walk away. || معرفة بديلك تخبرك متى تنسحب.
+q: The other side raises their voice. What keeps the negotiation productive? || رفع الطرف الآخر صوته. ما الذي يبقي التفاوض مثمرًا؟
++ Lower your pace, name the issue, and propose a short break || خفف الإيقاع وسمِّ المشكلة واقترح استراحة قصيرة
+- Raise yours as well, so that you appear equally strong and do not lose ground || ارفع صوتك أنت أيضًا حتى تبدو بنفس القوة ولا تخسر موقعك
+- Accept quickly to end the tension || وافق بسرعة لإنهاء التوتر
+- Threaten to end the contract || هدد بإنهاء العقد
+? Composure protects your judgment and the relationship. || الهدوء يحمي حكمك والعلاقة.
+apply: List interests, constraints, BATNA and three tradable variables. || اكتب المصالح والقيود والبديل الأفضل وثلاثة متغيرات قابلة للتبادل.
+reflect: What do clients often receive from you for free? What could you ask in return? || ما الذي يحصل عليه العملاء منك مجانًا غالبًا؟ وماذا يمكنك أن تطلب مقابله؟
+take: Ask "why this number?" before you answer it. || اسأل «لماذا هذا الرقم؟» قبل الرد عليه.
+take: Give only when you get. || لا تعطِ إلا مقابل شيء.
+take: Know your alternative before you sit down. || اعرف بديلك قبل أن تجلس.
+
+=== solve-frame
+title: Frame the problem || تعريف المشكلة
+summary: A useful problem statement names the gap, affected user, evidence and boundary. || تسمي صياغة المشكلة المفيدة الفجوة والمستفيد المتأثر والدليل والحدود.
+level: L1
+skills: problem-solving
+keys: problem statement gap scope صياغة المشكلة فجوة
+goal: State a gap with a number and a target || صياغة فجوة برقم وهدف
+goal: Remove a hidden solution from a problem statement || حذف الحل المخفي من صياغة المشكلة
+goal: Set what is in and out of scope || تحديد ما يدخل في النطاق وما يخرج منه
+why: Teams often solve the first problem they hear. Ten minutes of framing can save weeks on the wrong answer. || كثيرًا ما تحل الفرق أول مشكلة تسمعها. عشر دقائق من الصياغة قد توفر أسابيع من الإجابة الخاطئة.
+case: A team starts ideating after hearing only that quality is poor. || بدأ فريق ابتكار حلول بعد سماع أن الجودة ضعيفة فقط.
+idea: A problem is the gap between what is happening and what should happen. || المشكلة هي الفجوة بين ما يحدث وما ينبغي أن يحدث.
+idea: Do not put a solution inside the problem statement. || لا تضع الحل داخل صياغة المشكلة.
+idea: Say who is affected, where, how often and since when. || اذكر من يتأثر وأين وكم مرة ومنذ متى.
+idea: Set the boundary: what is in, what is out, and what cannot change. || حدد الحدود: ما يدخل وما يخرج وما لا يمكن تغييره.
+step: Write what is happening, using a number. || اكتب ما يحدث باستخدام رقم.
+step: Write what should happen. || اكتب ما ينبغي أن يحدث.
+step: Name who is affected and where. || حدد من يتأثر وأين.
+step: Remove any solution hidden in the sentence. || احذف أي حل مختبئ في الجملة.
+weak: “We need a new coordination software.” || «نحتاج برنامج تنسيق جديدًا.»
+strong: “In the last three submissions, 9 of 40 client comments were about mismatched levels between architecture and structure. We want two or fewer.” || «في آخر ثلاثة تسليمات كانت 9 من 40 ملاحظة للعميل عن اختلاف المناسيب بين المعماري والإنشائي. نريد ملاحظتين أو أقل.»
+diff: The weak sentence buys a tool. The strong one shows how often, where and how far from the target, so several solutions stay open. || الجملة الضعيفة تشتري أداة. أما القوية فتوضح كم مرة وأين وكم يبعد الواقع عن الهدف، فتبقى عدة حلول ممكنة.
+mistake: Embedding a preferred solution inside the problem statement. || تضمين الحل المفضل داخل تعريف المشكلة.
+mistake: Naming a person as the problem || تسمية شخص على أنه المشكلة
+tip: Test the sentence: could it be solved in three different ways? || اختبر الجملة: هل يمكن حلها بثلاث طرق مختلفة؟
+tip: Ask "compared with what?" after every adjective. || اسأل «مقارنة بماذا؟» بعد كل وصف.
+do spot: Select the parts that are not a problem statement. || اختر الأجزاء التي لا تعد صياغة لمشكلة.
+. 9 of 40 comments were about levels. || 9 من 40 ملاحظة كانت عن المناسيب.
+* We need better software. || نحتاج برنامجًا أفضل. || This is a solution. || هذا حل.
+. The target is two or fewer. || الهدف ملاحظتان أو أقل.
+* The structural team is careless. || الفريق الإنشائي مهمل. || This judges people. || هذا حكم على أشخاص.
+. It affects the last three submissions. || يؤثر في آخر ثلاثة تسليمات.
+* Quality should be excellent. || يجب أن تكون الجودة ممتازة. || It cannot be measured. || لا يمكن قياسه.
+q: Which is a well-framed problem? || أي مما يلي مشكلة مصاغة جيدًا؟
++ “Door schedules differ from plans in 1 of 5 submissions, causing site RFIs.” || «جداول الأبواب تختلف عن المخططات في تسليم من كل 5، ما يسبب استفسارات من الموقع.»
+- “We must hire a dedicated person for door schedules, because nobody has time for them.” || «يجب تعيين شخص مخصص لجداول الأبواب، لأن لا أحد في الفريق لديه وقت كافٍ لها.»
+- “The architects do not care about schedules.” || «المعماريون لا يهتمون بالجداول.»
+- “Schedules need improvement.” || «الجداول تحتاج إلى تحسين.»
+? It has a gap, a frequency and an effect, without a solution. || تتضمن فجوة وتكرارًا وأثرًا دون حل.
+q: The team says “the problem is the contractor.” What do you ask? || يقول الفريق «المشكلة هي المقاول». ماذا تسأل؟
++ “What exactly happens, and how often?” || «ما الذي يحدث بالضبط؟ وكم مرة؟»
+- “Has anyone reported this contractor to the client in an official letter?” || «هل أبلغ أحد العميل عن هذا المقاول بخطاب رسمي؟»
+- “Can we change the contractor?” || «هل يمكننا تغيير المقاول؟»
+- “Who recommended them?” || «من رشّحه؟»
+? A person is not a problem statement; an observable gap is. || الشخص ليس صياغة لمشكلة، أما الفجوة الملاحظة فنعم.
+q: The client reports that “the resort villas are hot.” What do you clarify first? || يقول العميل إن «فلل المنتجع حارة». ماذا توضح أولًا؟
++ Which rooms, at what time, and measured how || أي غرف، وفي أي وقت، وكيف قيست الحرارة
+- Whether the budget allows larger AC units || هل تسمح الميزانية بوحدات تكييف أكبر
+- Which insulation product is best in the market || أي عازل هو الأفضل في السوق
+- Who designed the villas || من صمم الفلل
+? Location and time separate solar gain, equipment and use problems. || المكان والوقت يفرقان بين أثر الشمس والمعدات وطريقة الاستخدام.
+q: Why define what is out of scope? || لماذا نحدد ما هو خارج النطاق؟
++ So effort goes where a change is possible, and nobody expects the rest || ليتجه الجهد إلى ما يمكن تغييره ولا يتوقع أحد الباقي
+- So that the report looks shorter and the meeting can finish on time || حتى يبدو التقرير أقصر وينتهي الاجتماع في موعده
+- To avoid blame later || لتجنب اللوم لاحقًا
+- To give the work to another team || لإعطاء العمل لفريق آخر
+? Boundaries focus the work and manage expectations. || الحدود تركز العمل وتضبط التوقعات.
+q: A manager asks for ideas before the problem is clear. What is a useful reply? || يطلب مدير أفكارًا قبل وضوح المشكلة. ما الرد المفيد؟
++ “Can we take ten minutes to agree on the gap?” || «هل نأخذ عشر دقائق للاتفاق على الفجوة؟»
+- “Of course, here are five ideas that worked in other companies like ours.” || «بالطبع، هذه خمس أفكار نجحت في شركات أخرى مثل شركتنا.»
+- “We cannot start without a full study.” || «لا يمكننا البدء دون دراسة كاملة.»
+- “Ideas are not my responsibility.” || «الأفكار ليست مسؤوليتي.»
+? A short framing step saves many wrong ideas. || خطوة صياغة قصيرة توفر أفكارًا خاطئة كثيرة.
+apply: Write a neutral problem statement with baseline, target and scope. || اكتب تعريفًا محايدًا للمشكلة يتضمن خط الأساس والهدف والنطاق.
+reflect: Which "solution" are you working on without a written problem? || أي «حل» تعمل عليه دون مشكلة مكتوبة؟
+take: A problem is a gap with evidence. || المشكلة فجوة مدعومة بدليل.
+take: Keep the solution out of the sentence. || أبعد الحل عن الجملة.
+take: Say what is out of scope. || وضّح ما هو خارج النطاق.
+refs: asq-rca
+
+=== solve-options
+title: Create real alternatives || ابتكار بدائل حقيقية
+summary: Decision quality improves when options differ meaningfully and include doing less or sequencing. || تتحسن جودة القرار عندما تختلف البدائل بوضوح وتشمل التقليل أو الترتيب المرحلي.
+level: L2
+skills: problem-solving innovation
+pre: solve-frame
+keys: alternatives brainstorm creative بدائل عصف ذهني إبداع
+goal: Produce options that work in different ways || توليد بدائل تعمل بطرق مختلفة
+goal: Use "do nothing" as a baseline || استخدام «عدم التدخل» كخط أساس
+goal: Keep idea generation separate from judging || فصل توليد الأفكار عن الحكم عليها
+why: A client who sees three versions of one idea has no real choice. Different directions reveal value that nobody expected. || العميل الذي يرى ثلاث نسخ من فكرة واحدة ليس لديه اختيار حقيقي. الاتجاهات المختلفة تكشف قيمة لم يتوقعها أحد.
+case: A proposal offers three versions of the same expensive solution. || يعرض مقترح ثلاث نسخ من الحل المكلف نفسه.
+idea: Three versions of one idea are one option. Real alternatives work in different ways. || ثلاث نسخ من فكرة واحدة هي بديل واحد. البدائل الحقيقية تعمل بطرق مختلفة.
+idea: Always include “do nothing” to see the cost of waiting. || أدرج دائمًا بديل «عدم التدخل» لمعرفة تكلفة الانتظار.
+idea: Generate first and judge later. Early criticism kills useful ideas. || ولّد الأفكار أولًا ثم احكم. النقد المبكر يقتل الأفكار المفيدة.
+idea: Change one constraint at a time: what if cost, time or area were different? || غيّر قيدًا واحدًا كل مرة: ماذا لو اختلفت التكلفة أو الوقت أو المساحة؟
+step: Restate the need without a solution. || أعد صياغة الحاجة دون حل.
+step: List ten rough ideas without judging. || اكتب عشر أفكار أولية دون حكم.
+step: Group them by how they work. || اجمعها حسب طريقة عملها.
+step: Develop the best one from two or three different groups. || طوّر الأفضل من مجموعتين أو ثلاث مختلفة.
+weak: “Option 1: blue stone. Option 2: grey stone. Option 3: beige stone.” || «البديل 1: حجر أزرق. البديل 2: حجر رمادي. البديل 3: حجر بيج.»
+strong: “To cut heat gain: A) move the glazing north, B) add shading fins, C) use smaller windows with high-level light.” || «لتقليل الحرارة: أ) نقل الزجاج للشمال، ب) إضافة كاسرات شمس، ج) نوافذ أصغر مع إضاءة علوية.»
+diff: Three stones are one option. Moving glass, adding shade and changing openings solve the same need in three ways. || ثلاثة أحجار بديل واحد. أما نقل الزجاج وإضافة الظل وتغيير الفتحات فتحل الحاجة نفسها بثلاث طرق.
+mistake: Comparing one detailed option with vague straw alternatives. || مقارنة بديل مفصل ببدائل ضعيفة غامضة.
+mistake: Rejecting an idea in its first minute || رفض الفكرة في دقيقتها الأولى
+tip: Ask each discipline for one option before you discuss any. || اطلب من كل تخصص بديلًا قبل مناقشة أي منها.
+tip: Reverse the problem: how could we make it worse? || اعكس المشكلة: كيف يمكن أن نجعلها أسوأ؟
+do sort: Same idea in a new color, or a different way of working? || نفس الفكرة بلون جديد أم طريقة عمل مختلفة؟
+[a] Variation || تنويع
+[b] Different option || بديل مختلف
+a> Beige tile instead of grey || بلاط بيج بدل الرمادي
+b> Move the noisy room to the other side || نقل الغرفة المزعجة إلى الجهة الأخرى
+b> Change the working hours of the area || تغيير ساعات استخدام المنطقة
+a> The same glass from another supplier || نفس الزجاج من مورد آخر
+b> A garden wall that blocks the noise || سور حديقة يحجب الضوضاء
+q: Which set contains genuinely different options for a noisy school façade? || أي مجموعة تتضمن بدائل مختلفة فعلًا لواجهة مدرسة معرضة للضوضاء؟
++ Move the classrooms away, add a buffer corridor, or use acoustic glazing || إبعاد الفصول، أو إضافة ممر عازل، أو زجاج صوتي
+- Glass type A, glass type B, or glass type C || زجاج نوع أ أو زجاج نوع ب أو زجاج نوع ج
+- Expensive glazing, medium glazing, or cheap glazing from the same supplier || زجاج غالٍ أو متوسط أو رخيص من المورد نفسه في كل مرة
+- Local glass or imported glass || زجاج محلي أو مستورد
+? Layout, buffer and material solve the problem in different ways. || التوزيع والعزل والمادة تحل المشكلة بطرق مختلفة.
+q: Why include “do nothing”? || لماذا ندرج بديل «عدم التدخل»؟
++ It shows what waiting really costs || يوضح التكلفة الحقيقية للانتظار
+- It makes the other options look more attractive during the presentation || يجعل البدائل الأخرى أكثر جاذبية في العرض
+- Clients expect to see three options || يتوقع العملاء رؤية ثلاثة بدائل
+- It is usually the best one || هو الأفضل عادة
+? The baseline tells you whether action is worth it. || خط الأساس يخبرك هل يستحق الأمر التدخل.
+q: In a brainstorm someone says “that will never pass.” What do you do as facilitator? || في عصف ذهني قال أحدهم «هذا لن يُعتمد أبدًا». ماذا تفعل كميسّر؟
++ Note the concern for later and continue collecting ideas || سجل الملاحظة لوقت لاحق وواصل جمع الأفكار
+- Remove the idea to save time || احذف الفكرة لتوفير الوقت
+- Discuss the regulation in detail now, before more ideas are lost || مناقشة الاشتراط بالتفصيل الآن قبل ضياع أفكار أخرى
+- Ask that person to leave the session || اطلب منه مغادرة الجلسة
+? Separate generating from judging, and keep the constraint. || افصل بين التوليد والحكم مع الاحتفاظ بالقيد.
+q: Every idea so far needs more money. Which question opens new options? || كل الأفكار حتى الآن تحتاج مالًا أكثر. أي سؤال يفتح بدائل جديدة؟
++ “What if we had to remove something instead?” || «ماذا لو كان علينا أن نحذف شيئًا بدلًا من ذلك؟»
+- “Who can approve a larger budget for this part of the project?” || «من يستطيع اعتماد ميزانية أكبر لهذا الجزء من المشروع؟»
+- “Which of these ideas is the cheapest?” || «أي هذه الأفكار أرخص؟»
+- “Should we stop here?” || «هل نتوقف هنا؟»
+? Reversing a constraint breaks the pattern. || عكس القيد يكسر النمط.
+q: You have time to develop only two options. Which two? || لديك وقت لتطوير بديلين فقط. أي بديلين؟
++ The strongest from two different approaches || الأقوى من اتجاهين مختلفين
+- The two that got the most votes, even if they are nearly identical || الأعلى تصويتًا حتى لو كانا شبه متطابقين
+- Your favorite and a weak one || المفضل لديك وآخر ضعيف
+- The two that are quickest to draw || الأسرع في الرسم
+? Different approaches give the decision maker a real choice. || الاتجاهات المختلفة تمنح صاحب القرار اختيارًا حقيقيًا.
+apply: Create three distinct options and state the strongest case for each. || أنشئ ثلاثة بدائل مختلفة واكتب أقوى حجة لكل منها.
+reflect: What would you propose if the budget were half? || ماذا ستقترح إذا كانت الميزانية النصف؟
+take: Options must differ in how they work. || يجب أن تختلف البدائل في طريقة عملها.
+take: Generate first, judge later. || ولّد أولًا ثم احكم.
+take: "Do nothing" has a cost too. || «عدم التدخل» له تكلفة أيضًا.
+
+=== solve-judgment
+title: Use professional judgment || استخدام الحكم المهني
+summary: Judgment combines evidence, expertise, ethics and uncertainty without pretending certainty. || يجمع الحكم المهني بين الدليل والخبرة والأخلاق وعدم اليقين دون ادعاء اليقين.
+level: L4
+skills: problem-solving ethics-sustainability
+keys: judgment decision assumption risk قرار افتراض خبرة
+goal: Separate facts, assumptions and unknowns || الفصل بين الحقائق والافتراضات والمجهول
+goal: Match the depth of study to the risk || مواءمة عمق الدراسة مع الخطر
+goal: Know when to ask another discipline || معرفة متى تسأل تخصصًا آخر
+why: Experience makes us fast. A new site, use or code can make a familiar answer wrong. || الخبرة تجعلنا أسرع. لكن موقعًا أو استخدامًا أو كودًا جديدًا قد يجعل الإجابة المألوفة خاطئة.
+case: The data is incomplete but a reversible decision cannot wait. || البيانات ناقصة لكن قرارًا قابلًا للعكس لا يمكن أن ينتظر.
+idea: Experience is evidence, but check it against this site, this client and this code. || الخبرة دليل، لكن راجعها مع هذا الموقع وهذا العميل وهذا الكود.
+idea: Separate what you know, what you assume and what you need to find out. || افصل بين ما تعرفه وما تفترضه وما تحتاج إلى معرفته.
+idea: Match the effort to the risk. Reversible choices can be quick. || ناسب الجهد مع الخطر. القرارات القابلة للرجوع يمكن أن تكون سريعة.
+idea: Ask for a second opinion when the consequence is serious or outside your discipline. || اطلب رأيًا ثانيًا عندما تكون العواقب خطيرة أو خارج تخصصك.
+step: Write what you know, assume and need to know. || اكتب ما تعرفه وما تفترضه وما تحتاج معرفته.
+step: Ask what happens if the assumption is wrong. || اسأل: ماذا يحدث إذا كان الافتراض خاطئًا؟
+step: Check the assumption with the biggest consequence first. || تحقق أولًا من الافتراض ذي العاقبة الأكبر.
+step: Record your reason and who confirmed it. || سجل السبب ومن أكده.
+weak: “We always use this span. It will be fine.” || «نستخدم هذا البحر دائمًا. سيكون الأمر على ما يرام.»
+strong: “This span worked in a villa. This is a school with higher live loads, so I assume it needs review. Structure will confirm before we issue.” || «هذا البحر نجح في فيلا. هنا مدرسة بأحمال حية أعلى، لذلك أفترض أنه يحتاج مراجعة. سيؤكد الإنشائي قبل الإصدار.»
+diff: "We always do this" ends thinking. The strong version keeps the experience, names what is different and says who will confirm. || «نفعل هذا دائمًا» تنهي التفكير. أما النسخة القوية فتحتفظ بالخبرة وتذكر الاختلاف ومن سيؤكد.
+mistake: Hiding uncertainty to sound decisive. || إخفاء عدم اليقين للظهور بالحسم.
+mistake: Treating a fast decision as a good one || اعتبار القرار السريع قرارًا جيدًا
+tip: Ask: "What would make this wrong?" || اسأل: «ما الذي قد يجعل هذا خاطئًا؟»
+tip: Note one line on why you chose. It helps the next review. || اكتب سطرًا عن سبب اختيارك، فهو يساعد المراجعة القادمة.
+do sort: Fact, assumption or unknown? || حقيقة أم افتراض أم مجهول؟
+[a] Fact || حقيقة
+[b] Assumption || افتراض
+[c] Unknown || مجهول
+a> The soil report is dated last March || تقرير التربة بتاريخ مارس الماضي
+b> The new wing has the same soil || الجناح الجديد له نفس التربة
+c> The operator's kitchen load || حمل مطبخ المشغل
+a> The signed plan shows five floors || المخطط الموقع يوضح خمسة أدوار
+b> The client will accept a lower ceiling || سيقبل العميل سقفًا أقل
+c> The date of the power connection || موعد توصيل الكهرباء
+q: Which assumption should you check first? || أي افتراض تتحقق منه أولًا؟
++ The soil can carry the added floor || أن التربة تتحمل الدور المضاف
+- The client will like the warm color palette in the reception area || أن العميل سيحب الألوان الدافئة في منطقة الاستقبال
+- The meeting will finish on time || أن الاجتماع سينتهي في موعده
+- The render will be ready on Monday || أن الإظهار سيجهز يوم الاثنين
+? Start with the assumption that has the most serious consequence. || ابدأ بالافتراض ذي العاقبة الأخطر.
+q: A supplier says his product is “approved everywhere.” What do you do? || يقول مورد إن منتجه «معتمد في كل مكان». ماذا تفعل؟
++ Ask for the test certificate and compare it with the project specification || اطلب شهادة الاختبار وقارنها بمواصفات المشروع
+- Accept it this time, because he is a known supplier with many projects || قبوله هذه المرة لأنه مورد معروف وله مشروعات كثيرة
+- Refuse the product at once || ارفض المنتج فورًا
+- Ask a colleague whether he heard of it || اسأل زميلًا إن كان قد سمع عنه
+? Judgment rests on evidence that fits this project. || الحكم يستند إلى دليل يناسب هذا المشروع.
+q: Which decision deserves a quick choice without a long study? || أي قرار يستحق اختيارًا سريعًا دون دراسة طويلة؟
++ The font size on a draft presentation || حجم الخط في عرض مبدئي
+- The location of the main electrical room, since it can be moved later || موقع غرفة الكهرباء الرئيسية لأنه يمكن نقلها لاحقًا
+- The fire-rating of the escape stairs || درجة مقاومة سلالم الهروب للحريق
+- The finished floor level of the building || منسوب الأرضية النهائي للمبنى
+? Low consequence and easy to reverse means decide fast. || العاقبة البسيطة وسهولة الرجوع تعني قرارًا سريعًا.
+q: Your experience says one thing, and the measured data says another. What next? || خبرتك تقول شيئًا والبيانات المقاسة تقول شيئًا آخر. ما التالي؟
++ Check how the data was measured and what is different in this case || تحقق من طريقة القياس وما المختلف في هذه الحالة
+- Follow experience, which is built over many projects and rarely fails || اتبع الخبرة لأنها بُنيت عبر مشروعات كثيرة ونادرًا ما تخطئ
+- Follow the data without questions || اتبع البيانات دون أسئلة
+- Take the average of both || خذ متوسط الاثنين
+? A conflict between them is a signal to investigate both. || التعارض بينهما إشارة لفحص الاثنين.
+q: An architect is asked on site to approve a changed beam. What is right? || طُلب من معماري في الموقع اعتماد تعديل كمرة. ما الصحيح؟
++ Record the request and send it to the structural engineer before work continues || سجل الطلب وأرسله إلى المهندس الإنشائي قبل استمرار العمل
+- Approve it if the change looks small || اعتمده إذا بدا التعديل صغيرًا
+- Let the contractor take the responsibility in writing and continue the work || ترك المقاول يتحمل المسؤولية كتابيًا واستمرار العمل
+- Approve it verbally, but not in writing || اعتمده شفهيًا وليس كتابيًا
+? Judgment includes knowing the edge of your authority. || الحكم المهني يشمل معرفة حدود صلاحيتك.
+apply: Record evidence, assumptions, dissent, confidence and a review trigger. || سجل الدليل والافتراضات والاعتراض والثقة ومحفز المراجعة.
+reflect: Which assumption on your project would hurt most if it were wrong? || أي افتراض في مشروعك سيسبب أكبر ضرر إذا كان خاطئًا؟
+take: Write what you know, assume and need. || اكتب ما تعرفه وما تفترضه وما تحتاجه.
+take: Check the costliest assumption first. || راجع الافتراض الأعلى تكلفة أولًا.
+take: Ask before the edge of your competence. || اسأل قبل حدود كفاءتك.
+
+=== deliver-priorities
+title: Choose priorities || اختيار الأولويات
+summary: Prioritization is an explicit choice about what receives attention now and what waits. || ترتيب الأولويات اختيار واضح لما ينال الانتباه الآن وما ينتظر.
+level: L1
+skills: self-management planning-control
+keys: priorities urgent important workload أولويات عاجل ضغط العمل
+goal: Choose work by effect, not by noise || اختيار العمل حسب أثره وليس حسب الضجيج
+goal: Show what a new urgent task will replace || توضيح ما ستحل محله مهمة عاجلة جديدة
+goal: Limit unfinished work || تقليل الأعمال غير المنتهية
+why: Submission weeks bring more requests than hours. Without a visible order, the newest message sets the priority. || أسابيع التسليم تحمل طلبات أكثر من الساعات. ودون ترتيب ظاهر تحدد آخر رسالة الأولوية.
+case: Everything is marked urgent and the team switches work daily. || وُصف كل شيء بالعاجل وصار الفريق يبدل عمله يوميًا.
+idea: Ask two questions: what happens if this waits, and who is blocked by it? || اسأل سؤالين: ماذا يحدث لو انتظر هذا؟ ومن المتوقف بسببه؟
+idea: Work that unblocks others usually comes before work that only finishes your own list. || العمل الذي يفتح الطريق للآخرين يسبق غالبًا العمل الذي ينهي قائمتك فقط.
+idea: Limit work in progress. Three things half done help nobody. || قلل الأعمال المفتوحة. ثلاثة أعمال نصف منتهية لا تفيد أحدًا.
+idea: When a new urgent request arrives, say what it will replace. || عند وصول طلب عاجل جديد وضّح ما الذي سيحل محله.
+step: List everything that is open. || اكتب كل الأعمال المفتوحة.
+step: Mark what blocks other people. || حدد ما يعطل الآخرين.
+step: Choose one to three items for today. || اختر من بند إلى ثلاثة لليوم.
+step: Tell people what will wait, before they ask. || أخبر الناس بما سيتأجل قبل أن يسألوا.
+weak: “Everything is urgent, so I am working on all of it.” || «كل شيء عاجل، لذلك أعمل على كل شيء.»
+strong: “Today: the core plan, because Structure and MEP are waiting. The render moves to Tuesday. Is that OK?” || «اليوم: مخطط النواة لأن الإنشائي والـMEP ينتظرانه. الإظهار ينتقل إلى الثلاثاء. هل هذا مناسب؟»
+diff: "Everything is urgent" leaves the choice to chance. The strong answer names who is blocked and lets the manager confirm. || «كل شيء عاجل» يترك الاختيار للصدفة. أما الإجابة القوية فتحدد من المتوقف وتتيح للمدير التأكيد.
+mistake: Ranking work without considering capacity or dependencies. || ترتيب العمل دون مراعاة القدرة أو الاعتماديات.
+mistake: Starting with the easiest task to feel productive || البدء بأسهل مهمة للشعور بالإنجاز
+tip: Mark each task B if someone is blocked by it. Do Bs first. || ضع علامة على كل مهمة يتوقف عليها شخص آخر وابدأ بها.
+tip: Keep a "waiting" list so that postponed work is not forgotten. || احتفظ بقائمة «مؤجل» حتى لا يُنسى العمل المؤجل.
+do sort: Today, this week, or say no for now? || اليوم أم هذا الأسبوع أم الاعتذار حاليًا؟
+[a] Today || اليوم
+[b] This week || هذا الأسبوع
+[c] Not now || ليس الآن
+a> Grid change that three teams wait for || تعديل محاور تنتظره ثلاثة فرق
+b> Drainage level check before landscape issue || مراجعة مناسيب الصرف قبل إصدار اللاندسكيب
+c> Optional supplier presentation || عرض مورد اختياري
+a> Wrong level found on an issued sheet || منسوب خاطئ في لوحة صادرة
+b> Update the door checklist || تحديث قائمة فحص الأبواب
+c> Rename old project folders || إعادة تسمية مجلدات مشروع قديم
+q: What should you do first this morning? || بماذا تبدأ هذا الصباح؟
++ The grid change three teams are waiting for || تعديل المحاور الذي تنتظره ثلاثة فرق
+- The email that arrived most recently, because it is probably the most urgent || أحدث بريد وصل لأنه غالبًا الأكثر استعجالًا
+- The easiest task on your list || أسهل مهمة في قائمتك
+- The render the team enjoys most || الإظهار الذي يستمتع به الفريق
+? Unblocking others multiplies the value of your hour. || فتح الطريق للآخرين يضاعف قيمة ساعتك.
+q: Your manager adds an urgent task to a full day. What do you say? || أضاف مديرك مهمة عاجلة إلى يوم ممتلئ. ماذا تقول؟
++ “I can do it today if the door schedule moves to tomorrow. Is that right?” || «أستطيع اليوم إذا انتقل جدول الأبواب إلى الغد. هل هذا صحيح؟»
+- “OK,” and then work until midnight || «حاضر»، ثم تعمل حتى منتصف الليل
+- “Sorry, I am busy today.” || «آسف، أنا مشغول اليوم.»
+- “I will try to fit it in somewhere, and I will stay late tonight if that does not work.” || «سأحاول إدخاله في أي وقت، وسأبقى متأخرًا الليلة إذا لم أنجح في ذلك.»
+? The trade-off is visible, and the manager can choose. || تصبح المفاضلة واضحة ويستطيع المدير الاختيار.
+q: Six sheets are 60% complete and two are due today. What is best? || ست لوحات مكتملة بنسبة 60% واثنتان مطلوبتان اليوم. ما الأفضل؟
++ Finish and check the two that are due || أنهِ وراجع اللوحتين المطلوبتين
+- Bring all six to 80% so that the whole package moves forward together || ارفع اللوحات الست إلى 80% لتتقدم الحزمة كلها معًا
+- Start a seventh while you wait for comments || ابدأ لوحة سابعة أثناء انتظار الملاحظات
+- Ask for more time on everything || اطلب وقتًا إضافيًا لكل شيء
+? Finished work can be used; partial work cannot. || العمل المنتهي يمكن استخدامه، أما الجزئي فلا.
+q: Which item is important but easy to postpone wrongly? || أي بند مهم ويسهل تأجيله خطأً؟
++ Checking the drainage levels before the landscape drawings are issued || فحص مناسيب الصرف قبل إصدار رسومات اللاندسكيب
+- Answering a request for an old photo || الرد على طلب صورة قديمة
+- Attending an optional product presentation by a well-known façade supplier || حضور عرض منتجات اختياري من مورد واجهات معروف
+- Reordering the project folders || إعادة ترتيب مجلدات المشروع
+? No one shouts about it until it becomes expensive. || لا يطالب به أحد حتى يصبح مكلفًا.
+q: You will miss a lower-priority date because of a critical one. When do you tell people? || ستتأخر في موعد أقل أهمية بسبب موعد حرج. متى تبلغ المعنيين؟
++ As soon as you decide || فور اتخاذ القرار
+- On the due date, when you know exactly how late it is going to be || في يوم الموعد عندما تعرف بالضبط مقدار التأخير
+- Only if they ask about it || فقط إذا سألوا
+- After the critical work is delivered || بعد تسليم العمل الحرج
+? Early notice lets them adjust their own plan. || الإبلاغ المبكر يتيح لهم تعديل خطتهم.
+apply: Use value, urgency, risk and effort to select three priorities and a stop list. || استخدم القيمة والعجلة والمخاطر والجهد لاختيار ثلاث أولويات وقائمة توقف.
+reflect: What did you do yesterday that nobody was waiting for? || ما الذي فعلته أمس ولم يكن أحد ينتظره؟
+take: Unblock others first. || افتح الطريق للآخرين أولًا.
+take: Every "yes" moves something. Say what. || كل «نعم» تؤجل شيئًا. وضّح ما هو.
+take: Finish before you start. || أنهِ قبل أن تبدأ.
+
+=== adapt-learning
+title: Learn deliberately || التعلم بصورة مقصودة
+summary: Development improves when a specific behavior is practiced, observed and reviewed in context. || يتحسن التطور عندما يُمارس سلوك محدد ويُلاحظ ويُراجع داخل سياقه.
+level: L1
+skills: self-management
+keys: learning practice growth تعلم ممارسة تطوير
+goal: Link one skill to a real task and date || ربط مهارة واحدة بمهمة وموعد حقيقيين
+goal: Practice at the edge of your ability || التدرب عند حدود قدرتك
+goal: Ask for feedback that you can use || طلب ملاحظات يمكنك استخدامها
+why: Software, codes and clients change every year. People who learn in small steps adapt without waiting for a course. || تتغير البرامج والأكواد والعملاء كل عام. ومن يتعلم بخطوات صغيرة يتكيف دون انتظار دورة.
+case: A learner finishes many courses but cannot name a changed work habit. || أنهى متعلم دورات كثيرة لكنه لا يستطيع تسمية عادة عمل تغيرت.
+idea: Pick one skill linked to real work in the next month. || اختر مهارة واحدة مرتبطة بعمل حقيقي خلال الشهر القادم.
+idea: Practice slightly above your level and get feedback quickly. || تدرب أعلى قليلًا من مستواك واحصل على ملاحظات سريعة.
+idea: Testing yourself builds memory better than rereading. || اختبار نفسك يثبت المعلومة أكثر من إعادة القراءة.
+idea: Short and regular beats long and rare: 30 minutes, three times a week. || القصير المنتظم أفضل من الطويل النادر: 30 دقيقة ثلاث مرات أسبوعيًا.
+step: Name the skill and the task that will use it. || حدد المهارة والمهمة التي ستستخدمها.
+step: Find a good example and compare your work with it. || ابحث عن نموذج جيد وقارن عملك به.
+step: Book two short practice times. || احجز موعدين قصيرين للتدريب.
+step: Ask one person for specific feedback each week. || اطلب من شخص واحد ملاحظات محددة كل أسبوع.
+weak: “This year I will improve my Revit and my English.” || «هذا العام سأحسن الـRevit والإنجليزية.»
+strong: “By the 30th I will build the stair family for project X alone. I practice Sunday and Tuesday at 9, and Dina reviews it on Thursdays.” || «بحلول يوم 30 سأبني عائلة السلم لمشروع س بمفردي. أتدرب الأحد والثلاثاء الساعة 9 وتراجعني دينا كل خميس.»
+diff: "Improve my Revit" cannot be checked. A named output, a date, practice times and a reviewer can. || «تحسين الـRevit» لا يمكن قياسه. أما المخرج المحدد والموعد وأوقات التدريب والمراجع فيمكن قياسها.
+mistake: Counting content consumption as capability. || اعتبار استهلاك المحتوى قدرة مكتسبة.
+mistake: Collecting courses instead of using one || جمع الدورات بدل استخدام واحدة
+tip: Keep a page called "what I tried and what happened". || احتفظ بصفحة بعنوان «ما جربته وما حدث».
+tip: Teach a colleague what you learned. It shows the gaps. || علّم زميلًا ما تعلمته، فهذا يكشف الفجوات.
+do rewrite: Turn this wish into a learning goal. || حوّل هذه الأمنية إلى هدف تعلم.
+* "I want to get better at specifications." || «أريد أن أتحسن في كتابة المواصفات.»
+# It names one real output || يحدد مخرجًا حقيقيًا واحدًا
+# It has a date and practice times || له موعد وأوقات تدريب
+# It names a reviewer || يحدد مراجعًا
+! "By the 20th I will write the tile section for project X. I practice Sunday and Tuesday for 30 minutes, and Rana reviews it on Wednesday." || «بحلول يوم 20 سأكتب قسم البلاط لمشروع س. أتدرب الأحد والثلاثاء 30 دقيقة وتراجعه رنا يوم الأربعاء.»
+q: Which learning goal is most likely to succeed? || أي هدف تعلم أقرب للنجاح؟
++ “Prepare one room data sheet by the 15th, reviewed by Heba.” || «إعداد بطاقة بيانات غرفة واحدة قبل يوم 15 بمراجعة هبة.»
+- “Become an expert in healthcare design, starting from this year.” || «أن أصبح خبيرًا في تصميم المستشفيات ابتداءً من هذا العام.»
+- “Watch more design videos.” || «مشاهدة المزيد من فيديوهات التصميم.»
+- “Read when I have time.” || «القراءة عندما يتوفر وقت.»
+? It has a real task, a date and a reviewer. || له مهمة حقيقية وموعد ومراجع.
+q: You finished a course on specifications. What makes it stay with you? || أنهيت دورة عن المواصفات. ما الذي يثبت ما تعلمته؟
++ Write one real section this week and have it reviewed || كتابة قسم حقيقي هذا الأسبوع ومراجعته
+- Rereading the slides || إعادة قراءة الشرائح
+- Keeping the certificate and all the slides in a well-organized folder || الاحتفاظ بالشهادة وكل الشرائح في مجلد منظم
+- Joining the next course at once || الالتحاق بالدورة التالية فورًا
+? Use plus feedback turns information into skill. || الاستخدام مع الملاحظات يحول المعلومة إلى مهارة.
+q: You repeat the same easy detail for months. What is missing? || تكرر نفس التفصيلة السهلة منذ شهور. ما الناقص؟
++ A harder version with feedback || نسخة أصعب مع ملاحظات
+- More repetition until it becomes completely automatic || مزيد من التكرار حتى تصبح تلقائية تمامًا
+- A faster computer || جهاز أسرع
+- A longer working day || يوم عمل أطول
+? Growth needs challenge and correction, not only repetition. || النمو يحتاج تحديًا وتصحيحًا وليس تكرارًا فقط.
+q: How should you ask a senior for feedback? || كيف تطلب ملاحظات من زميل أقدم؟
++ “Is my wall section buildable at the parapet?” || «هل قطاع الحائط قابل للتنفيذ عند الدروة؟»
+- “Could you please tell me what you think of my work in general?” || «هل يمكنك أن تخبرني برأيك في عملي بشكل عام؟»
+- “Is this OK?” || «هل هذا جيد؟»
+- “Can you fix it for me?” || «هل يمكنك إصلاحه لي؟»
+? A narrow question gets an answer you can use. || السؤال المحدد يحصل على إجابة قابلة للاستخدام.
+q: A busy month begins. How do you keep learning? || بدأ شهر مزدحم. كيف تواصل التعلم؟
++ Shrink it to 15 minutes tied to today’s task || اختصره إلى 15 دقيقة مرتبطة بمهمة اليوم
+- Stop completely, then study intensively for one full week afterwards || توقف تمامًا ثم ادرس بكثافة أسبوعًا كاملًا بعدها
+- Move it to late at night || انقله إلى ساعة متأخرة ليلًا
+- Wait for official training || انتظر تدريبًا رسميًا
+? A small habit survives pressure. || العادة الصغيرة تصمد تحت الضغط.
+apply: Choose one behavior, practice opportunity, observer and review date. || اختر سلوكًا وفرصة ممارسة وملاحظًا وتاريخ مراجعة.
+reflect: Which skill would remove the most friction from your next month? || أي مهارة ستزيل أكبر قدر من الصعوبة في شهرك القادم؟
+take: One skill, one task, one date. || مهارة واحدة ومهمة واحدة وموعد واحد.
+take: Test yourself; do not only reread. || اختبر نفسك ولا تكتفِ بإعادة القراءة.
+take: Small and regular wins. || القليل المنتظم يفوز.
+
+=== adapt-pressure
+title: Work under sustainable pressure || العمل تحت ضغط مستدام
+summary: Sustainable performance makes demand, capacity, recovery and escalation discussable. || يجعل الأداء المستدام الطلب والقدرة والتعافي والتصعيد قابلة للنقاش.
+level: L2
+skills: self-management
+keys: stress resilience deadline overtime ضغط مرونة إرهاق
+video: yN3FLEuMU10 Edraak
+goal: Notice your early signs of overload || ملاحظة علاماتك المبكرة على الضغط الزائد
+goal: Raise an overload with facts and choices || عرض ضغط العمل بالحقائق والخيارات
+goal: Protect critical checks when time is short || حماية المراجعات الحرجة عند ضيق الوقت
+why: Tired teams miss errors that cost more than the hours they saved. Speaking early is professional, not weak. || الفرق المتعبة تفوتها أخطاء تكلف أكثر من الساعات التي وفرتها. الحديث المبكر احتراف وليس ضعفًا.
+case: A team repeatedly solves overload with silent overtime. || يعالج فريق الحمل الزائد مرارًا بعمل إضافي صامت.
+idea: Notice your early signs: rushing, short replies, skipping checks. || لاحظ علاماتك المبكرة: الاستعجال والردود الحادة وتجاوز المراجعة.
+idea: Pressure drops when work is smaller, clearer or shared. || يقل الضغط عندما يصبح العمل أصغر أو أوضح أو مشتركًا.
+idea: Constant overtime hides a planning problem and increases errors. || العمل الإضافي الدائم يخفي مشكلة تخطيط ويزيد الأخطاء.
+idea: Ask early and with facts. If you are struggling, talk to your manager or HR. || اطلب المساعدة مبكرًا وبالحقائق. إذا كنت تعاني فتحدث مع مديرك أو الموارد البشرية.
+step: Name your first sign of overload. || حدد أول علامة على الضغط الزائد لديك.
+step: Count the work and the hours honestly. || احسب العمل والساعات بصدق.
+step: Offer two realistic choices. || قدّم خيارين واقعيين.
+step: Protect one check and one break, even on a deadline. || احمِ مراجعة واحدة واستراحة واحدة حتى وقت التسليم.
+weak: “I’m fine,” said at 11 pm for the third night. || «أنا بخير»، في الساعة 11 مساءً لليلة الثالثة.
+strong: “I have 20 sheets and time for 12. We can move 8 to Tuesday or add one person. Which do you prefer?” || «لدي 20 لوحة ووقت يكفي 12. يمكننا نقل 8 إلى الثلاثاء أو إضافة شخص. أيهما تفضل؟»
+diff: "I'm fine" hides a risk. The strong message shows the work, the available time and two options that a manager can choose from. || «أنا بخير» تخفي خطرًا. أما الرسالة القوية فتعرض العمل والوقت المتاح وخيارين يستطيع المدير الاختيار بينهما.
+mistake: Treating individual resilience as the only capacity control. || اعتبار صمود الفرد الضابط الوحيد للقدرة.
+mistake: Cutting the review because it feels invisible || إلغاء المراجعة لأنها لا تبدو ظاهرة
+tip: Stop for five minutes before you send an angry reply. || توقف خمس دقائق قبل إرسال رد غاضب.
+tip: If pressure affects your health or sleep, talk to your manager, HR or a doctor. || إذا أثر الضغط على صحتك أو نومك فتحدث مع مديرك أو الموارد البشرية أو طبيب.
+do sort: What helps early, and what makes it worse? || ما الذي يساعد مبكرًا وما الذي يزيد المشكلة؟
+[a] Helps || يساعد
+[b] Makes it worse || يزيد المشكلة
+a> List tasks and hours for the week || كتابة مهام الأسبوع وساعاته
+b> Skip lunch every day || تجاوز الغداء كل يوم
+a> Ask which item can move || السؤال عن البند الذي يمكن تأجيله
+b> Promise more to avoid a talk || الوعد بالمزيد لتجنب النقاش
+a> Swap a check with a colleague || تبادل المراجعة مع زميل
+b> Send work unchecked to save time || إرسال العمل دون مراجعة لتوفير الوقت
+q: It is the night before a submission and you are tired. What must not be dropped? || الليلة السابقة للتسليم وأنت متعب. ما الذي لا يجب التخلي عنه؟
++ A second pair of eyes on critical sheets || مراجعة شخص آخر للوحات الحرجة
+- The extra renders that you promised to include in the presentation || الصور الإضافية التي وعدت بإدراجها في العرض
+- The cover design || تصميم الغلاف
+- The file name order || ترتيب أسماء الملفات
+? Tired people miss errors; critical checks matter more then. || المتعب لا يرى الأخطاء، فتزداد أهمية المراجعة الحرجة.
+q: How do you raise an overload with your manager? || كيف تعرض ضغط العمل الزائد على مديرك؟
++ Show the tasks, the hours and two options || اعرض المهام والساعات وخيارين
+- Explain how exhausted you feel and that nobody in the team is helping || اشرح مدى إرهاقك وأن لا أحد في الفريق يساعد
+- Say nothing until you finish || لا تقل شيئًا حتى تنتهي
+- Refuse new work without explanation || ارفض أي عمل جديد دون شرح
+? Facts and choices make it easy to help. || الحقائق والخيارات تسهل تقديم المساعدة.
+q: A teammate has become quiet and is making unusual mistakes. What do you do? || أصبح زميل صامتًا ويرتكب أخطاء غير معتادة. ماذا تفعل؟
++ Ask privately how things are and offer specific help || اسأله على انفراد عن أحواله واعرض مساعدة محددة
+- Mention it in the team meeting || اذكر الأمر في اجتماع الفريق
+- Correct the mistakes and say nothing || صحح الأخطاء ولا تقل شيئًا
+- Tell others to be careful with their work and check it in secret || حذّر الآخرين من عمله وراجعه سرًا دون أن يعلم
+? A private, practical question is respectful and early. || السؤال الخاص والعملي محترم ومبكر.
+q: The team works late every week. What should the lead examine first? || يعمل الفريق حتى وقت متأخر كل أسبوع. ما الذي يفحصه القائد أولًا؟
++ How work is estimated, promised and reviewed || طريقة تقدير العمل والوعد به ومراجعته
+- Who leaves the office earlier than the others and why || من يغادر المكتب قبل الآخرين ولماذا
+- Whether to order dinner || هل يطلب عشاءً
+- Whether the team is motivated || هل الفريق متحمس
+? Repeated overtime is a system signal. || العمل الإضافي المتكرر إشارة إلى خلل في النظام.
+q: You receive an angry email. What is the best first move? || وصلك بريد غاضب. ما أفضل خطوة أولى؟
++ Wait a few minutes, find the real request, then answer that || انتظر دقائق وابحث عن الطلب الحقيقي ثم أجب عنه
+- Answer at once in the same tone || أجب فورًا بنفس النبرة
+- Forward it to the team as an example of how not to write || تحويله للفريق كمثال على أسلوب كتابة غير مناسب
+- Ignore it for a week || تجاهله أسبوعًا
+? A pause returns the choice to you. || التوقف يعيد إليك حرية الاختيار.
+apply: Map demand, capacity, recovery and one escalation threshold for this week. || ارسم الطلب والقدرة والتعافي وحد تصعيد واحدًا لهذا الأسبوع.
+reflect: What is your first sign that the load is too high? || ما أول علامة لديك على أن الضغط زائد؟
+take: Name the load in hours, not in feelings only. || عبّر عن الضغط بالساعات وليس بالمشاعر فقط.
+take: Offer two options. || قدّم خيارين.
+take: Never drop the critical check. || لا تتخلَّ أبدًا عن المراجعة الحرجة.
+
+=== soft-speaking
+title: Speak so people act || تحدّث بحيث يتصرف الناس
+summary: Lead with the point, use short sentences and finish with what you need. || ابدأ بالنقطة الأساسية واستخدم جملًا قصيرة واختم بما تحتاجه.
+level: L1
+skills: communication
+keys: speaking verbal nonverbal voice body language confidence التحدث الصوت لغة الجسد الثقة التواصل اللفظي
+goal: Say the main point in the first two sentences || قول النقطة الأساسية في أول جملتين
+goal: Match your voice and body to your message || مواءمة صوتك وجسدك مع رسالتك
+goal: End with a clear request || الختام بطلب واضح
+why: In a busy studio or on a noisy site, people remember the first and last thing you say. The middle is often lost. || في مكتب مزدحم أو موقع صاخب يتذكر الناس أول وآخر ما تقوله، ويضيع الوسط غالبًا.
+case: You stop a structural colleague in the corridor. You have one minute to explain that a beam blocks the air-conditioning route. || توقف زميلًا إنشائيًا في الممر، ولديك دقيقة لتشرح أن كمرة تعترض مسار التكييف.
+learn: Most unclear speech starts with history: who said what, and when. The listener waits for the point and stops listening before it comes. Turn the order around. || يبدأ معظم الكلام غير الواضح بالتاريخ: من قال ماذا ومتى. ينتظر المستمع النقطة ثم يفقد تركيزه قبل أن تصل. اعكس الترتيب.
+idea: Point first, reason second, request last. || النقطة أولًا ثم السبب ثم الطلب.
+idea: Your body speaks too. Looking at a phone says "this is not important". || جسدك يتحدث أيضًا. النظر إلى الهاتف يقول «هذا غير مهم».
+idea: A pause is stronger than "eh" and "basically". || الصمت القصير أقوى من «أعني» و«بصراحة».
+idea: Slow down for numbers, names and dates. || أبطئ عند الأرقام والأسماء والمواعيد.
+step: Write your point in one sentence before you speak. || اكتب نقطتك في جملة قبل أن تتحدث.
+step: Say it, then give one fact that supports it. || قلها ثم اذكر حقيقة واحدة تدعمها.
+step: Ask for one action with a time. || اطلب إجراءً واحدًا مع موعد.
+step: Ask the listener to repeat what they will do. || اطلب من المستمع إعادة ما سيفعله.
+weak: "So, last week we had this meeting, and Karim said something about the ceiling, and then I opened the model…" || «حسنًا، كان لدينا اجتماع الأسبوع الماضي، وقال كريم شيئًا عن السقف، ثم فتحت النموذج…»
+strong: "Beam B12 blocks the main duct by 15 cm. We lose the ceiling height in the clinic. Can you check a shallower beam by tomorrow noon?" || «الكمرة B12 تعترض الدكت الرئيسي بمقدار 15 سم، وسنخسر ارتفاع السقف في العيادة. هل يمكنك دراسة كمرة أقل عمقًا قبل ظهر غد؟»
+diff: The weak version tells a story and hides the request. The strong one gives the place, the size, the effect and a date in ten seconds. || النسخة الضعيفة تحكي قصة وتخفي الطلب. أما القوية فتذكر المكان والمقدار والأثر والموعد في عشر ثوانٍ.
+mistake: Speaking faster when you are nervous || التحدث أسرع عند التوتر
+mistake: Ending with "so, yes…" and no request || الختام بـ«هذا كل شيء» دون طلب
+tip: Practice the first sentence aloud. The rest becomes easier. || تدرّب على الجملة الأولى بصوت مسموع، وسيصبح الباقي أسهل.
+tip: Stand where the listener can see the drawing and your face. || قف حيث يرى المستمع الرسم ووجهك.
+do order: Put this one-minute message in a clear order. || رتب هذه الرسالة القصيرة ترتيبًا واضحًا.
+> The water tank room is 40 cm too low || غرفة خزان المياه أقل بـ40 سم من المطلوب
+> The pump supplier confirmed the size yesterday || أكد مورد المضخات المقاس أمس
+> It affects the ramp above || هذا يؤثر في المنحدر أعلاها
+> Can we meet for ten minutes at 3 pm? || هل نجتمع عشر دقائق الساعة 3؟
+q: You have 30 seconds with a director. What do you say first? || لديك 30 ثانية مع مدير. بماذا تبدأ؟
++ The decision you need from them || القرار الذي تحتاجه منه
+- How the problem started last month || كيف بدأت المشكلة الشهر الماضي
+- The names of the people involved || أسماء الأشخاص المشاركين
+- An apology for taking their time || الاعتذار عن أخذ وقته
+? A short talk needs the decision first. Background can follow if they ask. || الحديث القصير يبدأ بالقرار، والخلفية تأتي عند السؤال.
+m: Which signals support a serious message? || أي إشارات تدعم رسالة جادة؟
++ Facing the listener || مواجهة المستمع
++ Slowing down for the number || الإبطاء عند ذكر الرقم
+- Reading messages while you talk || قراءة الرسائل أثناء الحديث
+- Laughing after each sentence || الضحك بعد كل جملة
+? Voice and body should say the same thing as the words. || يجب أن يقول الصوت والجسد ما تقوله الكلمات.
+q: Your listener nods but does nothing afterwards. What was probably missing? || هز المستمع رأسه لكنه لم يفعل شيئًا بعدها. ما الذي كان ناقصًا غالبًا؟
++ A request with a name and a time || طلب باسم وموعد
+- More technical details about the beam || تفاصيل فنية أكثر عن الكمرة
+- A louder voice || صوت أعلى
+- A longer introduction || مقدمة أطول
+? A nod means "I heard you". Only a clear request creates an action. || هز الرأس يعني «سمعتك». والطلب الواضح وحده ينتج إجراءً.
+apply: Choose one message you must give today. Write its point, one fact and the request in three sentences, then say it and note what the listener did. || اختر رسالة ستقولها اليوم. اكتب نقطتها وحقيقة واحدة والطلب في ثلاث جمل، ثم قلها وسجل ماذا فعل المستمع.
+reflect: In your last explanation, how long did people wait for the point? || في آخر شرح لك، كم انتظر الناس حتى وصلت النقطة؟
+take: Point, reason, request. || النقطة ثم السبب ثم الطلب.
+take: Slow down for numbers. || أبطئ عند الأرقام.
+take: A nod is not an agreement. || هز الرأس ليس اتفاقًا.
+
+=== soft-email
+title: Write emails that get answers || اكتب بريدًا يحصل على رد
+summary: One subject, one request and one date make an email easy to answer. || موضوع واحد وطلب واحد وموعد واحد تجعل الرد سهلًا.
+level: L1
+skills: communication client-service
+keys: email writing professional subject line بريد إلكتروني كتابة رسمية عنوان الرسالة إيميل
+goal: Write a subject line that says what is needed || كتابة عنوان يوضح المطلوب
+goal: Put the request in the first lines || وضع الطلب في السطور الأولى
+goal: Choose the right people for To and CC || اختيار الأشخاص المناسبين في To وCC
+why: A client reads your email on a phone between two meetings. If the request sits in paragraph four, it waits until next week. || يقرأ العميل بريدك على الهاتف بين اجتماعين. وإذا كان الطلب في الفقرة الرابعة فسينتظر حتى الأسبوع القادم.
+case: You need the client's approval of a stone sample by Thursday so that the façade tender can go out on time. || تحتاج اعتماد العميل لعينة حجر قبل يوم الخميس حتى يصدر طرح الواجهات في موعده.
+learn: An email is not a diary. It is a small tool that asks for something. Decide the action first, then write only what the reader needs in order to do it. || البريد ليس مذكرات يومية، بل أداة صغيرة تطلب شيئًا. حدد الإجراء أولًا ثم اكتب فقط ما يحتاجه القارئ لتنفيذه.
+idea: A useful subject has a topic, an action and a date. || العنوان المفيد فيه موضوع وإجراء وموعد.
+idea: To = must act. CC = should know. || خانة To لمن عليه التصرف، وCC لمن يجب أن يعلم.
+idea: One email, one main request. Two topics need two emails. || بريد واحد لطلب رئيسي واحد. والموضوعان يحتاجان رسالتين.
+idea: Say what happens if there is no answer, without a threat. || وضّح ما يحدث عند عدم الرد دون تهديد.
+step: Write the request and the date in the first two lines. || اكتب الطلب والموعد في أول سطرين.
+step: Add the facts in two to four short points. || أضف الحقائق في نقطتين إلى أربع نقاط قصيرة.
+step: Attach or link the current file, and name it in the text. || أرفق الملف الحالي أو رابطه واذكر اسمه في النص.
+step: Read it once as the receiver, then send it. || اقرأه مرة كأنك المستلم ثم أرسله.
+weak: Subject: "Stone". Text: "Dear all, hope you are well. As discussed in our many meetings, kindly find attached and revert asap." || العنوان: «الحجر». النص: «السادة الأفاضل، تحية طيبة، بالإشارة إلى اجتماعاتنا العديدة مرفق طيه برجاء الإفادة في أسرع وقت.»
+strong: Subject: "Stone sample B: approval needed by Thu 14 May". Text: "Dear Ms Nadia, please approve sample B by Thursday so that the façade tender goes out on 17 May. Photo and price difference are attached. If you prefer sample A, the tender moves by one week." || العنوان: «عينة الحجر B: مطلوب الاعتماد قبل الخميس 14 مايو». النص: «الأستاذة نادية، نرجو اعتماد العينة B قبل الخميس حتى يصدر طرح الواجهات يوم 17 مايو. مرفق الصورة وفرق السعر. وفي حال تفضيل العينة A يتأخر الطرح أسبوعًا.»
+diff: "Revert asap" has no action, date or reason. The strong email can be answered with one word. || «الإفادة في أسرع وقت» بلا إجراء أو موعد أو سبب. أما البريد القوي فيمكن الرد عليه بكلمة واحدة.
+mistake: Using "Reply all" to correct one person || استخدام «الرد على الجميع» لتصحيح شخص واحد
+mistake: Writing an angry email at night and sending it at once || كتابة بريد غاضب ليلًا وإرساله فورًا
+tip: Add the address last, so an unfinished email cannot leave. || أضف العنوان في النهاية حتى لا يخرج بريد غير مكتمل.
+tip: After three replies with no result, call. || بعد ثلاثة ردود دون نتيجة، اتصل.
+do spot: Select the parts that make this email hard to answer. || اختر الأجزاء التي تجعل الرد على هذا البريد صعبًا.
+. "Please confirm the door schedule, revision C." || «نرجو تأكيد جدول الأبواب، إصدار C.»
+* "…as soon as possible." || «…في أسرع وقت ممكن.» || There is no date, so it can always wait. || لا يوجد موعد، فيمكن تأجيله دائمًا.
+. "The factory starts on 3 June." || «يبدأ المصنع في 3 يونيو.»
+* "Also, about the parking and the invoices…" || «وأيضًا بخصوص المواقف والفواتير…» || New topics hide the first request. || الموضوعات الجديدة تخفي الطلب الأول.
+. "The changed doors are marked in red." || «الأبواب المعدلة محددة بالأحمر.»
+* "Someone should check the hardware." || «على أحدكم مراجعة الإكسسوارات.» || "Someone" means nobody. || «أحدكم» تعني لا أحد.
+q: Which subject line works best? || أي عنوان أفضل؟
++ "Hospital lobby: choose option A or B by 6 March" || «ردهة المستشفى: اختيار البديل A أو B قبل 6 مارس»
+- "Important!!! Please read" || «هام جدًا!!! برجاء القراءة»
+- "Lobby" || «الردهة»
+- "Following our previous email regarding the above-mentioned subject" || «إلحاقًا ببريدنا السابق بخصوص الموضوع المذكور أعلاه»
+? It names the project, the action and the date. || يذكر المشروع والإجراء والموعد.
+q: Your manager should know about a request but does not need to act. Where do you put them? || يجب أن يعلم مديرك بالطلب دون أن يتصرف. أين تضعه؟
++ In CC || في CC
+- In To, with the others || في To مع الآخرين
+- In BCC, so that nobody knows || في BCC حتى لا يعلم أحد
+- In a separate email with the same text || في بريد منفصل بنفس النص
+? CC means "for your information". Hidden copies damage trust. || تعني CC «للعلم». أما النسخ المخفية فتضر الثقة.
+o: Put the parts of a clear request email in order. || رتب أجزاء بريد يحتوي على طلب واضح.
+> Request and date || الطلب والموعد
+> Reason it matters now || سبب أهميته الآن
+> Facts and attachment || الحقائق والمرفق
+> What happens without a reply || ما يحدث عند عدم الرد
+? The reader can stop after the first line and still know what to do. || يستطيع القارئ التوقف بعد السطر الأول وهو يعرف المطلوب.
+apply: Take one email you sent this week that got no answer. Rewrite its subject and first two lines, then send it again if it is still needed. || خذ بريدًا أرسلته هذا الأسبوع ولم يصل رد عليه. أعد كتابة عنوانه وأول سطرين ثم أرسله مجددًا إن كان مطلوبًا.
+reflect: Which of your emails gets the fastest replies, and why? || أي من رسائلك يحصل على أسرع رد؟ ولماذا؟
+take: Topic, action, date in the subject. || الموضوع والإجراء والموعد في العنوان.
+take: To acts, CC knows. || خانة To للتصرف وCC للعلم.
+take: One email, one request. || بريد واحد لطلب واحد.
+
+=== soft-remote
+title: Work well at a distance || العمل الجيد عن بُعد
+summary: Remote and hybrid work needs written decisions, agreed hours and fewer assumptions. || العمل عن بُعد والهجين يحتاج قرارات مكتوبة وساعات متفقًا عليها وافتراضات أقل.
+level: L2
+skills: digital-collaboration self-management
+keys: remote hybrid online meeting عمل عن بعد هجين اجتماع أونلاين زوم تيمز
+goal: Agree how the team reaches each other || الاتفاق على طريقة تواصل الفريق
+goal: Run a call in which remote people take part || إدارة مكالمة يشارك فيها من هم عن بُعد
+goal: Leave a written trail of decisions || ترك أثر مكتوب للقرارات
+why: Offices, sites and clients in different cities often work on the same project. What is said at one table never reaches the others by itself. || تعمل المكاتب والمواقع والعملاء في مدن مختلفة على المشروع نفسه غالبًا. وما يُقال على طاولة واحدة لا يصل إلى الآخرين وحده.
+case: Four people sit in a meeting room in Cairo and two join online. The two learn a week later that the corridor width changed after the call ended. || أربعة أشخاص في غرفة اجتماعات بالقاهرة واثنان على الإنترنت. وبعد أسبوع يعرف الاثنان أن عرض الممر تغيّر بعد انتهاء المكالمة.
+learn: Distance removes the small signals that offices rely on: a look, a question over the desk, a drawing on a wall. A good remote team replaces them on purpose. || المسافة تلغي الإشارات الصغيرة التي تعتمد عليها المكاتب: نظرة أو سؤال عابر أو رسم على الحائط. والفريق الجيد عن بُعد يعوضها بشكل مقصود.
+idea: If a decision is not in the shared place, it was not made. || القرار غير المكتوب في المكان المشترك لم يُتخذ.
+idea: Agree response times: chat within hours, email within a day, a call for urgent matters. || اتفقوا على زمن الرد: الدردشة خلال ساعات والبريد خلال يوم والمكالمة للعاجل.
+idea: One person on a call means everyone works as if online: same file, same screen. || وجود شخص واحد عن بُعد يعني أن يعمل الجميع كأنهم أونلاين: نفس الملف ونفس الشاشة.
+idea: Focus time is work. Show it in your calendar. || وقت التركيز عمل. أظهره في التقويم.
+step: Set core hours when everyone can be reached. || حددوا ساعات مشتركة يمكن الوصول فيها للجميع.
+step: Send the question and the file before each call. || أرسل السؤال والملف قبل كل مكالمة.
+step: Ask remote participants first, by name. || اسأل المشاركين عن بُعد أولًا وبأسمائهم.
+step: Write decisions in the shared log before you close the call. || اكتب القرارات في السجل المشترك قبل إنهاء المكالمة.
+weak: "We agreed it after you left the call. Nobody told you?" || «اتفقنا عليها بعد خروجك من المكالمة. ألم يخبرك أحد؟»
+strong: "Decision 14: corridor becomes 2.4 m. Written during the call. Hossam and Lara, please confirm you can work with it before 4 pm." || «القرار 14: يصبح الممر 2.4 متر. كُتب أثناء المكالمة. حسام ولارا، يرجى تأكيد إمكانية العمل به قبل الساعة 4.»
+diff: The weak version blames the person who was absent. The strong one makes the decision visible to all, at the same moment. || النسخة الضعيفة تلوم الغائب. أما القوية فتجعل القرار مرئيًا للجميع في اللحظة نفسها.
+mistake: Continuing the real discussion in the room after the call ends || إكمال النقاش الحقيقي في الغرفة بعد انتهاء المكالمة
+mistake: Taking silence online as agreement || اعتبار الصمت أونلاين موافقة
+tip: Share the drawing, not your camera, when you discuss a detail. || شارك الرسم وليس الكاميرا عند مناقشة تفصيلة.
+tip: Plan one short call a week without an agenda, to stay human. || خصص مكالمة قصيرة أسبوعيًا دون جدول أعمال للحفاظ على العلاقة.
+do sort: Which channel fits best? || ما القناة الأنسب؟
+[a] Call now || اتصل الآن
+[b] Write it || اكتبه
+a> Work stopped on site || توقف العمل في الموقع
+b> New door numbers for the schedule || أرقام أبواب جديدة للجدول
+a> A misunderstanding is becoming personal || سوء فهم بدأ يصبح شخصيًا
+b> The decision from this morning || قرار هذا الصباح
+b> A question that can wait until tomorrow || سؤال يمكن أن ينتظر حتى الغد
+q: Two of six participants are online. What helps most? || اثنان من ستة مشاركين أونلاين. ما الأكثر فائدة؟
++ Everyone looks at the same shared drawing || الجميع ينظر إلى نفس الرسم المشترك
+- The room speaks louder || أن يتحدث من في الغرفة بصوت أعلى
+- The online people send comments next week || أن يرسل من هم أونلاين ملاحظاتهم الأسبوع القادم
+- The meeting is recorded and nothing is written || تسجيل الاجتماع دون كتابة شيء
+? A shared screen gives everybody the same information at the same time. || الشاشة المشتركة تعطي الجميع نفس المعلومات في نفس الوقت.
+q: A colleague does not answer chat for two hours. What is the best reading? || زميل لا يرد على الدردشة منذ ساعتين. ما أفضل تفسير؟
++ They may be in focus time; check the agreed response time || ربما في وقت تركيز؛ راجع زمن الرد المتفق عليه
+- They are not working || أنه لا يعمل
+- They are ignoring you on purpose || أنه يتجاهلك عمدًا
+- They did not see the message, so send it again every ten minutes || أنه لم ير الرسالة، لذلك أعد إرسالها كل عشر دقائق
+? Agreed response times prevent guesses about people. || أزمنة الرد المتفق عليها تمنع التخمين بشأن الناس.
+m: What should be written before a decision call ends? || ما الذي يجب كتابته قبل انتهاء مكالمة قرار؟
++ The decision || القرار
++ Owner and date of each action || مسؤول كل إجراء وموعده
+- Every sentence that was said || كل جملة قيلت
+- Who spoke the most || من تحدث أكثر
+? Decisions and actions are enough. A full transcript is rarely read. || القرارات والإجراءات تكفي. ونادرًا ما يُقرأ النص الكامل.
+apply: Propose three working agreements to your team: core hours, response times and one place for decisions. Record what the team accepted. || اقترح على فريقك ثلاثة اتفاقات عمل: ساعات مشتركة وأزمنة رد ومكان واحد للقرارات. سجّل ما وافق عليه الفريق.
+reflect: Who on your project usually hears about decisions late? || من في مشروعك يعرف القرارات متأخرًا عادة؟
+take: No record, no decision. || لا سجل، لا قرار.
+take: One remote person makes it a remote meeting. || شخص واحد عن بُعد يجعل الاجتماع عن بُعد.
+take: Agree response times instead of guessing. || اتفقوا على أزمنة الرد بدل التخمين.
+
+=== soft-present
+title: Present an idea with confidence || قدّم فكرتك بثقة
+summary: A good presentation answers one question for one audience, with one message per slide. || العرض الجيد يجيب عن سؤال واحد لجمهور واحد، برسالة واحدة في كل شريحة.
+level: L2
+skills: presenting communication
+pre: soft-speaking
+keys: presentation public speaking slides confidence عرض تقديمي إلقاء شرائح ثقة خطابة
+goal: Plan a talk around one decision || تخطيط العرض حول قرار واحد
+goal: Give each slide one message || إعطاء كل شريحة رسالة واحدة
+goal: Handle nerves and hard questions || التعامل مع التوتر والأسئلة الصعبة
+why: Clients buy confidence in the team as much as the design. A confusing presentation can lose a good scheme. || يشتري العميل الثقة في الفريق بقدر ما يشتري التصميم. والعرض المربك قد يخسر فكرة جيدة.
+case: You have 20 minutes to present two concepts for a hotel arrival to an owner, an operator and a project manager. || لديك 20 دقيقة لعرض فكرتين لاستقبال فندق أمام المالك والمشغل ومدير المشروع.
+learn: Start with the audience, not with the slides. Ask what each person must decide or feel safe about. The owner may care about image, the operator about luggage, the manager about time. || ابدأ بالجمهور وليس بالشرائح. اسأل ما الذي يجب أن يقرره كل شخص أو يطمئن إليه. قد يهتم المالك بالصورة والمشغل بالحقائب والمدير بالوقت.
+idea: Write slide titles as messages: "Option B saves 80 m of walking", not "Circulation". || اكتب عناوين الشرائح كرسائل: «البديل B يوفر 80 مترًا من المشي» وليس «الحركة».
+idea: Show fewer slides and stay longer on the ones that matter. || اعرض شرائح أقل وامكث أطول عند المهم منها.
+idea: Nerves drop when you know your first and last minute by heart. || يقل التوتر عندما تحفظ أول وآخر دقيقة.
+idea: "I will check and reply by Tuesday" is a strong answer to an unknown question. || «سأتحقق وأرد قبل الثلاثاء» إجابة قوية عن سؤال لا تعرفه.
+step: Write the decision you want at the end. || اكتب القرار الذي تريده في النهاية.
+step: List three messages that lead to it, then build slides. || حدد ثلاث رسائل تقود إليه ثم ابنِ الشرائح.
+step: Rehearse once aloud with a timer. || تدرّب مرة بصوت مسموع مع مؤقت.
+step: Prepare answers for the three hardest questions. || جهّز إجابات لأصعب ثلاثة أسئلة.
+step: Close by asking for the decision, then stop talking. || اختم بطلب القرار ثم توقف عن الكلام.
+weak: Reading 45 slides aloud and finishing with "that's all, any questions?" || قراءة 45 شريحة بصوت عالٍ ثم «هذا كل ما لدي، هل من أسئلة؟»
+strong: "Today we need one decision: where guests arrive. I will show two options in eight minutes, compare them on three points, and then ask for your choice." || «نحتاج اليوم قرارًا واحدًا: أين يصل الضيوف. سأعرض بديلين في ثماني دقائق وأقارنهما في ثلاث نقاط، ثم أطلب اختياركم.»
+diff: The weak talk gives information without direction. The strong one tells people what will happen and what is expected from them. || العرض الضعيف يقدم معلومات بلا اتجاه. أما القوي فيخبر الناس بما سيحدث وما هو مطلوب منهم.
+mistake: Putting your speaking notes on the slide || وضع ملاحظات كلامك على الشريحة
+mistake: Defending every question instead of listening to it || الدفاع أمام كل سؤال بدل الاستماع إليه
+tip: Repeat a difficult question in your own words. It gives you time to think. || أعد صياغة السؤال الصعب بكلماتك، فهذا يمنحك وقتًا للتفكير.
+tip: Check the screen, the file and the cable 15 minutes before. || افحص الشاشة والملف والكابل قبل العرض بـ15 دقيقة.
+do rewrite: Turn this slide title into a message. || حوّل عنوان هذه الشريحة إلى رسالة.
+* "Parking analysis" || «تحليل المواقف»
+# It says what the audience should conclude || يقول ما يجب أن يستنتجه الجمهور
+# It contains one number or fact || يحتوي على رقم أو حقيقة واحدة
+! "Two basement levels cover the 180 spaces the operator needs" || «دورا بدروم يكفيان للـ180 موقفًا التي يحتاجها المشغل»
+q: What should you decide before opening the slide software? || ما الذي تحدده قبل فتح برنامج العروض؟
++ The decision you want from the audience || القرار الذي تريده من الجمهور
+- The colors of the template || ألوان القالب
+- The number of slides and the minutes for each of them || عدد الشرائح والدقائق المخصصة لكل شريحة
+- The animation between slides || الحركة بين الشرائح
+? The decision tells you which messages and slides you need. || القرار يحدد الرسائل والشرائح المطلوبة.
+q: A client asks something you do not know. What is the best answer? || سألك العميل سؤالًا لا تعرف إجابته. ما أفضل رد؟
++ "I don't have that number now. I will send it by Tuesday." || «الرقم ليس معي الآن. سأرسله قبل الثلاثاء.»
+- "I think it is probably around 12 percent, but please do not write that down." || «أظن أنه حوالي 12 بالمئة تقريبًا، لكن من فضلك لا تكتب ذلك.»
+- "That is not our scope." || «هذا ليس ضمن نطاقنا.»
+- "Let us move to the next slide." || «ننتقل إلى الشريحة التالية.»
+? A guess can become a promise. A date keeps trust. || التخمين قد يصبح وعدًا. والموعد يحافظ على الثقة.
+m: Which titles are messages, not topics? || أي عناوين هي رسائل وليست موضوعات؟
++ "Turning the block cuts afternoon sun on the rooms" || «تدوير الكتلة يقلل شمس العصر على الغرف»
++ "One kitchen can serve both restaurants" || «مطبخ واحد يكفي لخدمة المطعمين»
+- "Façade" || «الواجهة»
+- "Room types overview" || «نظرة عامة على أنواع الغرف»
+? A message can be agreed or challenged. A topic cannot. || يمكن الموافقة على الرسالة أو مناقشتها، أما الموضوع فلا.
+apply: Take one presentation you will give soon. Write the decision, three messages and the three hardest questions with answers. Rehearse once and note the time. || خذ عرضًا ستقدمه قريبًا. اكتب القرار وثلاث رسائل وأصعب ثلاثة أسئلة مع إجاباتها. تدرّب مرة وسجّل الزمن.
+reflect: Which part of presenting makes you most nervous, and what could you prepare for it? || أي جزء من العرض يوترك أكثر؟ وما الذي يمكنك تجهيزه له؟
+take: One decision, three messages. || قرار واحد وثلاث رسائل.
+take: Slide titles should say something. || عنوان الشريحة يجب أن يقول شيئًا.
+take: Know the first and last minute. || احفظ أول وآخر دقيقة.
+
+=== soft-story
+title: Use stories to make ideas stay || استخدم القصة لتثبيت الفكرة
+summary: A short true story with a person, a problem and a change makes a technical point easy to remember. || قصة قصيرة حقيقية فيها شخص ومشكلة وتغيير تجعل النقطة الفنية سهلة التذكر.
+level: L3
+skills: presenting communication
+pre: soft-present
+keys: storytelling story example قصة سرد مثال تأثير
+goal: Build a story with four parts || بناء قصة من أربعة أجزاء
+goal: Use a story without exaggeration || استخدام القصة دون مبالغة
+why: People forget percentages in a day but remember the nurse who walked eight kilometers a shift. || ينسى الناس النسب خلال يوم، لكنهم يتذكرون الممرضة التي تمشي ثمانية كيلومترات في المناوبة.
+case: You must convince a hospital client to spend more on a second nurse station. Three charts have not worked. || عليك إقناع عميل مستشفى بزيادة الإنفاق على محطة تمريض ثانية، ولم تنجح ثلاثة رسوم بيانية.
+learn: A useful story is short. It begins with one person in one place, shows a problem you can picture, tells what changed, and ends with the point. Thirty to sixty seconds are enough. || القصة المفيدة قصيرة. تبدأ بشخص في مكان، وتعرض مشكلة يمكن تخيلها، وتوضح ما تغير، وتنتهي بالنقطة. ثلاثون إلى ستين ثانية تكفي.
+idea: Person, problem, change, point. || شخص ثم مشكلة ثم تغيير ثم نقطة.
+idea: One detail makes it real: a time, a door, a sound. || تفصيلة واحدة تجعلها حقيقية: وقت أو باب أو صوت.
+idea: Support the story with one fact. A story alone is not evidence. || ادعم القصة بحقيقة واحدة، فالقصة وحدها ليست دليلًا.
+idea: Never name a client or a colleague without permission. || لا تذكر اسم عميل أو زميل دون إذن.
+step: Choose the point you want people to remember. || اختر النقطة التي تريد أن يتذكرها الناس.
+step: Find one true moment that shows it. || ابحث عن لحظة حقيقية توضحها.
+step: Tell it in four sentences. || احكها في أربع جمل.
+step: Add the number that proves it is not an exception. || أضف الرقم الذي يثبت أنها ليست استثناءً.
+weak: "Studies show that circulation efficiency is very important in healthcare environments." || «تشير الدراسات إلى أن كفاءة الحركة مهمة جدًا في بيئات الرعاية الصحية.»
+strong: "At 3 am a nurse on the current plan passes this door 40 times. With a second station she passes it 18 times. That is an hour returned to patients each night. The walking study is on page 6." || «الساعة 3 صباحًا تمر الممرضة في المخطط الحالي من هذا الباب 40 مرة. ومع محطة ثانية تمر 18 مرة، أي ساعة تعود للمرضى كل ليلة. ودراسة المشي في صفحة 6.»
+diff: The weak sentence is true but empty. The strong one lets the client see a person, compare two numbers and check the source. || الجملة الضعيفة صحيحة لكنها فارغة. أما القوية فتجعل العميل يرى شخصًا ويقارن رقمين ويراجع المصدر.
+mistake: Telling a story with no link to the decision || سرد قصة لا علاقة لها بالقرار
+mistake: Making up a user and presenting them as real || اختراع مستخدم وتقديمه كأنه حقيقي
+tip: If the example is invented, say "imagine". || إذا كان المثال متخيلًا فقل «تخيلوا».
+tip: Collect small moments after site visits. They are your best material. || اجمع لحظات صغيرة بعد زيارات الموقع، فهي أفضل مادة لديك.
+do order: Put the story in order. || رتب القصة.
+> A father arrives at the clinic with a child in his arms || يصل أب إلى العيادة وطفله بين ذراعيه
+> The entrance is 90 meters from the car park, in the sun || المدخل على بعد 90 مترًا من المواقف تحت الشمس
+> We moved the drop-off under the canopy || نقلنا منطقة النزول تحت المظلة
+> Families now reach the desk in one minute || تصل الأسر الآن إلى الاستقبال في دقيقة
+q: Which opening will a client remember? || أي بداية سيتذكرها العميل؟
++ "At 7:45 the school gate looks like this." || «الساعة 7:45 يبدو مدخل المدرسة هكذا.»
+- "Traffic is a critical success factor." || «المرور عامل نجاح حاسم.»
+- "We applied an integrated methodology." || «طبقنا منهجية متكاملة.»
+- "This slide presents the access strategy." || «تعرض هذه الشريحة استراتيجية الوصول.»
+? A time and a place let people picture the problem. || الوقت والمكان يساعدان على تخيل المشكلة.
+q: Your example person is invented. What do you do? || الشخص في مثالك متخيل. ماذا تفعل؟
++ Say clearly that it is an example || توضح أنه مثال
+- Give the person a real-sounding name || تعطيه اسمًا يبدو حقيقيًا
+- Say it happened on a recent project || تقول إنه حدث في مشروع حديث
+- Avoid mentioning it unless asked || تتجنب الإشارة إلا إذا سُئلت
+? One false story can cost the trust built by ten true facts. || قصة واحدة غير صادقة قد تهدم ثقة بنتها عشر حقائق.
+q: After the story, what should come next? || ما الذي يأتي بعد القصة؟
++ The fact that shows it is common || الحقيقة التي تثبت أنه متكرر
+- A second, longer story || قصة ثانية أطول
+- A joke to relax the room || نكتة لتخفيف الجو
+- A list of all project areas || قائمة بكل مساحات المشروع
+? The story opens attention. The fact supports the decision. || القصة تفتح الانتباه، والحقيقة تدعم القرار.
+apply: Choose one technical point from your current project. Write a four-sentence true story and the fact that supports it, then test it on a colleague from another discipline. || اختر نقطة فنية من مشروعك الحالي. اكتب قصة حقيقية من أربع جمل والحقيقة الداعمة، ثم جرّبها على زميل من تخصص آخر.
+reflect: Which project moment do you still tell people about? What does it teach? || أي لحظة من مشروع ما زلت تحكيها؟ وماذا تعلّم؟
+take: Person, problem, change, point. || شخص ومشكلة وتغيير ونقطة.
+take: One story, one fact. || قصة واحدة وحقيقة واحدة.
+take: Say when an example is invented. || وضّح عندما يكون المثال متخيلًا.
+
+=== soft-influence
+title: Influence without authority || التأثير دون سلطة
+summary: You can move people you do not manage by linking your request to what they need. || يمكنك تحريك من لا تديرهم بربط طلبك بما يحتاجونه.
+level: L3
+skills: communication negotiation
+pre: connect-recommend
+keys: influence persuasion stakeholders cross functional تأثير إقناع أصحاب المصلحة تخصصات
+goal: Map who decides, who influences and who is affected || تحديد من يقرر ومن يؤثر ومن يتأثر
+goal: Adapt one request to different people || مواءمة طلب واحد لأشخاص مختلفين
+goal: Persuade without pressure or tricks || الإقناع دون ضغط أو حيل
+why: Most project work depends on people in other departments. They have their own deadlines and do not report to you. || يعتمد معظم عمل المشروع على أشخاص في أقسام أخرى لهم مواعيدهم ولا يتبعون إدارتك.
+case: You need the MEP team to confirm shaft sizes two weeks earlier than their plan. Their manager has not agreed. || تحتاج من فريق MEP تأكيد أبعاد المناور قبل خطتهم بأسبوعين، ومديرهم لم يوافق.
+learn: Influence starts with a simple question: what would make this easy for them? People say yes when a request fits their goals, is small enough and comes from someone who keeps promises. || يبدأ التأثير بسؤال بسيط: ما الذي يجعل الأمر سهلًا عليهم؟ يوافق الناس عندما يناسب الطلب أهدافهم ويكون صغيرًا ويأتي من شخص يفي بوعوده.
+idea: Find the interest behind the position. "No time" may mean "no input data". || ابحث عن المصلحة خلف الموقف. «لا وقت» قد تعني «لا توجد بيانات».
+idea: Give before you ask: a clean model, an early answer, a thank-you in front of others. || أعطِ قبل أن تطلب: نموذج نظيف أو رد مبكر أو شكر أمام الآخرين.
+idea: Talk to key people one by one before the big meeting. || تحدث مع الأشخاص الرئيسيين منفردين قبل الاجتماع الكبير.
+idea: Never hide a cost. A yes based on half the facts turns into a no later. || لا تخفِ أي تكلفة. الموافقة المبنية على نصف الحقائق تنقلب رفضًا لاحقًا.
+step: List the people involved: decides, influences, affected. || اكتب قائمة: من يقرر ومن يؤثر ومن يتأثر.
+step: Write what each one cares about this month. || اكتب ما يهم كل شخص هذا الشهر.
+step: Shape a small first request that also helps them. || صغ طلبًا أول صغيرًا يفيدهم أيضًا.
+step: Confirm the agreement in writing and thank them by name. || وثّق الاتفاق كتابيًا واشكرهم بالاسم.
+weak: "Management wants the shaft sizes. If they are late, it will be your fault." || «الإدارة تريد أبعاد المناور، وإذا تأخرت فالمسؤولية عليكم.»
+strong: "If we agree three shaft sizes this week, your team will not redraw them after structure is fixed. I have prepared the loads you need. Can we take 30 minutes on Tuesday?" || «إذا اتفقنا على ثلاثة أبعاد للمناور هذا الأسبوع فلن يعيد فريقك رسمها بعد تثبيت الإنشائي. جهزت الأحمال التي تحتاجونها. هل نأخذ 30 دقيقة يوم الثلاثاء؟»
+diff: The weak request uses fear and gives nothing. The strong one shows their benefit, removes an obstacle and asks for a small step. || الطلب الضعيف يستخدم التخويف ولا يقدم شيئًا. أما القوي فيوضح فائدتهم ويزيل عائقًا ويطلب خطوة صغيرة.
+mistake: Using a manager's name before trying a direct talk || استخدام اسم المدير قبل محاولة الحديث المباشر
+mistake: Sending the same argument to everyone || إرسال الحجة نفسها للجميع
+tip: Ask "What would you need to say yes?" || اسأل: «ما الذي تحتاجه حتى توافق؟»
+tip: Accept a clear no. It keeps the door open for the next request. || تقبّل الرفض الواضح، فهذا يبقي الباب مفتوحًا للطلب التالي.
+do match: Match each person with the argument that speaks to them. || وصّل كل شخص بالحجة التي تهمه.
+= Hotel operator || مشغل الفندق || Fewer staff on the night shift || عدد أقل من العاملين في وردية الليل
+= Quantity surveyor || مهندس التكلفة || Fewer types and clear quantities || أنواع أقل وكميات واضحة
+= Structural engineer || المهندس الإنشائي || No late openings in the slab || لا فتحات متأخرة في البلاطة
+= Site manager || مدير الموقع || One detail to repeat everywhere || تفصيلة واحدة تتكرر في كل مكان
+q: Another department says "we have no time". What is the most useful next question? || قال قسم آخر «لا وقت لدينا». ما السؤال الأكثر فائدة؟
++ "What would make this quicker for you?" || «ما الذي يجعل هذا أسرع لكم؟»
+- "Do you know who asked for this?" || «هل تعرفون من طلب هذا؟»
+- "Why are you always busy?" || «لماذا أنتم مشغولون دائمًا؟»
+- "Should I write to your director?" || «هل أكتب لمديركم؟»
+? It looks for the real obstacle, which is often missing input. || يبحث عن العائق الحقيقي، وغالبًا ما يكون نقص المدخلات.
+q: You noticed a cost that weakens your proposal. What do you do? || لاحظت تكلفة تضعف اقتراحك. ماذا تفعل؟
++ Show it and explain how to reduce it || تعرضها وتوضح كيف يمكن تقليلها
+- Leave it for them to discover || تتركها ليكتشفوها
+- Mention it after they agree || تذكرها بعد موافقتهم
+- Write it in a small note at the end || تكتبها في ملاحظة صغيرة بالنهاية
+? Hidden costs destroy the next ten agreements. || التكاليف المخفية تهدم الاتفاقات العشرة التالية.
+q: The decision meeting is on Sunday. Three people have strong opinions. What helps most? || اجتماع القرار يوم الأحد، ولدى ثلاثة أشخاص آراء قوية. ما الأكثر فائدة؟
++ Speak to each of them before Sunday || الحديث مع كل منهم قبل الأحد
+- Surprise them with the final answer || مفاجأتهم بالإجابة النهائية
+- Invite more people who agree with you || دعوة مزيد من المؤيدين لك
+- Send a longer presentation || إرسال عرض أطول
+? Early talks bring objections out while there is time to solve them. || الأحاديث المبكرة تُظهر الاعتراضات بينما يوجد وقت لحلها.
+apply: Choose one thing you need from another department. Write what they care about, what you can give and a small first request. Try it and record the answer. || اختر شيئًا تحتاجه من قسم آخر. اكتب ما يهمهم وما يمكنك تقديمه وطلبًا أول صغيرًا. جرّبه وسجّل الرد.
+reflect: Who influences your work most without being your manager? || من يؤثر في عملك أكثر دون أن يكون مديرك؟
+take: Interests before positions. || المصالح قبل المواقف.
+take: Small request, real benefit, written thanks. || طلب صغير وفائدة حقيقية وشكر مكتوب.
+take: Show the cost yourself. || اعرض التكلفة بنفسك.
+
+=== soft-empathy
+title: See the other side || انظر من الطرف الآخر
+summary: Empathy means understanding someone's situation well enough to respond usefully. || التعاطف يعني فهم موقف الشخص بما يكفي للرد بشكل مفيد.
+level: L2
+skills: listening collaboration
+keys: empathy cultural awareness respect تعاطف ثقافة احترام اختلاف
+goal: Separate empathy from agreement || التمييز بين التعاطف والموافقة
+goal: Respond to pressure in a way that helps || الرد على من تحت ضغط بشكل يساعد
+goal: Work respectfully with different cultures || العمل باحترام مع ثقافات مختلفة
+why: Behind a rude message there is often a deadline, a boss or a fear. People who notice it solve the problem faster. || خلف الرسالة الحادة غالبًا موعد أو مدير أو خوف. ومن يلاحظ ذلك يحل المشكلة أسرع.
+case: A contractor's engineer writes at 11 pm: "Your drawings stopped my team again." You feel attacked. || يكتب مهندس المقاول الساعة 11 مساءً: «رسوماتكم أوقفت فريقي مرة أخرى». تشعر أنك تتعرض لهجوم.
+learn: Empathy is not weakness and not a promise. It is a short pause in which you ask what this person is dealing with. After that you can be both kind and firm. || التعاطف ليس ضعفًا ولا وعدًا. هو وقفة قصيرة تسأل فيها عما يواجهه هذا الشخص. بعدها يمكنك أن تكون لطيفًا وحازمًا معًا.
+idea: Name the situation, not the character: "a stopped team is hard", not "you are angry". || سمِّ الموقف وليس الشخصية: «توقف الفريق صعب» وليس «أنت غاضب».
+idea: Understanding a reason does not mean accepting a demand. || فهم السبب لا يعني قبول الطلب.
+idea: Cultures differ in how they say no, how fast they answer and how direct they are. Ask, do not assume. || تختلف الثقافات في قول «لا» وسرعة الرد والمباشرة. اسأل ولا تفترض.
+idea: Tired people read messages in the worst tone. Write more warmly than you think is needed. || المتعبون يقرؤون الرسائل بأسوأ نبرة. اكتب بلطف أكثر مما تظن أنه مطلوب.
+step: Wait before you answer. Read the message again as if it came from a friend. || انتظر قبل الرد. أعد قراءة الرسالة كأنها من صديق.
+step: Name the difficulty in one line. || اذكر الصعوبة في سطر واحد.
+step: Ask one question that brings out the facts. || اطرح سؤالًا واحدًا يُظهر الحقائق.
+step: Offer what you can do and by when. || قدّم ما تستطيع فعله وموعده.
+weak: "Please keep a professional tone. The drawings are clear." || «يرجى الالتزام بلغة مهنية. الرسومات واضحة.»
+strong: "A stopped team costs you every hour, so let us solve it tonight. Which sheet and which axis? If it is the stair, I will send a sketch by 8 am." || «توقف الفريق يكلفك كل ساعة، فلنحل الأمر الليلة. أي لوحة وأي محور؟ إذا كان السلم فسأرسل رسمًا توضيحيًا قبل 8 صباحًا.»
+diff: The weak reply defends and closes the talk. The strong one recognizes the pressure, finds the fact and gives a time. || الرد الضعيف يدافع ويغلق الحديث. أما القوي فيدرك الضغط ويبحث عن الحقيقة ويعطي وقتًا.
+mistake: Saying "I understand exactly how you feel" || قول «أفهم شعورك تمامًا»
+mistake: Joking about someone's language, dress or religion || المزاح عن لغة شخص أو ملابسه أو دينه
+tip: Ask new colleagues how they prefer to receive bad news. || اسأل الزملاء الجدد كيف يفضلون تلقي الأخبار السيئة.
+tip: Check holidays and prayer times before you fix a meeting. || راجع الإجازات وأوقات الصلاة قبل تحديد اجتماع.
+do cards: Read the message, think of what may be behind it, then compare. || اقرأ الرسالة وفكر فيما قد يكون خلفها ثم قارن.
+= "I told you this three times already." || «قلت لك هذا ثلاث مرات.» || They feel unheard. Repeat their point before you answer. || يشعر أنه غير مسموع. أعد نقطته قبل أن ترد.
+= "Do whatever you want." || «افعلوا ما تريدون.» || They may have lost influence. Ask for one thing they still want protected. || ربما فقد التأثير. اسأله عن شيء واحد يريد حمايته.
+= "Is this really necessary?" || «هل هذا ضروري فعلًا؟» || They may lack time. Explain the risk in one line. || ربما ينقصه الوقت. وضّح الخطر في سطر.
+q: Which sentence shows empathy without giving in? || أي جملة تظهر تعاطفًا دون تنازل؟
++ "I see the delay hurts you. We still need the test result before we approve." || «أرى أن التأخير يضرك، وما زلنا نحتاج نتيجة الاختبار قبل الاعتماد.»
+- "You are right, a delay is expensive, so we will approve it now without the test." || «معك حق، التأخير مكلف فعلًا، ولذلك سنعتمده الآن دون انتظار نتيجة الاختبار.»
+- "Rules are rules." || «القواعد هي القواعد.»
+- "Calm down first, then we can talk." || «اهدأ أولًا ثم نتحدث.»
+? It respects the person and keeps the requirement. || تحترم الشخص وتحافظ على الاشتراط.
+q: A colleague from another country says "we will try". You need certainty. What do you ask? || قال زميل من بلد آخر «سنحاول». تحتاج إلى تأكيد. ماذا تسأل؟
++ "What could stop it from being ready on Monday?" || «ما الذي قد يمنع جاهزيته يوم الاثنين؟»
+- "Is that a yes or a no? I need one word for my report." || «هل هذه نعم أم لا؟ أحتاج كلمة واحدة فقط للتقرير.»
+- Nothing, because "try" means yes || لا شيء لأن «سنحاول» تعني نعم
+- "Why can't you be clear?" || «لماذا لا تكون واضحًا؟»
+? The question lets the person name an obstacle without losing face. || السؤال يتيح للشخص ذكر العائق دون إحراج.
+q: You receive a harsh message late at night. What is the best first step? || وصلتك رسالة حادة في وقت متأخر. ما أفضل خطوة أولى؟
++ Pause, then look for the fact behind it || التوقف ثم البحث عن الحقيقة خلفها
+- Answer in the same tone || الرد بالنبرة نفسها
+- Forward it to the whole team, so that everybody can see it || تحويلها للفريق كله حتى يرى الجميع أسلوبها
+- Ignore it for a week || تجاهلها أسبوعًا
+? A pause separates the problem from the tone. || الوقفة تفصل المشكلة عن النبرة.
+apply: Think of one person who is difficult to work with now. Write what they may be dealing with, one question you will ask, and what changed after you asked it. Do not use their name. || فكّر في شخص يصعب العمل معه حاليًا. اكتب ما قد يواجهه وسؤالًا ستطرحه وما الذي تغيّر بعد طرحه. لا تذكر اسمه.
+reflect: When did someone understand your pressure without being asked? || متى فهم أحدهم ضغطك دون أن تطلب؟
+take: Understand first, then decide. || افهم أولًا ثم قرر.
+take: Kind and firm can go together. || يمكن الجمع بين اللطف والحزم.
+take: Ask about culture instead of guessing. || اسأل عن الثقافة بدل التخمين.
+
+=== soft-receive-feedback
+title: Receive feedback and use it || استقبل الملاحظات واستفد منها
+summary: Listen, ask for an example, choose one change and show the result. || استمع واطلب مثالًا واختر تغييرًا واحدًا ثم أظهر النتيجة.
+level: L1
+skills: self-management collaboration
+keys: receive feedback criticism learning استقبال الملاحظات نقد تعلم تطوير
+goal: Stay open when feedback feels hard || البقاء منفتحًا عندما تكون الملاحظة صعبة
+goal: Turn a vague comment into a clear action || تحويل تعليق غامض إلى إجراء واضح
+why: Design work is reviewed all the time. People who use feedback well improve faster than people who only work longer. || أعمال التصميم تُراجع باستمرار. ومن يستفيد من الملاحظات يتطور أسرع ممن يعمل ساعات أطول فقط.
+case: Your lead says: "This presentation board is not strong enough." You worked on it for two nights. || يقول قائدك: «لوحة العرض ليست قوية بما يكفي». وقد عملت عليها ليلتين.
+idea: Feedback is information about work on one day. It is not a judgment of you. || الملاحظة معلومة عن عمل في يوم معين، وليست حكمًا عليك.
+idea: Your first reaction is usually defense. Do not speak from it. || رد فعلك الأول دفاع غالبًا، فلا تتحدث منه.
+idea: "Not strong" is a feeling. Ask for one example and one reference. || «ليست قوية» شعور. اطلب مثالًا واحدًا ومرجعًا واحدًا.
+idea: You may disagree after you understand. Explain why with facts. || يمكنك الاختلاف بعد الفهم. وضّح السبب بالحقائق.
+step: Listen to the end and write the words down. || استمع حتى النهاية واكتب الكلمات.
+step: Ask: "Which part, and what would better look like?" || اسأل: «أي جزء؟ وكيف يبدو الأفضل؟»
+step: Say what you will change and when you will show it. || قل ما ستغيره ومتى ستعرضه.
+step: Show the new version and ask if the point is solved. || اعرض النسخة الجديدة واسأل هل حُلت النقطة.
+weak: "You approved the same style last month, and nobody gave me time." || «وافقت أنت على الأسلوب نفسه الشهر الماضي، ولم يمنحني أحد وقتًا.»
+strong: "Thank you. Is the problem the order of the images or the amount of text? I will cut the text by half and show you at 2 pm." || «شكرًا لك. هل المشكلة في ترتيب الصور أم في كمية النص؟ سأقلل النص إلى النصف وأعرضها الساعة 2.»
+diff: The weak answer defends the past. The strong one finds the exact problem and moves the work forward the same day. || الإجابة الضعيفة تدافع عن الماضي. أما القوية فتحدد المشكلة بدقة وتقدم العمل في اليوم نفسه.
+mistake: Agreeing quickly without understanding || الموافقة السريعة دون فهم
+mistake: Collecting feedback and never closing the loop || جمع الملاحظات دون إظهار ما تم
+tip: Ask for feedback at 30% of the work, when changes are cheap. || اطلب الملاحظات عند 30% من العمل حين يكون التغيير رخيصًا.
+tip: Keep a list of comments that return. That is your learning plan. || احتفظ بقائمة الملاحظات المتكررة، فهي خطة تعلمك.
+do sort: Does this question open the feedback or close it? || هل يفتح هذا السؤال الملاحظة أم يغلقها؟
+[a] Opens || يفتح
+[b] Closes || يغلق
+a> "Can you show me one sheet that does it well?" || «هل تريني لوحة واحدة تفعل ذلك جيدًا؟»
+b> "What about Tarek's work, is it better?" || «وماذا عن عمل طارق، هل هو أفضل؟»
+a> "If I fix only one thing, which one?" || «إذا أصلحت شيئًا واحدًا فما هو؟»
+b> "Do you know how long this took?" || «هل تعرف كم استغرق هذا؟»
+a> "Did the change solve your point?" || «هل حل التعديل نقطتك؟»
+q: Your lead says: "Be more careful." What is your best reply? || يقول قائدك: «كن أكثر دقة». ما أفضل رد؟
++ "Which sheet showed the problem, and what did you expect to see?" || «أي لوحة أظهرت المشكلة؟ وماذا كنت تتوقع؟»
+- "Sure, I will be more careful and check everything twice from now on." || «بالتأكيد، سأكون أكثر دقة وأراجع كل شيء مرتين من الآن.»
+- "Everybody makes mistakes." || «كل الناس تخطئ.»
+- "The deadline was too short." || «الموعد كان قصيرًا جدًا.»
+? A specific example turns a general wish into an action. || المثال المحدد يحول الأمنية العامة إلى إجراء.
+q: You disagree with a comment. When is the best moment to say so? || تختلف مع ملاحظة. ما أفضل وقت لقول ذلك؟
++ After you can repeat the point correctly || بعد أن تستطيع إعادة النقطة بشكل صحيح
+- Immediately, before you forget || فورًا قبل أن تنسى
+- Later, to other colleagues || لاحقًا أمام زملاء آخرين
+- Never, because feedback must be accepted || أبدًا لأن الملاحظة يجب قبولها
+? Understanding first makes your disagreement useful. || الفهم أولًا يجعل اختلافك مفيدًا.
+q: When is it cheapest to ask for feedback? || متى يكون طلب الملاحظات أقل تكلفة؟
++ When the first rough layout is ready || عند جاهزية أول توزيع مبدئي
+- After the final rendering || بعد الإظهار النهائي
+- On the day of issue || يوم الإصدار
+- After the client has complained || بعد شكوى العميل
+? Early work is easy to move. Finished work is expensive to change. || العمل المبكر سهل التعديل، والمنتهي مكلف.
+apply: Ask one person for feedback on a piece of work that is about 30% ready. Write their exact point, your change and their answer after they saw it. || اطلب ملاحظات من شخص على عمل أُنجز منه حوالي 30%. اكتب نقطته بالضبط وتعديلك ورده بعد رؤيته.
+reflect: Which comment did you reject at first and later found useful? || أي ملاحظة رفضتها أولًا ثم وجدتها مفيدة؟
+take: Ask for an example. || اطلب مثالًا.
+take: One change, one date, one check. || تغيير واحد وموعد واحد ومراجعة واحدة.
+take: Early feedback is cheap feedback. || الملاحظة المبكرة رخيصة.
+
+=== soft-assertive
+title: Say no and still help || قل «لا» وابقَ متعاونًا
+summary: Assertive people state facts, limits and options calmly, without attack or apology. || الشخص الحازم يذكر الحقائق والحدود والبدائل بهدوء دون هجوم أو اعتذار زائد.
+level: L2
+skills: communication negotiation
+keys: assertiveness boundaries say no حزم حدود الرفض قول لا
+goal: Recognize passive, aggressive and assertive replies || التعرف على الرد السلبي والعدواني والحازم
+goal: Refuse a request and offer a realistic option || رفض طلب مع تقديم بديل واقعي
+why: A quick "yes" to everything ends in late work and unchecked drawings. A calm "not like this" protects the client. || الموافقة السريعة على كل شيء تنتهي بعمل متأخر ورسومات غير مراجعة. أما «ليس بهذه الطريقة» الهادئة فتحمي العميل.
+case: At 4 pm a project manager asks you for a new rendering for tomorrow morning. You are finishing the fire-escape check, due today. || الساعة 4 يطلب مدير مشروع صورة إظهار جديدة لصباح الغد، وأنت تنهي مراجعة مسارات الهروب المطلوبة اليوم.
+idea: Passive: you accept and suffer in silence. Aggressive: you attack. Assertive: you explain and offer. || السلبي يقبل ويعاني بصمت، والعدواني يهاجم، والحازم يوضح ويقترح.
+idea: Use "I" sentences: "I can…", "I cannot… because…". || استخدم صيغة المتكلم: «أستطيع…» و«لا أستطيع… لأن…».
+idea: One reason is enough. Many reasons sound like excuses. || سبب واحد يكفي. الأسباب الكثيرة تبدو أعذارًا.
+idea: Priorities belong to the person who owns them. Bring the choice to them. || الأولويات قرار من يملكها، فاعرض عليه الاختيار.
+step: Repeat the request to show that you heard it. || أعد الطلب لتوضح أنك سمعته.
+step: State the fact that limits you. || اذكر الحقيقة التي تحدّك.
+step: Offer two realistic options. || قدّم بديلين واقعيين.
+step: Ask the person to choose, and write the choice down. || اطلب من الشخص الاختيار ووثّقه.
+weak: "Hmm… ok, I will try to do both…" (and nothing is finished) || «حسنًا… سأحاول إنجاز الاثنين…» (ولا ينتهي شيء)
+strong: "You need an image for tomorrow. I am on the escape check until 7 pm. I can send last week's view with new furniture by 9 am, or a full rendering on Wednesday. Which one do you want?" || «تحتاج صورة للغد. أنا في مراجعة مسارات الهروب حتى 7 مساءً. أستطيع إرسال مشهد الأسبوع الماضي بأثاث جديد قبل 9 صباحًا، أو صورة كاملة يوم الأربعاء. أيهما تختار؟»
+diff: The weak reply hides a conflict until tomorrow. The strong one shows it now and leaves the choice with the person who asked. || الرد الضعيف يخفي التعارض حتى الغد. أما القوي فيظهره الآن ويترك الاختيار لصاحب الطلب.
+mistake: Starting with a long apology || البدء باعتذار طويل
+mistake: Saying no by silence || الرفض بالصمت
+tip: Lower your voice at the end of the sentence. A rising voice sounds like a question. || اخفض صوتك في نهاية الجملة، فالصوت الصاعد يبدو سؤالًا.
+tip: Prepare one sentence for requests that come every week. || جهّز جملة واحدة للطلبات المتكررة كل أسبوع.
+do sort: Passive, aggressive or assertive? || سلبي أم عدواني أم حازم؟
+[a] Passive || سلبي
+[b] Aggressive || عدواني
+[c] Assertive || حازم
+a> "If you want… no problem… I will stay late again." || «إذا أردت… لا مشكلة… سأسهر مرة أخرى.»
+b> "You always bring things late!" || «أنت دائمًا تطلب متأخرًا!»
+c> "I can start on it tomorrow at 10." || «أستطيع البدء فيه غدًا الساعة 10.»
+c> "I will not sign before the check is finished." || «لن أوقّع قبل انتهاء المراجعة.»
+b> "Not my job. Ask someone else." || «ليست وظيفتي. اسأل غيري.»
+q: Two managers give you urgent tasks for the same afternoon. What do you do? || طلب منك مديران مهمتين عاجلتين في نفس اليوم. ماذا تفعل؟
++ Show both of them the conflict and ask them to agree the order || توضح لهما التعارض وتطلب الاتفاق على الترتيب
+- Do half of each task || تنجز نصف كل مهمة
+- Choose the manager you like more || تختار المدير الذي تفضله
+- Say yes to both, work faster and explain tomorrow what was not finished || توافق للاثنين وتعمل أسرع وتشرح غدًا ما لم ينتهِ
+? They own the priority. You own the clear information. || هما يملكان الأولوية، وأنت تملك المعلومة الواضحة.
+q: Which reply is assertive? || أي رد حازم؟
++ "I can review ten sheets today, not thirty. Which ten matter most?" || «أستطيع مراجعة عشر لوحات اليوم وليس ثلاثين. أيها الأهم؟»
+- "Thirty sheets? Are you serious?" || «ثلاثون لوحة؟ هل أنت جاد؟»
+- "Maybe… let me see… I will try." || «ربما… دعني أرى… سأحاول.»
+- "Fine, I will do all thirty, but please do not blame me for the mistakes." || «حسنًا سأراجع الثلاثين كلها، لكن لا تلمني على الأخطاء.»
+? It gives a fact, a limit and a choice. || تعطي حقيقة وحدًا واختيارًا.
+m: What makes a refusal easier to accept? || ما الذي يجعل الرفض أسهل قبولًا؟
++ One honest reason || سبب صادق واحد
++ A realistic alternative || بديل واقعي
+- Five different excuses || خمسة أعذار مختلفة
+- A joke about the request || مزحة عن الطلب
+? A reason shows respect; an alternative shows cooperation. || السبب يظهر الاحترام، والبديل يظهر التعاون.
+apply: Use the four steps for one request this week that does not fit your plan. Record your sentence, the options and the choice that was made. || طبّق الخطوات الأربع على طلب لا يناسب خطتك هذا الأسبوع. سجّل جملتك والبدائل والاختيار الذي تم.
+reflect: Which request do you accept every time and regret later? || أي طلب تقبله كل مرة ثم تندم؟
+take: Fact, limit, options, choice. || حقيقة ثم حد ثم بدائل ثم اختيار.
+take: Silence is not a no. || الصمت ليس رفضًا.
+take: One reason is enough. || سبب واحد يكفي.
+
+=== soft-conduct
+title: Professional conduct every day || السلوك المهني كل يوم
+summary: Punctuality, respect, discretion and honesty decide how people describe you when you are not there. || الالتزام بالمواعيد والاحترام والتكتم والأمانة تحدد كيف يصفك الناس في غيابك.
+level: L1
+skills: collaboration client-service
+keys: etiquette conduct respect punctuality إتيكيت سلوك مهني احترام مواعيد التزام
+goal: Behave professionally in meetings, on site and online || التصرف المهني في الاجتماعات والموقع والإنترنت
+goal: Keep project and personal information private || الحفاظ على خصوصية معلومات المشروع والأشخاص
+goal: Speak about colleagues and competitors with respect || الحديث باحترام عن الزملاء والمنافسين
+why: A client meets a company through its people. One careless comment in a lift can undo months of good work. || يتعرف العميل على الشركة من خلال أفرادها. وتعليق غير محسوب في المصعد قد يهدم شهورًا من العمل الجيد.
+case: In a café next to the client's office, two colleagues discuss the client's budget aloud. The client's assistant is in the queue. || في مقهى بجوار مكتب العميل يناقش زميلان ميزانية العميل بصوت مسموع، ومساعد العميل واقف في الطابور.
+idea: Arrive five minutes early, or write before the time, not after it. || احضر قبل الموعد بخمس دقائق أو أرسل رسالة قبله وليس بعده.
+idea: Discuss projects only in places where you would read the contract aloud. || ناقش المشروعات فقط حيث يمكنك قراءة العقد بصوت عالٍ.
+idea: Thank people in public. Correct them in private. || اشكر الناس علنًا وصحح لهم على انفراد.
+idea: Photos from site or meetings need permission before you post them. || صور الموقع والاجتماعات تحتاج إذنًا قبل نشرها.
+step: Check time, place, dress and participants the day before. || راجع الوقت والمكان والمظهر والحضور قبلها بيوم.
+step: Introduce yourself, your role and the person with you. || عرّف بنفسك ودورك ومن معك.
+step: Put your phone away and take notes. || أبعد هاتفك ودوّن الملاحظات.
+step: Keep your promise the same day, even a small one. || نفّذ وعدك في اليوم نفسه حتى لو كان صغيرًا.
+weak: Arriving 12 minutes late, taking a call during the introduction and saying "the other consultant did a terrible job". || الوصول متأخرًا 12 دقيقة والرد على الهاتف أثناء التعارف وقول «الاستشاري السابق عمله سيئ جدًا».
+strong: "Traffic is heavy. We will arrive at 10:10. Please start with point 2; I have sent you the drawing." Later: "The earlier design solved the parking well. We suggest improving the entrance." || «الطريق مزدحم وسنصل 10:10. يمكنكم البدء بالنقطة 2 وقد أرسلت الرسم.» ثم لاحقًا: «حل التصميم السابق المواقف جيدًا، ونقترح تحسين المدخل.»
+diff: The weak behavior wastes time and shows that you talk badly about others. The strong one respects time and earlier work. || السلوك الضعيف يضيع الوقت ويوضح أنك تتحدث بسوء عن غيرك. أما القوي فيحترم الوقت والعمل السابق.
+mistake: Thinking that a closed chat group is private || الاعتقاد أن مجموعة الدردشة المغلقة خاصة
+mistake: Copying the client's logo or images into a personal portfolio without permission || نسخ شعار العميل أو صوره في ملف أعمالك دون إذن
+tip: Before you post, ask: "Would my client be happy to see this?" || قبل النشر اسأل: «هل سيسعد عميلي برؤية هذا؟»
+tip: Learn people's names and how to say them correctly. || تعلّم أسماء الناس ونطقها الصحيح.
+do sort: Fine, or not acceptable? || مقبول أم غير مقبول؟
+[a] Fine || مقبول
+[b] Not acceptable || غير مقبول
+b> Posting a site photo that shows the client's name || نشر صورة موقع يظهر فيها اسم العميل
+a> Telling the client you will be ten minutes late, before the meeting || إبلاغ العميل بالتأخر عشر دقائق قبل الاجتماع
+b> Discussing a colleague's salary at lunch || مناقشة راتب زميل أثناء الغداء
+a> Thanking the drafting team in front of the client || شكر فريق الرسم أمام العميل
+b> Sharing a competitor's drawings you received by mistake || مشاركة رسومات منافس وصلتك بالخطأ
+q: You receive a competitor's price by mistake. What do you do? || وصلك سعر منافس بالخطأ. ماذا تفعل؟
++ Stop reading, tell the sender and your manager, and delete it || تتوقف عن القراءة وتبلغ المرسل ومديرك وتحذفه
+- Use it quietly to improve your offer, since you did not ask for it || تستخدمه بهدوء لتحسين عرضك لأنك لم تطلبه
+- Forward it to the tender team || تحوّله لفريق الطرح
+- Keep it in case it is useful one day || تحتفظ به فربما يفيد يومًا
+? Using it is unfair and can end the tender and the relationship. || استخدامه غير عادل وقد ينهي الطرح والعلاقة.
+q: A client criticizes your colleague, who is absent. What do you say? || انتقد العميل زميلك الغائب. ماذا تقول؟
++ "Let me understand what happened and come back to you today." || «دعني أفهم ما حدث وأعود إليك اليوم.»
+- "Yes, we have had problems with that person before, and I said so." || «نعم، واجهنا مشكلات معه من قبل، وقد قلت ذلك.»
+- "That is impossible. They never make mistakes." || «مستحيل، هو لا يخطئ أبدًا.»
+- "It was not me, so I cannot comment." || «لم أكن أنا، فلا أستطيع التعليق.»
+? You take the concern seriously and stay fair to your colleague. || تأخذ الأمر بجدية وتبقى عادلًا مع زميلك.
+q: Where may you discuss a confidential project? || أين يمكنك مناقشة مشروع سري؟
++ In a closed room with people who need to know || في غرفة مغلقة مع من يحتاجون إلى المعرفة
+- In a taxi, because the driver is not interested || في سيارة أجرة لأن السائق غير مهتم
+- In a café if you do not mention the city || في مقهى دون ذكر اسم المدينة
+- In a social group of architects || في مجموعة تواصل للمعماريين
+? You never know who is listening, and details reveal the project. || لا تعرف من يسمع، والتفاصيل تكشف المشروع.
+apply: Choose one habit from this lesson and keep it for five working days. Record each day in one line and what people noticed. || اختر عادة واحدة من هذا الدرس والتزم بها خمسة أيام عمل. سجّل كل يوم في سطر وما لاحظه الناس.
+reflect: How would the reception desk describe you to a new colleague? || كيف سيصفك موظف الاستقبال لزميل جديد؟
+take: Respect time, names and secrets. || احترم الوقت والأسماء والأسرار.
+take: Praise in public, correct in private. || امدح علنًا وصحح على انفراد.
+refs: kad-about
+
+=== soft-emotions
+title: Notice and manage your emotions || لاحظ مشاعرك وأدرها
+summary: Name what you feel, find the trigger and choose the reaction that helps your goal. || سمِّ ما تشعر به واعرف المحفز واختر رد الفعل الذي يخدم هدفك.
+level: L2
+skills: self-management
+keys: emotional intelligence self awareness regulation ذكاء عاطفي وعي ذاتي ضبط النفس مشاعر
+goal: Name an emotion and its trigger || تسمية الشعور ومحفزه
+goal: Use a pause before you react || استخدام وقفة قبل رد الفعل
+goal: Talk about impact without blame || الحديث عن الأثر دون لوم
+why: One angry reply can cost weeks of cooperation. People trust a colleague whose reactions they can predict. || رد غاضب واحد قد يكلف أسابيع من التعاون. ويثق الناس بالزميل الذي يمكن توقع ردود أفعاله.
+case: In a review, a senior engineer laughs at your detail in front of the client. You feel your face getting hot. || في مراجعة يضحك مهندس أقدم من تفصيلتك أمام العميل، وتشعر بحرارة في وجهك.
+learn: An emotion is a fast signal. It tells you that something important is touched: respect, safety, fairness or control. The signal is useful. The first reaction often is not. || الشعور إشارة سريعة تخبرك أن شيئًا مهمًا قد مُس: الاحترام أو الأمان أو العدل أو السيطرة. الإشارة مفيدة، لكن رد الفعل الأول غالبًا ليس كذلك.
+idea: Name it exactly: embarrassed is different from angry. || سمِّه بدقة: الإحراج يختلف عن الغضب.
+idea: Know your triggers: public criticism, late changes, being interrupted. || اعرف محفزاتك: النقد العلني أو التغييرات المتأخرة أو المقاطعة.
+idea: Ten slow seconds are enough to choose. || عشر ثوانٍ هادئة تكفي للاختيار.
+idea: You may show feelings at work. Say them, do not throw them. || يمكنك إظهار مشاعرك في العمل. قلها ولا تقذفها.
+step: Notice the body signal: heat, tight jaw, fast speech. || لاحظ إشارة الجسد: حرارة أو شد في الفك أو سرعة الكلام.
+step: Breathe out slowly and name the feeling to yourself. || ازفر ببطء وسمِّ الشعور لنفسك.
+step: Ask: "What do I want from this meeting?" || اسأل: «ماذا أريد من هذا الاجتماع؟»
+step: Reply to the content now. Talk about the behavior later, in private. || رد على المحتوى الآن، وتحدث عن السلوك لاحقًا على انفراد.
+weak: "At least I can draw. You only criticize." (in front of the client) || «على الأقل أنا أجيد الرسم، أما أنت فتنتقد فقط.» (أمام العميل)
+strong: In the meeting: "Thank you. Is the concern the drainage or the thickness?" Later: "When you laughed at the detail in front of the client, I found it hard to continue. Please bring me technical comments before the meeting." || في الاجتماع: «شكرًا. هل الملاحظة على الصرف أم على السماكة؟» ثم لاحقًا: «عندما ضحكت من التفصيلة أمام العميل صعب عليّ الاستمرار. أرجو أن تعطيني ملاحظاتك الفنية قبل الاجتماع.»
+diff: The weak reply wins a second and loses the client's respect. The strong one keeps the meeting on the work and solves the behavior privately. || الرد الضعيف يكسب لحظة ويخسر احترام العميل. أما القوي فيبقي الاجتماع في العمل ويحل السلوك على انفراد.
+mistake: Pretending you feel nothing until you explode || التظاهر بعدم الشعور حتى الانفجار
+mistake: Writing "I am not angry" in capital letters || كتابة «أنا لست غاضبًا» بأسلوب حاد
+tip: Do not send messages while your heart is beating fast. || لا ترسل رسائل وقلبك يدق بسرعة.
+tip: If strong stress continues for weeks, talk to someone you trust or to a professional. || إذا استمر ضغط شديد لأسابيع فتحدث مع شخص تثق به أو مع مختص.
+do match: Match the feeling with what it may be telling you. || وصّل الشعور بما قد يخبرك به.
+= Anger || غضب || Something seems unfair || شيء يبدو غير عادل
+= Anxiety || قلق || Something is unknown or unprepared || شيء مجهول أو غير مُجهز
+= Embarrassment || إحراج || Your image in front of others is touched || مساس بصورتك أمام الآخرين
+= Frustration || إحباط || Something blocks your progress || شيء يعيق تقدمك
+q: What should you do first when you feel attacked in a meeting? || ما أول ما تفعله عندما تشعر بهجوم في اجتماع؟
++ Breathe out and decide what you want from the meeting || تزفر وتحدد ما تريده من الاجتماع
+- Answer quickly, so you do not look weak || ترد بسرعة حتى لا تبدو ضعيفًا
+- Leave the room || تغادر الغرفة
+- Look for a mistake in the other person's work, so that you are even || تبحث عن خطأ في عمل الشخص الآخر حتى تتعادلا
+? The pause gives you back the choice. || الوقفة تعيد إليك حرية الاختيار.
+q: Which sentence describes impact without blame? || أي جملة تصف الأثر دون لوم؟
++ "When the date changed today, I had to cancel a check." || «عندما تغيّر الموعد اليوم اضطررت لإلغاء مراجعة.»
+- "You never respect my time." || «أنت لا تحترم وقتي أبدًا.»
+- "Everyone thinks that you are disorganized and never plan ahead." || «الجميع في الفريق يرى أنك غير منظم ولا تخطط لشيء مسبقًا.»
+- "It is fine, forget it." || «لا بأس، انسَ الموضوع.»
+? It gives a fact and its effect, so the other person can respond. || تعطي حقيقة وأثرها، فيستطيع الآخر الرد.
+q: You notice that late changes always make you react sharply. What is the best use of this knowledge? || لاحظت أن التغييرات المتأخرة تجعلك حادًا دائمًا. ما أفضل استفادة من ذلك؟
++ Prepare one calm sentence for the next late change || تجهيز جملة هادئة للتغيير القادم
+- Tell people that this is your character and they must accept it || إخبار الناس أن هذه شخصيتك وعليهم تقبلها
+- Avoid every project with changes || تجنب كل مشروع به تغييرات
+- Hide the changes from the team || إخفاء التغييرات عن الفريق
+? A known trigger can be prepared for. || المحفز المعروف يمكن الاستعداد له.
+apply: For three days, write down one strong emotion a day, its trigger and what you did. Then write one sentence you will use next time. || لثلاثة أيام اكتب شعورًا قويًا كل يوم ومحفزه وما فعلته. ثم اكتب جملة ستستخدمها المرة القادمة.
+reflect: Which situation at work brings out your least helpful reaction? || أي موقف في العمل يُخرج منك رد الفعل الأقل فائدة؟
+take: Name it, pause, choose. || سمِّه ثم توقف ثم اختر.
+take: Work in the meeting, behavior in private. || العمل في الاجتماع والسلوك على انفراد.
+take: Known triggers can be prepared. || المحفزات المعروفة يمكن الاستعداد لها.
+
+=== soft-focus
+title: Protect your focus || احمِ تركيزك
+summary: Group small tasks, plan deep work and remove the interruptions you control. || اجمع المهام الصغيرة وخطط للعمل العميق وأزل المقاطعات التي تتحكم فيها.
+level: L1
+skills: self-management
+pre: deliver-priorities
+keys: focus concentration time management distraction تركيز إدارة الوقت مقاطعات تنظيم اليوم
+goal: Plan the day around one important block || تخطيط اليوم حول فترة مهمة واحدة
+goal: Reduce interruptions without ignoring people || تقليل المقاطعات دون تجاهل الناس
+why: A coordination error often begins with a message that arrived in the middle of a level check. || يبدأ خطأ التنسيق غالبًا برسالة وصلت في منتصف مراجعة المناسيب.
+case: You plan to check the stair sections at 9. By 1 pm you have answered 26 messages and checked one flight. || خططت لمراجعة قطاعات السلم الساعة 9. وعند الواحدة كنت قد رددت على 26 رسالة وراجعت قلبة واحدة.
+idea: Checking, calculating and writing need unbroken time. Forty-five minutes is already useful. || المراجعة والحساب والكتابة تحتاج وقتًا متصلًا. و45 دقيقة مفيدة بالفعل.
+idea: Each switch leaves part of your attention on the last task. || كل انتقال يترك جزءًا من انتباهك في المهمة السابقة.
+idea: Messages in groups, two or three times a day, are enough for most roles. || الرسائل على دفعات مرتين أو ثلاثًا يوميًا تكفي معظم الأدوار.
+idea: Tell people how to reach you when it is truly urgent. || أخبر الناس كيف يصلون إليك في الأمر العاجل فعلًا.
+step: Choose the one task that needs your best attention. || اختر المهمة التي تحتاج أفضل انتباهك.
+step: Block 45 to 90 minutes and show it in your calendar. || احجز من 45 إلى 90 دقيقة وأظهرها في التقويم.
+step: Close chat and email, and keep the phone for calls only. || أغلق الدردشة والبريد واترك الهاتف للمكالمات فقط.
+step: Write down where you stopped before you switch. || اكتب أين توقفت قبل الانتقال.
+weak: Checking levels with chat open, "in case someone needs me". || مراجعة المناسيب والدردشة مفتوحة «إذا احتاجني أحد».
+strong: Calendar: "9:00–10:15 stair check, call me if site stops." Messages answered at 10:15 and 14:00. || التقويم: «9:00–10:15 مراجعة السلم، اتصلوا إذا توقف الموقع.» والرد على الرسائل 10:15 و14:00.
+diff: The weak way gives everyone a small part of you. The strong one gives the stair full attention and still leaves a door for emergencies. || الطريقة الضعيفة تعطي الجميع جزءًا صغيرًا منك. أما القوية فتعطي السلم انتباهًا كاملًا وتترك بابًا للطوارئ.
+mistake: Filling the best hour of the day with email || ملء أفضل ساعة في اليوم بالبريد
+mistake: Planning eight hours of tasks for an eight-hour day || تخطيط ثماني ساعات مهام ليوم من ثماني ساعات
+tip: Keep a paper beside you for thoughts that can wait. || احتفظ بورقة بجوارك للأفكار التي يمكن أن تنتظر.
+tip: Leave 20% of the day empty. Site will use it. || اترك 20% من اليوم فارغًا، فالموقع سيستخدمها.
+do sort: Deep work or small task? || عمل عميق أم مهمة صغيرة؟
+[a] Needs a quiet block || يحتاج فترة هادئة
+[b] Can be grouped || يمكن تجميعه
+a> Checking levels across three disciplines || مراجعة المناسيب بين ثلاثة تخصصات
+b> Confirming two meeting times || تأكيد موعدي اجتماع
+a> Writing a tender clarification || كتابة توضيح للطرح
+b> Renaming uploaded photos || إعادة تسمية صور مرفوعة
+b> Approving a leave request || اعتماد طلب إجازة
+q: What is the best first block of the day for most design staff? || ما أفضل فترة أولى في اليوم لمعظم فرق التصميم؟
++ The task that would cause rework if done badly || المهمة التي تسبب إعادة عمل إذا نُفذت بشكل سيئ
+- All unread messages || كل الرسائل غير المقروءة
+- The easiest tasks, because a long list of ticks feels productive || أسهل المهام، لأن قائمة طويلة من العلامات تشعرك بالإنجاز
+- Whatever arrives first || أول ما يصل
+? Risky work deserves your clearest hour. || العمل الأكثر خطورة يستحق أصفى ساعة لديك.
+q: Colleagues interrupt you often with small questions. What helps both sides? || يقاطعك الزملاء كثيرًا بأسئلة صغيرة. ما الذي يفيد الطرفين؟
++ A fixed open time for questions each day || وقت ثابت يومي للأسئلة
+- Headphones and no answer || سماعات دون رد
+- Answering everything immediately || الرد على كل شيء فورًا
+- Moving to another room without telling anyone || الانتقال لغرفة أخرى دون إبلاغ أحد
+? People get answers, and you keep your block. || يحصل الناس على إجابات وتحتفظ أنت بفترتك.
+q: You must leave a calculation half done. What saves most time later? || عليك ترك حسابات في منتصفها. ما الذي يوفر أكبر وقت لاحقًا؟
++ Writing the next step and open question || كتابة الخطوة التالية والسؤال المفتوح
+- Remembering it || تذكرها
+- Starting again tomorrow || البدء من جديد غدًا
+- Leaving all files and windows open on the screen || ترك كل الملفات والنوافذ مفتوحة على الشاشة
+? A one-line note removes the restart time. || ملاحظة من سطر تلغي وقت العودة.
+apply: For three days, protect one block of 45 minutes or more. Record what you finished and what tried to interrupt you. || لثلاثة أيام احمِ فترة من 45 دقيقة أو أكثر. سجّل ما أنجزته وما حاول مقاطعتك.
+reflect: What interrupts you most: people, tools or yourself? || ما أكثر ما يقاطعك: الناس أم الأدوات أم أنت؟
+take: One important block a day. || فترة مهمة واحدة كل يوم.
+take: Group the small things. || اجمع الأشياء الصغيرة.
+take: Write where you stopped. || اكتب أين توقفت.
+
+=== soft-ownership
+title: Own the result || تحمّل مسؤولية النتيجة
+summary: Ownership means you finish, tell people early and act before someone reminds you. || تحمل المسؤولية يعني أن تنهي وتبلغ مبكرًا وتتصرف قبل أن يذكرك أحد.
+level: L2
+skills: self-management collaboration
+keys: ownership accountability initiative مسؤولية مبادرة التزام مساءلة
+goal: Tell the difference between a task and a result || التمييز بين المهمة والنتيجة
+goal: Report problems early with a proposal || الإبلاغ المبكر عن المشكلات مع اقتراح
+goal: Take initiative inside your limits || المبادرة ضمن حدودك
+why: Projects are safe when each part has one person who worries about it. "I sent it" does not mean it arrived. || تكون المشروعات آمنة عندما يكون لكل جزء شخص يهتم به. «أرسلته» لا تعني أنه وصل.
+case: You sent the door schedule to the contractor on Sunday. On Thursday you learn that nobody opened it and the order is late. || أرسلت جدول الأبواب للمقاول يوم الأحد. ويوم الخميس عرفت أن أحدًا لم يفتحه وأن الطلبية تأخرت.
+idea: The task is "send the schedule". The result is "the doors are ordered correctly". || المهمة «إرسال الجدول». والنتيجة «طلب الأبواب بشكل صحيح».
+idea: Bad news early is help. Bad news late is damage. || الخبر السيئ مبكرًا مساعدة، ومتأخرًا ضرر.
+idea: Bring a problem together with one or two options. || اعرض المشكلة مع خيار أو خيارين.
+idea: Initiative has limits: do not change what others approved without asking. || للمبادرة حدود: لا تغيّر ما اعتمده غيرك دون سؤال.
+step: Write the result you own and who uses it. || اكتب النتيجة التي تملكها ومن يستخدمها.
+step: Confirm that the next person can continue. || تأكد أن الشخص التالي يستطيع الاستمرار.
+step: If a date is in danger, tell people the same day. || إذا كان الموعد مهددًا فأخبر الناس في اليوم نفسه.
+step: Close the loop: say when it is really finished. || أغلق الدائرة: أخبر عندما ينتهي الأمر فعلًا.
+weak: "I sent it on Sunday. What they did with it is not my problem." || «أرسلته يوم الأحد. وما فعلوه به ليس مشكلتي.»
+strong: "I called the contractor on Monday to confirm the schedule. Two door types had no fire rating. I corrected them, and the order went out on Tuesday." || «اتصلت بالمقاول يوم الاثنين لتأكيد الجدول. كان ينقص نوعين من الأبواب تصنيف الحريق، فصححتهما وخرجت الطلبية يوم الثلاثاء.»
+diff: The weak answer protects the person. The strong one protects the project by checking one step after the task. || الإجابة الضعيفة تحمي الشخص. أما القوية فتحمي المشروع بمتابعة خطوة واحدة بعد المهمة.
+mistake: Waiting for a reminder before you report a delay || انتظار التذكير قبل الإبلاغ عن التأخير
+mistake: Taking over a colleague's work without telling them || تولي عمل زميل دون إخباره
+tip: End your day with the question "Who is waiting for me?" || أنهِ يومك بسؤال: «من ينتظرني؟»
+tip: Say "I own this" only for things you can finish or escalate. || قل «أنا مسؤول عن هذا» فقط لما تستطيع إنهاءه أو تصعيده.
+do sort: Task finished, or result reached? || انتهت المهمة أم تحققت النتيجة؟
+[a] Only the task || المهمة فقط
+[b] The result || النتيجة
+a> "I uploaded the model." || «رفعت النموذج.»
+b> "The structural team opened the model and confirmed the grid." || «فتح الفريق الإنشائي النموذج وأكد المحاور.»
+a> "I told somebody about the leak." || «أخبرت شخصًا بالتسريب.»
+b> "The leak is repaired and the photo is in the log." || «أُصلح التسريب والصورة في السجل.»
+a> "The minutes were sent." || «أُرسل المحضر.»
+q: You will miss tomorrow's date by one day. When do you tell the team? || ستتأخر يومًا عن موعد الغد. متى تخبر الفريق؟
++ Now, with a new date and what you need || الآن مع موعد جديد وما تحتاجه
+- Tomorrow at the deadline || غدًا عند الموعد
+- When someone asks || عندما يسأل أحد
+- After you have tried to solve it alone all night || بعد أن تحاول حلها وحدك طوال الليل
+? Today others can still adjust their plan. || اليوم ما زال بإمكان الآخرين تعديل خطتهم.
+q: You see an error in a sheet approved by another discipline. What is right? || لاحظت خطأ في لوحة اعتمدها تخصص آخر. ما الصحيح؟
++ Tell its author with the location and wait for their correction || إبلاغ صاحبها مع المكان وانتظار تصحيحه
+- Correct it yourself quietly || تصحيحها بنفسك بهدوء
+- Say nothing, because it was approved and it is not your sheet || عدم قول شيء لأنها معتمدة وليست لوحتك
+- Mention it to the client first || ذكرها للعميل أولًا
+? Initiative brings the fact to the right owner. It does not bypass them. || المبادرة توصل الحقيقة لصاحبها ولا تتجاوزه.
+q: What is the best way to bring a problem to your manager? || ما أفضل طريقة لعرض مشكلة على مديرك؟
++ Fact, effect, two options and your recommendation || الحقيقة والأثر وخياران وتوصيتك
+- A long story of who caused it and when you first noticed || قصة طويلة عمن تسبب فيها ومتى لاحظتها أول مرة
+- Only the sentence "we have a problem" || جملة «لدينا مشكلة» فقط
+- An email without a request || بريد دون طلب
+? The manager can decide in a minute, and you show ownership. || يستطيع المدير القرار في دقيقة وتظهر أنت مسؤوليتك.
+apply: Choose one thing you sent this week. Check whether the receiver could use it, close what is missing and record the difference. || اختر شيئًا أرسلته هذا الأسبوع. تحقق هل استطاع المستلم استخدامه وأكمل الناقص وسجّل الفرق.
+reflect: Which part of your project has no clear owner today? || أي جزء في مشروعك ليس له مسؤول واضح اليوم؟
+take: Results, not only tasks. || النتائج وليس المهام فقط.
+take: Early news is help. || الخبر المبكر مساعدة.
+take: Close the loop. || أغلق الدائرة.
+
+=== soft-critical
+title: Think critically before you conclude || فكّر بشكل نقدي قبل الاستنتاج
+summary: Ask what is known, how it is known and what else could explain it. || اسأل عما هو معروف وكيف عُرف وما الذي قد يفسره غير ذلك.
+level: L3
+skills: problem-solving
+pre: solve-frame
+keys: critical thinking creative thinking assumptions bias تفكير نقدي تفكير إبداعي افتراضات تحيز
+goal: Separate facts, assumptions and opinions || الفصل بين الحقائق والافتراضات والآراء
+goal: Look for evidence against your first idea || البحث عن دليل ضد فكرتك الأولى
+goal: Produce more than one explanation || اقتراح أكثر من تفسير
+why: Projects suffer more from false certainty than from missing knowledge. "It worked on the last project" is not a proof. || تتضرر المشروعات من اليقين الخاطئ أكثر من نقص المعرفة. «نجحت في المشروع السابق» ليست دليلًا.
+case: Rooms on the west side are hot. Everyone blames the air-conditioning. Nobody has checked the glass that was changed during tender. || غرف الجهة الغربية حارة، والجميع يلوم التكييف، ولم يراجع أحد الزجاج الذي تغير أثناء الطرح.
+idea: Fact: can be checked. Assumption: accepted without a check. Opinion: a judgment. || الحقيقة يمكن التحقق منها، والافتراض مقبول دون تحقق، والرأي حكم.
+idea: Your mind collects proof for what it already believes. Search for the opposite on purpose. || يجمع عقلك أدلة على ما يؤمن به. ابحث عن العكس عمدًا.
+idea: The loudest or most senior voice is not evidence. || الصوت الأعلى أو الأقدم ليس دليلًا.
+idea: Creative thinking comes first: list options without judging. Critical thinking comes second: test them. || التفكير الإبداعي أولًا: اكتب البدائل دون حكم. ثم التفكير النقدي: اختبرها.
+step: Write the claim in one sentence. || اكتب الادعاء في جملة.
+step: Mark each part as fact, assumption or opinion. || صنّف كل جزء: حقيقة أو افتراض أو رأي.
+step: Write two other explanations. || اكتب تفسيرين آخرين.
+step: Choose the cheapest check that could prove you wrong. || اختر أرخص اختبار قد يثبت خطأك.
+weak: "It is obviously the AC. Tell the contractor to install bigger units." || «من الواضح أنه التكييف. أخبروا المقاول بتركيب وحدات أكبر.»
+strong: "Fact: west rooms are 4°C warmer at 4 pm. Possible causes: glass, missing shade, airflow. Checking the glass data sheet takes one hour, so we start there." || «الحقيقة: الغرف الغربية أدفأ بـ4 درجات الساعة 4 مساءً. الأسباب الممكنة: الزجاج أو غياب التظليل أو تدفق الهواء. مراجعة بيانات الزجاج تستغرق ساعة، فلنبدأ بها.»
+diff: The weak version jumps from a feeling to a cost. The strong one lists causes and starts with the cheapest check. || النسخة الضعيفة تقفز من شعور إلى تكلفة. أما القوية فتسرد الأسباب وتبدأ بأرخص اختبار.
+mistake: Asking only people who agree with you || سؤال من يتفقون معك فقط
+mistake: Judging ideas while you are still collecting them || الحكم على الأفكار أثناء جمعها
+tip: Use the sentence "What would change my mind?" || استخدم جملة: «ما الذي قد يغير رأيي؟»
+tip: Give one person the job of disagreeing in each big decision. || كلّف شخصًا بالاعتراض في كل قرار كبير.
+do sort: Fact, assumption or opinion? || حقيقة أم افتراض أم رأي؟
+[a] Fact || حقيقة
+[b] Assumption || افتراض
+[c] Opinion || رأي
+a> The survey shows a level of +12.40 || يوضح الرفع المساحي منسوب +12.40
+b> The contractor has surely read the note || المقاول قرأ الملاحظة بالتأكيد
+c> The lobby looks cold || الردهة تبدو باردة
+b> The client will accept a delay || سيقبل العميل التأخير
+a> Three bidders asked the same question || سأل ثلاثة متقدمين السؤال نفسه
+q: "All hotels use this layout." How do you treat this claim? || «كل الفنادق تستخدم هذا التوزيع.» كيف تتعامل مع هذا الادعاء؟
++ Ask for examples, and look for one that does not || تطلب أمثلة وتبحث عن مثال مخالف
+- Accept it because it was said with confidence || تقبله لأنه قيل بثقة
+- Reject it because "all" is a strong word || ترفضه لأن «كل» كلمة قوية
+- Avoid the subject || تتجنب الموضوع
+? One counterexample shows whether the claim is a rule or a habit. || مثال مخالف واحد يوضح هل الادعاء قاعدة أم عادة.
+q: You believe option A is best. What is the most useful next step? || تعتقد أن البديل A هو الأفضل. ما الخطوة الأكثر فائدة؟
++ Look for the strongest reason against A || البحث عن أقوى سبب ضد A
+- Collect more reasons for A || جمع أسباب أكثر لصالح A
+- Ask a colleague who already likes A for support || سؤال زميل يفضل A بالفعل لدعمك
+- Present it before doubts appear || عرضه قبل ظهور الشكوك
+? If A survives its strongest objection, you can trust it more. || إذا صمد A أمام أقوى اعتراض فيمكنك الثقة به أكثر.
+o: Put the thinking steps in order. || رتب خطوات التفكير.
+> List many explanations || كتابة تفسيرات كثيرة
+> Mark what is fact and what is assumed || تحديد الحقائق والافتراضات
+> Run the cheapest useful check || إجراء أرخص اختبار مفيد
+> Decide and record why || القرار وتوثيق السبب
+? Ideas first, then evidence, then the decision. || الأفكار أولًا ثم الدليل ثم القرار.
+apply: Take one claim that your team repeats. Mark its facts and assumptions, write two other explanations and do one cheap check. Record the result. || خذ ادعاءً يكرره فريقك. حدد حقائقه وافتراضاته واكتب تفسيرين آخرين ونفّذ اختبارًا رخيصًا. سجّل النتيجة.
+reflect: When were you completely sure and wrong? What did you miss? || متى كنت متأكدًا تمامًا وكنت مخطئًا؟ ما الذي فاتك؟
+take: Fact, assumption, opinion. || حقيقة وافتراض ورأي.
+take: Search for the opposite. || ابحث عن العكس.
+take: Start with the cheapest check. || ابدأ بأرخص اختبار.
+
+=== soft-nonverbal
+title: What your voice, face and body say || ماذا يقول صوتك ووجهك وجسدك
+summary: People notice pauses, posture and tone before they judge your words. Use them on purpose and read them with care. || يلاحظ الناس الوقفات والوضعية ونبرة الصوت قبل الحكم على الكلام. استخدمها بقصد واقرأها بحذر.
+level: L1
+skills: presenting communication
+keys: nonverbal communication body language voice tone eye contact gesture التواصل غير اللفظي لغة الجسد نبرة الصوت التواصل البصري إيماءة
+goal: Support your message with voice, pauses and posture || دعم رسالتك بالصوت والوقفات والوضعية
+goal: Notice signals without guessing what people think || ملاحظة الإشارات دون تخمين ما يفكر فيه الناس
+why: A correct answer that is spoken to the floor sounds like a guess. In front of a client that can cost a second meeting. || الإجابة الصحيحة التي تُقال والعين على الأرض تبدو تخمينًا. وقد يكلف ذلك اجتماعًا ثانيًا مع العميل.
+case: You present the facade options. You look at the screen, speak fast and fold your arms. The client turns to your director: "Are you sure about this?" || تعرض بدائل الواجهة وأنت تنظر إلى الشاشة وتتحدث بسرعة وذراعاك متشابكتان. فيلتفت العميل إلى مديرك: «هل أنتم متأكدون؟»
+learn: Nonverbal signals are tone, speed, pauses, eye contact, distance, gestures and posture. They support words or weaken them. There is no fixed dictionary: folded arms can mean doubt, a cold room or habit, and meanings differ between cultures. So use your own signals on purpose, and treat the signals of others as a reason to ask, not as proof. || الإشارات غير اللفظية هي النبرة والسرعة والوقفات والنظر والمسافة والإيماءات والوضعية. وهي تدعم الكلام أو تضعفه. ولا يوجد لها قاموس ثابت، فالذراعان المتشابكتان قد تعنيان الشك أو برودة الغرفة أو مجرد عادة، ويختلف المعنى بين الثقافات. لذلك استخدم إشاراتك بقصد، واعتبر إشارات الآخرين سببًا للسؤال وليست دليلًا.
+idea: One pause after the main point works better than a louder voice. || وقفة واحدة بعد النقطة الرئيسية أقوى من رفع الصوت.
+idea: Look at people when you give the decision, and at the drawing when you explain it. || انظر إلى الناس عند ذكر القرار، وإلى الرسم عند شرحه.
+idea: Slow down for numbers, dates and names. Speed sounds like doubt. || تمهّل عند الأرقام والتواريخ والأسماء، فالسرعة توحي بالشك.
+idea: One signal proves nothing. A sudden change is worth a question. || إشارة واحدة لا تثبت شيئًا، أما التغير المفاجئ فيستحق سؤالًا.
+step: Stand or sit so that you see faces, not only the screen. || اجلس أو قف بحيث ترى الوجوه وليس الشاشة فقط.
+step: Say the main sentence slowly, then stay silent for two seconds. || قل الجملة الرئيسية ببطء ثم اصمت ثانيتين.
+step: Put the pen down and point at the place you are talking about. || ضع القلم وأشر إلى المكان الذي تتحدث عنه.
+step: When a face changes, ask: "What would you like to check?" || عندما تتغير ملامح أحدهم اسأل: «ما الذي تود التأكد منه؟»
+weak: Fast, towards the screen: "So, um, option two is more or less within the budget, I think." || بسرعة وباتجاه الشاشة: «يعني البديل الثاني تقريبًا ضمن الميزانية على ما أظن.»
+strong: Towards the client, slowly: "Option two is within the budget." Pause. Hand on the plan: "This entrance is what changes for visitors." || باتجاه العميل وببطء: «البديل الثاني ضمن الميزانية.» وقفة. ثم اليد على المسقط: «هذا المدخل هو ما يتغير للزوار.»
+diff: Both versions carry the same fact. The second one shows that the speaker stands behind it. || تحمل النسختان المعلومة نفسها، لكن الثانية تُظهر أن المتحدث واثق منها.
+mistake: Deciding from one gesture that somebody is angry or not honest || الحكم من إيماءة واحدة بأن شخصًا غاضب أو غير صادق
+mistake: Practising gestures and forgetting the content || التدرب على الإيماءات ونسيان المحتوى
+tip: Record two minutes of yourself. Listen once without the picture and watch once without the sound. || سجّل لنفسك دقيقتين، ثم استمع مرة دون صورة وشاهد مرة دون صوت.
+tip: In a video call look into the camera for your first and last sentence. || في مكالمة الفيديو انظر إلى الكاميرا في أول جملة وآخر جملة.
+do sort: What supports the message, and what weakens it? || ما الذي يدعم الرسالة؟ وما الذي يضعفها؟
+[a] Supports it || يدعمها
+[b] Weakens it || يضعفها
+a> A pause after the recommendation || وقفة بعد التوصية
+b> Reading the slide with your back to the room || قراءة الشريحة وظهرك للحضور
+a> Slower speech for dates and sums || إبطاء الكلام عند التواريخ والمبالغ
+b> Tapping the pen while the client speaks || النقر بالقلم أثناء حديث العميل
+a> Pointing at the exact place on the drawing || الإشارة إلى المكان المحدد في الرسم
+q: The client leans back and folds their arms while you explain the cost. What is best? || تراجع العميل في مقعده وشبك ذراعيه أثناء شرحك للتكلفة. ما الأفضل؟
++ Stop and ask what they would like to check || توقف واسأل عما يود التأكد منه
+- Speak faster, so that you finish before the mood becomes worse || أسرع في الكلام لتنتهي قبل أن يسوء المزاج
+- Tell them that there is really no reason to be angry || قل له إنه لا يوجد أي سبب يدعو للغضب
+- Assume that the budget is rejected and offer a discount || افترض أن الميزانية مرفوضة واعرض خصمًا
+? The signal can have many reasons. A short question finds the real one. || قد تكون للإشارة أسباب كثيرة، والسؤال القصير يكشف السبب الحقيقي.
+q: One sentence of your ten-minute presentation has to be remembered. How do you say it? || يجب أن يتذكر الحضور جملة واحدة من عرض مدته عشر دقائق. كيف تقولها؟
++ Slowly, followed by a short silence || ببطء ثم صمت قصير
+- Much louder than everything else in the presentation || بصوت أعلى بكثير من بقية العرض
+- Quickly, so that nobody has time to object || بسرعة حتى لا يجد أحد وقتًا للاعتراض
+- On every slide again, each time in a larger font || على كل شريحة مرة أخرى وبخط أكبر
+? Silence gives listeners time to take the sentence in. || الصمت يمنح المستمعين وقتًا لاستيعاب الجملة.
+q: A colleague from another country avoids eye contact in reviews. What do you do? || يتجنب زميل من بلد آخر التواصل البصري في المراجعات. ماذا تفعل؟
++ Judge the content of the answers and ask open questions || احكم على مضمون الإجابات واطرح أسئلة مفتوحة
+- Report that the colleague is probably hiding a problem || أبلغ بأن الزميل يخفي مشكلة على الأرجح
+- Insist on eye contact during the whole conversation || أصرّ على التواصل البصري طوال الحديث
+- Leave the colleague out of the next client meetings || استبعد الزميل من اجتماعات العملاء القادمة
+? Habits of eye contact differ between people and cultures. || عادات التواصل البصري تختلف بين الأشخاص والثقافات.
+m: What helps listeners to trust a technical answer? || ما الذي يساعد المستمعين على الثقة في إجابة فنية؟
++ Looking at the person who asked || النظر إلى من طرح السؤال
++ Saying openly what you still have to check || قول ما لا يزال يحتاج إلى مراجعة بوضوح
+- Answering before the question is finished || الإجابة قبل انتهاء السؤال
+- Smiling while a defect is discussed || الابتسام أثناء مناقشة عيب
+? Attention and honesty build trust. Hurry and a smile at the wrong moment do the opposite. || الانتباه والصدق يبنيان الثقة، والتسرع أو الابتسام في وقت غير مناسب يهدمانها.
+apply: In your next meeting say one important sentence slowly, look at the person who decides, and pause. Write down what the others did next. || في اجتماعك القادم قل جملة مهمة واحدة ببطء، وانظر إلى صاحب القرار ثم توقف. اكتب ماذا فعل الآخرون بعدها.
+reflect: Which habit do others notice when you are under pressure? || ما العادة التي يلاحظها الآخرون عليك تحت الضغط؟
+take: Pause after the main point. || توقف بعد النقطة الرئيسية.
+take: People for the decision, the drawing for the detail. || العين على الناس عند القرار وعلى الرسم عند التفصيل.
+take: A signal is a reason to ask, not proof. || الإشارة سبب للسؤال وليست دليلًا.

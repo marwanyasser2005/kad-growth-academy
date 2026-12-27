@@ -1,0 +1,1103 @@
+=== craft-brief
+title: Turn a brief into design criteria || تحويل موجز المشروع إلى معايير تصميم
+summary: A strong brief turns wishes into testable criteria for users, area, budget, quality, time and approvals. || يحول الموجز القوي الرغبات إلى معايير قابلة للاختبار: المستخدمون والمساحة والميزانية والجودة والوقت والاعتمادات.
+level: L1
+skills: design-process client-service
+keys: brief requirements criteria client موجز متطلبات معايير
+goal: Turn an adjective into a measurable criterion || تحويل وصف إلى معيار قابل للقياس
+goal: Rank needs with the client || ترتيب الاحتياجات مع العميل
+goal: Record unknowns with an owner and a date || تسجيل المجهول بمسؤول وموعد
+why: A brief decides thousands of later choices. A missing line here can become a redesign at tender. || الموجز يحدد آلاف القرارات اللاحقة. وسطر ناقص هنا قد يصبح إعادة تصميم عند الطرح.
+case: A developer asks for “a luxury resort feel” and the team starts sketching the same day. || طلب مطور «إحساس منتجع فاخر» وبدأ الفريق الرسم في اليوم نفسه.
+idea: Ask who uses the space, when, how many and what they must be able to do. || اسأل من يستخدم المكان ومتى وكم عددهم وما الذي يجب أن يستطيعوا فعله.
+idea: Convert adjectives into numbers or examples: “luxury” may mean area, privacy or service. || حوّل الأوصاف إلى أرقام أو أمثلة: «فاخر» قد يعني المساحة أو الخصوصية أو الخدمة.
+idea: Separate must-have, should-have and nice-to-have. || افصل بين الضروري والمهم والمرغوب.
+idea: List constraints early: plot, regulations, budget, dates, authority approvals. || سجل القيود مبكرًا: الأرض والاشتراطات والميزانية والمواعيد واعتمادات الجهات.
+step: Collect wishes, then ask “how would we know?”. || اجمع الرغبات ثم اسأل «كيف سنعرف أنها تحققت؟».
+step: Sort them by priority with the client. || رتبها مع العميل حسب الأولوية.
+step: Record constraints and unknowns with owners. || سجل القيود والمجهول مع مسؤول لكل منها.
+step: Get the criteria approved before concept design. || احصل على اعتماد المعايير قبل تصميم الفكرة.
+weak: “Client wants a modern, luxury, iconic club house.” || «يريد العميل نادي ملاك حديثًا وفاخرًا وأيقونيًا.»
+strong: “Club house for 200 users at peak. Family pool visible from the café. Arrival under shade. Opening before summer. Budget ceiling to be confirmed by the client by the 10th.” || «نادٍ لـ200 مستخدم وقت الذروة. مسبح العائلات مرئي من الكافيه. وصول مظلل. افتتاح قبل الصيف. يؤكد العميل سقف الميزانية قبل يوم 10.»
+diff: Three adjectives can mean anything. Users, views, shade and an opening date can be drawn and checked. || ثلاثة أوصاف قد تعني أي شيء. أما المستخدمون والإطلالات والظل وموعد الافتتاح فيمكن رسمها ومراجعتها.
+mistake: Starting design from adjectives that everyone understands differently. || بدء التصميم من أوصاف يفهمها كل شخص بشكل مختلف.
+mistake: Leaving out the operator or the maintenance team || إغفال المشغل أو فريق الصيانة
+tip: Walk through one normal day of a user, hour by hour. || تتبع يومًا عاديًا للمستخدم ساعة بساعة.
+tip: Ask for one example the client likes and one they dislike. || اطلب مثالًا يعجب العميل وآخر لا يعجبه.
+do sort: Can you test it on a drawing? || هل يمكن اختباره على رسم؟
+[a] Criterion || معيار
+[b] Wish || أمنية
+a> The café sees the children's pool || الكافيه يرى مسبح الأطفال
+b> A luxury feeling || إحساس بالفخامة
+a> Parking for 60 cars || مواقف لـ60 سيارة
+b> A timeless design || تصميم خالد
+a> Shade on the path at 1 pm in July || ظل على الممر الساعة 1 ظهرًا في يوليو
+q: Which item is a usable design criterion? || أي بند يصلح معيار تصميم؟
++ “Every guest room sees the sea from the bed.” || «كل غرفة نزيل ترى البحر من السرير.»
+- “The rooms should feel premium, elegant and connected to the nature around them.” || «يجب أن تكون الغرف راقية وأنيقة ومتصلة بالطبيعة المحيطة.»
+- “The rooms should be better than those of competitors.” || «يجب أن تكون الغرف أفضل من المنافسين.»
+- “The design should be timeless.” || «يجب أن يكون التصميم خالدًا.»
+? You can test it on a plan and a section. || يمكن اختباره على مخطط وقطاع.
+q: The client and the operator give different room sizes. What do you do? || أعطى العميل والمشغل مساحات غرف مختلفة. ماذا تفعل؟
++ Record both, show the effect, and ask who decides || سجل الاثنين ووضّح الأثر واسأل من يقرر
+- Use the average, to be fair to both parties || استخدم المتوسط لتكون عادلًا مع الطرفين
+- Follow the larger one, as it is safer || اتبع الأكبر لأنه أكثر أمانًا
+- Choose what suits the grid || اختر ما يناسب الشبكة
+? A brief conflict needs a decision, not a guess. || تعارض الموجز يحتاج قرارًا لا تخمينًا.
+q: The budget is not known at the briefing stage. What is best? || الميزانية غير معروفة في مرحلة الموجز. ما الأفضل؟
++ Record it as an open item with an owner and date, and state your working assumption || سجلها كبند مفتوح بمسؤول وموعد واذكر افتراضك المؤقت
+- Design freely until it is known || صمم بحرية حتى تُعرف
+- Leave it out of the brief || لا تذكرها في الموجز
+- Assume the same budget as the last project of this client and tell nobody until it is confirmed || افتراض ميزانية آخر مشروع لهذا العميل دون إخبار أحد حتى تتأكد
+? A visible assumption can be corrected early. || الافتراض الظاهر يمكن تصحيحه مبكرًا.
+q: Which question reveals most about a school’s needs? || أي سؤال يكشف أكثر عن احتياجات مدرسة؟
++ “What happens between 7:15 and 8:00 am?” || «ماذا يحدث بين 7:15 و8:00 صباحًا؟»
+- “Which other schools do you consider to be the most beautiful?” || «ما المدارس الأخرى التي تعتبرونها الأجمل؟»
+- “Do you like open plans?” || «هل تحبون المخططات المفتوحة؟»
+- “How many floors do you want?” || «كم دورًا تريدون؟»
+? Real activity shows arrival, safety, capacity and supervision needs. || النشاط الفعلي يكشف احتياجات الوصول والسلامة والسعة والإشراف.
+q: Halfway through concept, a new “must-have” appears. What do you check first? || في منتصف الفكرة ظهر بند «ضروري» جديد. ماذا تراجع أولًا؟
++ What it replaces or changes in the approved criteria || ما الذي يستبدله أو يغيره في المعايير المعتمدة
+- Whether the team likes it || هل يعجب الفريق
+- Whether it can be hidden in the plan without changing the elevation || هل يمكن إخفاؤه في المخطط دون تغيير أي شيء في الواجهة
+- Whether another project did it || هل نُفذ في مشروع آخر
+? Approved criteria are the reference for change. || المعايير المعتمدة هي مرجع التغيير.
+apply: Take one adjective from a current brief and turn it into three measurable criteria. || خذ وصفًا واحدًا من موجز حالي وحوّله إلى ثلاثة معايير قابلة للقياس.
+reflect: Which word in your current brief do two people understand differently? || أي كلمة في موجزك الحالي يفهمها شخصان بشكل مختلف؟
+take: Adjectives become criteria. || حوّل الأوصاف إلى معايير.
+take: Unknowns need an owner. || المجهول يحتاج مسؤولًا.
+refs: riba
+
+=== craft-stages
+title: Know the design stages || معرفة مراحل التصميم
+summary: Each stage answers a different question; the right level of detail protects time and decisions. || تجيب كل مرحلة عن سؤال مختلف، ومستوى التفصيل المناسب يحمي الوقت والقرارات.
+level: L1
+skills: design-process planning-control
+keys: stages concept schematic RIBA deliverables مراحل فكرة مخرجات
+goal: Name the question that each stage answers || تحديد السؤال الذي تجيب عنه كل مرحلة
+goal: Match detail to the stage || مواءمة التفصيل مع المرحلة
+goal: Close a stage with a written freeze || إغلاق المرحلة بتثبيت مكتوب
+why: Detail drawn before a decision is drawn twice. Stages protect the team's time and the client's choices. || التفصيل الذي يُرسم قبل القرار يُرسم مرتين. والمراحل تحمي وقت الفريق واختيارات العميل.
+case: A team details bathroom tiles while the client is still deciding the number of floors. || يفصّل فريق بلاط الحمامات بينما ما زال العميل يحدد عدد الأدوار.
+idea: Typical order: brief, concept, developed design, technical and tender documents, construction, handover. || الترتيب المعتاد: الموجز، الفكرة، التصميم المطور، المستندات الفنية والطرح، التنفيذ، التسليم.
+idea: Stage names differ between clients and references such as the RIBA Plan of Work (stages 0–7). Follow your contract. || تختلف أسماء المراحل بين العملاء والمراجع مثل خطة RIBA (المراحل 0–7). اتبع عقد مشروعك.
+idea: The later a change comes, the more drawings and disciplines it touches. || كلما تأخر التغيير زاد عدد الرسومات والتخصصات المتأثرة.
+idea: Close each stage with a written approval and a list of what is frozen. || أغلق كل مرحلة باعتماد مكتوب وقائمة بما تم تثبيته.
+step: Read which deliverables your contract lists for this stage. || اقرأ المخرجات التي يحددها العقد لهذه المرحلة.
+step: Write the main question the stage must answer. || اكتب السؤال الرئيسي الذي يجب أن تجيب عنه المرحلة.
+step: Agree the level of detail with all disciplines. || اتفق مع كل التخصصات على مستوى التفصيل.
+step: Record the approval and what is frozen. || سجل الاعتماد وما تم تثبيته.
+weak: “Let’s detail everything now to save time later.” || «لنفصّل كل شيء الآن لنوفر الوقت لاحقًا.»
+strong: “Concept closes with massing, floor count and main entrances. Room layouts start only after that approval.” || «تُغلق الفكرة بالكتلة وعدد الأدوار والمداخل الرئيسية. توزيع الغرف يبدأ بعد هذا الاعتماد فقط.»
+diff: Detailing everything now feels productive but builds on open questions. The strong plan fixes massing first. || تفصيل كل شيء الآن يبدو إنتاجيًا لكنه يبني على أسئلة مفتوحة. أما الخطة القوية فتثبت الكتلة أولًا.
+mistake: Adding detail before the bigger decision is fixed. || إضافة التفاصيل قبل تثبيت القرار الأكبر.
+mistake: Letting one discipline run a stage ahead of the others || ترك تخصص يسبق الباقين بمرحلة كاملة
+tip: Write the stage question at the top of the weekly plan. || اكتب سؤال المرحلة أعلى الخطة الأسبوعية.
+tip: Read the contract list of deliverables before you start. || اقرأ قائمة المخرجات في العقد قبل البدء.
+do order: Put these decisions in the usual order. || رتب هذه القرارات بالترتيب المعتاد.
+> Agree the brief and budget || الاتفاق على الموجز والميزانية
+> Fix massing and arrival || تثبيت الكتلة ومنطقة الوصول
+> Coordinate structure and shafts || تنسيق الإنشائي والمناور
+> Prepare tender drawings and specifications || إعداد رسومات الطرح والمواصفات
+> Answer site questions || الرد على أسئلة الموقع
+q: Which decision belongs in the concept stage? || أي قرار ينتمي إلى مرحلة الفكرة؟
++ The main massing and how people arrive || الكتلة الرئيسية وطريقة وصول الناس
+- The final model number of every door handle and hinge || رقم الموديل النهائي لكل مقبض ومفصلة
+- The electrical circuit numbers || أرقام الدوائر الكهربائية
+- The tile joint width || عرض فواصل البلاط
+? Concept fixes the big moves. || الفكرة تثبت الخطوات الكبرى.
+q: The client asks to add a floor after the technical drawings are complete. What is the honest answer? || طلب العميل إضافة دور بعد اكتمال الرسومات الفنية. ما الإجابة الصادقة؟
++ It is possible, but structure, MEP, cost and approvals must be revisited; here is the estimate || ممكن، لكن يجب مراجعة الإنشائي والـMEP والتكلفة والاعتمادات، وهذا هو التقدير
+- It is only one more floor with the same layout, so we can add it to the current drawings this week || إنه دور إضافي بالتوزيع نفسه، لذلك نضيفه إلى الرسومات الحالية هذا الأسبوع
+- It is impossible || هذا مستحيل
+- We will copy the typical floor || سننسخ الدور المتكرر
+? Show the full effect, then let the client choose. || وضّح الأثر الكامل ثم دع العميل يختار.
+q: Two project members use different names for the same stage. What do you follow? || يستخدم عضوان اسمين مختلفين للمرحلة نفسها. ما الذي تتبعه؟
++ The stage definitions in the contract || تعريفات المراحل في العقد
+- The names that are most common in international references || الأسماء الأكثر شيوعًا في المراجع العالمية
+- The project manager’s habit || ما اعتاده مدير المشروع
+- The previous project’s names || أسماء المشروع السابق
+? The contract defines deliverables and payment. || العقد يحدد المخرجات والدفعات.
+q: Structure is still at concept level while Interiors is detailing joinery. What is the risk? || ما زال الإنشائي في مستوى الفكرة بينما يفصّل الديكور أعمال النجارة. ما الخطر؟
++ The joinery will be redone if columns or levels move || إعادة أعمال النجارة إذا تحركت الأعمدة أو المناسيب
+- The interior team may finish early and have nothing else left to do || أن ينتهي فريق الديكور مبكرًا ولا يجد عملًا آخر
+- The structural team may feel pressure || أن يشعر الفريق الإنشائي بالضغط
+- There is no risk || لا يوجد خطر
+? Disciplines should reach similar certainty together. || ينبغي أن تصل التخصصات إلى درجة يقين متقاربة معًا.
+q: What best closes a stage? || ما أفضل ما يغلق المرحلة؟
++ A written approval that lists what is frozen and what is open || اعتماد مكتوب يوضح ما ثُبت وما زال مفتوحًا
+- A successful presentation || عرض ناجح
+- The end date on the programme, even if some points are still open || تاريخ النهاية في البرنامج حتى لو بقيت نقاط مفتوحة
+- Sending the invoice || إرسال الفاتورة
+? The record protects the next stage from old questions. || السجل يحمي المرحلة التالية من الأسئلة القديمة.
+apply: For your current project, write the stage, its main question and the approval that closes it. || اكتب لمشروعك الحالي المرحلة وسؤالها الرئيسي والاعتماد الذي يغلقها.
+reflect: Which work on your desk is ahead of its decision? || أي عمل على مكتبك يسبق قراره؟
+take: Big decisions first. || القرارات الكبرى أولًا.
+take: The contract defines the stage. || العقد يعرّف المرحلة.
+take: Write what is frozen. || اكتب ما تم تثبيته.
+refs: riba
+
+=== craft-coordination
+title: Coordinate across disciplines || التنسيق بين التخصصات
+summary: Coordination is planned work: shared references, agreed zones, regular checks and an owner for every clash. || التنسيق عمل مخطط: مراجع مشتركة ومناطق متفق عليها وفحوص منتظمة ومسؤول لكل تعارض.
+level: L2
+skills: coordination digital-engineering
+review: specialist
+keys: coordination clash ceiling section تنسيق تعارض سقف قطاع
+goal: Agree shared references and zones || الاتفاق على المراجع والمناطق المشتركة
+goal: Group and assign clashes || تجميع التعارضات وتوزيعها
+goal: Check access as well as geometry || فحص الوصول وليس الشكل الهندسي فقط
+why: Above most ceilings, four systems compete for the same half meter. It is cheap to solve on a section and costly on a scaffold. || فوق معظم الأسقف تتنافس أربعة أنظمة على نصف متر واحد. حلها على قطاع رخيص وعلى السقالة مكلف.
+case: Ducts, beams and a sprinkler main meet in the same 60 cm above a hotel corridor. || تتقابل مجاري الهواء والكمرات وخط الرشاشات في نفس الستين سنتيمترًا فوق ممر فندق.
+idea: Fix shared references first: grids, levels, origin point and naming. || ثبّت المراجع المشتركة أولًا: المحاور والمناسيب ونقطة الأصل والتسمية.
+idea: Reserve zones on a section: structure, ducts, pipes, lighting, access space. || احجز مناطق على القطاع: الإنشائي والدكت والمواسير والإنارة ومساحة الصيانة.
+idea: A clash report is useful only after grouping, ranking and assigning it. || تقرير التعارضات يفيد فقط بعد تجميعه وترتيبه وتوزيعه.
+idea: Check access and maintenance, not only geometry. || افحص الوصول والصيانة وليس التقاطع الهندسي فقط.
+step: Confirm that all models use the same grids and levels. || تأكد أن كل النماذج تستخدم نفس المحاور والمناسيب.
+step: Agree the space for each system on one critical section. || اتفقوا على مساحة كل نظام في قطاع حرج واحد.
+step: Run checks every week and group the results. || أجرِ الفحوص أسبوعيًا واجمع النتائج.
+step: Give each group an owner and a date, then verify. || حدد لكل مجموعة مسؤولًا وموعدًا ثم تحقق.
+weak: “The clash report has 1,200 items. Please fix.” || «تقرير التعارضات به 1200 بند. يرجى الإصلاح.»
+strong: “1,200 clashes come from 9 causes. The first is the main duct on level 2: MEP lowers it, Architecture accepts a 10 cm lower ceiling in the store. Due Tuesday.” || «1200 تعارض سببها 9 مشكلات. الأولى الدكت الرئيسي في الدور الثاني: يخفضه الـMEP ويقبل المعماري سقفًا أقل 10 سم في المخزن. الموعد الثلاثاء.»
+diff: A list of 1,200 items blocks a team. Nine causes with owners and dates can be solved in a week. || قائمة من 1200 بند توقف الفريق. أما تسعة أسباب بمسؤولين ومواعيد فيمكن حلها في أسبوع.
+mistake: Leaving coordination to the week before submission. || ترك التنسيق إلى الأسبوع السابق للتسليم.
+mistake: Checking clashes before grids and levels match || فحص التعارضات قبل توافق المحاور والمناسيب
+tip: Start with the most crowded corridor, not the easiest room. || ابدأ بأكثر الممرات ازدحامًا وليس بأسهل غرفة.
+tip: Draw the space a technician needs to open a valve. || ارسم المساحة التي يحتاجها الفني لفتح محبس.
+do sort: Which discipline should lead the answer? || أي تخصص يقود الإجابة؟
+[a] Architecture || العمارة
+[b] Structure || الإنشائي
+[c] MEP || MEP
+a> Can the ceiling drop 10 cm in the store? || هل يمكن خفض السقف 10 سم في المخزن؟
+b> Can we make an opening in this beam? || هل يمكن عمل فتحة في هذه الكمرة؟
+c> Can the duct be wider and flatter? || هل يمكن أن يكون الدكت أعرض وأقل ارتفاعًا؟
+a> Is the access panel acceptable here? || هل لوحة الوصول مقبولة هنا؟
+c> Which pipe can change route? || أي ماسورة يمكن تغيير مسارها؟
+q: What should be agreed before the first clash check? || ما الذي يُتفق عليه قبل أول فحص تعارضات؟
++ Grids, levels and the origin point || المحاور والمناسيب ونقطة الأصل
+- The colors used for each discipline in the final presentation || ألوان كل تخصص في العرض النهائي
+- Which team has the best model || أي فريق لديه أفضل نموذج
+- The date of the final report || موعد التقرير النهائي
+? Without shared references every result is misleading. || دون مراجع مشتركة تصبح كل النتائج مضللة.
+q: The model shows no clashes, but a valve sits behind a fixed wall. What was missed? || لا يُظهر النموذج تعارضات لكن محبسًا يقع خلف حائط ثابت. ما الذي فات؟
++ Access for operation and maintenance || الوصول للتشغيل والصيانة
+- The software was not updated to its latest available version || البرنامج لم يُحدَّث إلى آخر إصدار متاح
+- The color of the pipe || لون الماسورة
+- Nothing, as there is no clash || لا شيء ما دام لا يوجد تعارض
+? Good coordination includes how people reach things. || التنسيق الجيد يشمل كيفية وصول الناس إلى العناصر.
+q: You receive 800 clashes. What is the best first action? || استلمت 800 تعارض. ما أفضل إجراء أول؟
++ Group them by cause and location, then rank the groups by effect || اجمعها حسب السبب والموقع ثم رتب المجموعات حسب الأثر
+- Share the full list equally between all the teams, so that nobody is overloaded || وزع القائمة كاملة بالتساوي على كل الفرق حتى لا يتحمل فريق أكثر من غيره
+- Fix the easiest ones first || ابدأ بأسهلها
+- Increase the tolerance until most of them disappear || زِد سماحية الفحص حتى يختفي معظمها
+? A few causes usually create most items. || غالبًا ما تنتج معظم البنود عن أسباب قليلة.
+q: A beam and a duct conflict. Who decides? || تعارضت كمرة مع دكت. من يقرر؟
++ Both owners study the options, and the design lead settles the trade-off || يدرس المسؤولان البدائل ويحسم قائد التصميم المفاضلة
+- The MEP team alone, because ducts are always easier to move than beams || فريق MEP وحده لأن الدكتات أسهل في التحريك من الكمرات دائمًا
+- The structural team always || الفريق الإنشائي دائمًا
+- The person who found the clash || من اكتشف التعارض
+? Neither discipline should change the other’s work alone. || لا ينبغي لتخصص أن يغير عمل الآخر منفردًا.
+q: When should coordination begin on a hotel project? || متى يبدأ التنسيق في مشروع فندق؟
++ When the structural grid and shafts are first proposed || عند أول اقتراح للشبكة الإنشائية والمناور
+- After every discipline has fully completed its own set of drawings || بعد أن ينهي كل تخصص رسوماته بالكامل
+- When the contractor asks || عندما يطلب المقاول
+- One week before tender || قبل الطرح بأسبوع
+? Shafts and grids decide most later conflicts. || المناور والمحاور تحدد معظم التعارضات اللاحقة.
+apply: Choose one congested zone and agree, on one section, the space each discipline owns. || اختر منطقة مزدحمة واتفقوا على قطاع واحد يحدد المساحة المخصصة لكل تخصص.
+reflect: Where is the most crowded section on your project, and has everyone seen it? || أين أكثر القطاعات ازدحامًا في مشروعك؟ وهل رآه الجميع؟
+take: References, zones, checks, owners. || مراجع ثم مناطق ثم فحوص ثم مسؤولون.
+take: Solve causes, not rows. || حل الأسباب وليس الصفوف.
+refs: bcf iso-19650
+
+=== craft-information
+title: Control revisions and files || ضبط الإصدارات والملفات
+summary: Everyone must be able to tell, in seconds, which file is current and what it may be used for. || يجب أن يعرف الجميع في ثوانٍ أي ملف هو الحالي ولأي غرض يُستخدم.
+level: L1
+skills: coordination digital-collaboration
+keys: revision CDE file naming transmittal إصدار ملفات تسمية بيئة بيانات مشتركة
+goal: Name the four information states || تسمية حالات المعلومات الأربع
+goal: Issue a file with number, revision, purpose and change || إصدار ملف برقم وإصدار وغرض وتغيير
+goal: Stop loose copies || إيقاف النسخ المتفرقة
+why: Building from the wrong revision is one of the most avoidable errors on any project. || التنفيذ من إصدار خاطئ من أكثر الأخطاء التي يمكن تجنبها في أي مشروع.
+case: The site team builds from a PDF received by chat while a newer revision sits on the server. || ينفذ فريق الموقع من ملف وصله بالدردشة بينما يوجد إصدار أحدث على السيرفر.
+idea: ISO 19650 describes four information states: work in progress, shared, published and archived. || يصف معيار ISO 19650 أربع حالات للمعلومات: قيد العمل، ومشتركة، ومنشورة، ومؤرشفة.
+idea: Work in progress is not for others to use. Share only what has been checked. || الملف قيد العمل ليس لاستخدام الآخرين. شارك فقط ما تمت مراجعته.
+idea: Every issue needs a revision, a date, a purpose and a record of who received it. || كل إصدار يحتاج رقمًا وتاريخًا وغرضًا وسجلًا بمن استلمه.
+idea: Send links to the controlled location instead of loose copies. || أرسل رابطًا للمكان المعتمد بدل نسخ متفرقة.
+step: Use the project naming rule without exceptions. || استخدم قاعدة التسمية في المشروع دون استثناء.
+step: Check before moving a file from work in progress to shared. || راجع قبل نقل الملف من قيد العمل إلى المشاركة.
+step: State the purpose and the change with every issue. || اذكر الغرض والتغيير مع كل إصدار.
+step: Archive the replaced revision the same day. || أرشِف الإصدار المستبدل في اليوم نفسه.
+weak: “Plan_final_new2.dwg” sent in a chat group. || ملف «Plan_final_new2.dwg» مُرسل في مجموعة دردشة.
+strong: “A-201 rev D, issued for coordination on 12 May, replaces rev C. Link to the Shared folder. Change: stair 2 moved 30 cm.” || «A-201 إصدار D، صادر للتنسيق يوم 12 مايو، يحل محل C. الرابط في مجلد المشاركة. التغيير: تحريك السلم 2 بمقدار 30 سم.»
+diff: "Final new 2" tells nobody anything. A number, revision, purpose and change answer the questions before they are asked. || «نهائي جديد 2» لا تخبر أحدًا بشيء. أما الرقم والإصدار والغرض والتغيير فتجيب قبل السؤال.
+mistake: Naming files “final”, “final 2” and “final new”. || تسمية الملفات «نهائي» و«نهائي 2» و«نهائي جديد».
+mistake: Sending drawings through a chat group || إرسال الرسومات عبر مجموعة دردشة
+tip: Share a link to the controlled place, never the file itself. || شارك رابط المكان المعتمد وليس الملف نفسه.
+tip: Archive the replaced revision before you announce the new one. || أرشِف الإصدار المستبدل قبل إعلان الجديد.
+do match: Match each state with its meaning. || وصّل كل حالة بمعناها.
+= Work in progress || قيد العمل || Only its own team may use it || يستخدمه فريقه فقط
+= Shared || مشترك || Checked and usable for coordination || مراجع ويصلح للتنسيق
+= Published || منشور || Authorized for its stated use || معتمد للغرض المذكور
+= Archived || مؤرشف || Kept as a record || محفوظ كسجل
+q: Which message leaves the least doubt? || أي رسالة لا تترك مجالًا للشك؟
++ “S-110 rev B, for coordination, replaces rev A. Change: beam B4.” || «S-110 إصدار B للتنسيق يحل محل A. التغيير: الكمرة B4.»
+- “Attached are the latest and final structural drawings, please use them from now on.” || «مرفق أحدث وآخر الرسومات الإنشائية، يرجى استخدامها من الآن.»
+- “Updated drawings on the server.” || «الرسومات المحدثة على السيرفر.»
+- “See the new beam.” || «انظر الكمرة الجديدة.»
+? Number, revision, purpose, replacement and change are all there. || الرقم والإصدار والغرض والاستبدال والتغيير كلها موجودة.
+q: A colleague asks for your unfinished file “just to have a look.” What do you do? || طلب زميل ملفك غير المكتمل «للاطلاع فقط». ماذا تفعل؟
++ Show it on screen, or share a marked preliminary copy through the agreed route || اعرضه على الشاشة أو شارك نسخة مبدئية مميزة عبر المسار المتفق عليه
+- Send it by chat to be helpful || أرسله عبر الدردشة للمساعدة
+- Send the file by email at once, and ask them to be very careful because it is unfinished || إرسال الملف بالبريد فورًا مع طلب الحذر الشديد في استخدامه لأنه ما زال غير مكتمل
+- Send it and ask them not to use it || أرسله واطلب ألا يستخدمه
+? Loose copies outlive good intentions. || النسخ المتفرقة تبقى أطول من النوايا الحسنة.
+q: The site used an old revision. Which fix lasts? || استخدم الموقع إصدارًا قديمًا. أي حل يدوم؟
++ One controlled location, with old issues archived on the same day || مكان معتمد واحد مع أرشفة الإصدارات القديمة في اليوم نفسه
+- Asking the site to be careful || مطالبة الموقع بالحذر
+- Printing the new drawing in color and hanging it in the site office || طباعة الرسم الجديد بالألوان وتعليقه في مكتب الموقع
+- Calling the site after each issue || الاتصال بالموقع بعد كل إصدار
+? The system should make the wrong file hard to reach. || يجب أن يجعل النظام الوصول إلى الملف الخاطئ صعبًا.
+q: What does a “shared” status usually tell other disciplines? || ماذا تعني حالة «مشترك» عادةً للتخصصات الأخرى؟
++ Checked by its team and usable for coordination || راجعه فريقه ويمكن استخدامه في التنسيق
+- Approved by the client and the authorities, and ready to be built on site || معتمد من العميل والجهات وجاهز للتنفيذ في الموقع
+- A draft that only the author may use || مسودة لاستخدام كاتبها فقط
+- An old copy kept as a record || نسخة قديمة محفوظة كسجل
+? Construction needs a published or authorized issue. || التنفيذ يحتاج إصدارًا منشورًا ومعتمدًا.
+q: You find two files with the same number and different content. What is the first step? || وجدت ملفين بنفس الرقم ومحتوى مختلف. ما الخطوة الأولى؟
++ Stop using both, and confirm the current one with its owner || أوقف استخدام الاثنين وتأكد من الحالي مع المسؤول
+- Use the one with the most recent modification date and delete the other || استخدم الأحدث في تاريخ التعديل واحذف الملف الآخر نهائيًا
+- Merge the two files yourself || ادمج الملفين بنفسك
+- Delete the smaller file || احذف الملف الأصغر حجمًا
+? The owner confirms; the date alone can mislead. || المسؤول هو من يؤكد، فالتاريخ وحده قد يضلل.
+apply: Check one project folder: remove or archive anything that could be mistaken for the current issue. || راجع مجلد مشروع واحد وانقل إلى الأرشيف كل ما قد يُظن أنه الإصدار الحالي.
+reflect: How would a new colleague find the current plan in your folder? || كيف سيجد زميل جديد المخطط الحالي في مجلدك؟
+take: One place, one current revision. || مكان واحد وإصدار حالي واحد.
+take: Say what changed. || اذكر ما تغير.
+refs: iso-19650
+
+=== craft-checking
+title: Check before you issue || راجع قبل الإصدار
+summary: Quality is built in layers: self-check, peer check, cross-discipline check, then authorized release. || تُبنى الجودة على طبقات: مراجعة ذاتية ثم زميل ثم بين التخصصات ثم إصدار معتمد.
+level: L2
+skills: quality
+keys: QA check review checklist مراجعة جودة قائمة فحص
+goal: Check risk items first || مراجعة البنود الخطرة أولًا
+goal: Use a written list and record the check || استخدام قائمة مكتوبة وتسجيل المراجعة
+goal: Issue honestly when an error is found late || الإصدار بأمانة عند اكتشاف خطأ متأخر
+why: The author reads what they meant to draw. Lists and second eyes read what is there. || من رسم يقرأ ما قصده. أما القوائم والعين الثانية فتقرأ الموجود فعلًا.
+case: A package is issued at 6 pm; the first client comment is a missing north arrow, the second a wrong level. || صدرت الحزمة الساعة 6 مساءً، وأول ملاحظة للعميل سهم شمال ناقص، والثانية منسوب خاطئ.
+idea: Check your own work after a break or on paper. Fresh eyes see more. || راجع عملك بعد استراحة أو على الورق، فالعين المرتاحة ترى أكثر.
+idea: Use a list. Experts forget steps under pressure too. || استخدم قائمة. حتى الخبراء ينسون خطوات تحت الضغط.
+idea: Check risk first: levels, dimensions, structure, fire, access. Graphics come after. || راجع المخاطر أولًا: المناسيب والأبعاد والإنشائي والحريق والوصول، ثم الإخراج.
+idea: Plan review time into the programme. If it is not booked, it disappears. || احجز وقت المراجعة في البرنامج، وإلا اختفى.
+step: Stop drawing half a day before the issue. || توقف عن الرسم قبل الإصدار بنصف يوم.
+step: Self-check with a written list. || راجع ذاتيًا بقائمة مكتوبة.
+step: Ask a peer to check the riskiest items. || اطلب من زميل مراجعة البنود الأكثر خطورة.
+step: Record who checked what before release. || سجل من راجع ماذا قبل الإصدار.
+weak: “The senior will check it before it goes out.” || «سيراجعه الزميل الأقدم قبل الإرسال.»
+strong: “Self-check done with the list, two corrections made. Lina checked levels against Structure. Please review the ramp and approve by 3 pm.” || «تمت المراجعة الذاتية بالقائمة وصُحح بندان. راجعت لينا المناسيب مع الإنشائي. يرجى مراجعة المنحدر والاعتماد قبل 3.»
+diff: Hoping for a senior check is not a check. The strong message says what was checked, by whom, and what is left. || الاعتماد على مراجعة الزميل الأقدم ليس مراجعة. الرسالة القوية توضح ما روجع ومن راجعه وما تبقى.
+mistake: Relying on the last reviewer to find everything. || الاعتماد على آخر مراجع ليكتشف كل شيء.
+mistake: Checking line weights before levels || مراجعة سماكات الخطوط قبل المناسيب
+tip: Print one sheet. Paper shows errors that screens hide. || اطبع لوحة واحدة، فالورق يظهر أخطاء تخفيها الشاشة.
+tip: Add every repeated error to your list. || أضف كل خطأ متكرر إلى قائمتك.
+do order: You have one hour. Put the checks in order of risk. || لديك ساعة واحدة. رتب المراجعات حسب الخطورة.
+> Escape routes and stair widths || مسارات الهروب وعروض السلالم
+> Levels and key dimensions || المناسيب والأبعاد الرئيسية
+> Coordination with structure and MEP || التنسيق مع الإنشائي والـMEP
+> Notes, tags and references || الملاحظات والأكواد والمراجع
+> Line weights and layout || سماكات الخطوط والإخراج
+q: You have 30 minutes to check a plan. Where do you start? || لديك 30 دقيقة لمراجعة مخطط. من أين تبدأ؟
++ Levels, key dimensions and escape routes || المناسيب والأبعاد الرئيسية ومسارات الهروب
+- Line weights, hatching and text alignment across the whole sheet || سماكات الخطوط والتهشير ومحاذاة النصوص في اللوحة كلها
+- The title block || بيانات اللوحة
+- The furniture layout || توزيع الأثاث
+? Check first what could hurt people or cost most. || راجع أولًا ما قد يضر الناس أو يكلف أكثر.
+q: Who should perform the first check? || من يجري المراجعة الأولى؟
++ The person who produced the work || من أنجز العمل
+- The most senior engineer available in the department at that time || أقدم مهندس متاح في القسم في ذلك الوقت
+- The client’s reviewer || مراجع العميل
+- The document controller || مسؤول ضبط المستندات
+? Self-check removes simple errors, so reviewers can look deeper. || المراجعة الذاتية تزيل الأخطاء البسيطة ليتعمق المراجعون.
+q: Reviews are always squeezed to the last hour. What is the best fix? || تُضغط المراجعات دائمًا في الساعة الأخيرة. ما أفضل حل؟
++ Book review time in the programme as a task with an owner || احجز وقت المراجعة في البرنامج كمهمة لها مسؤول
+- Ask reviewers to work faster || اطلب من المراجعين العمل أسرع
+- Skip the review for small packages || تجاوز المراجعة للحزم الصغيرة
+- Let the client find the remaining errors, since they read everything || اترك العميل يكتشف باقي الأخطاء لأنه يقرأ كل شيء على أي حال
+? Planned time is protected time. || الوقت المخطط وقت محمي.
+q: A peer finds nine errors in your sheet. What is the most useful response? || وجد زميل تسعة أخطاء في لوحتك. ما الاستجابة الأنفع؟
++ Correct them and add the repeated type to your list || صححها وأضف النوع المتكرر إلى قائمتك
+- Explain why each one of them happened before you correct it || اشرح سبب حدوث كل خطأ قبل تصحيحه
+- Ask for another reviewer next time || اطلب مراجعًا آخر المرة القادمة
+- Correct them without a word || صححها دون كلمة
+? Errors become learning when the list improves. || تتحول الأخطاء إلى تعلم عندما تتحسن القائمة.
+q: A check reveals a serious level error one hour before the issue. What do you do? || كشفت المراجعة خطأ جسيمًا في المنسوب قبل الإصدار بساعة. ماذا تفعل؟
++ Tell the lead now: hold the affected sheets, issue the rest with a note || أبلغ القائد الآن: أوقف اللوحات المتأثرة وأصدر الباقي مع ملاحظة
+- Issue everything on time, then correct it in the next revision without a word || أصدر كل شيء في موعده، ثم صحح الخطأ في الإصدار التالي دون أي إشارة إليه
+- Fix it alone and tell nobody || أصلحه وحدك ولا تخبر أحدًا
+- Delay without giving a reason || أجّل دون ذكر سبب
+? A partial, honest issue is safer than a complete, wrong one. || الإصدار الجزئي الصادق أكثر أمانًا من الكامل الخاطئ.
+apply: Run a ten-minute self-check on one sheet with a written list, and record what you found. || أجرِ مراجعة ذاتية لعشر دقائق على لوحة واحدة بقائمة مكتوبة وسجل ما وجدته.
+reflect: Which error have you found twice this year? || أي خطأ وجدته مرتين هذا العام؟
+take: Self, peer, cross-discipline, release. || ذاتية ثم زميل ثم بين التخصصات ثم إصدار.
+take: Risk before graphics. || الخطر قبل الإخراج.
+take: Booked time is protected time. || الوقت المحجوز وقت محمي.
+
+=== craft-cost
+title: Design to cost and buildability || التصميم وفق التكلفة وقابلية التنفيذ
+summary: Cost is a design input: early choices of form, grid and systems shape most of it. || التكلفة مدخل للتصميم، والاختيارات المبكرة للشكل والشبكة والأنظمة تحدد معظمها.
+level: L3
+skills: cost-tender design-process
+review: specialist
+keys: cost value engineering buildability تكلفة هندسة القيمة قابلية التنفيذ
+goal: See which early choices drive cost || معرفة الاختيارات المبكرة التي تحدد التكلفة
+goal: Propose a simpler way to the same function || اقتراح طريقة أبسط لنفس الوظيفة
+goal: Present purchase and running cost together || عرض تكلفة الشراء والتشغيل معًا
+why: By the time finishes are discussed, form, grid and systems have fixed most of the budget. || عند مناقشة التشطيبات يكون الشكل والشبكة والأنظمة قد حددت معظم الميزانية.
+case: Tenders return well above budget and the team starts removing finishes. || عادت عروض الطرح أعلى كثيرًا من الميزانية وبدأ الفريق في حذف التشطيبات.
+idea: Form, grid, floor height and façade ratio decide cost before any finish does. || الشكل والشبكة وارتفاع الدور ونسبة الواجهات تحدد التكلفة قبل أي تشطيب.
+idea: Value engineering keeps the function and asks for a better way to achieve it. || هندسة القيمة تحافظ على الوظيفة وتبحث عن طريقة أفضل لتحقيقها.
+idea: Repetition helps: fewer types of doors, windows and bathrooms. || التكرار مفيد: أنواع أقل من الأبواب والنوافذ والحمامات.
+idea: Ask “who will build this, with what, and from where?” || اسأل: من سينفذ هذا؟ وبأي أدوات؟ ومن أين تأتي المواد؟
+step: Set a cost target for each major element. || حدد تكلفة مستهدفة لكل عنصر رئيسي.
+step: Check it at every stage, not only at tender. || راجعها في كل مرحلة وليس عند الطرح فقط.
+step: Reduce the number of types before reducing quality. || قلل عدد الأنواع قبل تقليل الجودة.
+step: Ask a builder or the site team to review difficult details. || اطلب من منفذ أو فريق الموقع مراجعة التفاصيل الصعبة.
+weak: “We are over budget. Replace the marble with something cheap.” || «تجاوزنا الميزانية. استبدلوا الرخام بشيء رخيص.»
+strong: “There are 14 window types. Reducing them to 5 saves more than changing the marble, and the façade keeps its rhythm.” || «لدينا 14 نوع نافذة. تقليلها إلى 5 يوفر أكثر من تغيير الرخام وتحتفظ الواجهة بإيقاعها.»
+diff: Swapping marble cuts quality. Reducing 14 window types to 5 cuts cost while the façade keeps its character. || استبدال الرخام يخفض الجودة. أما تقليل أنواع النوافذ من 14 إلى 5 فيخفض التكلفة وتحتفظ الواجهة بطابعها.
+mistake: Treating value engineering as cutting quality at the end. || التعامل مع هندسة القيمة على أنها خفض للجودة في النهاية.
+mistake: Checking cost only when tenders return || مراجعة التكلفة عند عودة العروض فقط
+tip: Count the types: doors, windows, bathrooms, details. || عُدّ الأنواع: الأبواب والنوافذ والحمامات والتفاصيل.
+tip: Ask the site team which detail always goes wrong. || اسأل فريق الموقع عن التفصيلة التي تتعثر دائمًا.
+do sort: Value engineering, or only cutting? || هندسة قيمة أم مجرد حذف؟
+[a] Keeps the function || تحافظ على الوظيفة
+[b] Only cuts || حذف فقط
+a> One standard sunshade instead of six || كاسرة قياسية واحدة بدل ست
+b> Remove the sunshades || حذف كاسرات الشمس
+a> Repeat one bathroom layout || تكرار توزيع حمام واحد
+b> Delete the waterproofing layer || حذف طبقة العزل
+a> A grid that avoids transfer beams || شبكة تتجنب الكمرات الناقلة
+q: Which proposal is true value engineering? || أي اقتراح يمثل هندسة قيمة حقيقية؟
++ Same shading performance with one standard fin instead of six shapes || نفس أداء التظليل بكاسرة قياسية واحدة بدل ستة أشكال
+- Removing the shading fins from the building to save their complete cost || حذف كاسرات الشمس من المبنى لتوفير تكلفتها بالكامل
+- Using a cheaper paint || استخدام دهان أرخص
+- Asking bidders for a discount || طلب خصم من المتقدمين
+? The function stays; the way becomes simpler. || تبقى الوظيفة وتصبح الطريقة أبسط.
+q: When does a cost check influence design most? || متى يكون لمراجعة التكلفة أكبر تأثير على التصميم؟
++ At concept, while the form and the grid can still change || في مرحلة الفكرة عندما يمكن تغيير الشكل والشبكة
+- When tenders are returned || عند عودة عروض الطرح
+- During construction || أثناء التنفيذ
+- After the finishes are selected and all the bidders have replied with prices || بعد اختيار التشطيبات ووصول ردود كل المتقدمين بأسعارهم التفصيلية
+? Early choices carry most of the cost. || الاختيارات المبكرة تحمل معظم التكلفة.
+q: A curved concrete detail looks great, but no local crew has built it. What do you do? || تفصيلة خرسانية منحنية رائعة لكن لا يوجد طاقم محلي نفذها. ماذا تفعل؟
++ Test buildability early with a specialist, and prepare a simpler alternative || اختبر قابلية التنفيذ مبكرًا مع متخصص وجهّز بديلًا أبسط
+- Leave it for the contractor to solve || اتركها ليحلها المقاول
+- Delete it immediately || احذفها فورًا
+- Issue it with the note “by specialist”, so that the contractor carries the risk || إصدارها بملاحظة «بواسطة متخصص» حتى يتحمل المقاول الخطر
+? Early advice saves the idea or replaces it in time. || المشورة المبكرة تنقذ الفكرة أو تستبدلها في الوقت المناسب.
+q: Villas have 11 bathroom layouts. What do you ask? || في الفلل 11 توزيعًا للحمامات. ماذا تسأل؟
++ “Which differences does the user actually notice?” || «أي فروق يلاحظها المستخدم فعلًا؟»
+- “Can the contractor give us a better price for this large quantity?” || «هل يستطيع المقاول تقديم سعر أفضل لهذه الكمية الكبيرة؟»
+- “Which one is the most beautiful?” || «أيها الأجمل؟»
+- “Can we add one for corner villas?” || «هل نضيف نوعًا لفلل الزاوية؟»
+? Remove variety that has no value to the user. || احذف التنوع الذي لا قيمة له عند المستخدم.
+q: The cheapest pump has high running costs. How do you present it? || أرخص مضخة تكلفة تشغيلها مرتفعة. كيف تعرض الأمر؟
++ Purchase plus running cost over its expected life || تكلفة الشراء مع التشغيل طوال العمر المتوقع
+- Purchase price only, since the client asked us to reduce the budget || سعر الشراء فقط لأن العميل طلب خفض الميزانية
+- Do not mention it || لا تذكر الأمر
+- Recommend the most expensive one || أوصِ بالأغلى
+? The owner pays both; show both. || المالك يدفع الاثنين، فاعرض الاثنين.
+apply: Find one repeated element and propose a simpler version that keeps its function. || اختر عنصرًا متكررًا واقترح نسخة أبسط تحافظ على وظيفته.
+reflect: Which element on your project has more variety than users will notice? || أي عنصر في مشروعك به تنوع أكثر مما سيلاحظه المستخدم؟
+take: Early choices carry the cost. || الاختيارات المبكرة تحمل التكلفة.
+take: Keep the function, simplify the way. || حافظ على الوظيفة وبسّط الطريقة.
+
+=== craft-tender
+title: Prepare consistent tender documents || إعداد مستندات طرح متسقة
+summary: Drawings, specifications and bills of quantities must tell the bidder the same story. || يجب أن تحكي الرسومات والمواصفات وجداول الكميات للمتقدم القصة نفسها.
+level: L3
+skills: cost-tender quality
+review: specialist
+pre: craft-checking
+keys: tender specification BOQ bidders طرح مواصفات جدول كميات متقدمين
+goal: Trace an item through drawings, specification and BOQ || تتبع بند في الرسومات والمواصفات وجدول الكميات
+goal: Write requirements that can be measured || كتابة اشتراطات قابلة للقياس
+goal: Treat all bidders equally || معاملة كل المتقدمين بالتساوي
+why: Bidders price doubt. Each conflict in the documents returns as a question, a higher price or a claim. || المتقدمون يسعّرون الشك. وكل تعارض في المستندات يعود كسؤال أو سعر أعلى أو مطالبة.
+case: The drawing shows aluminium windows, the specification says steel and the BOQ is silent. || تُظهر الرسومات نوافذ ألومنيوم وتقول المواصفات حديدًا ولا يذكر جدول الكميات شيئًا.
+idea: Bidders price what they read. Conflicts become questions, risk money or claims. || يسعّر المتقدمون ما يقرؤونه. والتعارض يتحول إلى أسئلة أو احتياطي مخاطر أو مطالبات.
+idea: Say each thing once in its proper place and refer to it elsewhere. || اذكر كل معلومة مرة واحدة في مكانها الصحيح وأشر إليها في باقي المستندات.
+idea: Describe performance and acceptance tests, not only a brand. || صف الأداء واختبارات القبول وليس العلامة التجارية فقط.
+idea: Treat all bidders equally: the same answers, at the same time, in writing. || عامل المتقدمين بالتساوي: نفس الإجابات في نفس الوقت كتابةً.
+step: Trace the ten most expensive items through all documents. || تتبع أعلى عشرة بنود تكلفة في كل المستندات.
+step: Remove text that belongs to another project. || احذف أي نص يخص مشروعًا آخر.
+step: Check that every BOQ item points to a drawing or a clause. || تأكد أن كل بند كميات يشير إلى لوحة أو مادة.
+step: Answer bidder questions in one log shared with all. || أجب عن أسئلة المتقدمين في سجل واحد للجميع.
+weak: “As per the best quality and engineer’s approval.” || «حسب أفضل جودة واعتماد المهندس.»
+strong: “Porcelain tile, 60×60, slip resistance to the class in the specification, sample panel of 2 m² approved before laying. BOQ item 9.3, details A-501.” || «بورسلين 60×60، مقاومة انزلاق حسب الفئة المذكورة في المواصفات، عينة 2 م² تُعتمد قبل التركيب. بند 9.3، التفاصيل A-501.»
+diff: "Best quality" cannot be priced or checked. Type, class, sample and references can. || «أفضل جودة» لا يمكن تسعيرها أو مراجعتها. أما النوع والفئة والعينة والمراجع فيمكن.
+mistake: Copying a specification from an old project without editing it. || نسخ مواصفات من مشروع قديم دون تعديل.
+mistake: Adding a general note to cover missing items || إضافة ملاحظة عامة لتغطية البنود الناقصة
+tip: Search the specification for the name of the last project. || ابحث في المواصفات عن اسم المشروع السابق.
+tip: Ask a colleague to price one item from your documents only. || اطلب من زميل تسعير بند واحد من مستنداتك فقط.
+do spot: Select the parts a bidder cannot price or verify. || اختر الأجزاء التي لا يستطيع المتقدم تسعيرها أو التحقق منها.
+. Porcelain tile 60×60 cm || بلاط بورسلين 60×60 سم
+* Of the best available quality || بأفضل جودة متاحة || No class or test is given. || لا توجد فئة أو اختبار.
+. Sample panel of 2 m² before laying || عينة 2 م² قبل التركيب
+* To the satisfaction of the engineer || بما يرضي المهندس || It depends on opinion. || يعتمد على الرأي.
+. BOQ item 9.3, details on A-501 || البند 9.3، التفاصيل في A-501
+* And all other necessary works || وكل الأعمال الأخرى اللازمة || The quantity is unknown. || الكمية غير معروفة.
+q: The drawings and specification disagree on the door material. When is it cheapest to fix? || اختلفت الرسومات والمواصفات في مادة الأبواب. متى يكون الإصلاح أرخص؟
++ Before the tender is issued || قبل إصدار الطرح
+- During the tender, when at least one of the bidders asks about it || أثناء الطرح عندما يسأل عنه أحد المتقدمين
+- After award, through a variation || بعد الترسية من خلال أمر تغيير
+- On site, when doors arrive || في الموقع عند وصول الأبواب
+? Each later step adds people, money and dispute. || كل خطوة لاحقة تضيف أشخاصًا ومالًا وخلافًا.
+q: Which specification sentence is measurable? || أي جملة مواصفات قابلة للقياس؟
++ “Install a 2 m² sample for approval before proceeding.” || «تُنفذ عينة 2 م² للاعتماد قبل الاستمرار.»
+- “Work shall be done to the highest international standards of quality.” || «يُنفذ العمل وفق أعلى معايير الجودة العالمية.»
+- “Tiles shall be excellent.” || «يكون البلاط ممتازًا.»
+- “Workmanship shall satisfy the engineer.” || «تكون المصنعية مرضية للمهندس.»
+? Both sides can verify it. || يستطيع الطرفان التحقق منها.
+q: One bidder calls you for a clarification. What do you do? || اتصل بك أحد المتقدمين لطلب توضيح. ماذا تفعل؟
++ Ask for it in writing and send the answer to all bidders || اطلبه كتابةً وأرسل الإجابة إلى كل المتقدمين
+- Answer by phone, as it is only a small matter and time is short || أجب هاتفيًا لأنها مسألة بسيطة والوقت المتبقي للطرح قصير
+- Refuse any clarification || ارفض أي توضيح
+- Answer him first and the others later || أجبه أولًا ثم الآخرين لاحقًا
+? Equal information keeps the tender fair and comparable. || تساوي المعلومات يجعل الطرح عادلًا وقابلًا للمقارنة.
+q: You reuse a specification from another project. What is the main danger? || تعيد استخدام مواصفات من مشروع آخر. ما الخطر الأساسي؟
++ Requirements that do not match this project’s drawings || اشتراطات لا تطابق رسومات هذا المشروع
+- The document may look less original to the client || قد يبدو المستند أقل أصالة للعميل
+- The file may be large || قد يكون الملف كبيرًا
+- No danger, if that project was successful || لا خطر إذا كان ذلك المشروع ناجحًا
+? Old text becomes a contractual requirement. || النص القديم يصبح التزامًا تعاقديًا.
+q: The BOQ omits an item shown on the drawings. What should you do before issuing? || أغفل جدول الكميات بندًا ظاهرًا في الرسومات. ماذا تفعل قبل الإصدار؟
++ Add it, then search for similar omissions in the same trade || أضفه ثم ابحث عن نواقص مشابهة في نفس الأعمال
+- Leave it, as the drawings cover it || اتركه لأن الرسومات تغطيه
+- Mention it to the preferred bidder || اذكره للمتقدم المفضل
+- Add a general note saying that all works are included in the price || أضف ملاحظة عامة تقول إن السعر يشمل كل الأعمال المطلوبة
+? One omission often shows a gap in the take-off. || النقص الواحد يشير غالبًا إلى فجوة في الحصر.
+apply: Trace one item through the drawing, the specification and the BOQ, and fix any difference. || تتبع بندًا واحدًا في الرسومات والمواصفات وجدول الكميات وصحح أي اختلاف.
+reflect: Which clause do bidders ask about on every tender? || أي بند يسأل عنه المتقدمون في كل طرح؟
+take: One story in three documents. || قصة واحدة في ثلاثة مستندات.
+take: Same answer, same time, to all. || نفس الإجابة في نفس الوقت للجميع.
+
+=== craft-site
+title: Support the site professionally || دعم الموقع باحتراف
+summary: Site supervision protects design intent through clear answers, timely reviews and written records. || يحمي الإشراف الهندسي هدف التصميم بإجابات واضحة ومراجعات في وقتها وسجلات مكتوبة.
+level: L2
+skills: site-support coordination
+review: specialist
+keys: RFI submittal site instruction NCR استفسار اعتماد موقع تعليمات
+goal: Answer an RFI so that work can continue || الرد على استفسار بحيث يستمر العمل
+goal: Review a submittal against the contract || مراجعة الاعتماد مقابل العقد
+goal: Turn verbal talks into written records || تحويل الأحاديث الشفهية إلى سجلات مكتوبة
+why: On site, minutes matter and memories differ. A clear written answer protects the building and everyone involved. || في الموقع للدقائق قيمة والذاكرة تختلف. الإجابة المكتوبة الواضحة تحمي المبنى وكل الأطراف.
+case: A contractor asks by phone to replace a specified pump and wants an answer in an hour. || طلب مقاول هاتفيًا استبدال مضخة محددة في المواصفات ويريد الرد خلال ساعة.
+idea: An RFI answer should state the decision, the reference and any effect on time or cost. || رد الاستفسار (RFI) يذكر القرار والمرجع وأي أثر على الوقت أو التكلفة.
+idea: Review submittals against the contract documents, not against taste. || راجع العينات والاعتمادات مقابل مستندات العقد وليس الذوق.
+idea: If it was not written, it did not happen. Confirm verbal talks the same day. || ما لم يُكتب كأنه لم يحدث. أكد الأحاديث الشفهية في اليوم نفسه.
+idea: For non-conforming work, record the fact, the requirement and the correction. Never blame people. || للأعمال غير المطابقة سجل الواقعة والاشتراط والتصحيح دون لوم الأشخاص.
+step: Read the question and find the contract reference. || اقرأ السؤال وحدد مرجع العقد.
+step: Consult the responsible discipline. || استشر التخصص المسؤول.
+step: Answer clearly, with sheet or clause numbers. || أجب بوضوح مع أرقام اللوحات أو البنود.
+step: Log the reply and check the result on site. || سجل الرد وتحقق من التنفيذ في الموقع.
+weak: “OK, go ahead, we will sort out the paper later.” || «حسنًا، نفذوا وسنكمل الأوراق لاحقًا.»
+strong: “The alternative pump is under review. Please submit the performance curve and power data against clause 5.2. We will reply within the contract period. Do not order before approval.” || «المضخة البديلة قيد المراجعة. يرجى تقديم منحنى الأداء وبيانات القدرة وفق البند 5.2. سنرد خلال المدة التعاقدية. لا تطلبوها قبل الاعتماد.»
+diff: A verbal "go ahead" approves an unknown product. The strong reply asks for data, cites the clause and sets the condition. || الموافقة الشفهية تعتمد منتجًا مجهولًا. أما الرد القوي فيطلب البيانات ويذكر البند ويضع الشرط.
+mistake: Giving verbal approvals to keep work moving. || إعطاء موافقات شفهية حتى لا يتوقف العمل.
+mistake: Answering "refer to drawings" when the drawings are the question || الرد بـ«ارجع إلى الرسومات» والسؤال أصلًا عنها
+tip: Attach a sketch. It answers faster than a paragraph. || أرفق رسمًا توضيحيًا، فهو أسرع من فقرة.
+tip: End each site day by confirming what was said. || أنهِ كل يوم في الموقع بتأكيد ما قيل.
+do match: Match the document with its use. || وصّل المستند باستخدامه.
+= RFI || استفسار RFI || The contractor needs information || يحتاج المقاول إلى معلومة
+= Submittal || اعتماد || The contractor proposes a product || يقترح المقاول منتجًا
+= NCR || تقرير عدم مطابقة || Work does not meet the contract || العمل لا يحقق العقد
+= Site instruction || تعليمات موقع || The engineer directs an action || يوجه المهندس إجراءً
+q: Which RFI reply is best? || أي رد على استفسار هو الأفضل؟
++ “Use detail 3/A-502. No change to cost or time.” || «استخدموا التفصيلة 3/A-502. لا تغيير في التكلفة أو الوقت.»
+- “Please refer to the drawings and specifications, and coordinate as required on site.” || «يرجى الرجوع إلى الرسومات والمواصفات والتنسيق حسب اللازم في الموقع.»
+- “Contractor’s responsibility.” || «مسؤولية المقاول.»
+- “We will discuss it in the meeting.” || «سنناقشه في الاجتماع.»
+? The contractor can act at once. || يستطيع المقاول التنفيذ فورًا.
+q: A foreman asks you on site to move a door 20 cm. It looks harmless. What do you do? || طلب منك مشرف في الموقع تحريك باب 20 سم. يبدو بسيطًا. ماذا تفعل؟
++ Ask for a written request, and check structure, MEP and clearances first || اطلب طلبًا مكتوبًا وراجع الإنشائي والـMEP والخلوصات أولًا
+- Approve it on site, because 20 cm is small and the work should not stop || الموافقة في الموقع لأن 20 سم مسافة صغيرة والعمل لا يجب أن يتوقف
+- Mark it on the wall and leave || ضع علامة على الحائط وغادر
+- Tell him to decide || قل له أن يقرر
+? Small moves can break clearances or hidden services. || التحريك البسيط قد يخالف الخلوصات أو يمس خدمات مخفية.
+q: Reinforcement does not match the drawings and the pour is tomorrow. What is right? || التسليح لا يطابق الرسومات والصب غدًا. ما الصحيح؟
++ Report it in writing now and withhold inspection approval || أبلغ كتابةً الآن ولا تعتمد طلب الاستلام
+- Allow the pour, and ask for a structural test afterwards to be safe || اسمح بالصب واطلب اختبارًا إنشائيًا بعدها للاطمئنان
+- Ask the contractor to add some bars by judgment || اطلب من المقاول إضافة أسياخ حسب تقديره
+- Wait for the weekly report || انتظر التقرير الأسبوعي
+? Once poured, it cannot be seen or fixed easily. || بعد الصب لا يمكن رؤيته أو إصلاحه بسهولة.
+q: A submitted tile looks better than specified, but its slip rating is lower. What do you decide? || قُدم بلاط أجمل من المحدد لكن مقاومته للانزلاق أقل. ما قرارك؟
++ Do not approve; state the clause it does not meet || عدم الاعتماد مع ذكر البند الذي لا يحققه
+- Approve it, since the client will like the better appearance || الاعتماد لأن العميل سيحب المظهر الأفضل
+- Approve it with a verbal warning || الاعتماد مع تحذير شفهي
+- Ask the contractor to choose || ترك الاختيار للمقاول
+? Review is against the requirement, especially for safety. || المراجعة تكون مقابل الاشتراط خاصة في السلامة.
+q: What makes a site report useful months later? || ما الذي يجعل تقرير الموقع مفيدًا بعد شهور؟
++ Dated facts, locations, photos and instructions given || وقائع مؤرخة ومواقع وصور وتعليمات صادرة
+- The engineer’s personal opinion about the contractor’s attitude || رأي المهندس الشخصي في أسلوب المقاول
+- A general statement that work is progressing || عبارة عامة بأن العمل يتقدم
+- Its length || طول التقرير
+? Records settle questions when memory cannot. || السجلات تحسم الأسئلة عندما تعجز الذاكرة.
+apply: Review one recent RFI or submittal reply: could the contractor act on it without calling you? || راجع ردًا حديثًا على استفسار أو عينة: هل يستطيع المقاول التنفيذ منه دون الاتصال بك؟
+reflect: Which verbal instruction from last month is still not written? || أي تعليمات شفهية من الشهر الماضي لم تُكتب بعد؟
+take: Decision, reference, effect. || القرار ثم المرجع ثم الأثر.
+take: Requirement, not taste. || الاشتراط وليس الذوق.
+take: If it is not written, confirm it today. || إذا لم يُكتب فأكده اليوم.
+
+=== craft-sustainability
+title: Make sustainability a design choice || جعل الاستدامة قرارًا تصميميًا
+summary: In hot climates, orientation, shade, envelope and water choices come before equipment. || في المناخ الحار تسبق قرارات التوجيه والتظليل والغلاف والمياه اختيار المعدات.
+level: L2
+skills: ethics-sustainability design-process
+review: specialist
+keys: sustainability passive shade water energy استدامة ظل مياه طاقة
+goal: Reduce demand before adding equipment || تقليل الطلب قبل إضافة المعدات
+goal: Involve MEP and Landscape while options are open || إشراك الـMEP واللاندسكيب والبدائل مفتوحة
+goal: Make claims only with evidence || عدم الادعاء إلا بدليل
+why: A shaded window works every day for the life of the building, with no maintenance contract. || النافذة المظللة تعمل كل يوم طوال عمر المبنى دون عقد صيانة.
+case: A west-facing glass lounge is designed first, and the cooling team is asked to solve it later. || صُممت صالة زجاجية تواجه الغرب أولًا ثم طُلب من فريق التكييف حل المشكلة لاحقًا.
+idea: Order of work: reduce the need, then use nature, then efficient equipment, then renewables. || ترتيب العمل: قلل الحاجة، ثم استفد من الطبيعة، ثم معدات كفؤة، ثم طاقة متجددة.
+idea: West and east sun is low and hard to shade. Decide openings by orientation. || شمس الشرق والغرب منخفضة ويصعب تظليلها. حدد الفتحات حسب التوجيه.
+idea: In dry regions water is a design material: native planting, reuse, efficient irrigation. || في المناطق الجافة الماء مادة تصميم: نباتات محلية وإعادة استخدام وري كفء.
+idea: Claim only what you have measured or modelled. || لا تدّعِ إلا ما قسته أو حاكيته.
+step: Study sun and wind before fixing the form. || ادرس الشمس والرياح قبل تثبيت الشكل.
+step: Reduce heat and water demand first. || قلل الحمل الحراري والطلب على المياه أولًا.
+step: Ask MEP and Landscape for early numbers. || اطلب من الـMEP واللاندسكيب أرقامًا مبكرة.
+step: Record the benefit and how it was calculated. || سجل الفائدة وطريقة حسابها.
+weak: “It is a green building; we added solar panels.” || «مبنى أخضر، أضفنا ألواحًا شمسية.»
+strong: “We turned the lounge north, shaded the terrace and cut glass on the west side. The cooling model now shows a lower peak, so equipment is smaller.” || «وجّهنا الصالة شمالًا وظللنا الشرفة وقللنا الزجاج غربًا. يُظهر نموذج التبريد ذروة أقل، لذلك أصبحت المعدات أصغر.»
+diff: Panels alone do not make a building green. Turning, shading and reducing glass made the plant smaller. || الألواح وحدها لا تجعل المبنى أخضر. أما التوجيه والتظليل وتقليل الزجاج فجعلت المعدات أصغر.
+mistake: Adding green features at the end as decoration. || إضافة عناصر خضراء في النهاية كزينة.
+mistake: Quoting a saving from another project || ذكر نسبة توفير من مشروع آخر
+tip: Mark sun at 9 am, 1 pm and 5 pm on the first sketch. || حدد الشمس عند 9 صباحًا و1 و5 مساءً في أول رسم.
+tip: Ask who will maintain each green feature. || اسأل من سيصون كل عنصر أخضر.
+do order: Put the measures in the usual order of work. || رتب الإجراءات بترتيب العمل المعتاد.
+> Reduce the need: orientation and shade || تقليل الحاجة: التوجيه والتظليل
+> Use nature: air and daylight || الاستفادة من الطبيعة: الهواء والضوء
+> Choose efficient equipment || اختيار معدات كفؤة
+> Add renewable energy || إضافة طاقة متجددة
+q: A resort lobby faces west. What do you study first? || تواجه ردهة منتجع الغرب. ماذا تدرس أولًا؟
++ Turning or shading the glass || تدوير الزجاج أو تظليله
+- A larger and more efficient cooling system for the whole lobby || نظام تبريد أكبر وأكثر كفاءة للردهة كلها
+- Darker curtains || ستائر أغمق
+- Solar panels on the roof || ألواح شمسية على السطح
+? Reduce the load before you serve it. || قلل الحمل قبل خدمته.
+q: Which landscape choice saves water with the least loss of comfort? || أي اختيار للاندسكيب يوفر المياه بأقل خسارة للراحة؟
++ Native shade trees, less lawn, and drip irrigation with treated water where allowed || أشجار ظل محلية ومسطحات أقل وري بالتنقيط بمياه معالجة حيث يُسمح
+- Artificial grass everywhere || عشب صناعي في كل مكان
+- The same lawn area, watered every day at noon, because the plants look dry and tired by then || مساحة العشب نفسها مع الري يوميًا ظهرًا عندما تبدو النباتات جافة ومتعبة
+- No planting at all || عدم الزراعة نهائيًا
+? Shade and efficient water use work together. || الظل وكفاءة المياه يعملان معًا.
+q: The client’s brochure says “40% energy saving.” No study exists. What do you advise? || يقول كتيب العميل «توفير 40% من الطاقة» ولا توجد دراسة. بماذا تنصح؟
++ Remove the number until a model supports it || حذف الرقم حتى يدعمه نموذج حسابي
+- Keep it, since many similar projects make the same kind of claim || الإبقاء عليه لأن مشروعات مشابهة كثيرة تذكر ذلك
+- Change it to 20% to be safe || تغييره إلى 20% للأمان
+- Leave it to the marketing team || ترك الأمر لفريق التسويق
+? An unsupported figure can mislead buyers and harm trust. || الرقم غير المدعوم قد يضلل المشترين ويضر الثقة.
+q: When should the MEP team join the form study? || متى ينضم فريق الـMEP إلى دراسة الشكل؟
++ While options are still open, with quick load comparisons || والبدائل ما زالت مفتوحة، بمقارنات سريعة للأحمال
+- After the façade is approved, so that loads are exact || بعد اعتماد الواجهة حتى تكون الأحمال دقيقة
+- At tender || عند الطرح
+- When equipment is ordered || عند طلب المعدات
+? Their numbers can change the form while it is cheap. || أرقامهم قد تغير الشكل والتغيير ما زال رخيصًا.
+q: Which measure usually comes first? || أي إجراء يأتي أولًا عادةً؟
++ Better orientation and shade || توجيه وتظليل أفضل
+- Advanced building management and control system || نظام متقدم لإدارة المبنى والتحكم
+- Rooftop photovoltaic panels || ألواح شمسية على السطح
+- High-efficiency chillers || مبردات عالية الكفاءة
+? Passive choices last for the life of the building. || الحلول السلبية تدوم طوال عمر المبنى.
+apply: Choose one façade or garden and list three passive measures to test before adding equipment. || اختر واجهة أو حديقة واكتب ثلاثة حلول سلبية تختبرها قبل إضافة معدات.
+reflect: Which façade on your project receives the hardest sun, and what shades it? || أي واجهة في مشروعك تتلقى أشد شمس؟ وما الذي يظللها؟
+take: Need, nature, efficiency, renewables. || الحاجة ثم الطبيعة ثم الكفاءة ثم المتجددة.
+take: Measure before you claim. || قِس قبل أن تدّعي.
+
+=== craft-ethics
+title: Practice with integrity and safety || الممارسة بنزاهة وسلامة
+summary: Public safety, honest advice and confidentiality come before speed or convenience. || السلامة العامة والمشورة الصادقة والسرية تأتي قبل السرعة أو الراحة.
+level: L1
+skills: ethics-sustainability
+keys: ethics integrity gift confidentiality safety أخلاقيات نزاهة هدية سرية سلامة
+goal: Recognize a conflict of interest || التعرف على تضارب المصالح
+goal: Stop when safety or honesty is in doubt || التوقف عندما تكون السلامة أو الأمانة محل شك
+goal: Report your own mistake early || الإبلاغ مبكرًا عن خطئك
+why: Clients and the public trust work they cannot check. That trust is the real product of a consultancy. || يثق العملاء والجمهور في عمل لا يستطيعون فحصه. وهذه الثقة هي المنتج الحقيقي للمكتب الاستشاري.
+case: A supplier offers a trip while his product is being compared for a project. || عرض مورد رحلة بينما تجري مقارنة منتجه لأحد المشروعات.
+idea: If safety and schedule conflict, safety wins and you say so in writing. || إذا تعارضت السلامة مع الجدول فالسلامة أولًا، واكتب ذلك بوضوح.
+idea: Declare any interest that could affect your advice, even if you feel neutral. || أفصح عن أي مصلحة قد تؤثر في مشورتك حتى لو شعرت بالحياد.
+idea: Work only within your competence and ask a specialist beyond it. || اعمل ضمن كفاءتك فقط واستعن بمتخصص خارجها.
+idea: Client information stays inside the project, including with friends and on social media. || معلومات العميل تبقى داخل المشروع، حتى مع الأصدقاء وعلى وسائل التواصل.
+step: Ask: would I be comfortable if the client saw this? || اسأل: هل سأرتاح إذا رأى العميل هذا؟
+step: Stop if safety or honesty is in doubt. || توقف إذا كانت السلامة أو الأمانة محل شك.
+step: Tell your manager or the responsible person early. || أبلغ مديرك أو المسؤول المختص مبكرًا.
+step: Record the facts and the decision. || سجل الوقائع والقرار.
+weak: “Everyone accepts small gifts, it changes nothing.” || «الجميع يقبل الهدايا الصغيرة، لا يغير ذلك شيئًا.»
+strong: “Thank you, I cannot accept while we compare products. I have told my manager, and your product stays in the comparison under the same criteria.” || «شكرًا، لا يمكنني القبول أثناء مقارنة المنتجات. أبلغت مديري، وسيبقى منتجكم في المقارنة بنفس المعايير.»
+diff: "Everyone accepts gifts" makes the exception normal. The strong reply declines, informs a manager and keeps the comparison fair. || «الجميع يقبل الهدايا» تجعل الاستثناء عاديًا. أما الرد القوي فيعتذر ويبلغ المدير ويبقي المقارنة عادلة.
+mistake: Thinking that a small exception stays small. || الاعتقاد بأن الاستثناء الصغير يبقى صغيرًا.
+mistake: Keeping quiet because the risk is "not my discipline" || الصمت لأن الخطر «ليس في تخصصي»
+tip: Ask how the choice would look in a newspaper. || اسأل كيف سيبدو القرار في صحيفة.
+tip: Decline early. It is harder after you accept something. || اعتذر مبكرًا، فالأمر أصعب بعد القبول.
+do sort: Acceptable, or stop and ask? || مقبول أم توقف واسأل؟
+[a] Usually acceptable || مقبول عادة
+[b] Stop and ask || توقف واسأل
+b> A supplier pays for your trip || مورد يدفع تكلفة رحلتك
+a> A technical seminar open to all consultants || ندوة فنية مفتوحة لكل الاستشاريين
+b> Signing a calculation outside your field || توقيع حسابات خارج تخصصك
+b> Posting photos of an unannounced project || نشر صور مشروع غير معلن
+a> Asking a colleague to double-check a stair || طلب مراجعة سلم من زميل
+q: A supplier offers you a paid trip during product selection. What do you do? || عرض عليك مورد رحلة مدفوعة أثناء اختيار المنتجات. ماذا تفعل؟
++ Decline and tell your manager || اعتذر وأبلغ مديرك
+- Accept, but promise yourself that your technical opinion stays neutral || اقبل وتعهد لنفسك بأن رأيك الفني سيبقى محايدًا
+- Accept after the selection is signed || اقبل بعد توقيع الاختيار
+- Give the trip to a colleague || أعطِ الرحلة لزميل
+? Even the appearance of influence harms trust. || حتى مظهر التأثير يضر الثقة.
+q: The client asks you to reduce an escape stair below the code. How do you respond? || طلب العميل تقليل سلم هروب عن اشتراط الكود. كيف ترد؟
++ Refuse that reduction, explain why, and offer compliant ways to gain area || ارفض هذا التخفيض واشرح السبب واقترح طرقًا متوافقة لكسب المساحة
+- Do it with a signed letter in which the client accepts the full responsibility || تنفيذه مع خطاب موقّع من العميل يتحمل فيه المسؤولية كاملة عن أي نتيجة لاحقة
+- Do it, and note it on the drawing || نفذه واكتب ملاحظة على اللوحة
+- Let the authority discover it || دع الجهة الرسمية تكتشفه
+? A signature cannot transfer the public’s safety. || التوقيع لا ينقل مسؤولية سلامة الناس.
+q: You are asked to sign a calculation outside your specialty. What is right? || طُلب منك توقيع حسابات خارج تخصصك. ما الصحيح؟
++ Ask a qualified specialist to check and sign it || اطلب من متخصص مؤهل مراجعتها وتوقيعها
+- Sign it, as the software gave results without any warning || وقّعها لأن البرنامج أعطى نتائج دون أي تحذير
+- Sign it, since the deadline is today || وقّعها لأن الموعد اليوم
+- Sign with the word “preliminary” || وقّعها بكلمة «مبدئي»
+? Competence is part of the duty of care. || الكفاءة جزء من واجب العناية المهنية.
+q: You want to post a site photo of an unannounced project. What do you do? || تريد نشر صورة موقع لمشروع غير معلن. ماذا تفعل؟
++ Ask for permission through the company first || اطلب الإذن من خلال الشركة أولًا
+- Post it without mentioning the name of the client or the location || انشرها دون ذكر اسم العميل أو الموقع
+- Post it to close friends only || انشرها للأصدقاء المقربين فقط
+- Post it after working hours || انشرها بعد ساعات العمل
+? Photos can reveal location, design and progress. || قد تكشف الصور الموقع والتصميم ومراحل التقدم.
+q: You discover your own past mistake in an issued drawing. Nobody has noticed. What now? || اكتشفت خطأ سابقًا لك في لوحة صادرة ولم يلاحظه أحد. ماذا الآن؟
++ Report it now with its possible effect and a correction || أبلغ عنه الآن مع أثره المحتمل والتصحيح
+- Correct it silently in the next revision, so that nobody worries || صححه بصمت في الإصدار التالي حتى لا يقلق أحد في الفريق
+- Wait to see if the contractor asks || انتظر لترى هل يسأل المقاول
+- Discuss it only with a close colleague || ناقشه مع زميل مقرب فقط
+? Early honesty limits harm and protects everyone. || الصدق المبكر يقلل الضرر ويحمي الجميع.
+apply: Write one situation in your role where you would stop and ask, and who you would ask. || اكتب موقفًا في دورك ستتوقف فيه وتسأل، وحدد من ستسأل.
+reflect: Who would you call today if you saw an unsafe instruction? || بمن ستتصل اليوم إذا رأيت تعليمات غير آمنة؟
+take: Safety, honesty, confidentiality. || السلامة والأمانة والسرية.
+take: A signature cannot move responsibility for public safety. || التوقيع لا ينقل مسؤولية السلامة العامة.
+refs: kad-about
+
+=== epp-design-review
+title: Run a design review || إدارة مراجعة التصميم
+summary: A review tests the design against the brief at a planned moment, and ends with decisions. || تختبر المراجعة التصميم مقابل الموجز في وقت مخطط وتنتهي بقرارات.
+level: L3
+skills: quality design-process coordination
+pre: craft-stages
+keys: design review gate comments decision مراجعة التصميم بوابة ملاحظات قرار
+goal: Prepare a review with a clear question || تجهيز مراجعة بسؤال واضح
+goal: Sort comments by weight || فرز الملاحظات حسب أهميتها
+why: A review without a question becomes a talk about taste. The real gaps appear at tender. || المراجعة دون سؤال تتحول إلى حديث عن الذوق، وتظهر الفجوات الحقيقية عند الطرح.
+case: Nine people look at a hotel concept for two hours. They discuss the color of the façade. Nobody notices that the service entrance is missing. || تسعة أشخاص يناقشون فكرة فندق لساعتين حول لون الواجهة، ولم يلاحظ أحد غياب مدخل الخدمة.
+idea: Set the question: "Is this ready for structure to fix the grid?" || حدد السؤال: «هل هذا جاهز ليثبت الإنشائي المحاور؟»
+idea: Send the material two days before. Reviewers read alone, then talk. || أرسل المادة قبلها بيومين. يقرأ المراجعون منفردين ثم يناقشون.
+idea: Three weights: must change, should change, idea. || ثلاثة أوزان: يجب تغييره، يُفضل تغييره، فكرة.
+idea: Invite one person who will build or operate it. || ادعُ شخصًا سينفذه أو يشغّله.
+step: Write question, criteria from the brief and participants. || اكتب السؤال والمعايير من الموجز والمشاركين.
+step: Collect written comments before the meeting. || اجمع الملاحظات المكتوبة قبل الاجتماع.
+step: Discuss only "must" items and contradictions. || ناقش بنود «يجب» والتناقضات فقط.
+step: End with a decision: go, go with conditions, or repeat. || اختم بقرار: استمر، أو استمر بشروط، أو أعد.
+weak: "Any comments on the design?" || «هل لدى أحد ملاحظات على التصميم؟»
+strong: "Question: can we fix the core? Criteria: six from the brief. We have 31 written comments, 5 are 'must'. We decide these five in 40 minutes." || «السؤال: هل يمكن تثبيت النواة الرأسية؟ المعايير: ستة من الموجز. لدينا 31 ملاحظة مكتوبة منها 5 يجب تغييرها. نحسمها في 40 دقيقة.»
+diff: An open question brings opinions. A clear one with criteria and weights brings a decision. || السؤال المفتوح يجلب آراء. أما الواضح بمعايير وأوزان فيجلب قرارًا.
+mistake: Reviewing everything at the end of the stage || مراجعة كل شيء في نهاية المرحلة
+mistake: Letting the designer defend instead of listen || ترك المصمم يدافع بدل أن يستمع
+tip: Ask one person to walk through the plan as a cleaner, a guest and a fire officer. || اطلب من شخص أن يتحرك في المسقط كعامل نظافة ونزيل ومسؤول حريق.
+tip: Record what works, too. It should not be lost in the next version. || سجّل ما ينجح أيضًا حتى لا يضيع في النسخة التالية.
+do sort: Must, should or idea? || يجب أم يُفضل أم فكرة؟
+[a] Must change || يجب تغييره
+[b] Should change || يُفضل تغييره
+[c] Idea || فكرة
+a> The second escape stair ends in a store || سلم الهروب الثاني ينتهي في مخزن
+b> Two door sizes could become one || يمكن توحيد مقاسين من الأبواب
+c> A water feature could mark the entrance || عنصر مائي قد يميز المدخل
+a> The brief asks for 40 rooms; 36 are drawn || الموجز يطلب 40 غرفة والمرسوم 36
+b> The staff route crosses the lobby || مسار العاملين يقطع الردهة
+q: What turns a review into a decision? || ما الذي يحول المراجعة إلى قرار؟
++ A question and criteria that were agreed before || سؤال ومعايير متفق عليها مسبقًا
+- More participants from each of the disciplines || مشاركون أكثر من كل التخصصات
+- A longer meeting || اجتماع أطول
+- Better renderings || صور إظهار أفضل
+? Without criteria every opinion has the same weight. || دون معايير يصبح لكل رأي الوزن نفسه.
+q: When should reviewers write their comments? || متى يكتب المراجعون ملاحظاتهم؟
++ Before the meeting, on their own || قبل الاجتماع وبشكل منفرد
+- After the most senior person speaks || بعد حديث الأقدم
+- During the coffee break || أثناء الاستراحة
+- A week after the decision || بعد القرار بأسبوع
+? Independent reading finds more, and nobody copies the first speaker. || القراءة المستقلة تكتشف أكثر ولا يقلد أحد أول متحدث.
+q: Two "must" items are open. The deadline is near. What is a sound result? || بندان «يجب» ما زالا مفتوحين والموعد قريب. ما النتيجة السليمة؟
++ Go with conditions: owner and date for both, no work that depends on them || استمرار بشروط: مسؤول وموعد لكل منهما دون عمل يعتمد عليهما
+- Go, because the deadline matters more than two comments, and solve them at tender stage || الاستمرار لأن الموعد أهم من الملاحظتين، ويمكن حلهما لاحقًا في مرحلة الطرح
+- Stop the whole project || إيقاف المشروع كله
+- Delete the two comments || حذف الملاحظتين
+? Conditions keep work moving and protect against rework. || الشروط تحافظ على سير العمل وتحمي من الإعادة.
+apply: Plan one review: question, criteria, participants, material date. Afterwards record the number of must, should and idea comments and the decision. || خطط لمراجعة: السؤال والمعايير والمشاركون وموعد المادة. وبعدها سجّل عدد ملاحظات يجب ويُفضل وفكرة والقرار.
+reflect: What did your last review miss? || ما الذي فات مراجعتك الأخيرة؟
+take: One question, written comments, one decision. || سؤال واحد وملاحظات مكتوبة وقرار واحد.
+take: Must, should, idea. || يجب ويُفضل وفكرة.
+refs: riba
+
+=== epp-change
+title: Control design changes || ضبط تغييرات التصميم
+summary: Every change after a freeze is recorded, priced in time and cost, approved and issued to all. || كل تغيير بعد التثبيت يُسجل ويُحسب وقته وتكلفته ويُعتمد ويصدر للجميع.
+level: L3
+skills: risk-change coordination
+pre: craft-stages deliver-scope
+review: specialist
+keys: change management design change variation instruction إدارة التغيير تغيير التصميم أمر تغيير
+goal: Follow a change through all disciplines || تتبع التغيير في كل التخصصات
+goal: Tell correction, development and change apart || التمييز بين التصحيح والتطوير والتغيير
+why: The cost of a change is mostly in the drawings nobody thought about. || تكلفة التغيير غالبًا في الرسومات التي لم يفكر فيها أحد.
+case: The client moves one meeting room. The architect updates two sheets. Sprinklers, lighting, return air and signs stay where they were. || نقل العميل غرفة اجتماعات. حدّث المعماري لوحتين وبقيت الرشاشات والإنارة وهواء الراجع واللافتات في مكانها.
+idea: Correction: our error. Development: normal progress inside the brief. Change: the brief or a frozen decision is altered. || التصحيح: خطأ منا. التطوير: تقدم طبيعي ضمن الموجز. التغيير: تعديل الموجز أو قرار مثبت.
+idea: Ask each discipline: affected, not affected, need more information. || اسأل كل تخصص: متأثر أم غير متأثر أم يحتاج معلومات.
+idea: No work before a written yes from the right person. || لا عمل قبل موافقة مكتوبة من الشخص المناسب.
+idea: Issue all affected sheets together. || أصدر كل اللوحات المتأثرة معًا.
+step: Record the request, who asked and why. || سجّل الطلب ومن طلبه ولماذا.
+step: Check effects with all disciplines within a fixed time. || راجع الأثر مع كل التخصصات خلال وقت محدد.
+step: Present options with time and cost. || اعرض البدائل بالوقت والتكلفة.
+step: After approval update, check, issue and close the record. || بعد الاعتماد حدّث وراجع وأصدر وأغلق السجل.
+weak: "It is only one wall. Just move it." || «إنه حائط واحد فقط، انقله.»
+strong: "Change 09: meeting room 2.14 moves by one bay. Affected: architecture 4 sheets, MEP 6, signs 1. Six working days, additional fee to be agreed. Option B keeps the sprinklers and takes two days. Please choose by Thursday." || «تغيير 09: نقل غرفة الاجتماعات 2.14 بمقدار باكية. المتأثر: 4 لوحات عمارة و6 MEP ولافتة. ستة أيام عمل وأتعاب إضافية يُتفق عليها. البديل B يحافظ على الرشاشات ويستغرق يومين. يرجى الاختيار قبل الخميس.»
+diff: "Only one wall" hides ten sheets. The strong note shows the full effect and a cheaper option. || «حائط واحد» تخفي عشر لوحات. أما الملاحظة القوية فتعرض الأثر الكامل وبديلًا أرخص.
+mistake: Telling only the disciplines you think are affected || إبلاغ التخصصات التي تظن أنها متأثرة فقط
+mistake: Calling your own error a client change || تسمية خطئك تغييرًا من العميل
+tip: Draw a ring around the change and list everything inside it on all sheets. || ارسم دائرة حول التغيير واكتب كل ما بداخلها في كل اللوحات.
+tip: Contract terms decide notices and fees. Ask the contract specialist. || شروط العقد تحدد الإشعارات والأتعاب، فاسأل متخصص العقود.
+do sort: Correction, development or change? || تصحيح أم تطوير أم تغيير؟
+[a] Correction || تصحيح
+[b] Development || تطوير
+[c] Change || تغيير
+a> A door swings into the escape width because of our error || باب يفتح داخل عرض الهروب بسبب خطأ منا
+b> Tile pattern drawn at detailed design || رسم توزيع البلاط في التصميم التفصيلي
+c> The client adds a prayer room after the freeze || أضاف العميل مصلى بعد التثبيت
+a> A wrong level copied from an old file || منسوب خاطئ منقول من ملف قديم
+c> The operator needs 20% more storage after approval || يحتاج المشغل 20% تخزين إضافي بعد الاعتماد
+q: Which question comes first after a change request? || ما أول سؤال بعد طلب تغيير؟
++ What does it affect, in every discipline? || ما الذي يتأثر في كل تخصص؟
+- How quickly can we draw it and send it to the client? || ما أسرع وقت لرسمه وإرساله إلى العميل؟
+- Who is to blame? || من المسؤول عن الخطأ؟
+- Can we hide it in the next issue? || هل يمكن إخفاؤه في الإصدار القادم؟
+? The full effect decides whether and how it should be done. || الأثر الكامل يحدد هل وكيف يُنفذ.
+q: The site has already started the changed work without approval. What do you do? || بدأ الموقع العمل المعدّل دون اعتماد. ماذا تفعل؟
++ Inform the project manager at once and record it || تبلغ مدير المشروع فورًا وتسجله
+- Update the drawings quietly || تحدّث الرسومات بصمت
+- Wait for the next meeting || تنتظر الاجتماع القادم
+- Ask the contractor to remove all work immediately || تطلب من المقاول إزالة كل العمل فورًا
+? The responsible person must decide with facts, and quickly. || على المسؤول أن يقرر بسرعة وبالحقائق.
+q: Why issue all affected sheets together? || لماذا تصدر كل اللوحات المتأثرة معًا؟
++ So that nobody builds from a mix of old and new || حتى لا ينفذ أحد من خليط قديم وجديد
+- To use less paper || لاستهلاك ورق أقل
+- To impress the client || لإبهار العميل
+- So that fewer transmittals have to be written || حتى يقل عدد خطابات الإرسال المطلوبة
+? A half-issued change is a planned clash. || التغيير الصادر نصفه تعارض مخطط.
+apply: Take one recent change. List all sheets and disciplines it touched, then compare with those that were informed. || خذ تغييرًا حديثًا. اكتب كل اللوحات والتخصصات التي مسّها وقارنها بمن تم إبلاغه.
+reflect: Which discipline hears about changes last on your project? || أي تخصص يعرف التغييرات آخر الناس في مشروعك؟
+take: Record, check effect, approve, issue together. || سجّل وراجع الأثر واعتمد وأصدر معًا.
+take: No approval, no work. || لا اعتماد، لا عمل.
+
+=== epp-boq
+title: Read and check a BOQ || قراءة جدول الكميات ومراجعته
+summary: A bill of quantities lists what is priced. Description, unit and quantity must match drawings and specification. || يعرض جدول الكميات ما يتم تسعيره. ويجب أن يتطابق الوصف والوحدة والكمية مع الرسومات والمواصفات.
+level: L2
+skills: cost-tender quality
+pre: craft-information
+review: specialist
+keys: BOQ bill of quantities takeoff unit measurement جدول الكميات حصر وحدة قياس بند
+goal: Explain the columns of a BOQ || شرح أعمدة جدول الكميات
+goal: Check an item in three documents || مراجعة بند في ثلاثة مستندات
+why: Designers often see the BOQ only when bidders ask about it. Ten minutes earlier would have saved a clarification. || كثيرًا ما يرى المصممون الجدول عندما يسأل المتقدمون فقط، وعشر دقائق مبكرًا كانت ستوفر توضيحًا.
+case: The BOQ lists 240 m² of cladding "as per drawings". The façade drawing shows two types with very different fixing. || يذكر الجدول 240 م² تكسيات «حسب الرسومات»، ورسم الواجهة يعرض نوعين بتثبيت مختلف تمامًا.
+learn: A typical BOQ row has an item number, a description, a unit, a quantity, a rate and an amount. Units matter: m for length, m² for area, m³ for volume, kg or ton for steel, No. for pieces. The method of measurement says what is included, for example whether openings are deducted. Follow the method named in the contract. || الصف المعتاد به رقم بند ووصف ووحدة وكمية وفئة وإجمالي. الوحدات مهمة: م للطول وم² للمساحة وم³ للحجم وكجم أو طن للحديد وعدد للقطع. وتحدد طريقة القياس ما هو مشمول، مثل خصم الفتحات. اتبع الطريقة المذكورة في العقد.
+idea: Description says what, specification says how good, drawing says where. || الوصف يحدد ماذا، والمواصفة تحدد المستوى، والرسم يحدد أين.
+idea: Different work needs different items. || الأعمال المختلفة تحتاج بنودًا مختلفة.
+idea: "Lump sum" hides quantity. Use it only when it is really clear. || «مقطوعية» تخفي الكمية، فاستخدمها فقط عند الوضوح التام.
+idea: Provisional items must be visible as such. || البنود الاحتياطية يجب أن تظهر كذلك.
+step: Pick five items of your discipline. || اختر خمسة بنود من تخصصك.
+step: Find each in the drawing and the specification. || ابحث عن كل منها في الرسم والمواصفة.
+step: Check unit and order of size with a quick estimate. || راجع الوحدة وحجم الرقم بتقدير سريع.
+step: Report differences to the quantity surveyor with sheet numbers. || أبلغ مهندس الكميات بالفروق مع أرقام اللوحات.
+weak: "Item 14: supply and install all doors as required. LS." || «بند 14: توريد وتركيب كل الأبواب اللازمة. مقطوعية.»
+strong: "Item 14.2: single wooden door D-07, 90 × 210 cm clear, 30 min fire rating, hardware set H3, spec 08 14. Unit: No. Quantity: 26." || «بند 14.2: باب خشبي فردي D-07، 90 × 210 سم صافي، مقاومة حريق 30 دقيقة، إكسسوارات H3، مواصفة 08 14. الوحدة: عدد. الكمية: 26.»
+diff: The weak item forces bidders to guess. The strong one can be priced, counted and checked on site. || البند الضعيف يجبر المتقدمين على التخمين. أما القوي فيمكن تسعيره وعدّه ومراجعته في الموقع.
+mistake: Using the same item for two different thicknesses || استخدام بند واحد لسماكتين مختلفتين
+mistake: Updating the drawing but not the BOQ || تحديث الرسم دون الجدول
+tip: Estimate first: floor area × typical ratio. Then compare. || قدّر أولًا: مساحة الدور × نسبة معتادة، ثم قارن.
+tip: Search the BOQ for items that no longer exist in the drawings. || ابحث في الجدول عن بنود لم تعد موجودة في الرسومات.
+do match: Match the work with the usual unit. || وصّل العمل بالوحدة المعتادة.
+= Wall paint || دهان الحوائط || m² || م²
+= Handrail || درابزين || m || م
+= Concrete || خرسانة || m³ || م³
+= Doors || أبواب || No. || عدد
+q: The drawing shows two cladding types, the BOQ has one item. What is the risk? || الرسم به نوعان من التكسيات والجدول بند واحد. ما الخطر؟
++ Bidders price different things under the same number || يسعّر المتقدمون أشياء مختلفة تحت الرقم نفسه
+- The façade becomes lighter || تصبح الواجهة أخف
+- None, because the total area stays the same in every case || لا خطر لأن المساحة الكلية تبقى نفسها في كل الأحوال
+- The drawing must be deleted || يجب حذف الرسم
+? Prices can no longer be compared, and a claim may follow. || لا يمكن مقارنة الأسعار وقد تتبعها مطالبة.
+q: A floor has 800 m² of tiles. The BOQ says 8,000 m². What do you do? || أرضية بها 800 م² بلاط والجدول يذكر 8,000 م². ماذا تفعل؟
++ Report the item with your quick estimate and the sheet || تبلغ عن البند مع تقديرك السريع ورقم اللوحة
+- Correct it yourself in the issued file || تصححه بنفسك في الملف الصادر
+- Assume that it includes all buildings || تفترض أنه يشمل كل المباني
+- Say nothing, because cost is not your field and it was checked || لا تقول شيئًا لأن التكلفة ليست تخصصك وقد راجعها غيرك
+? A quick estimate finds the extra zero. The owner of the BOQ corrects it. || التقدير السريع يكشف الصفر الزائد، وصاحب الجدول يصححه.
+q: Which document says how good the material must be? || أي مستند يحدد مستوى جودة المادة؟
++ The specification || المواصفات
+- The BOQ total || إجمالي الجدول
+- The site plan || مخطط الموقع العام
+- The meeting minutes || محضر الاجتماع
+? The BOQ names and counts. The specification sets quality and tests. || الجدول يسمي ويعد، والمواصفات تحدد الجودة والاختبارات.
+apply: Check five BOQ items against drawing and specification. Record each difference with item and sheet number and who will correct it. || راجع خمسة بنود مقابل الرسم والمواصفات. سجّل كل فرق برقم البند واللوحة ومن سيصححه.
+reflect: Which of your details is hard to describe in one BOQ line? Why? || أي تفصيلة لديك يصعب وصفها في سطر واحد؟ ولماذا؟
+take: What, how good, where. || ماذا وبأي مستوى وأين.
+take: Estimate before you trust. || قدّر قبل أن تثق.
+take: Different work, different item. || عمل مختلف، بند مختلف.
+
+=== epp-submittals
+title: Submittals, shop drawings, transmittals || الاعتمادات ورسومات الورشة وخطابات الإرسال
+summary: Know what each document is for, compare it with the contract and answer with a clear status. || اعرف غرض كل مستند وقارنه بالعقد ورد بحالة واضحة.
+level: L2
+skills: site-support quality
+pre: craft-site
+review: specialist
+keys: submittal shop drawing transmittal approval status اعتماد مواد رسومات ورشة خطاب إرسال حالة
+goal: Tell submittal, shop drawing and transmittal apart || التمييز بين الاعتماد ورسم الورشة وخطاب الإرسال
+goal: Give a status that the contractor can act on || إعطاء حالة يستطيع المقاول العمل بها
+why: "Approved" with an unclear comment is read as a free ticket. || «معتمد» مع ملاحظة غامضة تُقرأ كتصريح مفتوح.
+case: A contractor sends a window sample, 14 shop drawings and one letter in the same package and asks: "Approved?" || أرسل المقاول عينة نافذة و14 رسم ورشة وخطابًا في حزمة واحدة وسأل: «معتمد؟»
+learn: A submittal shows the product or material that the contractor proposes. A shop drawing shows how it will be made and installed. A transmittal is the cover note: what was sent, to whom, when, for what purpose. Your review compares with the contract documents. It does not take over the contractor's responsibility for dimensions and methods. The exact status words and their effect come from the contract. || الاعتماد يعرض المنتج أو المادة المقترحة. ورسم الورشة يوضح كيف سيُصنع ويُركب. وخطاب الإرسال غلاف يوضح ما أُرسل ولمن ومتى ولأي غرض. تقارن مراجعتك بمستندات العقد ولا تنقل إليك مسؤولية المقاول عن الأبعاد وطرق التنفيذ. وكلمات الحالة وأثرها يحددها العقد.
+idea: Check completeness first. An incomplete package goes back the same day. || راجع الاكتمال أولًا. الحزمة الناقصة تعود في اليوم نفسه.
+idea: Typical status: approved, approved with comments, revise and resubmit, rejected. || حالات معتادة: معتمد، معتمد مع ملاحظات، يُعدل ويُعاد تقديمه، مرفوض.
+idea: Each comment names a requirement, not a preference. || كل ملاحظة تذكر اشتراطًا وليس تفضيلًا.
+idea: Coordination counts: does the frame meet structure and waterproofing? || التنسيق مهم: هل يتوافق الإطار مع الإنشائي والعزل؟
+step: Log it: number, date received, date due. || سجّله: الرقم وتاريخ الاستلام وموعد الرد.
+step: Compare with specification, drawing and earlier comments. || قارن بالمواصفات والرسم والملاحظات السابقة.
+step: Ask other disciplines about their part. || اسأل التخصصات الأخرى عن جزئها.
+step: Reply with status, reasons and next action. || رد بالحالة والأسباب والإجراء التالي.
+weak: "Approved, please take care of our comments and improve the quality." || «معتمد، يرجى مراعاة ملاحظاتنا وتحسين الجودة.»
+strong: "Status: revise and resubmit. 1) Glass U-value sheet missing, clause 08 80 2.1. 2) Drawing SD-07: frame depth 90 mm, opening detail A-512 allows 70. Items 3–14 have no comments." || «الحالة: يُعدل ويُعاد تقديمه. 1) بيانات معامل انتقال الحرارة للزجاج ناقصة، البند 08 80 2.1. 2) الرسم SD-07: عمق الإطار 90 مم والتفصيلة A-512 تسمح بـ70. البنود 3–14 دون ملاحظات.»
+diff: The weak reply approves something it criticizes. The strong one gives one status and two items that can be corrected. || الرد الضعيف يعتمد ما ينتقده. أما القوي فيعطي حالة واحدة وبندين يمكن تصحيحهما.
+mistake: Checking every dimension for the contractor and forgetting the design intent || مراجعة كل بُعد بدل المقاول ونسيان هدف التصميم
+mistake: Approving by phone || الاعتماد هاتفيًا
+tip: Keep a table of how many days each review takes. || احتفظ بجدول لعدد أيام كل مراجعة.
+tip: On the second round read the first comments again. || في الجولة الثانية أعد قراءة ملاحظات الأولى.
+do match: Match the document with its purpose. || وصّل المستند بغرضه.
+= Submittal || الاعتماد || Shows the proposed product || يعرض المنتج المقترح
+= Shop drawing || رسم الورشة || Shows how it is made and fixed || يوضح كيف يُصنع ويُثبت
+= Transmittal || خطاب الإرسال || Records what was sent and why || يوثق ما أُرسل ولماذا
+= RFI || الاستفسار || Asks for missing information || يطلب معلومة ناقصة
+q: The test report is missing. The rest looks good. Which reply is right? || تقرير الاختبار ناقص والباقي جيد. أي رد صحيح؟
++ Return it with the missing report named || إعادته مع تحديد التقرير الناقص
+- Approve it and trust the supplier || اعتماده والثقة في المورد
+- Keep it until somebody asks || الاحتفاظ به حتى يسأل أحد
+- Reject the supplier forever || رفض المورد نهائيًا
+? A named gap can be closed in a day. || النقص المحدد يمكن إغلاقه في يوم.
+q: Your review finds that you simply prefer another color. The contract allows this one. What do you write? || تفضل لونًا آخر والعقد يسمح بهذا اللون. ماذا تكتب؟
++ No comment, because it meets the requirement || لا ملاحظة لأنه يحقق الاشتراط
+- "Revise" || «يُعدل»
+- "Approved, but ugly" || «معتمد لكنه غير جميل»
+- "Revise", with a photo of a better color || «يُعدل» مع صورة للون أفضل
+? A preference becomes a change, with cost and time. || التفضيل يصبح تغييرًا له تكلفة ووقت.
+q: Does your approval move the responsibility for site dimensions to you? || هل ينقل اعتمادك مسؤولية أبعاد الموقع إليك؟
++ Usually no; the contract defines each responsibility || عادة لا؛ العقد يحدد كل مسؤولية
+- Always yes || نعم دائمًا
+- Only on Fridays || أيام الجمعة فقط
+- Yes, as soon as you sign and stamp the shop drawing || نعم بمجرد توقيع رسم الورشة وختمه
+? Read the contract, and write your status in its words. || اقرأ العقد واكتب الحالة بكلماته.
+apply: Review one submittal or shop drawing with the template. Record status, clauses used and how many days it took. || راجع اعتمادًا أو رسم ورشة بالنموذج. سجّل الحالة والبنود المستخدمة وعدد الأيام.
+reflect: Which comment do you write on almost every submittal? Could the specification prevent it? || أي ملاحظة تكتبها في كل اعتماد تقريبًا؟ وهل تستطيع المواصفات منعها؟
+take: Complete, compare, coordinate, status. || اكتمال ومقارنة وتنسيق وحالة.
+take: Requirement, not preference. || اشتراط وليس تفضيلًا.
+
+=== epp-ncr
+title: Site observations and non-conformance || ملاحظات الموقع وعدم المطابقة
+summary: Record the fact, the requirement and the location. Follow it until the correction is proved. || سجّل الحقيقة والاشتراط والمكان وتابع حتى إثبات التصحيح.
+level: L3
+skills: site-support quality
+pre: craft-site
+review: specialist
+keys: NCR non-conformance observation inspection QA QC عدم مطابقة ملاحظة موقع فحص جودة
+goal: Choose between advice, observation and NCR || الاختيار بين النصيحة والملاحظة وتقرير عدم المطابقة
+goal: Write an NCR that can be closed || كتابة تقرير يمكن إغلاقه
+why: Waterproofing disappears under tiles in one afternoon. Your record is the only proof that remains. || يختفي العزل تحت البلاط في بعد ظهر واحد، ويبقى سجلك الدليل الوحيد.
+case: Rebar cover in a slab looks too small. Concrete is planned for 4 pm today. || يبدو الغطاء الخرساني لحديد التسليح أقل من المطلوب، والصب مخطط الساعة 4 اليوم.
+learn: Quality assurance (QA) means planning so that work is done correctly: procedures, checks, training. Quality control (QC) means inspecting the result. A non-conformance report (NCR) states that work does not meet a contract requirement. It is a serious document, so facts and clause must be exact. || ضمان الجودة QA يعني التخطيط لأداء صحيح: إجراءات وفحوص وتدريب. وضبط الجودة QC يعني فحص النتيجة. وتقرير عدم المطابقة NCR يوضح أن العمل لا يحقق اشتراطًا في العقد. وهو مستند جاد لذلك يجب أن تكون الحقائق والبند دقيقة.
+idea: Safety danger: act first through the site's stop-work route, write afterwards. || خطر على السلامة: تصرف أولًا عبر مسار إيقاف العمل ثم اكتب.
+idea: Measure and photograph with a scale and a location. || قِس وصوّر بمقياس ومكان.
+idea: The contractor proposes the correction. The responsible engineer accepts or refuses it. || المقاول يقترح التصحيح، والمهندس المسؤول يقبله أو يرفضه.
+idea: Closing needs evidence: new measurement, test or photo. || الإغلاق يحتاج دليلًا: قياس جديد أو اختبار أو صورة.
+step: Record place, time, measured value and photo. || سجّل المكان والوقت والقيمة المقاسة والصورة.
+step: Find the exact requirement. || ابحث عن الاشتراط بالضبط.
+step: Inform the right people before the work is covered. || أبلغ الأشخاص المناسبين قبل تغطية العمل.
+step: Follow the correction and verify it on site. || تابع التصحيح وتحقق منه في الموقع.
+weak: "Bad steel work at level 3. Please improve." || «أعمال حديد سيئة في الدور 3، يرجى التحسين.»
+strong: "NCR 021, 11:40, level 3, axes B–C/4–5. Measured cover 15 mm at 7 points, photos 3–9. Required 25 mm, S-001 note 6. Pouring of this bay is on hold. Contractor to propose a correction. Structural engineer informed at 11:50." || «NCR 021، 11:40، الدور 3، المحاور B–C/4–5. الغطاء المقاس 15 مم في 7 نقاط، صور 3–9. المطلوب 25 مم حسب S-001 ملاحظة 6. صب هذه الباكية موقوف. على المقاول اقتراح تصحيح. أُبلغ المهندس الإنشائي 11:50.»
+diff: "Bad work" can be argued about for weeks. Numbers, clause and location can be corrected today. || «عمل سيئ» يمكن الجدال حوله أسابيع. أما الأرقام والبند والمكان فيمكن تصحيحها اليوم.
+mistake: Using an NCR as a threat || استخدام التقرير كتهديد
+mistake: Closing it because the contractor says "done" || إغلاقه لأن المقاول قال «تم»
+tip: Values in this example are for training. Use your project's drawings. || القيم في هذا المثال للتدريب. استخدم رسومات مشروعك.
+tip: Count repeated NCRs by cause every month. || احسب التقارير المتكررة حسب السبب كل شهر.
+do order: Put the steps in order when work will be covered at 4 pm. || رتب الخطوات عندما يُغطى العمل الساعة 4.
+> Measure and take photos with location || القياس والتصوير مع المكان
+> Compare with the exact requirement || المقارنة بالاشتراط
+> Inform site and responsible engineer at once || إبلاغ الموقع والمهندس المسؤول فورًا
+> Issue the written NCR || إصدار التقرير المكتوب
+> Verify the correction || التحقق من التصحيح
+> Close with evidence || الإغلاق بدليل
+q: What must an NCR contain? || ما الذي يجب أن يحتويه تقرير عدم المطابقة؟
++ Location, measured fact and the contract requirement || المكان والحقيقة المقاسة واشتراط العقد
+- The inspector's opinion of the contractor and of earlier projects || رأي المفتش في المقاول وفي مشروعاته السابقة كلها
+- The cost of the project || تكلفة المشروع
+- A list of all workers || قائمة بكل العمال
+? Fact and requirement together prove the difference. || الحقيقة والاشتراط معًا يثبتان الفرق.
+q: You see a person working at an open edge without protection. What first? || رأيت شخصًا يعمل عند حافة مفتوحة دون حماية. ما أول خطوة؟
++ Get the work stopped through the site safety route now || إيقاف العمل الآن عبر مسار السلامة في الموقع
+- Write a detailed report in the office and send it tomorrow || كتابة تقرير مفصل في المكتب وإرساله صباح اليوم التالي
+- Take many photos and leave || التقاط صور كثيرة والمغادرة
+- Mention it in the weekly meeting || ذكره في الاجتماع الأسبوعي
+? People first. The record follows. || الإنسان أولًا ثم السجل.
+q: When can an NCR be closed? || متى يُغلق التقرير؟
++ When the correction has been checked and proved || عند مراجعة التصحيح وإثباته
+- When the contractor writes that it has been done || عندما يكتب المقاول أنه تم
+- At the end of the month || في نهاية الشهر
+- When the work is covered || عند تغطية العمل
+? A new measurement or test shows that the requirement is met. || القياس أو الاختبار الجديد يثبت تحقيق الاشتراط.
+apply: Write one observation from a real or practice visit: place, measured fact, requirement, action, verification. Ask a supervisor to challenge it. || اكتب ملاحظة من زيارة حقيقية أو تدريبية: المكان والحقيقة المقاسة والاشتراط والإجراء والتحقق. واطلب من مشرف مراجعتها بنقد.
+reflect: Which site problem do you see so often that you stopped writing it down? || أي مشكلة موقع تراها كثيرًا حتى توقفت عن كتابتها؟
+take: Fact, requirement, location. || الحقيقة والاشتراط والمكان.
+take: Danger first, paper second. || الخطر أولًا ثم الورق.
+take: Close with proof. || أغلق بدليل.
+
+=== epp-handover
+title: Handover and close-out || التسليم والإغلاق
+summary: A building is finished when the operator can use, maintain and understand it. || ينتهي المبنى عندما يستطيع المشغل استخدامه وصيانته وفهمه.
+level: L3
+skills: site-support quality client-service
+pre: deliver-handover
+review: specialist
+keys: handover close-out as-built snag O&M manual تسليم ابتدائي نهائي رسومات منفذة ملاحظات تشطيب كتيبات التشغيل
+goal: Plan handover from the start of the project || تخطيط التسليم من بداية المشروع
+goal: Check documents, systems and training || مراجعة المستندات والأنظمة والتدريب
+why: The client judges years of work by the first week of operation. || يحكم العميل على سنوات من العمل من أول أسبوع تشغيل.
+case: Opening is in ten days. The lifts run, but nobody can explain the fire panel, and the as-built drawings show an old corridor. || الافتتاح بعد عشرة أيام. المصاعد تعمل، لكن لا أحد يستطيع شرح لوحة الحريق، والرسومات المنفذة تعرض ممرًا قديمًا.
+idea: Handover has four parts: finished work, tested systems, correct documents, trained people. || للتسليم أربعة أجزاء: عمل منتهٍ وأنظمة مختبرة ومستندات صحيحة وأشخاص مدربون.
+idea: Snags need location, photo, owner and date. || ملاحظات التشطيب تحتاج مكانًا وصورة ومسؤولًا وموعدًا.
+idea: As-built means "as it was really built", not "last design revision". || «كما نُفذ» تعني ما نُفذ فعلًا وليس آخر إصدار تصميم.
+idea: Contract terms define completion, warranty and certificates. || شروط العقد تحدد الإنجاز والضمان والشهادات.
+step: List handover requirements from the contract at the start. || اكتب متطلبات التسليم من العقد في البداية.
+step: Collect documents during construction, not at the end. || اجمع المستندات أثناء التنفيذ وليس في النهاية.
+step: Walk through the building with the operator. || تجول في المبنى مع المشغل.
+step: Follow up after one and three months. || تابع بعد شهر وثلاثة أشهر.
+weak: "All documents are on this USB drive. Good luck." || «كل المستندات على وحدة التخزين هذه. بالتوفيق.»
+strong: "Five folders: as-built, manuals, warranties, test reports, spare parts. We will show your team the fire panel on Sunday. 23 snags are open; none stops the opening. Next visit: 3 March." || «خمسة مجلدات: الرسومات المنفذة والكتيبات والضمانات وتقارير الاختبار وقطع الغيار. سنشرح لوحة الحريق لفريقكم يوم الأحد. 23 ملاحظة مفتوحة لا تمنع الافتتاح. الزيارة القادمة 3 مارس.»
+diff: The weak handover delivers files. The strong one delivers a building that people can run. || التسليم الضعيف يسلم ملفات. أما القوي فيسلم مبنى يستطيع الناس تشغيله.
+mistake: Starting to collect manuals in the last week || البدء في جمع الكتيبات في الأسبوع الأخير
+mistake: Showing 400 small snags without order of importance || عرض 400 ملاحظة صغيرة دون ترتيب أهمية
+tip: Ask the operator to find one valve using only your documents. || اطلب من المشغل إيجاد محبس باستخدام مستنداتك فقط.
+tip: Write the lessons learned before the team leaves. || اكتب الدروس المستفادة قبل أن يغادر الفريق.
+do sort: Before opening, or may it follow? || قبل الافتتاح أم يمكن لاحقًا؟
+[a] Before opening || قبل الافتتاح
+[b] May follow with a date || لاحقًا بموعد
+a> Fire alarm tested and explained || اختبار إنذار الحريق وشرحه
+b> A scratched door panel || خدش في ضلفة باب
+a> Escape signs working || عمل لافتات الهروب
+b> A missing plant in the garden || نبات ناقص في الحديقة
+a> Emergency contacts for all systems || أرقام طوارئ كل الأنظمة
+q: What should as-built drawings show? || ماذا تعرض الرسومات المنفذة؟
++ What was really built, including site changes || ما نُفذ فعلًا مع تغييرات الموقع
+- The tender design with the contract signature || تصميم الطرح مع توقيع العقد
+- The first concept || الفكرة الأولى
+- Only the façades || الواجهات فقط
+? The next maintenance team opens walls based on them. || فريق الصيانة التالي سيفتح الحوائط بناءً عليها.
+q: When should collecting of manuals and warranties begin? || متى يبدأ جمع الكتيبات والضمانات؟
++ With the first approved product || مع أول منتج معتمد
+- After the opening party || بعد حفل الافتتاح
+- In the last week || في الأسبوع الأخير
+- When the client complains || عندما يشتكي العميل
+? Suppliers answer quickly while they still wait for payment and orders. || يستجيب الموردون بسرعة بينما ما زالت الطلبات والدفعات مفتوحة.
+q: How do you test whether a handover is good? || كيف تختبر جودة التسليم؟
++ The operator does a task using only the documents || ينفذ المشغل مهمة باستخدام المستندات فقط
+- Count the pages || عدّ الصفحات
+- Weigh the folders || وزن المجلدات
+- Ask the contractor whether all of the files are complete || سؤال المقاول هل كل الملفات مكتملة
+? If they can do it without you, the handover works. || إذا نجح دونك فالتسليم سليم.
+apply: Make a handover list for one building part or package: work, tests, documents, training. Mark what can already be collected now. || أعد قائمة تسليم لجزء أو حزمة: العمل والاختبارات والمستندات والتدريب. وحدد ما يمكن جمعه من الآن.
+reflect: What did the user of your last project need and not receive? || ما الذي احتاجه مستخدم آخر مشروع لك ولم يحصل عليه؟
+take: Work, tests, documents, people. || العمل والاختبارات والمستندات والأشخاص.
+take: Collect from day one. || اجمع من أول يوم.
+
+=== epp-procurement
+title: Procurement: from specification to delivery || المشتريات: من المواصفة إلى التوريد
+summary: A good specification can still fail when an item arrives late or is replaced. Know what the designer contributes. || قد تفشل المواصفة الجيدة إذا تأخر البند أو استُبدل. اعرف ما الذي يقدمه المصمم.
+level: L2
+skills: cost-tender planning-control
+pre: craft-tender
+review: specialist
+keys: procurement purchasing long lead item supplier alternative technical evaluation مشتريات توريد مورد بديل تقييم فني بنود طويلة التوريد
+goal: Find items with a long lead time early || اكتشاف البنود طويلة التوريد مبكرًا
+goal: Compare offers and alternatives by the same technical criteria || مقارنة العروض والبدائل بالمعايير الفنية نفسها
+why: A lift or a special facade panel can take longer than all the work around it. If nobody asks early, the site waits. || قد يستغرق المصعد أو لوح واجهة خاص وقتًا أطول من كل ما حوله. وإذا لم يسأل أحد مبكرًا فسينتظر الموقع.
+case: The specified air handling unit takes 22 weeks. The contractor proposes another one, "equal and cheaper". The ceiling is already designed around the first. || وحدة مناولة الهواء المحددة تحتاج 22 أسبوعًا، فاقترح المقاول أخرى «مكافئة وأرخص»، بينما صُمم السقف على مقاس الأولى.
+learn: Procurement is everything between the approved design and the item on site: list, inquiry, offers, evaluation, order, production, delivery and check. The client or the contractor usually buys. The designer helps with clear requirements, a technical evaluation, answers to questions and a review of alternatives. Who decides, how many offers are needed and which rules apply comes from the contract, the client and local law. || المشتريات هي كل ما يقع بين التصميم المعتمد ووصول البند إلى الموقع: القائمة وطلب العروض والتقييم والطلب والتصنيع والتوريد والفحص. ويشتري العميل أو المقاول عادة. ويساعد المصمم بمتطلبات واضحة وتقييم فني وإجابة الأسئلة ومراجعة البدائل. أما صاحب القرار وعدد العروض المطلوبة والقواعد السارية فيحددها العقد والعميل والقانون المحلي.
+idea: Ask for lead times during design, not after the tender. || اسأل عن مدد التوريد أثناء التصميم وليس بعد الطرح.
+idea: Describe performance and connections. A brand name alone does not say what must be equal. || صف الأداء ونقاط الاتصال، فالاسم التجاري وحده لا يوضح ما يجب أن يكون مكافئًا.
+idea: Compare an alternative line by line: performance, size, connections, approvals, maintenance, time and cost. || قارن البديل بندًا بندًا: الأداء والمقاس والوصلات والاعتمادات والصيانة والوقت والتكلفة.
+idea: Write the technical result before you look at the price. || اكتب النتيجة الفنية قبل النظر إلى السعر.
+step: List items with long production, large size or special approval. || اكتب البنود ذات التصنيع الطويل أو المقاس الكبير أو الاعتماد الخاص.
+step: Note for each one: needed on site, lead time, latest order date. || سجّل لكل بند: موعد الحاجة في الموقع ومدة التوريد وآخر موعد للطلب.
+step: Give every bidder the same information and the same questions. || أعطِ كل المتقدمين المعلومات والأسئلة نفسها.
+step: Evaluate by criteria that were fixed before the offers arrived. || قيّم بمعايير حُددت قبل وصول العروض.
+step: Check the effect on other disciplines before you recommend an alternative. || راجع الأثر على التخصصات الأخرى قبل التوصية ببديل.
+weak: "The alternative looks fine and saves money. No objection." || «البديل يبدو جيدًا ويوفر المال. لا مانع.»
+strong: "Alternative B meets airflow and noise. It is 140 mm higher and clashes with the level 2 ceiling. Acceptable only with a changed duct route. MEP and architecture confirm by Thursday. Decision: client." || «البديل B يحقق تدفق الهواء ومستوى الضوضاء. ارتفاعه أكبر بـ140 مم ويتعارض مع سقف الدور الثاني. مقبول فقط مع تغيير مسار الدكت. يؤكد MEP والمعماري حتى الخميس. القرار للعميل.»
+diff: The weak reply accepts a risk that nobody has seen. The strong one names what fits, what does not, who checks and who decides. || الرد الضعيف يقبل خطرًا لم يره أحد. أما القوي فيذكر ما يناسب وما لا يناسب ومن يراجع ومن يقرر.
+mistake: Comparing only price and delivery date || مقارنة السعر وموعد التوريد فقط
+mistake: Giving one bidder more information than the others || إعطاء متقدم واحد معلومات أكثر من غيره
+tip: Calculate backwards from the date on site: delivery, production, approval of drawings, ordering. || احسب رجوعًا من موعد الموقع: التوريد والتصنيع واعتماد الرسومات والطلب.
+tip: Keep all questions and answers in one log that every bidder receives. || اجمع كل الأسئلة والإجابات في سجل واحد يصل إلى كل المتقدمين.
+do order: Put the way of a special item in order. || رتّب مسار بند خاص.
+> Performance requirements are written || كتابة متطلبات الأداء
+> Offers are compared by fixed criteria || مقارنة العروض بمعايير ثابتة
+> The order is placed || إصدار أمر الشراء
+> The manufacturer's drawings are approved || اعتماد رسومات المصنّع
+> The item is checked on delivery || فحص البند عند التوريد
+q: A panel is needed on 1 October. Ordering takes 1 week, approval of drawings 3, production 14 and delivery 2. When must the decision be made at the latest? || يجب وجود لوح في الموقع يوم 1 أكتوبر. يستغرق الطلب أسبوعًا واعتماد الرسومات 3 والتصنيع 14 والتوريد أسبوعين. ما آخر موعد للقرار؟
++ In mid-May || منتصف مايو
+- In late June || أواخر يونيو
+- In mid-August || منتصف أغسطس
+- When the site is ready || عندما يصبح الموقع جاهزًا
+? Count every step, not only production: 1 + 3 + 14 + 2 = 20 weeks. || احسب كل الخطوات وليس التصنيع فقط: 1 + 3 + 14 + 2 = 20 أسبوعًا.
+q: A supplier calls and asks how the other offers look. What do you answer? || اتصل مورد وسأل عن العروض الأخرى. بماذا ترد؟
++ You cannot share that; questions go through the common log || لا يمكنك مشاركة ذلك، والأسئلة تُرسل عبر السجل المشترك
+- You give a rough price range, so that the offer becomes better for the client || تذكر نطاقًا تقريبيًا للأسعار ليتحسن العرض لصالح العميل
+- You name the other companies, but not their prices || تذكر أسماء الشركات الأخرى دون أسعارها
+- You say that this offer is the best one so far || تقول إن عرضه هو الأفضل حتى الآن
+? Equal information protects the client, the bidders and you. || تساوي المعلومات يحمي العميل والمتقدمين ويحميك.
+q: An alternative has the same capacity as the specified unit. What is still open? || للبديل نفس سعة الوحدة المحددة. ما الذي لا يزال مفتوحًا؟
++ Size, connections, approvals and maintenance || المقاس والوصلات والاعتمادات والصيانة
+- Nothing, because capacity is what the specification asks for || لا شيء، لأن السعة هي ما تطلبه المواصفة
+- Whether the catalogue of the supplier looks professional enough || هل يبدو كتالوج المورد احترافيًا بما يكفي
+- Whether a colleague already knows the supplier || هل يعرف زميل هذا المورد
+? Capacity is one line of the comparison. The other lines cause the clashes. || السعة بند واحد في المقارنة، والبنود الأخرى هي ما يسبب التعارضات.
+m: Which items probably need an early decision? || أي البنود تحتاج غالبًا قرارًا مبكرًا؟
++ Lifts || المصاعد
++ Custom facade panels || ألواح واجهة بتصنيع خاص
+- Standard door handles from stock || مقابض أبواب قياسية من المخزون
+- White paint for internal walls || دهان أبيض للحوائط الداخلية
+? Long production and a large effect on other work make an item critical. || طول التصنيع وكبر الأثر على بقية الأعمال يجعلان البند حرجًا.
+apply: Choose one project. List three items with a long lead time, calculate the latest order date for each and ask the project lead to check your list. || اختر مشروعًا واكتب ثلاثة بنود طويلة التوريد، واحسب آخر موعد لطلب كل منها، واطلب من قائد المشروع مراجعة القائمة.
+reflect: Which item surprised one of your projects by arriving late? || أي بند فاجأ أحد مشروعاتك بتأخر وصوله؟
+take: Ask for lead times during design. || اسأل عن مدد التوريد أثناء التصميم.
+take: Compare alternatives line by line. || قارن البدائل بندًا بندًا.
+take: The contract says who decides. || العقد يحدد صاحب القرار.

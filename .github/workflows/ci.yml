@@ -1,0 +1,56 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
+      - run: npm audit --audit-level=high
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Browser, layout and accessibility tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image, start it, sign in the first administrator and stop it cleanly
+        run: |
+          docker build -t kad-elevate .
+          docker run -d --name academy --read-only --tmpfs /tmp --cap-drop ALL -p 3000:3000 -v academy-data:/data kad-elevate
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:3000/api/health && break; sleep 1; done
+          curl -fs http://127.0.0.1:3000/ | grep -q 'content="team"'
+          docker exec academy node backend/bootstrap.mjs first@example.com "First Admin" | grep -q "administrator created"
+          docker exec academy node backend/backup.mjs | grep -q "Backup created and checked"
+          docker stop -t 10 academy && test "$(docker inspect academy --format '{{.State.ExitCode}}')" = 0
+          ACADEMY_HOST=academy.example.com docker compose -f deploy/docker-compose.yml config -q

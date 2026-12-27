@@ -1,0 +1,339 @@
+=== sec-phishing
+title: Recognize suspicious messages || تعرّف على الرسائل المشبوهة
+summary: Pause when a message creates pressure, asks for access or money, or looks slightly wrong. || توقف عندما تضغط عليك الرسالة أو تطلب دخولًا أو مالًا أو تبدو غريبة قليلًا.
+level: L1
+skills: security
+keys: phishing email link attachment scam تصيد رسائل مشبوهة روابط مرفقات احتيال
+goal: Find five warning signs || اكتشاف خمس علامات تحذير
+goal: Report without fear, even after a click || الإبلاغ دون خوف حتى بعد الضغط
+why: Attackers rarely break in. They ask politely and somebody opens the door. || نادرًا ما يكسر المهاجمون الباب، بل يطلبون بلطف فيفتح لهم شخص.
+case: "Your mailbox is full. Sign in within 30 minutes or your project emails will be deleted." The address ends in .support-mail.co. || «صندوق بريدك ممتلئ. سجّل الدخول خلال 30 دقيقة وإلا ستُحذف رسائل المشروع.» والعنوان ينتهي بـ.support-mail.co.
+learn: Phishing messages imitate someone you trust to get a password, money or a file opened. They can arrive by email, chat, phone or as a QR code. Good language is no longer a sign of a real message, because AI writes well for everybody. || رسائل التصيد تقلد جهة تثق بها للحصول على كلمة مرور أو مال أو فتح ملف. وقد تصل بالبريد أو الدردشة أو الهاتف أو رمز QR. ولم تعد اللغة السليمة علامة على صدق الرسالة لأن الذكاء الاصطناعي يكتب جيدًا للجميع.
+idea: Signs: pressure, unusual request, strange address, unexpected attachment, link that shows another place. || العلامات: ضغط وطلب غير معتاد وعنوان غريب ومرفق غير متوقع ورابط يقود لمكان آخر.
+idea: Check through a second channel: call the number you already know. || تحقق عبر قناة ثانية: اتصل بالرقم الذي تعرفه.
+idea: Type important addresses yourself. Do not follow links to sign-in pages. || اكتب العناوين المهمة بنفسك ولا تتبع روابط صفحات الدخول.
+idea: A fast report protects others who got the same message. || الإبلاغ السريع يحمي من وصلتهم الرسالة نفسها.
+step: Stop. Real urgency survives a two-minute check. || توقف. العجلة الحقيقية تحتمل مراجعة دقيقتين.
+step: Look at the sender's full address and the real link. || انظر إلى العنوان الكامل للمرسل والرابط الحقيقي.
+step: Confirm by another way. || تأكد بطريقة أخرى.
+step: Report it, and do not forward it to colleagues. || أبلغ عنها ولا تحوّلها للزملاء.
+weak: Clicking "just to see" and saying nothing when the page looks strange. || الضغط «لأرى فقط» والصمت عندما تبدو الصفحة غريبة.
+strong: "I received a strange sign-in message and clicked, but entered nothing. Time 9:14. Here is a screenshot. What should I do?" || «وصلتني رسالة دخول غريبة وضغطت عليها دون إدخال شيء. الوقت 9:14. هذه صورة. ماذا أفعل؟»
+diff: Silence gives the attacker time. An early, exact report lets IT protect everybody. || الصمت يعطي المهاجم وقتًا. أما الإبلاغ المبكر الدقيق فيتيح حماية الجميع.
+mistake: Trusting a message because it shows the company logo || الثقة في رسالة لأنها تحمل شعار الشركة
+mistake: Calling the number written in the suspicious message || الاتصال بالرقم المكتوب في الرسالة المشبوهة
+tip: On a phone, press and hold a link to see its address. Do not open it. || في الهاتف اضغط مطولًا على الرابط لرؤية عنوانه دون فتحه.
+tip: Save the internal contact for security questions today. || احفظ اليوم جهة الاتصال الداخلية للأسئلة الأمنية.
+do spot: Select the warning signs in this message. || اختر علامات التحذير في هذه الرسالة.
+. "Dear colleague," || «الزميل العزيز،»
+* From: it-help@kad-login.example || من: it-help@kad-login.example || The address imitates the company but is a different domain. || العنوان يقلد الشركة لكنه نطاق مختلف.
+* "Your account closes in 20 minutes." || «سيُغلق حسابك خلال 20 دقيقة.» || It creates time pressure. || يصنع ضغط الوقت.
+. "Your IT team" || «فريق تقنية المعلومات»
+* "Reply with your password so that we can check it." || «أرسل كلمة المرور حتى نراجعها.» || Nobody may ask for your password. || لا يحق لأحد طلب كلمة مرورك.
+q: A message from your director asks for an urgent transfer and secrecy. What do you do? || رسالة من مديرك تطلب تحويلًا عاجلًا مع السرية. ماذا تفعل؟
++ Call the director on the number you already know || تتصل بالمدير على الرقم الذي تعرفه
+- Reply to the message and ask whether it is real || ترد على الرسالة وتسأل هل هي حقيقية
+- Pay, because the director is busy || تدفع لأن المدير مشغول
+- Ask a colleague what they would do and pay half || تسأل زميلًا وتدفع النصف
+? Replying goes to the attacker. A known number reaches the real person. || الرد يصل للمهاجم، والرقم المعروف يصل للشخص الحقيقي.
+q: You clicked a bad link and closed the page. What next? || ضغطت رابطًا سيئًا وأغلقت الصفحة. ماذا بعد؟
++ Report it at once, with time and screenshot || تبلغ فورًا مع الوقت وصورة
+- Wait to see if something happens || تنتظر لترى هل يحدث شيء
+- Restart the computer and forget it || تعيد تشغيل الجهاز وتنسى
+- Delete the email and tell nobody, to avoid trouble || تحذف البريد ولا تخبر أحدًا لتجنب المشكلات
+? Minutes matter, and nobody should be punished for an honest report. || الدقائق مهمة، ولا ينبغي معاقبة أحد على إبلاغ صادق.
+m: Which signs should make you stop? || أي علامات تجعلك تتوقف؟
++ An unexpected attachment from an unknown sender || مرفق غير متوقع من مرسل مجهول
++ A link that shows a different address || رابط يعرض عنوانًا مختلفًا
+- A meeting invitation that you expected || دعوة اجتماع كنت تتوقعها
+- A message in perfect English from a known address about a known topic || رسالة سليمة اللغة من عنوان معروف عن موضوع معروف
+? Look at context and address, not at language quality. || انظر إلى السياق والعنوان وليس جودة اللغة.
+apply: Look at five recent messages and check sender and link of each. Write whom you would call for a suspicious one, and test that you have the number. || راجع خمس رسائل حديثة وتحقق من المرسل والرابط. اكتب بمن ستتصل عند الشك وتأكد أن الرقم لديك.
+reflect: Which message almost convinced you once? Why? || أي رسالة كادت تخدعك؟ ولماذا؟
+take: Stop, look, confirm, report. || توقف وانظر وتأكد وأبلغ.
+take: Never give a password. || لا تعطِ كلمة مرور أبدًا.
+take: Early reports help everybody. || الإبلاغ المبكر يفيد الجميع.
+refs: cisa
+
+=== sec-passwords
+title: Passwords and sign-in codes || كلمات المرور ورموز الدخول
+summary: Use long, unique passwords from a password manager and turn on a second factor. || استخدم كلمات مرور طويلة ومختلفة من مدير كلمات المرور وفعّل عاملًا ثانيًا.
+level: L1
+skills: security
+keys: password manager MFA two factor passkey كلمة مرور مدير كلمات المرور تحقق بخطوتين
+goal: Create passwords that are hard to guess || إنشاء كلمات مرور يصعب تخمينها
+goal: Use a second factor safely || استخدام العامل الثاني بأمان
+why: One reused password from a shopping site can open the project server. || كلمة مرور مكررة من موقع تسوق قد تفتح خادم المشروعات.
+case: Your phone asks: "Approve sign-in?" You are at lunch and are not signing in anywhere. || يسألك هاتفك: «الموافقة على تسجيل الدخول؟» وأنت في استراحة الغداء ولا تسجل الدخول في أي مكان.
+idea: Length beats tricks: "orange-tram-window-seven" is stronger than "P@ss1!". || الطول أقوى من الحيل: «orange-tram-window-seven» أقوى من «P@ss1!».
+idea: Every account gets its own password. A manager remembers them. || لكل حساب كلمة مرور خاصة، والمدير يتذكرها.
+idea: Multi-factor sign-in (MFA) needs something else: an app, a key, a fingerprint. || الدخول متعدد العوامل MFA يحتاج شيئًا آخر: تطبيقًا أو مفتاحًا أو بصمة.
+idea: A request you did not start is an alarm, not a task. || الطلب الذي لم تبدأه إنذار وليس مهمة.
+step: Change the passwords that you have used twice, email first. || غيّر الكلمات المكررة وابدأ بالبريد.
+step: Turn on MFA for email, cloud and finance accounts. || فعّل MFA للبريد والسحابة والحسابات المالية.
+step: Use the password manager your company allows. || استخدم مدير كلمات المرور المسموح به في شركتك.
+step: Refuse unexpected requests and report them. || ارفض الطلبات غير المتوقعة وأبلغ عنها.
+weak: "Kad2025!" for everything, written on a note under the keyboard. || «Kad2025!» لكل شيء ومكتوبة على ورقة تحت لوحة المفاتيح.
+strong: A different long password for each account in a manager, MFA on, recovery codes in a safe place. || كلمة طويلة مختلفة لكل حساب داخل مدير كلمات المرور، وMFA مفعّل، ورموز الاسترداد في مكان آمن.
+diff: One leak opens everything in the weak case. In the strong case it opens one account at most, and the second factor stops that. || في الحالة الضعيفة تسريب واحد يفتح كل شيء. وفي القوية يفتح حسابًا واحدًا على الأكثر ويوقفه العامل الثاني.
+mistake: Sharing an account because "it is quicker" || مشاركة حساب لأن «ذلك أسرع»
+mistake: Reading a code to someone on the phone || إملاء الرمز لشخص على الهاتف
+tip: Lock your screen when you stand up: Win+L, or Ctrl+Cmd+Q on a Mac. || أغلق الشاشة عند الوقوف: Win+L أو Ctrl+Cmd+Q على Mac.
+tip: Ask IT which manager and MFA app are supported. || اسأل تقنية المعلومات عن المدير وتطبيق MFA المدعومين.
+do sort: Safe or unsafe? || آمن أم غير آمن؟
+[a] Safe || آمن
+[b] Unsafe || غير آمن
+b> The same password for email and a forum || كلمة المرور نفسها للبريد ومنتدى
+a> A long phrase that is used only once || عبارة طويلة تُستخدم لحساب واحد فقط
+b> Sending a sign-in code to a "support agent" || إرسال رمز الدخول إلى «موظف دعم»
+a> A password manager approved by the company || مدير كلمات مرور معتمد من الشركة
+b> A shared account for the whole team || حساب مشترك للفريق كله
+q: An unexpected sign-in request appears on your phone. What do you do? || ظهر طلب دخول غير متوقع على هاتفك. ماذا تفعل؟
++ Refuse it, change the password and report it || ترفضه وتغيّر كلمة المرور وتبلغ
+- Approve it once, so that the messages stop || توافق مرة واحدة حتى تتوقف الرسائل
+- Ignore it for a week || تتجاهله أسبوعًا
+- Turn off MFA || تلغي MFA
+? Someone probably already knows your password. || غالبًا يعرف شخص كلمة مرورك بالفعل.
+q: Which password is strongest? || أي كلمة مرور أقوى؟
++ river-carpet-lemon-eighteen || river-carpet-lemon-eighteen
+- P@ssw0rd1 || P@ssw0rd1
+- Your birthday backwards with a dot || تاريخ ميلادك بالعكس مع نقطة
+- KADesigns2026 || KADesigns2026
+? Several random words are long and hard to guess. || كلمات عشوائية عدة تكون طويلة وصعبة التخمين.
+q: A colleague on leave needs a file and asks for your password. What do you do? || زميل في إجازة يحتاج ملفًا ويطلب كلمة مرورك. ماذا تفعل؟
++ Share the file with their own account || تشارك الملف مع حسابه
+- Send the password by chat || ترسل كلمة المرور بالدردشة
+- Tell them by phone, that is safer || تخبره هاتفيًا لأنه أكثر أمانًا
+- Give it and change it next month || تعطيها وتغيّرها الشهر القادم
+? Share the information, not the identity. || شارك المعلومة وليس الهوية.
+apply: Turn on MFA for one important account and replace one reused password. Record what you did, never the password itself. || فعّل MFA لحساب مهم واستبدل كلمة مرور مكررة. سجّل ما فعلته دون كتابة كلمة المرور.
+reflect: Which account would cause the most damage if someone else opened it? || أي حساب يسبب أكبر ضرر إذا فتحه شخص آخر؟
+take: Long, unique, in a manager. || طويلة ومختلفة وداخل مدير.
+take: Unexpected request: refuse and report. || طلب غير متوقع: ارفض وأبلغ.
+refs: cisa cisa-mfa
+
+=== sec-requests
+title: Verify unusual requests || تحقق من الطلبات غير المعتادة
+summary: Money, bank details and access are changed only after a check through a known channel. || المال وبيانات البنك والصلاحيات تتغير فقط بعد تحقق عبر قناة معروفة.
+level: L2
+skills: security client-service
+pre: sec-phishing
+keys: social engineering fraud bank details verification هندسة اجتماعية احتيال بيانات بنكية تحقق
+goal: Recognize the tricks of social engineering || التعرف على حيل الهندسة الاجتماعية
+goal: Follow a check that also works under pressure || اتباع تحقق ينجح حتى تحت الضغط
+why: Finance, reception and project teams receive requests that look normal and cost a lot. || تصل إلى المالية والاستقبال وفرق المشروعات طلبات تبدو عادية وتكلف كثيرًا.
+case: A supplier you know writes: "Our bank has changed. Please use the new account for this invoice." The invoice is real. || مورد تعرفه يكتب: «تغيّر البنك، يرجى استخدام الحساب الجديد لهذه الفاتورة». والفاتورة حقيقية.
+learn: Social engineering uses people, not technology. It plays with authority ("the director wants this"), urgency, sympathy, curiosity or fear. Voices and faces can be imitated with AI, so a familiar voice is not proof. || الهندسة الاجتماعية تستغل الناس وليس التقنية. تلعب على السلطة («المدير يريد ذلك») أو العجلة أو التعاطف أو الفضول أو الخوف. ويمكن تقليد الأصوات والوجوه بالذكاء الاصطناعي، لذلك الصوت المألوف ليس دليلًا.
+idea: Change of bank details = call a known contact, always. || تغيير بيانات البنك = اتصال بجهة معروفة دائمًا.
+idea: Two people for payments and access. || شخصان للمدفوعات والصلاحيات.
+idea: A polite sentence protects you: "I follow the same check for everyone." || جملة مهذبة تحميك: «أتبع التحقق نفسه مع الجميع.»
+idea: Visitors and callers get information only after identification. || الزوار والمتصلون يحصلون على معلومات بعد التعريف فقط.
+step: Name what is unusual: person, time, account, secrecy. || حدد غير المعتاد: الشخص أو الوقت أو الحساب أو السرية.
+step: Use contact data from your own records. || استخدم بيانات الاتصال من سجلاتك.
+step: Ask a second person before money or access moves. || اسأل شخصًا ثانيًا قبل نقل المال أو الصلاحية.
+step: Record the check, and report attempts. || سجّل التحقق وأبلغ عن المحاولات.
+weak: "It is our old supplier, and the invoice number is correct. I changed the account." || «إنه مورد قديم ورقم الفاتورة صحيح، فغيّرت الحساب.»
+strong: "I called Mr Adel on the number in our contract. He did not change any bank. We informed him, finance and IT." || «اتصلت بالأستاذ عادل على الرقم الموجود في العقد. لم يغيّر أي بنك. أبلغناه وأبلغنا المالية وتقنية المعلومات.»
+diff: A correct invoice number proves only that somebody has read the emails. The call reaches the real person. || رقم الفاتورة الصحيح يثبت فقط أن شخصًا قرأ الرسائل. أما الاتصال فيصل للشخص الحقيقي.
+mistake: Calling the number in the new email || الاتصال بالرقم الموجود في البريد الجديد
+mistake: Skipping the check because the person is senior || تجاوز التحقق لأن الشخص في منصب أعلى
+tip: Agree a phrase or call-back rule with your director. || اتفق مع مديرك على عبارة أو قاعدة معاودة اتصال.
+tip: Leaders should thank people who check them. || على القادة شكر من يتحقق منهم.
+do match: Match the trick with the lever it uses. || وصّل الحيلة بما تستغله.
+= "The chairman needs this in ten minutes" || «رئيس المجلس يريده خلال عشر دقائق» || Authority and urgency || السلطة والعجلة
+= "My child is in hospital, please help" || «ابني في المستشفى، ساعدني» || Sympathy || التعاطف
+= "Look at these photos of you" || «انظر إلى هذه الصور لك» || Curiosity || الفضول
+= "Your account will be blocked" || «سيُغلق حسابك» || Fear || الخوف
+q: What is the safest way to confirm new bank details? || ما أكثر طريقة آمنة لتأكيد بيانات بنكية جديدة؟
++ Call a known contact with a number from your own records || الاتصال بجهة معروفة برقم من سجلاتك
+- Reply to the email || الرد على البريد
+- Check the logo, the signature and the stamp on the letter || مراجعة الشعار والتوقيع والختم على الخطاب
+- Pay a small amount first || دفع مبلغ صغير أولًا
+? The attacker controls the email, but not your records. || المهاجم يتحكم في البريد وليس في سجلاتك.
+q: The voice on the phone sounds exactly like your manager and asks for a code. What do you do? || صوت على الهاتف يشبه مديرك تمامًا ويطلب رمزًا. ماذا تفعل؟
++ Hang up and call the manager's known number || تنهي المكالمة وتتصل برقم المدير المعروف
+- Give the code, because the voice is clearly the manager's || تعطيه الرمز لأن الصوت هو صوت المدير بكل وضوح
+- Ask for the date of birth || تسأل عن تاريخ الميلاد
+- Send the code by message || ترسل الرمز برسالة
+? Voices can be copied. A call-back reaches the real person. || يمكن تقليد الأصوات، ومعاودة الاتصال تصل للشخص الحقيقي.
+q: A visitor says IT sent him to repair the server. Nobody told you. What do you do? || زائر يقول إن تقنية المعلومات أرسلته لإصلاح الخادم ولم يخبرك أحد. ماذا تفعل؟
++ Ask him to wait and call IT yourself || تطلب منه الانتظار وتتصل بتقنية المعلومات بنفسك
+- Open the room, because he has a uniform and a badge || تفتح الغرفة لأنه يرتدي زي الشركة ويحمل بطاقة عليها اسمه
+- Let him call IT from his phone || تدعه يتصل من هاتفه
+- Send him away rudely || تطرده بفظاظة
+? Friendly and firm: the check takes two minutes. || بلطف وحزم: التحقق يستغرق دقيقتين.
+apply: Write the check for one sensitive request in your work: who, which known number, second person, record. Agree it with your manager. || اكتب طريقة التحقق لطلب حساس في عملك: من وأي رقم معروف والشخص الثاني والسجل. واتفق عليها مع مديرك.
+reflect: Whom would you find hard to check, and why? || من يصعب عليك التحقق منه؟ ولماذا؟
+take: Known number, second person. || رقم معروف وشخص ثانٍ.
+take: Same check for everyone. || التحقق نفسه للجميع.
+
+=== sec-sharing
+title: Share client files safely || شارك ملفات العميل بأمان
+summary: Know the class of the file, share a link with named people and take access back. || اعرف تصنيف الملف وشارك رابطًا مع أشخاص محددين واسترجع الصلاحية.
+level: L2
+skills: security digital-collaboration
+pre: dig-cloud
+keys: file sharing client information confidentiality physical documents مشاركة ملفات سرية معلومات العميل مستندات ورقية
+goal: Choose a sharing method by sensitivity || اختيار طريقة المشاركة حسب الحساسية
+goal: Protect paper and screens, too || حماية الورق والشاشات أيضًا
+why: A drawing of a bank vault or a private villa has value for the wrong people. || رسم خزنة بنك أو فيلا خاصة له قيمة عند الأشخاص الخطأ.
+case: A subcontractor needs one plan. The quickest way is to send the link to the whole project folder. || يحتاج مقاول باطن مسقطًا واحدًا، وأسرع طريقة إرسال رابط مجلد المشروع كله.
+idea: Share the file, not the folder. Named people, not "anyone". || شارك الملف وليس المجلد، ومع أشخاص محددين وليس «أي شخص».
+idea: Remove what the receiver does not need: other floors, names, prices. || احذف ما لا يحتاجه المستلم: أدوار أخرى وأسماء وأسعار.
+idea: Paper needs care: printer, meeting room, car. || الورق يحتاج عناية: الطابعة وغرفة الاجتماعات والسيارة.
+idea: Private mail, private cloud and private chat are not company tools. || البريد والسحابة والدردشة الشخصية ليست أدوات للشركة.
+step: Ask who needs it, for what and how long. || اسأل من يحتاجه ولماذا ولأي مدة.
+step: Check the class of the information. || راجع تصنيف المعلومة.
+step: Share with minimum rights and an end date. || شارك بأقل صلاحية وتاريخ انتهاء.
+step: Record it and remove access afterwards. || سجّل المشاركة وأزل الصلاحية بعدها.
+weak: "Here is the link to everything, take what you need." || «هذا رابط كل الملفات، خذ ما تحتاجه.»
+strong: "Plan L02 rev C, view only, for you and Mr Sami until 20 May. Security room details are removed. Please tell me if anyone else needs it." || «المسقط L02 إصدار C للعرض فقط لك وللأستاذ سامي حتى 20 مايو. حُذفت تفاصيل غرفة الأمن. أخبرني إذا احتاجه شخص آخر.»
+diff: The weak link opens contracts and photos as well. The strong one gives one sheet to two people for ten days. || الرابط الضعيف يفتح العقود والصور أيضًا. أما القوي فيعطي لوحة واحدة لشخصين لعشرة أيام.
+mistake: Leaving printed plans in a meeting room || ترك مخططات مطبوعة في غرفة الاجتماعات
+mistake: Posting a screen photo that shows another project || نشر صورة شاشة يظهر فيها مشروع آخر
+tip: Look at the full address list before you press Send. Autocomplete makes mistakes. || راجع قائمة العناوين كاملة قبل الإرسال، فالإكمال التلقائي يخطئ.
+tip: Shred confidential prints. Recycling bins are open. || افرم المطبوعات السرية، فسلال إعادة التدوير مفتوحة.
+do sort: Allowed as it is, or change it first? || مسموح كما هو أم يُعدّل أولًا؟
+[a] Fine || مقبول
+[b] Change first || يُعدّل أولًا
+b> Folder link to an external company, no end date || رابط مجلد لشركة خارجية دون تاريخ انتهاء
+a> Published project photo from the company website || صورة منشورة من موقع الشركة
+b> Plan with alarm positions to a furniture supplier || مسقط بأماكن الإنذار لمورد أثاث
+a> View-only link for the named client contact || رابط عرض فقط لجهة العميل المحددة
+b> CVs sent to a private email to read at home || سير ذاتية إلى بريد شخصي لقراءتها في المنزل
+q: A supplier needs door sizes for one floor. What do you share? || يحتاج مورد مقاسات الأبواب لدور واحد. ماذا تشارك؟
++ The door schedule of that floor, view only || جدول أبواب هذا الدور للعرض فقط
+- The complete model || النموذج الكامل
+- The project folder || مجلد المشروع
+- Photos of your screen, because they cannot be edited || صور لشاشتك لأنها لا تُعدل
+? He gets what he needs and nothing else. || يحصل على ما يحتاجه فقط.
+q: You sent a confidential file to the wrong person. What first? || أرسلت ملفًا سريًا للشخص الخطأ. ما أول خطوة؟
++ Remove access and report it immediately || إزالة الصلاحية والإبلاغ فورًا
+- Hope that they do not open it || الأمل ألا يفتحه
+- Send another email with "ignore" || إرسال بريد «تجاهل السابق»
+- Tell only a friend in the team || إخبار صديق في الفريق فقط
+? Removing access may still help, and the company may have duties toward the client. || قد تفيد إزالة الصلاحية، وقد تكون على الشركة واجبات تجاه العميل.
+q: You want to finish work at home. Which way is right? || تريد إكمال العمل في المنزل. أي طريقة صحيحة؟
++ The company device or approved remote access || جهاز الشركة أو الدخول عن بُعد المعتمد
+- Sending the files to your private mail for one evening || إرسال الملفات إلى بريدك الشخصي لليلة واحدة فقط
+- A USB stick without protection || ذاكرة USB دون حماية
+- A free file-sharing site || موقع مشاركة مجاني
+? Approved tools keep control over client data. || الأدوات المعتمدة تحافظ على التحكم في بيانات العميل.
+apply: Review all external links of one project. Remove or limit at least one, and note who still needs access and until when. || راجع كل الروابط الخارجية لمشروع. أزل أو قيّد واحدًا على الأقل وسجّل من ما زال يحتاج الصلاحية وإلى متى.
+reflect: Where do printed drawings go when your project ends? || أين تذهب الرسومات المطبوعة عند انتهاء مشروعك؟
+take: One file, named people, end date. || ملف واحد وأشخاص محددون وتاريخ انتهاء.
+take: Paper is data, too. || الورق بيانات أيضًا.
+
+=== sec-devices
+title: Devices, updates and remote work || الأجهزة والتحديثات والعمل عن بُعد
+summary: Update, lock, back up and use safe connections, wherever you work. || حدّث وأغلق واحفظ نسخة واستخدم اتصالًا آمنًا أينما عملت.
+level: L1
+skills: security
+keys: updates devices remote work backup wifi USB تحديثات أجهزة عمل عن بعد نسخ احتياطي واي فاي
+goal: Keep laptop and phone in a safe state || الحفاظ على أمان الحاسوب والهاتف
+goal: Work safely on site, at home and while traveling || العمل بأمان في الموقع والمنزل والسفر
+why: A lost laptop is annoying. A lost laptop without encryption is a lost project. || الحاسوب المفقود مزعج، والمفقود دون تشفير مشروع مفقود.
+case: At the airport you connect to "Free_Airport_WiFi_2" and open the client's contract. || في المطار تتصل بشبكة «Free_Airport_WiFi_2» وتفتح عقد العميل.
+idea: Updates close known holes. Install them the same day if you can. || التحديثات تغلق ثغرات معروفة، فثبّتها في اليوم نفسه إن أمكن.
+idea: Only approved software. Free tools may read more than you think. || برامج معتمدة فقط، فقد تقرأ الأدوات المجانية أكثر مما تظن.
+idea: 3-2-1: three copies, two kinds of storage, one somewhere else. For project files, the company does this. || قاعدة 3-2-1: ثلاث نسخ على نوعين من التخزين وواحدة في مكان آخر. ولملفات المشروع تتولى الشركة ذلك.
+idea: A found USB stick is not a gift. || ذاكرة USB وجدتها ليست هدية.
+step: Turn on automatic updates and disk encryption with IT. || فعّل التحديث التلقائي وتشفير القرص مع تقنية المعلومات.
+step: Lock the screen each time you leave. || أغلق الشاشة كلما غادرت.
+step: Use your phone's hotspot or the company VPN in public. || استخدم نقطة اتصال هاتفك أو VPN الشركة في الأماكن العامة.
+step: Know what to do if a device is lost: whom to call, day and night. || اعرف ماذا تفعل عند فقدان جهاز: بمن تتصل ليلًا ونهارًا.
+weak: "Remind me tomorrow" for the eleventh time. || «ذكّرني غدًا» للمرة الحادية عشرة.
+strong: "Updates run on Thursday at 5 pm. Files are saved on the server. My screen locks after five minutes." || «التحديثات كل خميس الساعة 5. الملفات محفوظة على الخادم. وشاشتي تُغلق بعد خمس دقائق.»
+diff: Waiting leaves a known hole open. A fixed time makes the safe way easy. || الانتظار يترك ثغرة معروفة مفتوحة. والوقت الثابت يجعل الطريق الآمن سهلًا.
+mistake: Letting family members use the work laptop || السماح للأسرة باستخدام حاسوب العمل
+mistake: Saving the only copy of a drawing on the desktop || حفظ النسخة الوحيدة من لوحة على سطح المكتب
+tip: On site, put a contact number on the device case, not the project name. || في الموقع ضع رقم اتصال على حافظة الجهاز وليس اسم المشروع.
+tip: Test once a year whether you can restore a file. || اختبر مرة سنويًا هل تستطيع استرجاع ملف.
+do sort: Do it, or avoid it? || نفّذه أم تجنبه؟
+[a] Do it || نفّذه
+[b] Avoid it || تجنبه
+a> Restart when an update asks for it || إعادة التشغيل عند طلب التحديث
+b> Plugging in a USB stick found in the car park || توصيل ذاكرة وجدتها في الموقف
+a> Working through the company VPN in a hotel || العمل عبر VPN الشركة في الفندق
+b> Installing a free PDF tool from an unknown site || تثبيت أداة PDF مجانية من موقع مجهول
+a> Reporting a lost phone at once || الإبلاغ عن هاتف مفقود فورًا
+q: Your laptop is stolen on Friday evening. What do you do? || سُرق حاسوبك مساء الخميس. ماذا تفعل؟
++ Call the security contact now || تتصل بجهة الأمن الآن
+- Wait until Sunday morning, then report it || تنتظر حتى صباح الأحد ثم تبلغ
+- Buy a new one first || تشتري جهازًا جديدًا أولًا
+- Post about it online || تنشر عنه على الإنترنت
+? IT can block accounts within minutes. || تستطيع تقنية المعلومات إيقاف الحسابات خلال دقائق.
+q: Why are updates urgent? || لماذا التحديثات عاجلة؟
++ Attackers know the hole as soon as the update is published || لأن المهاجمين يعرفون الثغرة بمجرد نشر التحديث
+- They make the screen brighter || لأنها تجعل الشاشة أوضح
+- Old software stops working on the day on which the update appears || لأن البرامج القديمة تتوقف عن العمل في يوم ظهور التحديث
+- They delete old files || لأنها تحذف الملفات القديمة
+? The published fix also shows where the weakness was. || الإصلاح المنشور يكشف أيضًا مكان الضعف.
+q: Which place is best for the current project file? || ما أفضل مكان للملف الحالي للمشروع؟
++ The company's shared storage with backup || التخزين المشترك للشركة مع نسخ احتياطي
+- Your desktop || سطح المكتب
+- A private cloud account with a strong password || حساب سحابي شخصي بكلمة مرور قوية
+- Your phone || هاتفك
+? Others can reach it, and it can be restored. || يستطيع الآخرون الوصول إليه ويمكن استرجاعه.
+apply: Check your device: updates, lock time, where your files are. Fix one weakness and note the emergency contact. || راجع جهازك: التحديثات ووقت القفل ومكان الملفات. أصلح نقطة ضعف وسجّل رقم الطوارئ.
+reflect: What would you lose if your laptop stopped today? || ماذا ستخسر إذا توقف حاسوبك اليوم؟
+take: Update, lock, save on the server. || حدّث وأغلق واحفظ على الخادم.
+take: Lost device: call now. || جهاز مفقود: اتصل الآن.
+refs: cisa
+
+=== sec-incidents
+title: When something goes wrong || عندما يحدث خطأ
+summary: Report early, keep the evidence, follow instructions and help the team learn. || أبلغ مبكرًا واحتفظ بالدليل واتبع التعليمات وساعد الفريق على التعلم.
+level: L2
+skills: security risk-change
+pre: sec-phishing
+keys: incident report ransomware data leak response بلاغ حادث أمني فدية تسرب بيانات استجابة
+goal: Recognize a security incident || التعرف على الحادث الأمني
+goal: Write a useful first report || كتابة بلاغ أول مفيد
+why: Most damage happens between the first strange sign and the first report. || يحدث معظم الضرر بين أول علامة غريبة وأول بلاغ.
+case: On Monday your files have strange names, and a text asks for payment. The site needs a drawing at 10. || صباح الأحد أسماء ملفاتك غريبة ونص يطلب دفع مبلغ، والموقع يحتاج لوحة الساعة 10.
+idea: Signs: unknown sign-ins, renamed files, messages you did not send, a missing device. || العلامات: دخول غير معروف وملفات تغيّرت أسماؤها ورسائل لم ترسلها وجهاز مفقود.
+idea: Disconnect from the network, but do not switch the device off unless IT says so. || افصل الجهاز عن الشبكة ولا تطفئه إلا بتعليمات تقنية المعلومات.
+idea: Do not negotiate, pay or delete anything. || لا تتفاوض ولا تدفع ولا تحذف شيئًا.
+idea: Only the named person informs clients, authorities or media. || الشخص المحدد فقط يبلغ العملاء أو الجهات أو الإعلام.
+step: Stop using the device and disconnect the network. || أوقف استخدام الجهاز وافصل الشبكة.
+step: Call the security contact. Do not use the affected account. || اتصل بجهة الأمن ولا تستخدم الحساب المتأثر.
+step: Say what, when, where, what you did. || قل ماذا ومتى وأين وما فعلته.
+step: Follow instructions and write down times. || اتبع التعليمات وسجّل الأوقات.
+weak: "My computer is acting up. I will restart it a few times." || «الجهاز يتصرف بغرابة، سأعيد تشغيله عدة مرات.»
+strong: "8:52: files renamed on drive P, message asks for money. I pulled the network cable at 8:54 and touched nothing else. I am calling from my mobile." || «8:52: تغيّرت أسماء ملفات على القرص P ورسالة تطلب مالًا. فصلت كابل الشبكة 8:54 ولم ألمس شيئًا آخر. أتصل من هاتفي.»
+diff: Restarting can destroy traces and spread the problem. The strong report lets others act within minutes. || إعادة التشغيل قد تمحو الآثار وتنشر المشكلة. أما البلاغ القوي فيتيح للآخرين التصرف خلال دقائق.
+mistake: Investigating alone out of curiosity || التحقيق وحدك بدافع الفضول
+mistake: Waiting because you feel guilty || الانتظار بسبب الشعور بالذنب
+tip: Print the emergency numbers. They are useless inside a locked computer. || اطبع أرقام الطوارئ، فلا فائدة منها داخل جهاز مغلق.
+tip: Practice once a year: what do we do without computers for a day? || تدرّبوا مرة سنويًا: ماذا نفعل يومًا دون أجهزة؟
+do order: Put the first minutes of an incident in order. || رتب الدقائق الأولى من الحادث.
+> Stop and disconnect the network || التوقف وفصل الشبكة
+> Call the security contact || الاتصال بجهة الأمن
+> Describe what happened and when || وصف ما حدث ومتى
+> Follow instructions || اتباع التعليمات
+> Write a short timeline || كتابة تسلسل زمني قصير
+q: Files are being renamed on your screen. What first? || أسماء الملفات تتغير أمامك. ما أول خطوة؟
++ Disconnect from the network || فصل الشبكة
+- Open files to save them || فتح الملفات لحفظها
+- Pay quickly || الدفع بسرعة
+- Finish the drawing || إنهاء اللوحة
+? It stops the problem from reaching shared drives. || يمنع وصول المشكلة إلى الأقراص المشتركة.
+q: A journalist calls about the incident. What do you say? || يتصل صحفي بشأن الحادث. ماذا تقول؟
++ "Please contact our spokesperson." || «يرجى التواصل مع المتحدث الرسمي.»
+- What you know so far || ما تعرفه حتى الآن
+- "No comment, it was not our fault." || «لا تعليق، لم يكن خطأنا.»
+- The name of the client, but nothing else || اسم العميل فقط دون أي تفاصيل أخرى
+? Early details are often wrong and can harm people. || التفاصيل المبكرة غالبًا غير دقيقة وقد تضر الناس.
+q: You caused the incident by clicking. What is best for you and the company? || تسببت في الحادث بضغطة. ما الأفضل لك وللشركة؟
++ Say so immediately || تقول ذلك فورًا
+- Say that you do not know || تقول إنك لا تعرف
+- Delete the message || تحذف الرسالة
+- Wait for the investigation || تنتظر التحقيق
+? The first click explains where to look. Honesty saves hours. || أول ضغطة توضح أين نبحث، والصدق يوفر ساعات.
+apply: Find out who to call for a security incident in your office, day and night. Write the first three sentences of a report for an invented case. || اعرف بمن تتصل عند حادث أمني ليلًا ونهارًا. واكتب أول ثلاث جمل من بلاغ لحالة متخيلة.
+reflect: What would stop you from reporting quickly? || ما الذي قد يمنعك من الإبلاغ بسرعة؟
+take: Disconnect, call, describe. || افصل واتصل وصف.
+take: Never pay, delete or investigate alone. || لا تدفع ولا تحذف ولا تحقق وحدك.
+take: Honest early reports save hours. || البلاغ المبكر الصادق يوفر ساعات.
+refs: cisa

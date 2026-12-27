@@ -1,0 +1,104 @@
+// General professional guidance written for the academy. None of these texts is an approved KAD procedure.
+=== guide-first-visit
+group: practice
+title: Before your first site visit || قبل أول زيارة موقع
+summary: What to prepare, bring and record. || ما تجهزه وتحضره وتسجله.
+body: Ask who is responsible for safety on this site, and complete the site introduction before you enter. The site rules always come first. || اسأل من المسؤول عن السلامة في الموقع وأكمل التعريف قبل الدخول. قواعد الموقع تأتي أولًا دائمًا.
+body: Read the last site report and mark three things you want to see. Take the current drawings, not old prints. || اقرأ آخر تقرير موقع وحدد ثلاثة أشياء تريد رؤيتها. خذ الرسومات الحالية وليس نسخًا قديمة.
+body: Number each note and photo, and add level, axis and time. One wide photo and one close photo tell more than ten random ones. || رقّم كل ملاحظة وصورة وأضف الدور والمحور والوقت. صورة عامة وأخرى قريبة أفضل من عشر عشوائية.
+body: Do not give verbal instructions. Write down questions and confirm answers on the same day. || لا تعطِ تعليمات شفهية. اكتب الأسئلة وأكد الإجابات في اليوم نفسه.
+lessons: craft-site aie-minutes epp-ncr
+=== guide-revision-day
+group: practice
+title: What to do on issue day || ماذا تفعل يوم الإصدار
+summary: Ten quiet minutes that prevent wrong revisions on site. || عشر دقائق هادئة تمنع الإصدارات الخاطئة في الموقع.
+body: Check number, revision, date, purpose and the list of changes. Compare the sheet list with the files in the package. || راجع الرقم والإصدار والتاريخ والغرض وقائمة التغييرات. وقارن قائمة اللوحات بالملفات داخل الحزمة.
+body: Move the replaced files to the archive before the message goes out. || انقل الملفات المستبدلة إلى الأرشيف قبل إرسال الرسالة.
+body: Send a link to the controlled place, and say in one sentence what changed and who must act. || أرسل رابط المكان المعتمد واذكر في جملة ما تغيّر ومن عليه التصرف.
+lessons: craft-information dig-files craft-checking
+=== guide-meeting-rules
+group: practice
+title: Seven rules for shorter meetings || سبع قواعد لاجتماعات أقصر
+summary: Small habits that give back an hour a week. || عادات صغيرة تعيد ساعة كل أسبوع.
+body: Write the decision in the title. If there is no decision, send an update instead. || اكتب القرار في العنوان. وإذا لم يوجد قرار فأرسل تحديثًا بدلًا منه.
+body: Invite people who decide or whose work depends on the decision. Share the result with the others. || ادعُ من يقرر أو من يعتمد عمله على القرار، وشارك النتيجة مع الباقين.
+body: Start on time with the question. Park other topics. Read actions aloud before you close. || ابدأ في الموعد بالسؤال. أجّل الموضوعات الأخرى. واقرأ الإجراءات بصوت مسموع قبل الختام.
+lessons: connect-meetings soft-remote
+=== guide-ai-start
+group: ai
+title: A safe start with AI tools || بداية آمنة مع أدوات الذكاء الاصطناعي
+summary: Five steps for the first week. || خمس خطوات للأسبوع الأول.
+body: Ask which tools your company has approved, and for which kind of data. If nobody can answer, use public information only. || اسأل أي أدوات اعتمدتها شركتك ولأي نوع بيانات. وإذا لم يستطع أحد الإجابة فاستخدم معلومات عامة فقط.
+body: Begin with a task that is easy to check, such as shortening your own general text. || ابدأ بمهمة سهلة المراجعة مثل اختصار نص عام كتبته.
+body: Give goal, context, facts, limits and format. Ask the tool to write [missing] instead of guessing. || أعطِ الهدف والسياق والحقائق والحدود والشكل. واطلب من الأداة كتابة [ناقص] بدل التخمين.
+body: Check every number, name and reference at its source. You are responsible for what you send. || راجع كل رقم واسم ومرجع من مصدره. أنت المسؤول عما ترسله.
+lessons: adapt-responsible-ai ai-prompt-parts ai-data-classes
+refs: nist-genai owasp-llm
+=== guide-ai-limits
+group: ai
+title: What AI should not do in engineering || ما لا يجب أن يفعله الذكاء الاصطناعي في الهندسة
+summary: A short list to keep next to your screen. || قائمة قصيرة بجوار شاشتك.
+body: It must not approve calculations, code compliance, structural safety, construction or professional certificates. A qualified person does that. || لا يعتمد الحسابات أو مطابقة الكود أو السلامة الإنشائية أو التنفيذ أو الشهادات المهنية، فهذا دور شخص مؤهل.
+body: It must not choose between bidders, rank employees or decide about hiring, pay or dismissal. || لا يختار بين المتقدمين ولا يرتب الموظفين ولا يقرر التوظيف أو الأجر أو إنهاء العمل.
+body: It must not send messages, delete files or change shared models without a person's approval. || لا يرسل رسائل ولا يحذف ملفات ولا يغيّر نماذج مشتركة دون موافقة شخص.
+lessons: ai-accountability ai-agents aie-requirements
+refs: nist-ai
+=== guide-excel-check
+group: software
+title: Five-minute check of a spreadsheet || مراجعة جدول في خمس دقائق
+summary: Find common errors before you send a file. || اكتشف الأخطاء الشائعة قبل إرسال الملف.
+body: Show hidden rows and columns. Sort by the largest value and look for extra zeros. || أظهر الصفوف والأعمدة المخفية. رتب بأكبر قيمة وابحث عن أصفار زائدة.
+body: Click on three formulas and look for typed numbers. Check that the range reaches the last row. || اضغط على ثلاث معادلات وابحث عن أرقام مكتوبة. وتأكد أن النطاق يصل لآخر صف.
+body: Compare one total with another source. Write the unit in each heading. || قارن إجماليًا بمصدر آخر. واكتب الوحدة في كل عنوان.
+lessons: dig-excel dat-quality
+=== guide-power-tools
+group: software
+title: Which office tool for which job? || أي أداة مكتبية لأي مهمة؟
+summary: A simple map. Your company decides which tools are available. || خريطة بسيطة. شركتك تحدد الأدوات المتاحة.
+body: Chat is for short coordination. Email is for requests outside the team. A shared document is for text by several people. || الدردشة للتنسيق القصير، والبريد للطلبات خارج الفريق، والمستند المشترك لنص يكتبه أكثر من شخص.
+body: A spreadsheet is for lists and calculations. A query tool is for repeated cleaning. A dashboard is for questions that return every week. || الجدول للقوائم والحسابات، وأداة الاستعلام للتنظيف المتكرر، ولوحة المتابعة للأسئلة الأسبوعية.
+body: An automation is for clear, repeated steps. A person stays responsible for approvals. || الأتمتة للخطوات الواضحة المتكررة، ويبقى شخص مسؤولًا عن الاعتماد.
+lessons: dig-teamwork dig-inbox dig-query dig-automation
+refs: power-query power-automate
+=== guide-model-exchange
+group: software
+title: Exchange a model without surprises || تبادل النماذج دون مفاجآت
+summary: Agree format, origin and a small test. || اتفقوا على الصيغة ونقطة الأصل واختبار صغير.
+body: Agree the purpose first: viewing, coordination, quantities or editing. Then choose native file or IFC. || اتفقوا أولًا على الغرض: عرض أو تنسيق أو كميات أو تعديل، ثم اختاروا الملف الأصلي أو IFC.
+body: Test with five known elements. Compare position, count and two properties in the receiver's program. || اختبروا بخمسة عناصر معروفة وقارنوا الموقع والعدد وخاصيتين في برنامج المستلم.
+body: Record the settings that worked, so the next export is the same. || سجّلوا الإعدادات الناجحة ليكون التصدير التالي مثلها.
+lessons: dig-exchange dig-bim
+refs: ifc bcf openbim
+=== guide-common-errors
+group: mistakes
+title: Ten common coordination errors || عشرة أخطاء تنسيق شائعة
+summary: Use it as a starting point for your own checklist. || استخدمها بداية لقائمتك الخاصة.
+body: Different grids or levels between disciplines. Doors that open against each other or into an escape width. Beams without space for ducts below them. || اختلاف المحاور أو المناسيب بين التخصصات. أبواب تفتح على بعضها أو داخل عرض الهروب. كمرات دون مساحة للدكتات أسفلها.
+body: Shafts that shrink after structure is fixed. Access panels behind furniture. Roof drains without a route. Lift data that arrives after the pit is designed. || مناور تصغر بعد تثبيت الإنشائي. لوحات وصول خلف الأثاث. صرف سطح دون مسار. بيانات مصاعد تصل بعد تصميم الحفرة.
+body: Notes that name an old project. Quantities that were not updated after a revision. Details that refer to missing sheets. || ملاحظات تذكر مشروعًا قديمًا. كميات لم تُحدث بعد التعديل. تفاصيل تحيل إلى لوحات غير موجودة.
+lessons: craft-coordination craft-checking epp-design-review
+=== guide-lesson-example
+group: lessons
+title: Example of a good lesson learned || مثال على درس مستفاد جيد
+summary: An invented example that shows the format. || مثال متخيل يوضح الشكل.
+body: Problem: water came through a podium joint after the first rain. Cause: the cover was fixed on both sides, so it could not move. || المشكلة: تسرب المياه من فاصل البوديوم بعد أول مطر. السبب: ثُبت الغطاء من الجهتين فلم يستطع الحركة.
+body: Solution: fix the cover on one side only and test with water before finishes. Evidence: a test report and photos. || الحل: تثبيت الغطاء من جهة واحدة واختباره بالمياه قبل التشطيب. الدليل: تقرير اختبار وصور.
+body: Applies to: open podiums. Does not apply to: joints with traffic load. Reviewed by: a specialist, with a date for the next review. || ينطبق على: البوديوم المكشوف. لا ينطبق على: فواصل بأحمال مرور. المراجع: متخصص مع موعد المراجعة القادمة.
+lessons: aie-knowledge solve-review
+=== guide-standards
+group: standards
+title: How to use standards correctly || كيف تستخدم المعايير بشكل صحيح
+summary: Names, editions and what a standard does not replace. || الأسماء والإصدارات وما لا يحل المعيار محله.
+body: Write the number, title and edition. An old edition may still be required by the contract. || اكتب الرقم والعنوان والإصدار. فقد يطلب العقد إصدارًا قديمًا.
+body: Read the original text. A summary on a website or by an AI tool is not the standard. || اقرأ النص الأصلي. فالملخص على موقع أو من أداة ليس هو المعيار.
+body: The local code and the authority come first. Ask the responsible specialist when texts differ. || الكود المحلي والجهة المختصة أولًا. واسأل المتخصص المسؤول عند الاختلاف.
+lessons: craft-tender aie-requirements
+refs: iso-19650 riba
+=== guide-client-words
+group: practice
+title: Technical words clients often misunderstand || كلمات فنية يسيء العملاء فهمها
+summary: Say the effect before the term. || اذكر الأثر قبل المصطلح.
+body: "Schematic" sounds final to many clients. Say: "The layout is fixed, the details are still open." || كلمة Schematic تبدو نهائية لكثير من العملاء. قل: «التوزيع ثابت والتفاصيل ما زالت مفتوحة.»
+body: "Approved with comments" sounds like yes. Say what may start and what must wait. || «معتمد مع ملاحظات» تبدو موافقة كاملة. وضّح ما يمكن بدؤه وما يجب أن ينتظر.
+body: "Net" and "gross" areas confuse almost everyone. Show both numbers and one sentence about the difference. || المساحة «الصافية» و«الإجمالية» تربك الجميع تقريبًا. اعرض الرقمين مع جملة توضح الفرق.
+lessons: soft-present biz-needs dat-basics

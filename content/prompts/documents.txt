@@ -1,0 +1,125 @@
+=== extract-requirements
+group: documents
+level: L3
+data: confidential
+input: text
+format: table
+tool: files
+title: Extract requirements with clause numbers || استخرج الاشتراطات بأرقام البنود
+purpose: Build a list that can be checked line by line. || بناء قائمة يمكن مراجعتها سطرًا بسطر.
+when: A new specification or brief arrives. || عند وصول مواصفات أو موجز جديد.
+prompt.en: From the text below list every requirement about {topic}. Columns: clause, exact words, value, unit, refers to, unclear yes/no. Do not summarize, do not judge compliance, do not merge clauses. At the end give the number of rows.\n\n{text}
+prompt.ar: من النص التالي اكتب كل اشتراط عن {topic}. الأعمدة: البند، النص الحرفي، القيمة، الوحدة، الإحالة، غير واضح نعم/لا. لا تلخص ولا تحكم على المطابقة ولا تدمج البنود. وفي النهاية اكتب عدد الصفوف.\n\n{text}
+slot: topic || Topic || الموضوع || wet areas || المناطق الرطبة
+slot: text || Section of the document || جزء من المستند || 9.3.1 The membrane shall extend… || 9.3.1 The membrane shall extend…
+output: A table with a row count || جدول بعدد الصفوف
+check: Your own count matches || عدّك يطابق
+check: All safety values compared with the document || قورنت كل قيم السلامة بالمستند
+mistake: Pasting the whole specification at once || لصق المواصفات كاملة دفعة واحدة
+improve: Test with a clause you know. || اختبر ببند تعرفه.
+depts: architecture mep structure tendering
+
+=== revision-group
+group: documents
+level: L3
+data: confidential
+input: table
+format: table
+tool: sheet
+title: Group revision changes || اجمع تغييرات الإصدار
+purpose: Turn a comparison list into actions for each discipline. || تحويل قائمة مقارنة إلى إجراءات لكل تخصص.
+when: After a text comparison or drawing overlay. || بعد مقارنة نصوص أو تراكب لوحات.
+prompt.en: These differences were found by a comparison tool: {differences}\nGroup them by discipline. For each: what changed (old – new), possible effect as a question, priority (safety, cost/time, wording). Keep all {count} items. Do not add changes that are not in the list.
+prompt.ar: هذه الفروق وجدتها أداة مقارنة: {differences}\nاجمعها حسب التخصص. لكل فرق: ما تغيّر (قديم – جديد) والأثر المحتمل كسؤال والأولوية (سلامة، تكلفة/وقت، صياغة). احتفظ بكل البنود وعددها {count}. ولا تضف تغييرات غير موجودة.
+slot: differences || Differences || الفروق || 4.2: "100 mm" – "150 mm"; 7.1: "may" – "shall" || 4.2: «100 mm» – «150 mm»؛ 7.1: «may» – «shall»
+slot: count || Number of items || عدد البنود || 2 || 2
+output: Changes with questions and priority || تغييرات بأسئلة وأولويات
+check: Both revisions were opened for important items || فُتح الإصداران للبنود المهمة
+check: Each effect has an owner || لكل أثر مسؤول
+mistake: Asking a chat to find the differences || مطالبة الدردشة بإيجاد الفروق
+improve: Report changes without a revision cloud. || أبلغ عن التغييرات دون سحابة.
+depts: document-control architecture
+
+=== summary-for-reader
+group: documents
+level: L1
+data: internal
+input: text
+format: text
+tool: files
+title: Summarize for one reader || لخّص لقارئ واحد
+purpose: Give a person what they need for a decision. || إعطاء الشخص ما يحتاجه للقرار.
+when: A long report must reach a busy person. || عندما يجب أن يصل تقرير طويل لشخص مشغول.
+prompt.en: Summarize this text for {reader}, who must decide: {decision}. Maximum {words} words. Keep numbers with their units and the page. Separate facts from opinions. List what the text does not say but the reader will ask.\n\n{text}
+prompt.ar: لخّص هذا النص لـ{reader} الذي عليه أن يقرر: {decision}. {words} كلمة بحد أقصى. احتفظ بالأرقام مع وحداتها والصفحة. افصل الحقائق عن الآراء. واكتب ما لا يذكره النص وسيسأل عنه القارئ.\n\n{text}
+slot: reader || Reader || القارئ || the finance manager || المدير المالي
+slot: decision || Decision || القرار || approve extra tests || اعتماد اختبارات إضافية
+slot: words || Words || عدد الكلمات || 120 || 120
+slot: text || Text || النص || The tests showed… || أظهرت الاختبارات…
+output: A short summary and missing questions || ملخص قصير وأسئلة ناقصة
+check: Each number is in the original || كل رقم موجود في الأصل
+check: Words such as "not" and "only" were kept || بقيت كلمات مثل «لا» و«فقط»
+mistake: Summarizing a summary || تلخيص ملخص
+improve: Add your own recommendation separately. || أضف توصيتك منفصلة.
+
+=== compare-documents
+group: documents
+level: L3
+data: confidential
+input: text
+format: table
+tool: files
+title: Find contradictions between two documents || اكتشف التعارض بين مستندين
+purpose: Compare two extracts on the same topic. || مقارنة جزأين عن الموضوع نفسه.
+when: Specification, BOQ or minutes may disagree. || عندما قد تختلف المواصفات أو الكميات أو المحاضر.
+prompt.en: Topic: {topic}. Document A: {a}\nDocument B: {b}\nTable: point, A says (exact words), B says (exact words), same / different / only in one. Do not decide which one is right. End with one neutral question for each difference.
+prompt.ar: الموضوع: {topic}. المستند A: {a}\nالمستند B: {b}\nجدول: النقطة وما يقوله A (بنصه) وما يقوله B (بنصه) ومتطابق / مختلف / في واحد فقط. لا تقرر أيهما صحيح. واختم بسؤال محايد لكل اختلاف.
+slot: topic || Topic || الموضوع || floor tiles || بلاط الأرضيات
+slot: a || Extract A || الجزء A || Spec: 60 x 60 cm, matt || المواصفات: 60 × 60 سم، مطفي
+slot: b || Extract B || الجزء B || BOQ: 60 x 60 cm, polished || الكميات: 60 × 60 سم، لامع
+output: Differences with neutral questions || اختلافات بأسئلة محايدة
+check: Both extracts are the current revision || الجزآن من الإصدار الحالي
+check: The contract order of documents was checked || روجع ترتيب المستندات في العقد
+mistake: Letting the tool decide which document governs || ترك الأداة تقرر المستند الساري
+improve: Send the questions before the tender date. || أرسل الأسئلة قبل موعد الطرح.
+depts: tendering cost architecture
+
+=== procedure-one-page
+group: documents
+level: L2
+data: internal
+input: notes
+format: list
+title: Write a one-page procedure || اكتب إجراءً في صفحة
+purpose: Make a working method easy to follow. || جعل طريقة العمل سهلة الاتباع.
+when: A process has been agreed and tried. || بعد الاتفاق على عملية وتجربتها.
+prompt.en: Write a one-page procedure for {process}. Users: {users}. Steps we use: {steps}. Parts: purpose in one sentence, when it applies, steps with owner, what to do if it goes wrong, one filled example. Simple words. Mark anything that needs company approval as [to be approved].
+prompt.ar: اكتب إجراءً في صفحة لـ{process}. المستخدمون: {users}. الخطوات التي نتبعها: {steps}. الأجزاء: الغرض في جملة، ومتى يُطبق، والخطوات مع المسؤول، وماذا نفعل عند التعثر، ومثال معبأ. بكلمات بسيطة. وحدد ما يحتاج اعتماد الشركة بـ[يُعتمد].
+slot: process || Process || العملية || issuing a drawing revision || إصدار تعديل لوحة
+slot: users || Users || المستخدمون || all design staff || كل فرق التصميم
+slot: steps || Steps || الخطوات || check, change letter, archive old, send link || مراجعة، تغيير الحرف، أرشفة القديم، إرسال الرابط
+output: A draft procedure for approval || مسودة إجراء للاعتماد
+check: Two users tested it || جرّبه مستخدمان
+check: It has an owner and a review date || له مسؤول وتاريخ مراجعة
+mistake: Publishing a draft as company policy || نشر المسودة كسياسة شركة
+improve: Remove every step nobody needs. || احذف كل خطوة لا يحتاجها أحد.
+depts: quality document-control
+
+=== clause-questions
+group: documents
+level: L3
+data: confidential
+input: text
+format: list
+title: Understand a contract clause || افهم بندًا في العقد
+purpose: Prepare questions for the contract specialist. || تجهيز أسئلة لمتخصص العقود.
+when: A clause is hard to understand. || عندما يصعب فهم بند.
+prompt.en: Here is a clause: {clause}\nWrite in simple words what it seems to require, from whom and by when. List words with a special legal meaning. Write five questions for our contract specialist. Do not give legal advice and say clearly that this is not one.
+prompt.ar: هذا بند: {clause}\nاكتب بكلمات بسيطة ما يبدو أنه يتطلبه وممن ومتى. اكتب الكلمات ذات المعنى القانوني الخاص. واكتب خمسة أسئلة لمتخصص العقود. لا تقدم استشارة قانونية ووضّح ذلك.
+slot: clause || Clause || البند || The Consultant shall notify the Client within 14 days… || The Consultant shall notify the Client within 14 days…
+output: A plain reading and questions || قراءة مبسطة وأسئلة
+check: The specialist has answered || أجاب المتخصص
+check: The full contract was considered || روعي العقد كاملًا
+mistake: Acting on the explanation alone || التصرف بناءً على الشرح وحده
+improve: Note the notice dates in the calendar. || سجّل مواعيد الإشعارات في التقويم.
+depts: contracts pm

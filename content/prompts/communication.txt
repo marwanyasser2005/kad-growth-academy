@@ -1,0 +1,139 @@
+=== email-request
+group: communication
+level: L1
+data: internal
+input: notes
+format: email
+title: Write a request that gets an answer || اكتب طلبًا يحصل على رد
+purpose: Turn facts into a short email with one clear request. || تحويل الحقائق إلى بريد قصير بطلب واحد واضح.
+when: You need a decision, a file or a confirmation by a date. || عندما تحتاج قرارًا أو ملفًا أو تأكيدًا في موعد.
+prompt.en: Write an email to {reader}. Goal: {request}. Needed by: {date}.\nFacts: {facts}\nPut the request and date in the first two lines. Maximum 90 words. Polite and direct. Suggest a subject line with topic, action and date. Use only these facts and write [missing] if something is not given.
+prompt.ar: اكتب بريدًا إلى {reader}. الهدف: {request}. مطلوب قبل: {date}.\nالحقائق: {facts}\nضع الطلب والموعد في أول سطرين. 90 كلمة بحد أقصى. بأسلوب مهذب ومباشر. اقترح عنوانًا فيه الموضوع والإجراء والموعد. استخدم هذه الحقائق فقط واكتب [ناقص] إذا غابت معلومة.
+slot: reader || Reader || القارئ || a client who is not an engineer || عميل ليس مهندسًا
+slot: request || What you need || المطلوب || approve stone sample B || اعتماد عينة الحجر B
+slot: date || Date || الموعد || Thursday 14 May || الخميس 14 مايو
+slot: facts || Facts || الحقائق || tender goes out on 17 May; sample A costs more and delays one week || يصدر الطرح 17 مايو، والعينة A أغلى وتؤخر أسبوعًا
+output: Subject line and an email that can be answered in one sentence || عنوان وبريد يمكن الرد عليه بجملة واحدة
+check: Every fact is yours || كل حقيقة منك
+check: The date is correct || الموعد صحيح
+mistake: Asking for two decisions in one email || طلب قرارين في بريد واحد
+improve: Add what happens if there is no reply. || أضف ما يحدث عند عدم الرد.
+
+=== email-shorten
+group: communication
+level: L1
+data: internal
+input: text
+format: email
+title: Shorten a long email || اختصر بريدًا طويلًا
+purpose: Make a text readable on a phone without losing facts. || جعل النص مقروءًا على الهاتف دون فقدان حقائق.
+when: Your draft is longer than one screen. || عندما تتجاوز المسودة شاشة واحدة.
+prompt.en: Shorten this email to {words} words. Keep every number, name and date. Put the request first. Do not add information. Then list what you removed.\n\nText:\n{text}
+prompt.ar: اختصر هذا البريد إلى {words} كلمة. احتفظ بكل رقم واسم وتاريخ. ضع الطلب أولًا. لا تضف معلومات. ثم اكتب قائمة بما حذفته.\n\nالنص:\n{text}
+slot: words || Number of words || عدد الكلمات || 70 || 70
+slot: text || Your text, without confidential parts || نصك دون أجزاء سرية || As you know, we discussed the ramp several times… || كما تعلمون ناقشنا المنحدر عدة مرات…
+output: A short email and a list of removed points || بريد قصير وقائمة بما حُذف
+check: Numbers and dates are unchanged || الأرقام والتواريخ دون تغيير
+check: No condition was lost || لم يضع أي شرط
+mistake: Sending without reading the list of removed points || الإرسال دون قراءة قائمة المحذوف
+improve: Ask for two versions: friendly and formal. || اطلب نسختين: ودية ورسمية.
+
+=== tone-calm
+group: communication
+level: L2
+data: internal
+input: text
+format: email
+title: Answer a sharp message calmly || الرد بهدوء على رسالة حادة
+purpose: Separate the real request from the tone, and prepare a calm answer. || فصل الطلب الحقيقي عن النبرة وتجهيز رد هادئ.
+when: A message made you angry and you want to answer well. || عندما أغضبتك رسالة وتريد ردًا جيدًا.
+prompt.en: Here is a message I received (names removed):\n{message}\n1) State the real request in one sentence.\n2) State the likely worry behind it.\n3) Write a reply of at most 80 words: name the effect, say what we will do and when. My facts: {facts}\nNo blame, no excuses, no promise that is not in my facts.
+prompt.ar: هذه رسالة وصلتني (دون أسماء):\n{message}\n1) اكتب الطلب الحقيقي في جملة.\n2) اكتب القلق المحتمل خلفها.\n3) اكتب ردًا بحد أقصى 80 كلمة: اذكر الأثر وما سنفعله ومتى. حقائقي: {facts}\nدون لوم أو أعذار أو وعد غير موجود في حقائقي.
+slot: message || The message without names || الرسالة دون أسماء || I asked for this twice. Does anybody read my emails? || طلبت هذا مرتين. هل يقرأ أحد رسائلي؟
+slot: facts || What you can promise || ما يمكنك الوعد به || corrected sheet on Wednesday 4 pm || اللوحة المصححة الأربعاء الساعة 4
+output: Request, worry and a short reply || الطلب والقلق ورد قصير
+check: You can keep every promise || تستطيع تنفيذ كل وعد
+check: The reply sounds like you || الرد يشبه أسلوبك
+mistake: Copying the angry message with the client's name || نسخ الرسالة مع اسم العميل
+improve: Wait ten minutes, then read it once more. || انتظر عشر دقائق ثم اقرأه مرة أخرى.
+
+=== translate-technical
+group: communication
+level: L2
+data: internal
+input: text
+format: text
+title: Translate a technical text || ترجمة نص فني
+purpose: Translate between Arabic and English with fixed terms. || الترجمة بين العربية والإنجليزية بمصطلحات ثابتة.
+when: A letter, note or instruction must exist in both languages. || عندما يجب أن يوجد خطاب أو ملاحظة أو تعليمات باللغتين.
+prompt.en: Translate into {language} for {reader}. Keep abbreviations and sheet numbers unchanged. Use this glossary: {glossary}. Keep the force of obligations: shall = obligation, should = recommendation, may = permission. Mark any sentence that has two possible meanings.\n\nText:\n{text}
+prompt.ar: ترجم إلى {language} من أجل {reader}. احتفظ بالاختصارات وأرقام اللوحات كما هي. استخدم هذه المصطلحات: {glossary}. حافظ على قوة الإلزام: shall = إلزام، should = توصية، may = إجازة. حدد أي جملة لها معنيان محتملان.\n\nالنص:\n{text}
+slot: language || Target language || اللغة المطلوبة || clear Modern Standard Arabic || عربية فصحى واضحة
+slot: reader || Reader || القارئ || a contractor's engineer || مهندس المقاول
+slot: glossary || Fixed terms || المصطلحات الثابتة || screed = طبقة تسوية; shop drawing = رسم ورشة || screed = طبقة تسوية؛ shop drawing = رسم ورشة
+slot: text || Text || النص || The screed shall be tested before tiling. || The screed shall be tested before tiling.
+output: Translation and a list of unclear sentences || الترجمة وقائمة بالجمل غير الواضحة
+check: Numbers, units and negations match || الأرقام والوحدات والنفي متطابقة
+check: A specialist read the terms || راجع متخصص المصطلحات
+mistake: Using it for contracts without a qualified translator || استخدامه للعقود دون مترجم مؤهل
+improve: Ask for a back-translation of the critical sentences. || اطلب ترجمة عكسية للجمل المهمة.
+
+=== explain-simply
+group: communication
+level: L1
+data: public
+input: text
+format: text
+title: Explain it to a non-engineer || اشرحها لغير المهندس
+purpose: Turn a technical point into words that a client understands. || تحويل نقطة فنية إلى كلمات يفهمها العميل.
+when: Before a client meeting or a report summary. || قبل اجتماع عميل أو ملخص تقرير.
+prompt.en: Explain this to {reader} in at most 60 words: {topic}. Use one everyday comparison. Say what it means for cost, time or comfort only if I gave the fact: {facts}. No technical word without an explanation. End with the question the reader has to answer.
+prompt.ar: اشرح هذا إلى {reader} في 60 كلمة بحد أقصى: {topic}. استخدم تشبيهًا واحدًا من الحياة اليومية. اذكر الأثر على التكلفة أو الوقت أو الراحة فقط إذا أعطيتك الحقيقة: {facts}. لا كلمة فنية دون شرح. اختم بالسؤال الذي على القارئ الإجابة عنه.
+slot: reader || Reader || القارئ || a clinic owner || مالك عيادة
+slot: topic || Technical topic || الموضوع الفني || why a deeper beam lowers the ceiling || لماذا تخفض الكمرة الأعمق السقف
+slot: facts || Known facts || الحقائق المعروفة || ceiling becomes 2.55 m instead of 2.70 m || يصبح السقف 2.55 م بدل 2.70 م
+output: A short explanation with one question || شرح قصير مع سؤال واحد
+check: The comparison is technically fair || التشبيه عادل فنيًا
+check: No new number appeared || لم يظهر رقم جديد
+mistake: Making a risk sound smaller than it is || تصغير الخطر
+improve: Test it on a colleague from another department. || جرّبه على زميل من قسم آخر.
+
+=== call-notes
+group: communication
+level: L1
+data: internal
+input: notes
+format: email
+title: Confirm a phone call in writing || تأكيد مكالمة كتابيًا
+purpose: Turn quick notes into a confirmation that prevents later arguments. || تحويل ملاحظات سريعة إلى تأكيد يمنع الخلاف لاحقًا.
+when: Within an hour after a call with a decision or instruction. || خلال ساعة من مكالمة بها قرار أو تعليمات.
+prompt.en: Write a confirmation of today's call from these notes: {notes}\nParts: what we agreed, who does what by when, what is still open. Ask for corrections by {date}. Maximum 120 words. Do not present a suggestion as a decision.
+prompt.ar: اكتب تأكيدًا لمكالمة اليوم من هذه الملاحظات: {notes}\nالأجزاء: ما اتفقنا عليه، ومن يفعل ماذا ومتى، وما زال مفتوحًا. اطلب التصحيح قبل {date}. 120 كلمة بحد أقصى. لا تعرض اقتراحًا كأنه قرار.
+slot: notes || Your notes || ملاحظاتك || move door D-12 20 cm if structure agrees; send sketch; client wants no delay || تحريك الباب D-12 بـ20 سم إذا وافق الإنشائي، إرسال رسم، العميل لا يريد تأخيرًا
+slot: date || Date for corrections || موعد التصحيح || tomorrow 12:00 || غدًا الساعة 12
+output: A confirmation email with three parts || بريد تأكيد من ثلاثة أجزاء
+check: Conditions such as "if structure agrees" are still there || الشروط مثل «إذا وافق الإنشائي» ما زالت موجودة
+check: Open points are not written as agreed || النقاط المفتوحة ليست مكتوبة كمتفق عليها
+mistake: Waiting until the next day || الانتظار حتى اليوم التالي
+improve: Attach the marked sketch. || أرفق الرسم المؤشر عليه.
+
+=== hard-talk
+group: communication
+level: L3
+data: internal
+input: notes
+format: outline
+title: Prepare a difficult conversation || التحضير لمحادثة صعبة
+purpose: Plan facts, questions and an agreement before you speak. || تخطيط الحقائق والأسئلة والاتفاق قبل الحديث.
+when: You must raise a sensitive point with a colleague or partner. || عندما يجب طرح نقطة حساسة مع زميل أو شريك.
+prompt.en: Help me prepare a private talk. Situation (no names): {situation}. Effect: {effect}. What I want at the end: {goal}.\nGive me: an opening of two sentences with facts only; three open questions; two possible objections with calm answers; a closing with one agreed step. Mark any sentence that judges the person.
+prompt.ar: ساعدني على تجهيز حديث خاص. الموقف (دون أسماء): {situation}. الأثر: {effect}. ما أريده في النهاية: {goal}.\nأعطني: افتتاحًا من جملتين بحقائق فقط، وثلاثة أسئلة مفتوحة، واعتراضين محتملين مع رد هادئ، وختامًا بخطوة متفق عليها. حدد أي جملة تحكم على الشخص.
+slot: situation || Situation || الموقف || a colleague interrupted others four times in a meeting || زميل قاطع الآخرين أربع مرات في اجتماع
+slot: effect || Effect || الأثر || a duct conflict was not discussed || لم يُناقش تعارض دكت
+slot: goal || Goal || الهدف || everyone finishes their point on Tuesday || ينهي كل شخص نقطته يوم الثلاثاء
+output: Opening, questions, objections, closing || افتتاح وأسئلة واعتراضات وختام
+check: Only facts you saw yourself || حقائق شاهدتها بنفسك فقط
+check: No personal or health details || لا تفاصيل شخصية أو صحية
+mistake: Reading the text aloud like a script || قراءة النص كأنه مكتوب
+improve: Practice the first two sentences with someone neutral. || تدرّب على أول جملتين مع شخص محايد.
+depts: hr pm

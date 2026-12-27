@@ -1,21 +1,34 @@
 {
   "name": "kad-growth-academy",
-  "version": "2.1.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "KAD ELEVATE Academy 2.1: accessible bilingual learning, direct assessments and secure team mode.",
+  "description": "KAD ELEVATE Academy: bilingual learning, professional development, digital and AI enablement, with an optional team service.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.16"
   },
   "scripts": {
-    "dev": "node scripts/serve.mjs",
-    "start": "node scripts/serve.mjs --dist",
-    "team": "node backend/server.mjs",
-    "team:bootstrap": "node backend/bootstrap.mjs",
+    "dev": "node scripts/serve.mjs --dev",
+    "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "curriculum": "node scripts/curriculum.mjs",
     "check": "node scripts/check.mjs",
-    "export": "node scripts/export-content.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "team": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/server.mjs",
+    "team:bootstrap": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/bootstrap.mjs",
+    "team:backup": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/backup.mjs",
+    "team:restore": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/restore.mjs",
+    "team:demo": "node --disable-warning=ExperimentalWarning backend/demo.mjs",
     "verify:sources": "node scripts/verify-resources.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "nodemailer": "11.4.1",
+    "openid-client": "6.9.1",
+    "pdfjs-dist": "6.5.438"
   }
 }

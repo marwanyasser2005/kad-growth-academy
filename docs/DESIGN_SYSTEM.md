@@ -1,220 +1,78 @@
-# KAD Designs Design System · نظام التصميم
+# Design system
 
-## Design Philosophy · فلسفة التصميم
+The look follows an architectural drawing set: calm paper, thin lines, title blocks, one strong accent. Decoration that carries no information is left out.
 
-التصميم يعتمد على **البساطة المهنية** و**الوضوح البصري**، مع تركيز على:
-- **الهدوء والانضباط** البصري
-- **العمق الدقيق** من خلال ظلوخ محسوبة
-- **التفاعل السلس** عبر حركات متناسقة
-- **الدعم الكامل للثنائية اللغة** (العربية RTL والإنجليزية LTR)
+## Colours
 
----
+The brand colours were read from the public website of KADesigns on 27 December 2026: red `#BE1E2D`, black `#1E1C1B`, dark grey `#414142`, and the light tones `#F2F0EC`, `#F7F7F7`, `#D0D2D3`, `#9A9590`. The company has not supplied a brand manual. Everything else in the table is a choice of this academy, not an official KAD palette.
 
-## 🎨 Color System · نظام الألوان
+All values are in `src/styles/tokens.css` for light, dark and strong contrast. Pages never use a colour code directly.
 
-### Primary Colors · الألوان الأساسية
+| Token | Use |
+|---|---|
+| `--bg`, `--surface`, `--surface-2`, `--surface-3` | Page, cards, quiet areas |
+| `--ink`, `--on-ink` | Main button, next step on Home |
+| `--text`, `--text-2`, `--text-3` | Main, secondary and small text, each at least 4.5:1 on its background |
+| `--line`, `--line-2`, `--control-line` | Dividers, borders of cards, borders of fields (at least 3:1) |
+| `--brand`, `--brand-2`, `--brand-soft`, `--brand-text` | Accent: corner of a title block, active page, underline of links. Not for success or error |
+| `--ok`, `--warn`, `--danger`, `--info` and their `-soft` tones | State, always with an icon and words |
+| `--c1` … `--c5` | Chart series, in this order. Checked for colour-blind readers |
+| `--seq-0` … `--seq-4` | Heat map, five steps of one colour |
 
-| اللون | HEX | الاستخدام |
-|-------|-----|------------|
-| `--color-primary` | `#1a1a1a` | النص الأساسي، العناوين |
-| `--color-primary-light` | `#393939` | حدود، تفاصيل ثانوية |
-| `--color-primary-soft` | `#f5f5f4` | خلفيات بطاقات، مناطق النموذج |
+## Type
 
-### Accent Colors · ألوان التمييز
+English and all numbers use Plus Jakarta Sans. Arabic uses IBM Plex Sans Arabic: 400 for reading, 500 for navigation, 600 for labels and buttons, 700 for headings. The browser loads only the weights that a page uses. Both are served from the academy itself under the SIL Open Font License.
 
-| اللون | HEX | الاستخدام |
-|-------|-----|------------|
-| `--color-accent` | `#d41f40` | أزرار CTA، أزرار حية |
-| `--color-accent-dark` | `#9f0f2c` | تفاعل الزر عند التحويل |
-| `--color-accent-soft` | `#fbecf0` | تمثيلات نجاح، تحذيرات خفيفة |
-| `--color-accent-muted` | `#f4f4f2` | تمهيدات، عناوين فرعية |
+| | Desktop | Phone |
+|---|---|---|
+| Welcome title | 40 px (Arabic 38) | 28 px |
+| Page title | 30 px | 24 px |
+| Section | 22 px | 20 px |
+| Card title | 18 px | 17 px |
+| Text | 16 px, long text 17 px | 16 px, long text 17 px |
+| Secondary text | 15 px | 15 px |
+| Labels and dates | 13.5 px | 13.5 px |
 
-### Status Colors · ألوان الحالة
+Line height is 1.6 in English (1.7 in long text) and 1.85 in Arabic (1.95 in long text). "Large text" in Settings enlarges everything by an eighth. Arabic text never has letter spacing. Latin terms inside Arabic keep their own letterforms, and `bdi` or `.ltr` protects codes, file names and addresses.
 
-| اللون | HEX | الاستخدام |
-|-------|-----|------------|
-| `--color-success` | `#2d6544` | إكمال، تقدم ناجح |
-| `--color-success-soft` | `#eaf1ed` | خلفيات النجاح |
+## Space and shape
 
----
+Spacing follows a 4 px grid (`--s1` … `--s16`). Corners are 3, 6 and 10 px. Shadows appear only on things that float: menus, dialogs, short messages. Reading columns stop at about 70 characters.
 
-## 🔠 Typography · نظام الخطوط
+## Movement
 
-### Font Families
+140 ms for buttons, 200 ms for menus, 260 ms for dialogs. Nothing moves when the device or the person asks for less motion. No movement is needed to understand anything.
 
-```css
---font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
---font-ar: 'Cairo', 'Tahoma', Arial, sans-serif;
---font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-```
+## Building blocks
 
-### Typography Scale
+All are functions in `src/ui/components.mjs` that return HTML. Use them instead of new markup.
 
-| العنصر | الحجم | الارتفاع | الوزن |
-|--------|-------|-----------|-------|
-| h1 | 2.5rem (40px) | 1.15 | 600 |
-| h2 | 1.75rem (28px) | 1.25 | 600 |
-| h3 | 1.375rem (22px) | 1.3 | 600 |
-| h4 | 1.125rem (18px) | 1.35 | 600 |
-| p | 1rem (16px) | 1.7 | 400 |
-| small | 0.875rem (14px) | 1.5 | 400 |
+| Group | Functions |
+|---|---|
+| Actions | `button`, `iconButton`, `linkButton`, `textLink`, `external`, `segments`, `toggle`, `chips` |
+| Forms | `field`, `input`, `textarea`, `select`, `check`, `searchBox`, `fieldError` |
+| Help | `helpLink`: a link to the answer in Help that belongs to the page |
+| Structure | `pageHead`, `section`, `tabs`, `table`, `pager`, `row`, `rows`, `ticks` |
+| State | `alert`, `empty`, `skeleton`, `toast`, `tag`, `meta`, `bar`, `progressLine`, `levelBar` |
+| Windows | `openDialog`, `confirmDialog`, `closeDialog` |
+| Charts (`charts.mjs`) | `hbars`, `columns`, `lines`, `radar`, `heat`, `stats`. Each has a text alternative, and time charts also open as a table |
 
-### Arabic Typography
+Charts are drawn for the width of the screen, so their text stays readable on a phone.
 
-تعتمد خطوط **Cairo** للعربية لضمان:
-- توافق جيد مع الخطوط الإنجليزية
-- دعم كامل للـ RTL
-- توازن بصري ممتاز بين الحروف والكلمات
+Icons come from Lucide in one file, `public/assets/icons.svg`. The build stops when an icon is missing. Emojis are not used.
 
----
+## Patterns
 
-## 📐 Spacing & Layout · المسافات والتخطيط
+- **Title block.** Lessons, academies and simulations open with a drawing-style block: code, title, facts in cells, red corner.
+- **One next step.** Home shows one main action and the reason for it. Everything else is quieter.
+- **Honest empty states.** An empty page says what will appear there and offers the first step. Zeros are not shown as achievements.
+- **State in words.** A colour is always joined by text or an icon.
+- **Tables on phones** scroll inside their own frame. The page itself never scrolls sideways from 320 px on.
 
-### Spacing Tokens
+## Right to left
 
-```css
---gap-sm: 0.5rem;    /* 8px */
---gap-md: 1rem;      /* 16px */
---gap-lg: 1.5rem;    /* 24px */
---gap-xl: 2rem;      /* 32px */
+Layout uses logical properties (`margin-inline-start`, `inset-inline-end`), so there is one style sheet for both directions. Only arrows and chart axes are mirrored in code.
 
---padding-sm: 0.5rem;   /* 8px */
---padding-md: 1rem;     /* 16px */
---padding-lg: 1.5rem;   /* 24px */
---padding-xl: 2rem;     /* 32px */
-```
+## Accessibility
 
-### Border Radius
-
-```css
---radius-sm: 8px;
---radius: 12px;
---radius-full: 50%;
-```
-
----
-
-## 🧩 Components · مكونات الواجهة
-
-### Cards
-
-```css
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: var(--padding-lg);
-}
-```
-
-### Buttons
-
-```css
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.75rem 1.125rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: all 0.15s ease;
-}
-
-.btn-primary { background: var(--color-accent); color: white; }
-.btn-outline { background: transparent; border: 1px solid var(--line); }
-.btn-success { background: var(--color-success); color: white; }
-```
-
-### Progress Indicators
-
-```css
-.progress-track {
-  height: 4px;
-  background: #e9e9e6;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
-.progress-track > span {
-  background: var(--color-accent);
-  height: 100%;
-  transition: width 0.3s ease;
-}
-```
-
----
-
-## ✨ Visual Hierarchy · هيكلية الرؤية البصرية
-
-### Depth & Shadow System
-
-| Level | Shadow | Use Case |
-|-------|--------|----------|
-| 1 | `0 2px 8px rgba(20,20,25,.05)` | Tooltips, dropdowns |
-| 2 | `0 6px 24px rgba(20,20,25,.08)` | Cards, modals |
-| 3 | `0 12px 48px rgba(20,20,25,.12)` |Hero sections |
-
----
-
-## 📱 Responsive Design · التصميم المتجاوب
-
-### Breakpoints
-
-| شاشة | الحجم | الاعتبار |
-|-------|-------|----------|
-| Mobile | < 640px | هاتف |
-| Tablet | 640px - 1024px | تابلت |
-| Desktop | 1024px - 1440px | سطح مكتب |
-| Large | > 1440px | شاشات كبيرة |
-
----
-
-## ♿ Accessibility · الإتاحة
-
-- **تباين الألوان**: جميع التباينات ≥ 4.5:1
-- **حجم الخط الأدنى**: 14px (16px افتراضي)
-- **وصف التصفح**: دعم كامل للـ Keyboard navigation
-- **اللغات**: دعم كامل للـ RTL والـ LTR
-
----
-
-## 🧭 Navigation · التنقل
-
-### Sidebar Structure
-
-```
-مراحة التعلم:
-├── الرئيسية
-├── مسار القيادة
-├── مكتبة التعلّم
-├── مختبر التطبيق
-└── أدوات القيادة
-
-تطوري الشخصي:
-├── الاختبار الذاتي
-├── تقدمي
-├── ملاحظاتي
-├── الدروس المحفوظة
-├── تحدي الأثر
-└── الإنجازات
-```
-
----
-
-## 📘 Documentation · الوثائق
-
-- [ARCHITECTURE.md](./ARCHITECTURE.md) - بنية التقنية
-- [SOURCE_REGISTER.md](./SOURCE_REGISTER.md) - قاعدة بيانات المصادر
-- [CONTENT_OPERATIONS.md](./CONTENT_OPERATIONS.md) - عمليات المحتوى
-- [DEPLOYMENT.md](./DEPLOYMENT.md) - عمليات النشر
-- [QA_REPORT.md](./QA_REPORT.md) - تقرير اختبار الجودة
-
----
-
-## النسخة 1.0.0 · الإصدار 1.0.0
-**تاريخ الإصدار:** 16 سبتمبر 2026  
-**مطور:** فريق KAD Designs
+Targets are at least 44 px for main controls and 24 px for small ones. Focus is always visible. Every field has a label and errors are linked to it. The automatic rules of axe-core run on every page in four combinations of language, theme and size (`npm run test:e2e`). This is a test, not a certificate of conformity.

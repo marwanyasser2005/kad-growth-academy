@@ -1,0 +1,101 @@
+=== feedback-draft
+group: people
+level: L3
+data: internal
+input: notes
+format: text
+title: Prepare helpful feedback || جهّز ملاحظة مفيدة
+purpose: Describe fact, effect and next step. || وصف الحقيقة والأثر والخطوة التالية.
+when: Within a day or two of the event. || خلال يوم أو يومين من الحدث.
+prompt.en: Help me word feedback (no names). What I saw: {fact}. Effect: {effect}. What should be different: {change}.\nWrite an opening, one open question and one agreed next step. Warm and direct, maximum 80 words. Point out any word that judges the person.
+prompt.ar: ساعدني في صياغة ملاحظة (دون أسماء). ما رأيته: {fact}. الأثر: {effect}. ما الذي يجب أن يتغير: {change}.\nاكتب افتتاحًا وسؤالًا مفتوحًا وخطوة تالية متفقًا عليها. بدفء ومباشرة و80 كلمة بحد أقصى. ونبهني إلى أي كلمة تحكم على الشخص.
+slot: fact || Fact || الحقيقة || three sheets were issued without a check || صدرت ثلاث لوحات دون مراجعة
+slot: effect || Effect || الأثر || the site asked eight questions || سأل الموقع ثمانية أسئلة
+slot: change || Change || التغيير || use the list before issue || استخدام القائمة قبل الإصدار
+output: Three short parts to say in person || ثلاثة أجزاء قصيرة تُقال وجهًا لوجه
+check: You saw the fact yourself || رأيت الحقيقة بنفسك
+check: It will be said in private || ستُقال على انفراد
+mistake: Sending it as an email || إرسالها بالبريد
+improve: Begin with what you want to keep. || ابدأ بما تريد أن يستمر.
+
+=== thank-you
+group: people
+level: L1
+data: internal
+input: notes
+format: text
+title: Say a specific thank-you || اشكر بشكل محدد
+purpose: Connect good work with its effect. || ربط العمل الجيد بأثره.
+when: The same week. || في الأسبوع نفسه.
+prompt.en: Write a thank-you of at most 45 words. What the person did: {action}. What it changed: {effect}. Tone: {tone}. No exaggeration, no "always", no promise.
+prompt.ar: اكتب شكرًا بحد أقصى 45 كلمة. ما فعله الشخص: {action}. ما الذي تغيّر: {effect}. النبرة: {tone}. دون مبالغة أو كلمة «دائمًا» أو وعود.
+slot: action || Action || الفعل || found a level conflict before issue || اكتشاف تعارض منسوب قبل الإصدار
+slot: effect || Effect || الأثر || the ramp did not have to be redrawn || لم نحتج إلى إعادة رسم المنحدر
+slot: tone || Tone || النبرة || friendly, simple || ودية وبسيطة
+output: A short message or spoken text || رسالة قصيرة أو نص يُقال
+check: The fact is right || الحقيقة صحيحة
+check: Quiet helpers are named, too || ذُكر المساعدون الصامتون أيضًا
+mistake: Thanking only for long hours || الشكر على ساعات العمل الطويلة فقط
+improve: Tell their manager as well. || أخبر مديره أيضًا.
+
+=== job-ad
+group: people
+level: L2
+data: internal
+input: notes
+format: text
+title: Write a fair job advertisement || اكتب إعلان وظيفة عادلًا
+purpose: Describe real tasks and necessary skills only. || وصف المهام الحقيقية والمهارات الضرورية فقط.
+when: HR prepares a vacancy. || عند إعداد وظيفة شاغرة.
+prompt.en: Draft a job advertisement. Role: {role}. Main tasks: {tasks}. Must have: {must}. Good to have: {nice}.\nSimple words, maximum 180 words, no age, gender, religion, marital status or photo requirement. Separate "must" from "good to have". Leave [salary/benefits] and [how to apply] for HR.
+prompt.ar: اكتب مسودة إعلان وظيفة. الدور: {role}. المهام الرئيسية: {tasks}. ضروري: {must}. ميزة إضافية: {nice}.\nبكلمات بسيطة و180 كلمة بحد أقصى ودون عمر أو جنس أو ديانة أو حالة اجتماعية أو طلب صورة. افصل الضروري عن الميزة الإضافية. واترك [الراتب/المزايا] و[طريقة التقديم] للموارد البشرية.
+slot: role || Role || الدور || BIM coordinator || منسق BIM
+slot: tasks || Tasks || المهام || model checks, weekly coordination || مراجعة النماذج، تنسيق أسبوعي
+slot: must || Must have || ضروري || 3 years with coordinated models || خبرة 3 سنوات في النماذج المنسقة
+slot: nice || Good to have || ميزة إضافية || Dynamo || Dynamo
+output: A draft for HR approval || مسودة لاعتماد الموارد البشرية
+check: HR has approved it || اعتمدتها الموارد البشرية
+check: Every "must" is really needed || كل «ضروري» مطلوب فعلًا
+mistake: Using AI to rank applicants || استخدام الأداة لترتيب المتقدمين
+improve: Ask someone in the role to read it. || اطلب من شخص في الدور قراءته.
+depts: hr
+
+=== onboarding-week
+group: people
+level: L2
+data: internal
+input: notes
+format: table
+title: Plan a first week || خطط لأول أسبوع
+purpose: Give a new colleague people, tasks and answers. || إعطاء الزميل الجديد أشخاصًا ومهامًا وإجابات.
+when: One week before the start. || قبل البدء بأسبوع.
+prompt.en: New colleague: {role}, department {department}. Table for five days: morning, afternoon, person to meet, small result. Include one real, checked task, a safety and data talk, and a Friday check-in with three questions. Mark company information that I must add as [company].
+prompt.ar: زميل جديد: {role}، قسم {department}. جدول لخمسة أيام: صباحًا وظهرًا والشخص الذي يقابله ونتيجة صغيرة. يشمل مهمة حقيقية مراجعة وحديثًا عن السلامة والبيانات ومتابعة آخر الأسبوع بثلاثة أسئلة. وحدد معلومات الشركة التي أضيفها بـ[الشركة].
+slot: role || Role || الدور || junior architect || معماري مبتدئ
+slot: department || Department || القسم || Architecture || العمارة
+output: A five-day plan || خطة خمسة أيام
+check: Access and workplace are ready || الصلاحيات ومكان العمل جاهزان
+check: The mentor has agreed || وافق المرشد
+mistake: Filling the week with presentations || ملء الأسبوع بالعروض
+improve: Ask the last newcomer what was missing. || اسأل آخر زميل جديد عما كان ناقصًا.
+depts: hr
+
+=== goal-writer
+group: people
+level: L2
+data: internal
+input: notes
+format: list
+title: Write a development goal || اكتب هدف تطوير
+purpose: Turn a wish into practice that others can see. || تحويل أمنية إلى ممارسة يراها الآخرون.
+when: Before a development talk. || قبل حديث التطوير.
+prompt.en: I want to improve: {skill}. My role: {role}. Time each week: {time}.\nWrite one goal for 90 days: what others will see, two practice tasks in real work, evidence, who can give feedback, dates for day 30, 60 and 90. No course as the only step. Suggest one way to make it smaller if time is short.
+prompt.ar: أريد تحسين: {skill}. دوري: {role}. الوقت أسبوعيًا: {time}.\nاكتب هدفًا لـ90 يومًا: ما سيراه الآخرون ومهمتا تطبيق في عمل حقيقي والدليل ومن يعطي ملاحظات ومواعيد 30 و60 و90 يومًا. لا تكن الدورة هي الخطوة الوحيدة. واقترح طريقة لتصغيره إذا ضاق الوقت.
+slot: skill || Skill || المهارة || presenting to clients || العرض أمام العملاء
+slot: role || Role || الدور || senior MEP engineer || مهندس MEP خبير
+slot: time || Time || الوقت || 60 minutes || 60 دقيقة
+output: One goal with practice and dates || هدف واحد بتطبيق ومواعيد
+check: The manager supports the practice tasks || يدعم المدير مهام التطبيق
+check: Evidence can be seen by others || يمكن للآخرين رؤية الدليل
+mistake: Setting five goals || وضع خمسة أهداف
+improve: Copy it into My plan. || انقله إلى «خطتي».

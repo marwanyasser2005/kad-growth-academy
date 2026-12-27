@@ -1,66 +1,32 @@
-import {mkdirSync} from "node:fs";
-import {dirname,resolve} from "node:path";
+import {chmodSync,existsSync,mkdirSync,renameSync,rmSync} from "node:fs";
+import {resolve} from "node:path";
 import {DatabaseSync} from "node:sqlite";
+import {BASE_SCHEMA,MIGRATIONS} from "./migrations.mjs";
 
-const dataDir=resolve(process.env.KAD_DATA_DIR||"backend/data");
-mkdirSync(dataDir,{recursive:true});
-export const databasePath=resolve(dataDir,"kad-elevate.sqlite");
-export const db=new DatabaseSync(databasePath);
-db.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL;");
-db.exec(`
-CREATE TABLE IF NOT EXISTS users(
- id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE COLLATE NOCASE,name TEXT NOT NULL,
- role TEXT NOT NULL CHECK(role IN ('learner','manager','admin')),manager_id TEXT REFERENCES users(id),
- password_hash TEXT NOT NULL,must_change_password INTEGER NOT NULL DEFAULT 1,active INTEGER NOT NULL DEFAULT 1,
- created_at TEXT NOT NULL,updated_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS sessions(
- id_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
- csrf_hash TEXT NOT NULL,created_at TEXT NOT NULL,last_seen_at TEXT NOT NULL,expires_at TEXT NOT NULL,
- user_agent TEXT NOT NULL DEFAULT '',ip TEXT NOT NULL DEFAULT ''
-);
-CREATE TABLE IF NOT EXISTS preferences(
- user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,language TEXT CHECK(language IN ('ar','en')) DEFAULT 'ar',
- reduced_motion INTEGER NOT NULL DEFAULT 0,high_contrast INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS unit_progress(
- user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,unit_id TEXT NOT NULL,
- read_confirmed INTEGER NOT NULL DEFAULT 0,application TEXT NOT NULL DEFAULT '',best_score INTEGER NOT NULL DEFAULT 0,
- completed_at TEXT,updated_at TEXT NOT NULL,PRIMARY KEY(user_id,unit_id)
-);
-CREATE TABLE IF NOT EXISTS quiz_attempts(
- id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,unit_id TEXT NOT NULL,
- score INTEGER NOT NULL,answer_count INTEGER NOT NULL,created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS assignments(
- id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,unit_id TEXT NOT NULL,
- due_at TEXT,assigned_by TEXT NOT NULL REFERENCES users(id),status TEXT NOT NULL DEFAULT 'assigned',created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS evidence(
- id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,unit_id TEXT NOT NULL,
- summary TEXT NOT NULL,result TEXT NOT NULL,next_step TEXT NOT NULL,shared_with_manager INTEGER NOT NULL DEFAULT 0,
- created_at TEXT NOT NULL,updated_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS reviews(
- id TEXT PRIMARY KEY,evidence_id TEXT NOT NULL REFERENCES evidence(id) ON DELETE CASCADE,reviewer_id TEXT NOT NULL REFERENCES users(id),
- decision TEXT NOT NULL CHECK(decision IN ('acknowledged','revise')),comment TEXT NOT NULL,created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS audit_events(
- id INTEGER PRIMARY KEY AUTOINCREMENT,actor_id TEXT,event_type TEXT NOT NULL,target_type TEXT NOT NULL,target_id TEXT,
- metadata TEXT NOT NULL DEFAULT '{}',created_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
-CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
-CREATE INDEX IF NOT EXISTS idx_progress_user ON unit_progress(user_id);
-CREATE INDEX IF NOT EXISTS idx_users_manager ON users(manager_id);
-CREATE INDEX IF NOT EXISTS idx_evidence_user_shared ON evidence(user_id,shared_with_manager);
-`);
-
+export const SCHEMA_VERSION=MIGRATIONS.length;
 export const now=()=>new Date().toISOString();
 export const id=prefix=>`${prefix}_${crypto.randomUUID()}`;
-export function audit(actorId,eventType,targetType,targetId=null,metadata={}){
- db.prepare("INSERT INTO audit_events(actor_id,event_type,target_type,target_id,metadata,created_at) VALUES(?,?,?,?,?,?)")
-  .run(actorId||null,eventType,targetType,targetId,JSON.stringify(metadata),now());
-}
-export function transaction(fn){db.exec("BEGIN IMMEDIATE");try{const result=fn();db.exec("COMMIT");return result;}catch(error){db.exec("ROLLBACK");throw error;}}
+export const databaseFile=(directory=process.env.KAD_DATA_DIR||"backend/data")=>resolve(directory,"kad-elevate.sqlite");
 
+export function openDatabase(directory=process.env.KAD_DATA_DIR||"backend/data"){
+  const dataDir=resolve(directory);mkdirSync(dataDir,{recursive:true,mode:0o700});
+  const databasePath=databaseFile(directory),db=new DatabaseSync(databasePath);
+  db.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL;");
+  let depth=0;
+  const transaction=fn=>{if(depth)return fn();db.exec("BEGIN IMMEDIATE");depth++;try{const result=fn();db.exec("COMMIT");return result;}catch(error){db.exec("ROLLBACK");throw error;}finally{depth--;}};
+  const version=db.prepare("PRAGMA user_version").get().user_version,used=db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table' AND name='users'").get().n>0;
+  if(version>MIGRATIONS.length){db.close();throw new Error(`This database has version ${version}, but the program knows only version ${MIGRATIONS.length}. Start the newer release, or restore the backup that was made before the upgrade.`);}
+  let upgradeCopy=null;
+  if(used&&version<MIGRATIONS.length){
+    // A complete copy before every upgrade. To go back, stop the service and put this file in place of the database.
+    upgradeCopy=resolve(dataDir,`kad-elevate.before-v${MIGRATIONS.length}.sqlite`);
+    // It gets its name only when it is complete, so that a copy that broke off is never taken for a good one.
+    if(!existsSync(upgradeCopy)){const part=`${upgradeCopy}.part`;rmSync(part,{force:true});db.prepare("VACUUM INTO ?").run(part);chmodSync(part,0o600);renameSync(part,upgradeCopy);}
+  }
+  db.exec(BASE_SCHEMA);
+  for(let next=version;next<MIGRATIONS.length;next++)transaction(()=>{MIGRATIONS[next](db);db.exec(`PRAGMA user_version=${next+1}`);});
+  const statements=new Map(),prepare=sql=>{let s=statements.get(sql);if(!s){s=db.prepare(sql);statements.set(sql,s);}return s;};
+  const one=(sql,...args)=>prepare(sql).get(...args),all=(sql,...args)=>prepare(sql).all(...args),run=(sql,...args)=>prepare(sql).run(...args);
+  const audit=(actorId,type,targetType,targetId=null,metadata={})=>{run("INSERT INTO audit_events(actor_id,event_type,target_type,target_id,metadata,created_at) VALUES(?,?,?,?,?,?)",actorId||null,type,targetType,targetId,JSON.stringify(metadata),now());};
+  return {db,one,all,run,databasePath,dataDir,transaction,audit,upgradedFrom:used&&version<MIGRATIONS.length?version:null,upgradeCopy,close:()=>{statements.clear();db.close();}};
+}

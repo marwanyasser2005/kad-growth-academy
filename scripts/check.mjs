@@ -1,65 +1,20 @@
-import {curriculum,STRICT_KAD_VIDEO_MODE,videoCandidates} from "../src/data/curriculum.mjs";
-import {questionBank} from "../src/data/questions.mjs";
-import {cases,tools,futureTracks} from "../src/data/practice.mjs";
-import {academyTracks,academyUnits,academyQuestions,academyStats} from "../src/data/academy.mjs";
-import {validYoutubeId,canonicalLessonId} from "../src/core/engine.mjs";
-import assert from "node:assert/strict";
-
-const unique=(xs,label)=>assert.equal(new Set(xs).size,xs.length,`${label} must be unique`);
-unique(curriculum.lessons.map(l=>l.id),"Lesson IDs");
-unique(curriculum.lessons.map(l=>l.youtubeId),"Video IDs");
-unique(curriculum.modules.map(m=>m.id),"Module IDs");
-let total=0;
-for(const l of curriculum.lessons){
- assert(validYoutubeId(l.youtubeId),l.id);
- assert(curriculum.modules.some(m=>m.id===l.moduleId),l.id);
- assert([5,7,10].includes(l.questionCount),l.id);
- assert.equal(questionBank[l.id]?.length,l.questionCount,l.id);
- for(const q of questionBank[l.id]){
-  assert(q.prompt.en&&q.prompt.ar&&q.explanation.en&&q.explanation.ar,q.id);
-  assert.equal(q.options.length,4,q.id);
-  unique(q.options.map(o=>o.id),q.id);
-  assert(q.options.some(o=>o.id===q.correctId),q.id);
-  assert(q.options.every(o=>o.text.en&&o.text.ar),q.id);
-  total++;
- }
- assert.equal(l.verification.playback,"not_verified_in_build_environment");
- assert.equal(l.verification.reuse,"review_required");
- assert.equal(l.captions,"unknown");
-}
-assert.equal(curriculum.modules.length,9);
-assert.equal(curriculum.lessons.length,20);
-assert.equal(total,119);
-assert.equal(cases.length,9);
-assert.equal(tools.length,9);
-assert(futureTracks.every(t=>t.visible===false&&t.status==="draft"));
-assert.equal(STRICT_KAD_VIDEO_MODE,false);
-assert.equal(academyTracks.length,5);
-assert.equal(academyUnits.length,30);
-assert.equal(Object.values(academyQuestions).flat().length,150);
-assert.deepEqual(academyStats,{tracks:5,units:30,questions:150,minutes:450});
-unique(academyUnits.map(u=>u.id),"Academy unit IDs");
-for(const unit of academyUnits){
- assert(unit.title.en&&unit.title.ar&&unit.principle.en&&unit.principle.ar,unit.id);
- assert.equal(unit.questions.length,5,unit.id);
- for(const q of unit.questions){assert(q.prompt.en&&q.prompt.ar&&q.explanation.en&&q.explanation.ar,q.id);assert.equal(q.options.length,4,q.id);}
-}
-const canonicalIds=curriculum.lessons.map(canonicalLessonId);
-unique(canonicalIds,"Canonical lesson IDs");
-for(const l of curriculum.lessons){
- assert(["ar","en"].includes(l.language),l.id);
- assert(l.application?.en?.trim()&&l.application?.ar?.trim(),l.id);
- assert(l.objectives?.length&&l.objectives.every(o=>o.en?.trim()&&o.ar?.trim()),l.id);
-}
-const publishedIds=new Set(curriculum.lessons.map(l=>l.youtubeId));
-for(const lang of ["ar","en"]){
- for(const c of videoCandidates[lang]){
-  assert(validYoutubeId(c.youtubeId),c.youtubeId);
-  assert(!publishedIds.has(c.youtubeId),c.youtubeId);
-  assert.equal(c.status,"draft");
-  assert(c.topic?.en&&c.topic?.ar,c.youtubeId);
- }
-}
-assert.equal(videoCandidates.ar.length,9);
-assert.equal(videoCandidates.en.length,11);
-console.log(JSON.stringify({release:"2.1",tracks:5,units:30,academyQuestions:150,legacyModules:9,legacyLessons:20,legacyQuestions:total,scenarios:9,tools:9,strictKadVideoMode:STRICT_KAD_VIDEO_MODE,status:"PASS"},null,2));
+// Fast checks without a browser: code, content and configuration. Run before every commit: npm run check
+import {readFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {contentFiles} from "../backend/lib/content-output.mjs";
+import {loadContent} from "../backend/lib/content-source.mjs";
+import {MAP_FILE,curriculumMap} from "./curriculum.mjs";
+import {lint} from "./lint.mjs";
+const root=resolve(import.meta.dirname,".."),read=name=>readFileSync(resolve(root,name),"utf8"),problems=[...lint()];
+let content=null;try{content=loadContent({fresh:true});contentFiles();}catch(error){problems.push(error.message);}
+if(content&&readFileSync(MAP_FILE,"utf8").replaceAll("\r\n","\n")!==curriculumMap(content))problems.push("docs/CURRICULUM_MAP.md does not match the content. Run: npm run curriculum");
+// The same security headers must stand in every place that serves the site.
+const csp=/default-src 'self'[^"\n]*/,policies={"public/_headers":read("public/_headers").match(csp)?.[0]?.trim(),"vercel.json":JSON.parse(read("vercel.json")).headers[0].headers.find(h=>h.key==="Content-Security-Policy")?.value,"backend/server.mjs":read("backend/server.mjs").match(/csp="([^"]+)"/)?.[1]};
+if(new Set(Object.values(policies)).size!==1)problems.push(`The Content-Security-Policy differs between ${Object.keys(policies).join(", ")}`);
+// Settings that the program reads must be explained in the example file.
+const example=read(".env.example"),used=new Set();for(const file of ["backend/server.mjs","backend/db.mjs","backend/backup.mjs","backend/restore.mjs","backend/bootstrap.mjs","backend/lib/ai.mjs","backend/lib/oidc.mjs","backend/lib/delivery.mjs"])for(const [name] of read(file).matchAll(/\bKAD_[A-Z_]+\b/g))used.add(name);
+for(const name of used)if(!new RegExp(`^#? ?${name}=`,"m").test(example))problems.push(`.env.example does not mention ${name}`);
+for(const [name] of example.matchAll(/^KAD_[A-Z_]*(?:KEY|SECRET|PASSWORD|SMTP_URL|WEBHOOK)=\S+/gm))problems.push(`.env.example holds a value for ${name.split("=")[0]}`);
+if(problems.length){console.error(problems.join("\n"));console.error(`\n${problems.length} problems`);process.exit(1);}
+const lessons=content.lessons.map(l=>l.lesson),count=list=>list.length;
+console.log(JSON.stringify({release:JSON.parse(read("package.json")).version,academies:count(content.academies),lessons:count(lessons),lessonHours:Math.round(lessons.reduce((n,l)=>n+l.minutes,0)/60),lessonQuestions:lessons.reduce((n,l)=>n+l.check.length,0),videoQuestions:Object.values(content.libraryQuestions).flat().length,sectorQuestions:content.sectors.reduce((n,s)=>n+s.check.length,0),simulations:count(content.simulations),cases:count(content.cases),prompts:count(content.prompts),templates:count(content.templates),glossary:count(content.glossary),guides:count(content.articles),skills:count(content.skills),departments:count(content.departments),stages:count(content.stages),careers:count(content.careers),journeys:count(content.journeys),sectors:count(content.sectors),videos:count(content.library.lessons),sources:count(content.sources),specialistReview:lessons.filter(l=>l.review==="specialist").length,status:"ok"},null,1));
