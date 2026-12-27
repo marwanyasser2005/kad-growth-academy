@@ -155,8 +155,8 @@ export function academyRecordReady(a){return requiredModules(a).every(m=>m.lesso
 
 // ---- Activity: points and minutes are added up per day and only on this record ----
 export const POINTS={read:5,lesson:15,application:10,module:30,final:60,review:8,simulation:12,activity:4,base:10,idea:10};
-export function addActivity(kind,minutes=0){
-  const day=today(),entry=state.activity[day]??={minutes:0,points:0};
+export function addActivity(kind,minutes=0,day=today()){
+  const entry=state.activity[day]??={minutes:0,points:0};
   entry.points=Math.min(5000,entry.points+(POINTS[kind]||0));entry.minutes=Math.min(1440,entry.minutes+minutes);
 }
 export const weekStart=(date=new Date())=>{const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return d;}; // Sunday, the first work day in Egypt

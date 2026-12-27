@@ -31,7 +31,7 @@ export function browserKit(browser,problems){
     page.on("pageerror",error=>note(`page error: ${error.message}`));page.on("console",message=>{if(message.type()==="error"&&!/Failed to load resource/.test(message.text()))note(`console: ${message.text().slice(0,300)}`);});
     page.on("response",r=>{if(r.status()>=400)note(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname}`);});
     await page.goto(`${base}/${path?`#${path}`:""}`);await page.waitForSelector("#main h1");
-    if(!state&&await page.locator('[data-action="pick-language"]').count()){await page.click(`[data-action="pick-language"][data-value="${language}"]`);await page.waitForSelector('[data-action="setup-skip"]');if(!setup)await page.click('[data-action="setup-skip"]');await settle(page);}
+    if(!state&&await page.locator('[data-action="pick-language"]').count()){await page.click(`[data-action="pick-language"][data-value="${language}"]`);await page.waitForSelector('[data-action="setup-skip"],form');if(!setup&&await page.locator('[data-action="setup-skip"]').count())await page.click('[data-action="setup-skip"]');await settle(page);}
     if(user){await go(page,"/signin");await page.fill("#si-email",`${user}@example.com`);await page.fill("#si-password",password);await page.click('form[data-form="signin"] [type="submit"]');await page.waitForFunction(()=>!location.hash.includes("signin"));await settle(page);}
     return page;
   }

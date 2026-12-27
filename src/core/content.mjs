@@ -19,10 +19,12 @@ function index(){
   for(const key of ["academies","tracks","lessons","skills","departments","stages","sectors","simulations"])maps[key]=new Map(catalog[key].map(item=>[item.id,item]));
   catalog.modules=new Map(catalog.academies.flatMap((a,ai)=>a.modules.map((m,mi)=>[`${a.id}.${m.id}`,{...m,academy:a,key:`${a.id}.${m.id}`,number:mi+1,order:ai}])));
 }
-export async function loadCatalog(){
+async function readCatalog(){
   Object.assign(catalog,await loadFile("catalog.json"));for(const lesson of catalog.lessons)lesson.file=`${lesson.academy}.${lesson.module}.json`;
   index();return catalog;
 }
+let reading=null;
+export const loadCatalog=()=>reading??=readCatalog().catch(error=>{reading=null;throw error;});
 export async function loadDetails(){
   if(details)return details;
   const file=await loadFile("details.json");

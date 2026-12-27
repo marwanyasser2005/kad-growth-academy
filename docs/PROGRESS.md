@@ -62,6 +62,9 @@ Branch: `claude/compassionate-ramanujan-41f6ho` (pull request 1). Never merge or
 | With reduced motion, a transition of 0.01 ms ran on every nested element. On a slow computer the open menu had no readable text for some frames. CI found it | Done: no transitions with reduced motion |
 | Arabic pages said "7 يومًا" instead of "7 أيام", and similar | Done, with a check of every page and every content text |
 | Two of four recommended Arabic font weights were missing | Done: all four, measured without a loss of speed |
+| The extra font weights made the first visit 0.3 s slower in Lighthouse | Done: the first page and its fonts load side by side, 2.3 s again |
+| On a new device, finished lessons counted no learning time. On the same device they counted 25 minutes instead of 15 | Done, with tests |
+| A link to a page with parameters lost them when somebody opened the academy for the first time | Done, with a test |
 | The checks missed a name that was used without importing it | Done: `npm run check` finds it |
 | No way to recover a password without an administrator, to link a document to evidence, or to add a recording | Done |
 

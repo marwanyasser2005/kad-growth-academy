@@ -58,7 +58,7 @@ window.addEventListener("pagehide",()=>{leavePlace();try{sessionStorage.setItem(
 async function render({keep=false,fields=true,focus="",local=false}={}){
   const next=parse();
   if(next.moved!==undefined){location.replace(`#${next.moved}`);return;}
-  if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
+  if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:String(next.query)?`${next.path}?${next.query}`:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
   else setRoute(next);
   const mine=++ticket,same=keep&&drawn===location.hash;document.body.classList.remove("nav-open");
   const moved=!same&&!keep;if(moved){leavePlace();current?.leave?.();current=null;}
@@ -159,16 +159,18 @@ onSave(ok=>{if(!ok&&!warned){warned=true;toast(T("This browser cannot save. Expo
 
 async function start(){
   // The page and its data travel together with the catalog, not one after the other.
-  const quiet=job=>job?.catch(()=>{}),opened=await openRecord(rememberedAccount());applyAppearance();
-  if(state.language){quiet(loadFile("details.json"));quiet(parse().row?.load());}else quiet(PAGES["/welcome"]());
+  const quiet=job=>job?.catch(()=>{}),opened=await openRecord(rememberedAccount()),first=!state.language;applyAppearance();
+  if(state.language){quiet(loadFile("details.json"));quiet(parse().row?.load());}else await render();
   try{await loadCatalog();}catch{app.innerHTML=`<main class="main" id="main">${failure(new ContentError("offline"))}</main>`;return;}
-  await render();
+  if(!first)await render();
+  // On a first visit the connection waits until the page is there. The language question does not need it.
+  const idle=globalThis.requestIdleCallback||(fn=>setTimeout(fn,300));if(!state.language)await new Promise(ready=>idle(ready,{timeout:1500}));
   if(opened.restored)toast(T("Your record was restored from the copy in this browser.","تمت استعادة سجلك من النسخة المحفوظة في هذا المتصفح."));
   const result=await connect();
   if(result==="ended")toast(T("Your session has ended. Sign in again to open your team record.","انتهت جلستك. سجّل الدخول مرة أخرى لفتح سجل الفريق."));
-  if(result!=="personal")redraw({fields:false});
+  if(result!=="personal"&&state.language)redraw({fields:false});
   setInterval(()=>{if(team.user&&state.teamQueue.length)flushQueue().catch(()=>{});},30000);
-  const idle=globalThis.requestIdleCallback||(fn=>setTimeout(fn,600));idle(()=>loadDetails().then(d=>setJourneys(d.journeys)).catch(()=>{}));
+  idle(()=>loadDetails().then(d=>setJourneys(d.journeys)).catch(()=>{}));
   if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!["0"].includes(new URLSearchParams(location.search).get("sw")))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 start();

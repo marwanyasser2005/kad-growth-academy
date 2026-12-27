@@ -1,7 +1,8 @@
 // Browser side of Team mode. The server is the source of truth for team records; work done while
 // the connection is down waits in the account record and is sent later.
+import {localDay} from "./dom.mjs";
 import {addTeamContent,applyDepartments,lessonCard} from "./content.mjs";
-import {forgetAccountRecord,openRecord,persist,rememberedAccount,passMark,setRules,state,teamFacts,upsertProgress} from "./store.mjs";
+import {addActivity,forgetAccountRecord,isDone,openRecord,passMark,persist,rememberedAccount,setRules,state,teamFacts,upsertProgress} from "./store.mjs";
 import {serverNotices} from "./notices.mjs";
 
 export const team={available:false,checked:false,user:null,permissions:[],data:null,csrf:"",expired:false,offline:false,features:{},company:null};
@@ -31,6 +32,8 @@ function mergeServerProgress(rows){
   const pending=new Set((state.teamQueue||[]).map(item=>item.unitId));
   for(const row of rows){
     if(pending.has(row.unit_id))continue;
+    // A lesson that was finished on another device counts here on the day it was finished, once.
+    if(row.completed_at&&lessonCard(row.unit_id)&&!state.unitProgress[row.unit_id]?.completedAt&&!isDone(row.unit_id)){const day=localDay(new Date(row.completed_at));addActivity("read",0,day);addActivity("application",0,day);addActivity("lesson",lessonCard(row.unit_id).minutes,day);}
     Object.assign(upsertProgress(row.unit_id),{readConfirmed:Boolean(row.read_confirmed),application:row.application,bestScore:row.best_score,completedAt:row.completed_at});
     if(row.best_score>=passMark(row.unit_id))state.reviews[row.unit_id]??={at:row.completed_at||row.updated_at};
   }

@@ -47,7 +47,7 @@ Old addresses from releases 1 to 3 are redirected by the table `MOVED`.
 
 ## Loading
 
-The first view needs the page, one style sheet, about 90 KiB of script (before compression), two preloaded fonts (other weights follow when a page uses them) and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
+The first view needs the page, one style sheet, about 97 KiB of script (before compression, with the page of the first visit), two preloaded fonts (other weights follow when a page uses them) and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
 
 ## The record
 

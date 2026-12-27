@@ -7,17 +7,19 @@ import {UNIT_APPLICATION_MIN} from "./engine.mjs";
 import {addActivity,isDone,passMark,persist,rules,state,upsertProgress} from "./store.mjs";
 import {TeamError,enqueue,flushQueue,mark,refreshTeam,request,signedIn} from "./team.mjs";
 
+// Reading and writing count five minutes each when they happen. The rest of the planned time comes with completion.
+const PART=5;
 function finish(id,before){
-  if(!before&&isDone(id)){const p=upsertProgress(id);p.completedAt??=new Date().toISOString();addActivity("lesson",lessonCard(id)?.minutes||15);}
+  if(!before&&isDone(id)){const p=upsertProgress(id);p.completedAt??=new Date().toISOString();addActivity("lesson",Math.max(0,(lessonCard(id)?.minutes||15)-2*PART));}
 }
 export function confirmRead(id,value=true){
-  const before=isDone(id),p=upsertProgress(id);if(value&&!p.readConfirmed)addActivity("read",5);
+  const before=isDone(id),p=upsertProgress(id);if(value&&!p.readConfirmed)addActivity("read",PART);
   p.readConfirmed=value;finish(id,before);persist();
   if(signedIn()&&enqueue("progress",id,{readConfirmed:value}))flushQueue().catch(()=>{});
 }
 export function saveApplication(id,text){
   const before=isDone(id),p=upsertProgress(id),first=(p.application||"").trim().length<UNIT_APPLICATION_MIN&&text.trim().length>=UNIT_APPLICATION_MIN;
-  p.application=text.slice(0,4000);if(first)addActivity("application",5);finish(id,before);
+  p.application=text.slice(0,4000);if(first)addActivity("application",PART);finish(id,before);
   if(state.unitDrafts[id])delete state.unitDrafts[id].application;persist();
   if(signedIn()&&enqueue("progress",id,{application:p.application}))flushQueue().catch(()=>{});
 }

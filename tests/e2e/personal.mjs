@@ -10,6 +10,7 @@ export const checks={
   async "first visit: language, four answers, a first lesson with a reason"({open}){
     const page=await open(site.url,{setup:true});await page.fill("#w-name","Mona");await page.selectOption("#w-department","mep");await page.selectOption("#w-stage","senior");await page.selectOption("#w-time","90");await page.click('form[data-form="setup"] [type="submit"]');await settle(page);
     assert.match(await text(page,"h1"),/Mona/);assert.match(await text(page,"#main .page-head p"),/MEP/);assert.equal(await page.locator(".next h2").count(),1);assert((await text(page,".next p")).length>8,"the first step says why");assert(await page.locator("#main .row").count()>=3);
+    const deep=await open(site.url,{path:"/search?q=RFI"});assert.match(deep.url(),/search\?q=RFI/,"a link from a colleague leads to its page after the questions");await deep.close();
     const main=await page.locator("#main").innerText();assert(!/\b0%/.test(main.split("Your week")[0]),"no empty statistics on the first day");await page.click(".next .btn");await settle(page);assert.match(page.url(),/#\/lesson\//);
   },
   async "a lesson in any order: drafts, language switch, wrong answers, pass, completion"({open}){
@@ -19,7 +20,7 @@ export const checks={
     await page.click('[data-action="save-application"]');await settle(page);await page.click('form[data-form="lesson-check"] [type="submit"]');await settle(page);assert.equal(await page.locator("#check-result").count(),0,"open questions are named first");
     await answer(page,"lesson",l.check,2);await page.click('form[data-form="lesson-check"] [type="submit"]');await settle(page);assert.match(await text(page,"#check-result"),/40%/);assert.equal(await page.locator("#check .option.right").count(),2,"right answers stay hidden after a first failure");assert(await page.locator("#check .answer-note").count()===5);
     await page.click('[data-action="lesson-retry"]');await settle(page);await answer(page,"lesson",l.check);await page.click('form[data-form="lesson-check"] [type="submit"]');await settle(page);assert.match(await text(page,"#check-result"),/100%/);
-    await page.click('[data-action="confirm-read"]');await settle(page);const p=(await saved(page)).unitProgress["connect-listen"];assert(p.completedAt&&p.bestScore===100&&p.attempts.length===2);await go(page,"/academies/soft");const size=content.academies.find(a=>a.id==="soft").modules.flatMap(m=>m.lessons).length;assert.match(await page.locator("#main").innerText(),new RegExp(`1 / ${size}|1 of ${size}`));
+    await page.click('[data-action="confirm-read"]');await settle(page);const p=(await saved(page)).unitProgress["connect-listen"];assert(p.completedAt&&p.bestScore===100&&p.attempts.length===2);assert.equal(Object.values((await saved(page)).activity).reduce((sum,d)=>sum+d.minutes,0),l.minutes,"a finished lesson counts its planned time, not more");await go(page,"/academies/soft");const size=content.academies.find(a=>a.id==="soft").modules.flatMap(m=>m.lessons).length;assert.match(await page.locator("#main").innerText(),new RegExp(`1 / ${size}|1 of ${size}`));
   },
   async "every type of question and activity works with clicks"({open}){
     const page=await open(site.url),types=new Set(),wanted=["multi","order","match"].map(t=>lessons.find(l=>l.check.some(q=>q.type===t)).id);

@@ -42,6 +42,8 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
   const outputs=meta=>Object.entries(meta.outputs).map(([path,info])=>({path:relative(outdir,resolve(root,path)).replaceAll("\\","/"),...info}));
   const jsOut=outputs(js.metafile),entry=jsOut.find(o=>o.entryPoint==="src/app.mjs"),byPath=new Map(jsOut.map(o=>[o.path,o]));
   const firstLoad=new Set();const follow=path=>{if(firstLoad.has(path))return;firstLoad.add(path);for(const i of byPath.get(path)?.imports||[])if(i.kind==="import-statement")follow(relative(outdir,resolve(root,i.path)).replaceAll("\\","/"));};follow(entry.path);
+  // The page of the very first visit is small and loads together with the frame, so that nothing waits in a row.
+  follow(jsOut.find(o=>o.entryPoint==="src/pages/welcome.mjs").path);
   const styles=outputs(css.metafile).find(o=>o.path.endsWith(".css")).path,fonts=outputs(css.metafile).filter(o=>o.path.endsWith(".woff2")).map(o=>o.path);
   const font=name=>fonts.find(path=>path.includes(name));
 
@@ -56,7 +58,7 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
     `<link rel="preload" href="content/${contentHash}/catalog.json" as="fetch" crossorigin="anonymous">`
   ].join("\n  ");
   const page=(await readFile(resolve(root,"index.html"),"utf8")).replace("<!--build:head-->",head).replace("<!--build:script-->",`<script type="module" src="${entry.path}"></script>`)
-    .replace("%FONT_AR%",font("plex-arabic-400")).replace("%FONT_EN%",font("jakarta-latin-")||font("jakarta-latin"));
+    .replace("%FONT_AR%",font("plex-arabic-400")).replace("%FONT_AR_TITLE%",font("plex-arabic-700")).replace("%FONT_EN%",font("jakarta-latin-")||font("jakarta-latin"));
   await writeFile(resolve(outdir,"index.html"),page);
 
   // Offline copy: the shell and every page chunk are stored at install, lessons when they are first opened.

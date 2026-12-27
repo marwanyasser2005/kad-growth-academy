@@ -35,6 +35,16 @@ export const checks={
     const language=i%2?"en":"ar",page=await open(team.url,{user,password:PASSWORD,language,colorScheme:i%2?"dark":"light"}),found=[];for(const route of routes){await page.setViewportSize({width:1366,height:900});await go(page,route);await inspect(page,`${user} ${route}`);await accessible(page,route,found);await fits(page,`${user} ${route}`);await accessible(page,`${route} at 1920 px`,found);await page.setViewportSize({width:390,height:820});await settle(page);await accessible(page,`${route} at 390 px`,found);}assert.deepEqual([...new Set(found)],[]);
     await page.click('.head [data-action="language"]').catch(()=>{});await settle(page);
   }])),
+  async "the fonts load, and sizes and line heights follow the type scale"({open}){
+    const between=(value,[low,high],what)=>assert(value>=low&&value<=high,`${what}: ${value}, expected ${low} to ${high}`);
+    for(const language of ["ar","en"])for(const width of [1366,390]){
+      const page=await open(site.url,{language,viewport:{width,height:900},...(width<800?{isMobile:true,hasTouch:true}:{})}),phone=width<800,where=`${language} ${width}`;await go(page,"/lesson/connect-listen");await page.evaluate(()=>document.fonts.ready);
+      const m=await page.evaluate(()=>{const px=(s,p="fontSize")=>{const e=[...document.querySelectorAll(s)].find(x=>x.offsetParent);return e?parseFloat(getComputedStyle(e)[p]):null;},text=[...document.querySelectorAll("#main *")].filter(e=>e.offsetParent&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+        return {fonts:[...document.fonts].filter(f=>f.status==="loaded").map(f=>`${f.family.replace(/"/g,"")} ${f.weight}`),h1:px("#main h1"),h2:px("#main h2"),body:px("#main .prose"),line:px("#main .prose","lineHeight")/px("#main .prose"),field:px("#main textarea"),small:Math.min(...text.map(e=>parseFloat(getComputedStyle(e).fontSize))),spaced:text.filter(e=>getComputedStyle(e).letterSpacing!=="normal").length};});
+      const need=language==="ar"?["100 400","600","700 900"].map(w=>`IBM Plex Sans Arabic ${w}`):["Plus Jakarta Sans 200 800"];for(const f of need)assert(m.fonts.some(x=>x.startsWith(f)),`${where}: ${f} did not load, only ${m.fonts}`);
+      between(m.h1,phone?[24,28]:[28,34],`${where} page heading`);between(m.h2,phone?[20,22]:[22,26],`${where} section heading`);between(m.body,[16,18],`${where} body`);between(m.line,language==="ar"?[1.75,2]:[1.5,1.7],`${where} line height`);between(m.field,[16,18],`${where} form text`);between(m.small,[12.5,18],`${where} smallest text`);if(language==="ar")assert.equal(m.spaced,0,`${where}: letter spacing breaks Arabic`);
+    }
+  },
   async "every link inside the academy leads to a page"({open}){
     const page=await open(site.url);for(const route of ["/","/academies","/academies/soft","/tracks/lead","/knowledge","/resources","/practice","/skills","/career","/help","/about","/lesson/connect-listen","/lesson/aie-rfi","/knowledge/sectors/healthcare","/knowledge/departments/mep","/onboarding"]){await go(page,route);for(const l of await inspect(page,route))known.add(l);}
     for(const id of ["lead","digital","ai","aieng","practice","pm","data","security","business","innovation","onboarding"])known.add(`/academies/${id}`);

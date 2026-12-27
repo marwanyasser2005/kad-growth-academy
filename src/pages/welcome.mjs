@@ -1,5 +1,5 @@
 import {esc} from "../core/dom.mjs";
-import {catalog} from "../core/content.mjs";
+import {catalog,loadCatalog} from "../core/content.mjs";
 import {navigate,on,refresh} from "../core/kit.mjs";
 import {T,number,persist,route,state,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -13,6 +13,8 @@ export const departmentOptions=(current=state.profile.department)=>[["",T("Choos
 export const timeOptions=()=>[30,60,90,120,180].map(n=>[n,T(`${number(n)} minutes a week`,`${number(n)} دقيقة أسبوعيًا`)]);
 export const page={
   bare:true,title:()=>T("Welcome","مرحبًا"),
+  // The language question needs no content. The questions after it do.
+  load(){return state.language?loadCatalog():null;},
   view(){
     if(!state.language)return `<main class="welcome" id="main" tabindex="-1">${`<div class="welcome-side">${sheet}<img src="assets/kad-wordmark.png" width="240" height="93" alt="KAD"><div><strong>تعلّم. طبّق. ارتقِ.<br><span lang="en" dir="ltr" class="ltr">Learn. Apply. Elevate.</span></strong></div></div>`}<div class="welcome-main"><h1 tabindex="-1">اختر لغتك<br><span lang="en" dir="ltr">Choose your language</span></h1><div class="pick"><button type="button" data-action="pick-language" data-value="ar" lang="ar" dir="rtl"><b>العربية</b><span class="muted small">يمكنك تغييرها في أي وقت</span></button><button type="button" data-action="pick-language" data-value="en" lang="en" dir="ltr"><b>English</b><span class="muted small">You can change it at any time</span></button></div></div></main>`;
     return `<main class="welcome" id="main" tabindex="-1">${side()}<div class="welcome-main"><div class="stack s"><h1 tabindex="-1">${T("Set up your path","جهّز مسارك")}</h1><p class="soft">${T("Four answers let the academy suggest the right first lessons. You can change them later in your profile.","أربع إجابات تساعد الأكاديمية على اقتراح الدروس الأولى المناسبة. ويمكنك تغييرها لاحقًا من ملفك الشخصي.")}</p></div>
@@ -25,7 +27,9 @@ export const page={
 };
 const done=()=>{state.prefs.setup=true;persist();navigate(target());};
 on({
-  "click pick-language":el=>{state.language=el.dataset.value;persist();if(state.prefs.setup)return navigate(target());if(route.path!=="/welcome"||!location.hash.startsWith("#/welcome"))return navigate(`/welcome${target()==="/"?"":`?to=${encodeURIComponent(target())}`}`);return refresh({focus:"h1"});},
+  "click pick-language":el=>{state.language=el.dataset.value;persist();
+    // Somebody who came to sign in, or to choose a new password, does that first.
+    if(state.prefs.setup||target().startsWith("/signin"))return navigate(target());if(route.path!=="/welcome"||!location.hash.startsWith("#/welcome"))return navigate(`/welcome${target()==="/"?"":`?to=${encodeURIComponent(target())}`}`);return refresh({focus:"h1"});},
   "submit setup":()=>{state.profile.name=document.getElementById("w-name").value.trim().slice(0,80);state.profile.department=document.getElementById("w-department").value;state.profile.role=document.getElementById("w-stage").value;state.profile.weeklyGoal=Number(document.getElementById("w-time").value)||60;done();},
   "click setup-skip":done
 });
