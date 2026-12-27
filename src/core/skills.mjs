@@ -36,3 +36,14 @@ export function skillStatus({skill,lessons,progress={},target=null,self=null,rec
   const working=verified?.level??(self?Math.min(self.level,Math.max(self.level-1,knowledge,1)):knowledge);
   return {skill,target:target?.level||0,basis:target?.basis||null,verified,self,knowledge,practice,passed:passed.length,total:own.length,confidence,sources,working,gap:Math.max(0,(target?.level||0)-working),estimated:!verified};
 }
+// What people want to do more of. Each interest names the skills that belong to it.
+export const INTERESTS=[
+  {id:"depth",title:{en:"Go deeper in my discipline",ar:"التعمق في تخصصي"},skills:["design-process","coordination","quality","site-support"]},
+  {id:"lead",title:{en:"Lead people",ar:"قيادة الناس"},skills:["leading-people","coaching","collaboration"]},
+  {id:"projects",title:{en:"Run projects",ar:"إدارة المشروعات"},skills:["planning-control","risk-change"]},
+  {id:"clients",title:{en:"Work with clients",ar:"العمل مع العملاء"},skills:["client-service","negotiation","presenting"]},
+  {id:"digital",title:{en:"Digital tools and automation",ar:"الأدوات الرقمية والأتمتة"},skills:["automation","spreadsheets","digital-engineering"]},
+  {id:"ai",title:{en:"Work with AI",ar:"العمل بالذكاء الاصطناعي"},skills:["prompting","ai-engineering","ai-literacy"]},
+  {id:"teach",title:{en:"Teach and mentor",ar:"التعليم والإرشاد"},skills:["coaching","presenting"]},
+  {id:"improve",title:{en:"Improve how we work",ar:"تحسين طريقة عملنا"},skills:["process-improvement","innovation","transformation"]}
+];

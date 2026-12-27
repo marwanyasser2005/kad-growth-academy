@@ -4,6 +4,7 @@ level: L3
 data: confidential
 input: text
 format: table
+tool: files
 title: Extract requirements with clause numbers || استخرج الاشتراطات بأرقام البنود
 purpose: Build a list that can be checked line by line. || بناء قائمة يمكن مراجعتها سطرًا بسطر.
 when: A new specification or brief arrives. || عند وصول مواصفات أو موجز جديد.
@@ -24,6 +25,7 @@ level: L3
 data: confidential
 input: table
 format: table
+tool: sheet
 title: Group revision changes || اجمع تغييرات الإصدار
 purpose: Turn a comparison list into actions for each discipline. || تحويل قائمة مقارنة إلى إجراءات لكل تخصص.
 when: After a text comparison or drawing overlay. || بعد مقارنة نصوص أو تراكب لوحات.
@@ -44,6 +46,7 @@ level: L1
 data: internal
 input: text
 format: text
+tool: files
 title: Summarize for one reader || لخّص لقارئ واحد
 purpose: Give a person what they need for a decision. || إعطاء الشخص ما يحتاجه للقرار.
 when: A long report must reach a busy person. || عندما يجب أن يصل تقرير طويل لشخص مشغول.
@@ -65,6 +68,7 @@ level: L3
 data: confidential
 input: text
 format: table
+tool: files
 title: Find contradictions between two documents || اكتشف التعارض بين مستندين
 purpose: Compare two extracts on the same topic. || مقارنة جزأين عن الموضوع نفسه.
 when: Specification, BOQ or minutes may disagree. || عندما قد تختلف المواصفات أو الكميات أو المحاضر.

@@ -105,6 +105,7 @@ level: L2
 data: public
 input: notes
 format: text
+tool: image
 title: Describe a mood image || صف صورة إلهام
 purpose: Write a clear image prompt for mood, not for design. || كتابة وصف صورة للأجواء وليس للتصميم.
 when: Early concept talks inside the team. || في نقاشات الفكرة الأولى داخل الفريق.

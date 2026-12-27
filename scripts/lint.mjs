@@ -1,4 +1,4 @@
-// A small static check: files that do not parse, imports that do not exist and imports that nobody uses. Run by "npm run check"; "--fix" removes unused imports.
+// A small static check: files that do not parse, imports that do not exist, that nobody uses or that are missing. Run by "npm run check"; "--fix" removes unused imports.
 import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
@@ -14,6 +14,10 @@ export function lint({fix=false}={}){
     for(const m of s.matchAll(/^export \{([^}]+)\}/gm))for(const x of m[1].split(","))names.add(x.trim().split(" as ").at(-1));
     if(/^export default/m.test(s))names.add("default");return [f,names];
   }));
+  // Shortening renames every declared and imported name. A name of our own modules that survives was never imported.
+  const names=[...new Set([...exported.values()].flatMap(set=>[...set]))].filter(n=>n.length>2&&n!=="default"&&!(n in globalThis)&&!["alert","input","select","stop","textarea"].includes(n)),free=new RegExp(`(?:(?<![\\w$.<"'/ -])|(?<=\\b(?:return|await|typeof|in|of|case|new|throw|else) ))(${names.join("|")})(?=\\(|\\.[a-zA-Z]|\\?\\.)`,"g");
+  const isMethod=(code,at)=>{let depth=0;for(let i=at;i<code.length;i++){if(code[i]==="(")depth++;else if(code[i]===")"&&!--depth)return code[i+1]==="{";}return false;};
+  for(const [file,source] of text)try{const {code}=transformSync(source,{format:"esm",target:"es2022",minify:true,charset:"utf8",logLevel:"silent"});for(const name of new Set([...code.matchAll(free)].filter(m=>code[m.index+m[1].length]!=="("||!isMethod(code,m.index+m[1].length)).map(m=>m[1])))problems.push(`${file}: ${name} is used but not imported`);}catch{}
   const path=(from,rel)=>{const p=from.split("/").slice(0,-1);for(const part of rel.split("/")){if(part==="..")p.pop();else if(part!==".")p.push(part);}return p.join("/");};
   for(const [file,source] of text){
     const body=source.replace(/^import .*$/gm,"");let next=source;

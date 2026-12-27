@@ -7,7 +7,7 @@ import {icon} from "../ui/icons.mjs";
 import {alert,button,copyText,field,levelName,pageHead,rows,section,segments,textarea,ticks} from "../ui/components.mjs";
 import {markButton} from "../ui/learning.mjs";
 import {missing} from "./missing.mjs";
-import {DATA,GROUPS,ownDialog} from "./prompts.mjs";
+import {DATA,GROUPS,ownDialog,TOOLS} from "./prompts.mjs";
 
 let item=null,language="";
 const values=id=>state.prompts.values[id]??={};
@@ -28,7 +28,7 @@ export const page={
     ${section(T("Check the answer","راجع الإجابة"),ticks(x.checks,"check"))}
     </div><aside class="stack l"><section class="card stack"><div><h2 style="font-size:var(--t-card)">${T("When to use it","متى تستخدمه")}</h2><p class="small soft">${esc(tr(x.when))}</p></div><div><h2 style="font-size:var(--t-card)">${T("What you should get","ما الذي تتوقعه")}</h2><p class="small soft">${esc(tr(x.output))}</p></div><div><h2 style="font-size:var(--t-card)">${T("Common mistake","خطأ شائع")}</h2><p class="small soft">${esc(tr(x.mistake))}</p></div></section>
     <section class="card stack"><h2 style="font-size:var(--t-card)">${T("If the answer is not good","إذا لم تكن الإجابة جيدة")}</h2>${ticks([].concat(x.improve||[]),"arrow-right","small")}</section>
-    <p class="tiny muted">${T("Level","المستوى")}: ${levelName(x.level)}. ${T("Which AI tools you may use is decided by your company.","الأدوات المسموح بها تحددها شركتك.")}</p></aside></div></div>`;
+    <p class="tiny muted">${T("Level","المستوى")}: ${levelName(x.level)}. ${T("Works best with","يعمل أفضل مع")}: ${TOOLS()[x.tool]}. ${T("Which AI tools you may use is decided by your company.","الأدوات المسموح بها تحددها شركتك.")}</p></aside></div></div>`;
   },
   after({id},x){if(x)remember("prompt",id);},leave(){language="";}
 };

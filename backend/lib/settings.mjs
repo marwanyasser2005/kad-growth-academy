@@ -2,7 +2,7 @@
 import {clean,httpsLink,integer,isObject,oneOf,pair,parse,reject,strings} from "./http.mjs";
 import {now} from "../db.mjs";
 import {RULES} from "../../src/core/assess.mjs";
-const FEATURES={mentoring:true,workshops:true,ideas:true,directory:true,documents:true,ai:false,mail:false,teams:false};
+const FEATURES={mentoring:true,workshops:true,ideas:true,directory:true,documents:true,ai:false,mail:false,teams:false,calendar:false};
 const DEFAULTS={company:{profile:{},onboarding:{},privacy:{},policies:[]},features:FEATURES,skillTargets:{},departments:{changes:{},added:[],stages:{}},ai:{dailyLimit:40,notice:{en:"",ar:""}},
   tests:{...RULES},retention:{notifications:180,audit:0,aiUsage:0}};
 export function createSettings({one,run,audit},library){

@@ -4,7 +4,7 @@ import test,{after,before} from "node:test";
 import assert from "node:assert/strict";
 import {permissionsOf} from "../backend/lib/roles.mjs";
 import {PEOPLE,startTeam} from "./helpers/team.mjs";
-const PUBLIC=new Set(["GET /api/health","POST /api/auth/login","GET /api/verify/:code","GET /api/me"]);
+const PUBLIC=new Set(["GET /api/health","POST /api/auth/login","GET /api/verify/:code","GET /api/me","POST /api/auth/recover","POST /api/auth/reset","GET /api/calendar/learning.ics"]);
 let t;before(async()=>{t=await startTeam();});after(()=>t.stop());
 const path=route=>route.pattern.replace(":kind","lesson").replace(":key","company").replace(":tool","assistant").replace(/:\w+/g,"missing");
 

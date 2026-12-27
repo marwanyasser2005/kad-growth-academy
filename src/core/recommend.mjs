@@ -1,8 +1,8 @@
 // Rule-based recommendations. Every item carries the reasons that put it there, so a learner can judge them.
 import {lessonDone} from "./engine.mjs";
-const WEIGHTS={assigned:100,overdue:40,pinned:60,onboarding:45,missed:35,gap:22,department:20,stage:14,goal:18,sector:8,next:10,started:16};
+const WEIGHTS={assigned:100,overdue:40,pinned:60,onboarding:45,missed:35,gap:22,department:20,stage:14,goal:18,sector:8,interest:7,next:10,started:16};
 
-export function recommend({lessons,progress={},department=null,stage=null,statuses={},assignments=[],pinned=[],hidden=[],missed={},goalSkills=[],sectors=[],journey=[],order=[],today=""}){
+export function recommend({lessons,progress={},department=null,stage=null,statuses={},assignments=[],pinned=[],hidden=[],missed={},goalSkills=[],sectors=[],interests=[],journey=[],order=[],today=""}){
   const byId=new Map(lessons.map(l=>[l.id,l])),done=id=>lessonDone(progress[id]),scores=new Map();
   const add=(id,code,points,params={})=>{
     const lesson=byId.get(id);if(!lesson||done(id))return;
@@ -23,6 +23,7 @@ export function recommend({lessons,progress={},department=null,stage=null,status
     // A gap may move a lesson forward only when its level suits the career stage.
     const fits=!stage||stage.levels.includes(lesson.level)||Number(lesson.level[1])<=Number(stage.levels.at(-1)[1]);
     for(const status of gaps)if(fits&&lesson.skills.includes(status.skill))add(lesson.id,"gap",WEIGHTS.gap*Math.min(status.gap,3)/3*(lesson.skills[0]===status.skill?1:.6),{skill:status.skill,gap:status.gap});
+    for(const interest of interests)if(fits&&interest.skills.includes(lesson.skills[0]))add(lesson.id,"interest",WEIGHTS.interest,{interest:interest.id});
     for(const skill of goalSkills)if(lesson.skills.includes(skill))add(lesson.id,"goal",WEIGHTS.goal,{skill});
     if((progress[lesson.id]?.bestScore||progress[lesson.id]?.readConfirmed||progress[lesson.id]?.application)&&!done(lesson.id))add(lesson.id,"started",WEIGHTS.started);
   }

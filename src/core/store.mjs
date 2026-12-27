@@ -5,7 +5,7 @@ import {academy,academyLessons,catalog,department as findDepartment,lessonCard,s
 import {localDay,today} from "./dom.mjs";
 import {deleteSnapshot,readSnapshot,writeSnapshot} from "./idb.mjs";
 import {recommend} from "./recommend.mjs";
-import {skillStatus,skillTargets} from "./skills.mjs";
+import {INTERESTS,skillStatus,skillTargets} from "./skills.mjs";
 import {STORAGE_KEY,accountKey,freshState,loadState,recoverStorage,saveState,storageStatus,validateImport} from "./state.mjs";
 
 export let state=freshState();
@@ -142,7 +142,7 @@ export function recommendations(){
   const order=catalog.academies.flatMap(a=>a.modules.flatMap(m=>m.lessons));
   return recommend({lessons:catalog.lessons,progress:state.unitProgress,department:myDepartment(),stage:myStage(),statuses:myStage()||Object.keys(state.selfSkills).length?statuses():{},
     assignments:teamFacts.assignments.filter(a=>a.status==="assigned"&&a.lesson),pinned:state.plan.pinned,hidden:state.plan.hidden,missed:missedLessons(),
-    goalSkills:state.plan.goals.filter(g=>!g.done&&g.skill).map(g=>g.skill),sectors:mySectors().map(s=>s.lessons),journey:journeyLessons(),order,today:today()});
+    goalSkills:state.plan.goals.filter(g=>!g.done&&g.skill).map(g=>g.skill),sectors:mySectors().map(s=>s.lessons),interests:INTERESTS.filter(i=>state.plan.interests.includes(i.id)),journey:journeyLessons(),order,today:today()});
 }
 export function academyState(a){
   const lessons=academyLessons(a),done=lessons.filter(l=>isDone(l.id)).length;

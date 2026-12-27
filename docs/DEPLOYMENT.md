@@ -16,6 +16,8 @@ Default state of the optional parts:
 | Mentoring, workshops, ideas, directory, documents | On | Administrator can switch each one off |
 | AI service, search by meaning | Off | Server settings, then the administrator |
 | Email, Teams channel | Off | Server settings, then the administrator |
+| Password link by email | Off | Comes with email |
+| Private calendar addresses | Off | Administrator |
 | Single sign-on | Off | Server settings |
 
 ## Personal mode (static site)
@@ -96,7 +98,9 @@ This was tested against a local test provider, not against a real Entra ID tenan
 
 **Teams.** Create a workflow of the type "Post to a channel when a webhook request is received" and set its address as `KAD_TEAMS_WEBHOOK`. The channel receives new lessons, articles for everybody and workshops, without names.
 
-**Calendar.** No connection is needed. Learning times, mentoring meetings and workshops are offered as calendar files for Outlook, Google Calendar and phones.
+**Forgotten passwords.** As soon as email is switched on, the sign-in page offers a link by email. It works once, for 30 minutes. Without email, an administrator gives a new temporary password.
+
+**Calendar.** Learning times, mentoring meetings and workshops can be downloaded as calendar files without any connection. An administrator can also allow **private calendar addresses** in **Features and AI**. Outlook then reads due dates, workshops and meetings by itself. The server must be reachable for the calendar service, and the address works without signing in, so it is off by default.
 
 ## Before the first employee signs in
 
@@ -119,4 +123,4 @@ This was tested against a local test provider, not against a real Entra ID tenan
 3. Restart the service. It keeps the site in memory, so a new build is visible only after a restart. The database is upgraded at the start, after a copy was made.
 4. Open pages offer to reload when they need a file of the old version. Saved work stays.
 
-Going back: stop the service, install the earlier version, and restore the backup or the automatic copy `kad-elevate.before-v7.sqlite`. Work saved after the upgrade is not in it.
+Going back: stop the service, install the earlier version, and restore the backup or the automatic copy `kad-elevate.before-v8.sqlite`. Work saved after the upgrade is not in it.

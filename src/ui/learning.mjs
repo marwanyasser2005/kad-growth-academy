@@ -2,6 +2,7 @@
 import {esc} from "../core/dom.mjs";
 import {catalog,details,lessonCard,moduleOf,simulationCard,skill} from "../core/content.mjs";
 import {T,dateText,isDone,isMarked,isStarted,nMinutes,number,state,tr} from "../core/store.mjs";
+import {INTERESTS} from "../core/skills.mjs";
 import {icon} from "./icons.mjs";
 import {iconButton,levelName,row,tag} from "./components.mjs";
 
@@ -25,7 +26,7 @@ export function itemRow(entry,{mark=false}={}){const x=itemOf(entry);return x?ro
 export const recentItems=(limit=6)=>state.recent.filter(r=>itemOf(r)&&itemOf(r).path!==location.hash.slice(1).split("?")[0]).slice(0,limit);
 // Turns reason codes from the recommendation rules into a sentence.
 export function reasonText(reasons,limit=2){
-  const priority=["overdue","assigned","onboarding","missed","gap","goal","pinned","started","department","stage","next","sector"];
+  const priority=["overdue","assigned","onboarding","missed","gap","goal","interest","pinned","started","department","stage","next","sector"];
   const text=r=>{
     switch(r.code){
       case "assigned":return r.due?T(`Assigned to you${r.by?` by ${r.by}`:""}, due ${dateText(r.due)}`,`مكلف به${r.by?` من ${r.by}`:""}، الموعد ${dateText(r.due)}`):T(`Assigned to you${r.by?` by ${r.by}`:""}`,`مكلف به${r.by?` من ${r.by}`:""}`);
@@ -38,6 +39,7 @@ export function reasonText(reasons,limit=2){
       case "started":return T("You have already started it","بدأته بالفعل");
       case "department":return T("Part of your department path","جزء من مسار قسمك");
       case "stage":return T("Suggested for your career stage","مقترح لمرحلتك المهنية");
+      case "interest":return T(`You want to do more of this: ${tr(INTERESTS.find(i=>i.id===r.interest)?.title)}`,`يناسب اهتمامك: ${tr(INTERESTS.find(i=>i.id===r.interest)?.title)}`);
       case "sector":return T("Useful for a sector you follow","مفيد لقطاع تتابعه");
       case "next":return r.for?T(`Prepares you for: ${tr(lessonCard(r.for)?.title)}`,`يجهزك لدرس: ${tr(lessonCard(r.for)?.title)}`):T("A good first step","خطوة أولى جيدة");
       default:return "";

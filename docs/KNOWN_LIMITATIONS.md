@@ -17,7 +17,7 @@
 
 - خادم واحد وملف قاعدة بيانات واحد. يناسب شركة من مئات الأشخاص، وليس آلافًا يعملون في اللحظة نفسها.
 - لا يوجد عامل تحقق ثانٍ لحسابات كلمة المرور. استخدم الدخول الموحد عند الحاجة.
-- لا توجد مزامنة مباشرة مع التقويم. تُنزّل المواعيد كملف تقويم يفتحه Outlook. والبريد وTeams جاهزان ومتوقفان حتى تربطهما الشركة.
+- لا يكتب النظام في تقويم Outlook مباشرة. تُنزّل المواعيد كملف، أو يقرؤها Outlook من عنوان خاص إذا سمحت الشركة. والبريد وTeams جاهزان ومتوقفان حتى تربطهما الشركة.
 - قاعدة البيانات غير مشفرة بذاتها. استخدم قرصًا مشفرًا.
 - الوضع الشخصي سجل ذاتي: يستطيع المستخدم تعديله، وملفات الإجابات فيه عامة.
 - في وضع الفريق تبقى الملاحظات والمسودات والتقييم الذاتي في المتصفح، فلا تنتقل بين جهازين إلا بنسخة احتياطية.
@@ -37,6 +37,6 @@
 
 **Not tested here:** Safari, Firefox and real phones; screen readers; playback of YouTube videos; 25 external source links; a real Entra ID tenant, AI provider, mail server or Teams channel (all were tested with local stand-ins); many users at once; an independent security test.
 
-**By design:** one server process with one SQLite file; no second factor for password accounts; no live calendar connection, only calendar files; the database is not encrypted by itself; the personal mode is a self-kept record and its answer files are public; notes, drafts and self-ratings stay in the browser; scanned documents cannot be read; no HR system, SCORM or xAPI.
+**By design:** one server process with one SQLite file; no second factor for password accounts; nothing is written into Outlook calendars: files can be downloaded, or Outlook reads a private address if the company allows it; the database is not encrypted by itself; the personal mode is a self-kept record and its answer files are public; notes, drafts and self-ratings stay in the browser; scanned documents cannot be read; no HR system, SCORM or xAPI.
 
 **Content:** written with AI tools, checked by rules and by reading, not approved by a KAD specialist. Thirteen engineering lessons are marked. Completion records are internal and no accreditation.

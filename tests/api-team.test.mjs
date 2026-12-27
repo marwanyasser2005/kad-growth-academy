@@ -24,7 +24,8 @@ test("assignments: due dates, duplicates, finished lessons and withdrawal",async
 test("evidence stays private until its owner shares it, and a review can verify a skill",async()=>{
   assert.equal((await e.post("/api/evidence",{...evidence,result:"too short"})).code,"INVALID_TEXT");const {id}=(await e.post("/api/evidence",evidence)).data;
   assert.equal((await m.get("/api/team/evidence")).data.items.length,0);assert.equal((await m.post(`/api/team/evidence/${id}/review`,{decision:"acknowledged",comment:"Good and concrete work."})).status,404);
-  assert.equal((await t.as.outsider.put(`/api/evidence/${id}`,{shared:true})).status,404);await e.put(`/api/evidence/${id}`,{shared:true});
+  assert.equal((await t.as.outsider.put(`/api/evidence/${id}`,{shared:true})).status,404);assert.equal((await e.put(`/api/evidence/${id}`,{link:"javascript:alert(1)"})).code,"INVALID_LINK");await e.put(`/api/evidence/${id}`,{shared:true,link:"https://files.example.com/review.pdf"});
+  assert.equal((await m.get("/api/team/evidence")).data.items[0].link,"https://files.example.com/review.pdf");
   assert.equal((await m.get("/api/team/evidence")).data.items.length,1);assert((await m.get("/api/notifications")).data.items.some(n=>n.title.includes("shared evidence")));
   assert.equal((await m.post(`/api/team/evidence/${id}/review`,{decision:"revise",comment:"Please add what the client said exactly."})).status,201);
   assert.equal((await e.get("/api/evidence")).data.items[0].reviews[0].decision,"revise");assert.equal(t.one("SELECT COUNT(*) n FROM skill_records").n,0);
@@ -42,8 +43,8 @@ test("skill levels need a reason and a real level",async()=>{
   assert.equal((await m.post(path,{skill:"communication",level:2,note:"Seen in two coordination meetings."})).status,201);
 });
 test("a plan is visible only while it is shared",async()=>{
-  const plan={goals:[{id:"g1",text:"Lead one design review",skill:"communication",due:day(30),done:false,evidence:""}],horizon:"90",targetRole:"senior",reviewAt:day(30),weekly:60};
-  assert.equal((await m.get("/api/team/people/employee")).data.plan,null);await e.put("/api/plan",plan);const seen=(await m.get("/api/team/people/employee")).data.plan;assert.equal(seen.goals[0].text,"Lead one design review");
+  const plan={goals:[{id:"g1",text:"Lead one design review",skill:"communication",due:day(30),done:false,evidence:""}],interests:["lead","ai"],horizon:"90",targetRole:"senior",reviewAt:day(30),weekly:60};
+  assert.equal((await m.get("/api/team/people/employee")).data.plan,null);await e.put("/api/plan",plan);const seen=(await m.get("/api/team/people/employee")).data.plan;assert.equal(seen.goals[0].text,"Lead one design review");assert.deepEqual(seen.interests,["lead","ai"]);
   await m.post("/api/team/people/employee/plan/comments",{text:"Good goal. Let us plan it together."});assert.equal((await e.get("/api/plan")).data.comments[0].author,"Manager Person");
   await e.delete("/api/plan");assert.equal((await m.get("/api/team/people/employee")).data.plan,null);assert.equal((await m.post("/api/team/people/employee/plan/comments",{text:"Still there?"})).status,404);
 });

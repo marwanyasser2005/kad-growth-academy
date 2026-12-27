@@ -7,11 +7,12 @@ import {ROLES,legacyRole} from "../lib/roles.mjs";
 import {hashPassword,temporaryPassword,validEmail} from "../security.mjs";
 const MAX_IMPORT=300;
 // Every table that holds something about a person, and the column that points to them.
-export const PERSONAL=[["sessions","user_id"],["preferences","user_id"],["notifications","user_id"],["unit_progress","user_id"],["quiz_attempts","user_id"],["test_sessions","user_id"],["assignments","user_id"],["evidence","user_id"],["skill_records","user_id"],["plans","user_id"],["plan_comments","user_id"],["certificates","user_id"],["certifications","user_id"],["feedback","user_id"],["onboarding","user_id"],["onboarding_notes","author_id"],["mentorships","mentee_id"],["mentorships","mentor_id"],["workshop_registrations","user_id"],["ideas","user_id"],["user_roles","user_id"],["ai_usage","user_id"],["deliveries","user_id"]];
+export const PERSONAL=[["sessions","user_id"],["preferences","user_id"],["notifications","user_id"],["unit_progress","user_id"],["quiz_attempts","user_id"],["test_sessions","user_id"],["assignments","user_id"],["evidence","user_id"],["skill_records","user_id"],["plans","user_id"],["plan_comments","user_id"],["certificates","user_id"],["certifications","user_id"],["feedback","user_id"],["onboarding","user_id"],["onboarding_notes","author_id"],["mentorships","mentee_id"],["mentorships","mentor_id"],["workshop_registrations","user_id"],["ideas","user_id"],["user_roles","user_id"],["ai_usage","user_id"],["deliveries","user_id"],["password_resets","user_id"],["calendar_links","user_id"]];
 
-// Records that belong to the person through another record. Only the export needs them: the erasure removes them with their parent.
+// Records that belong to the person through another record, and tables of which only a part may leave the server.
 const RELATED={
-  sessions:"SELECT created_at,last_seen_at,expires_at,user_agent,ip FROM sessions WHERE user_id=?",reviews:"SELECT r.decision,r.comment,r.created_at,r.evidence_id FROM reviews r JOIN evidence e ON e.id=r.evidence_id WHERE e.user_id=?",
+  sessions:"SELECT created_at,last_seen_at,expires_at,user_agent,ip FROM sessions WHERE user_id=?",password_resets:"SELECT created_at,expires_at FROM password_resets WHERE user_id=?",calendar_links:"SELECT created_at,last_used_at FROM calendar_links WHERE user_id=?",
+ reviews:"SELECT r.decision,r.comment,r.created_at,r.evidence_id FROM reviews r JOIN evidence e ON e.id=r.evidence_id WHERE e.user_id=?",
   mentor_sessions:"SELECT s.at,s.topic,s.notes,s.mentorship_id FROM mentor_sessions s JOIN mentorships m ON m.id=s.mentorship_id WHERE m.mentee_id=? OR m.mentor_id=?",onboarding_tasks:"SELECT t.task_id,t.done_at,t.onboarding_id FROM onboarding_tasks t JOIN onboarding o ON o.id=t.onboarding_id WHERE o.user_id=?",
   idea_events:"SELECT v.stage,v.note,v.created_at,v.idea_id FROM idea_events v JOIN ideas i ON i.id=v.idea_id WHERE i.user_id=?",articles:"SELECT id,data,status,created_at FROM articles WHERE author_id=?",
   activity:"SELECT event_type,target_type,metadata,created_at FROM audit_events WHERE actor_id=? OR (target_type='user' AND target_id=?) ORDER BY id"
@@ -41,7 +42,7 @@ export default function admin({one,all,run,transaction,audit,settings,library,ro
   const backups=()=>{const out=[];for(const folder of [resolve(dataDir,"backups"),dataDir]){try{for(const f of readdirSync(folder))if(/^kad-elevate-.*\.sqlite$/.test(f))out.push(statSync(resolve(folder,f)).mtime.toISOString());}catch{}}return out.sort().at(-1)||null;};
   // Everything the server holds about one person. Session keys and the password hash are left out.
   function personalData(u){
-    const {password_hash:_,...account}=u,data={};for(const [table,column] of PERSONAL)if(table!=="sessions")(data[table]??=[]).push(...all(`SELECT * FROM ${table} WHERE ${column}=?`,u.id));
+    const {password_hash:_,...account}=u,data={};for(const [table,column] of PERSONAL)if(!RELATED[table])(data[table]??=[]).push(...all(`SELECT * FROM ${table} WHERE ${column}=?`,u.id));
     for(const [name,sql] of Object.entries(RELATED))data[name]=all(sql,...Array(sql.split("?").length-1).fill(u.id));
     return {file:`kad-elevate-person-${now().slice(0,10)}.json`,type:"application/json; charset=utf-8",raw:Buffer.from(JSON.stringify({exportedAt:now(),account:{...account,roles:rolesOf(u.id)},data},null,1))};
   }

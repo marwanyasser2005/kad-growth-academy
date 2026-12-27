@@ -87,6 +87,7 @@ level: L3
 data: internal
 input: text
 format: table
+tool: files
 title: Compare a submittal with the clause || قارن الاعتماد بالبند
 purpose: Prepare a comparison for the engineer's decision. || تجهيز مقارنة لقرار المهندس.
 when: A product data sheet arrives. || عند وصول بيانات منتج.
@@ -128,6 +129,7 @@ level: L3
 data: internal
 input: table
 format: table
+tool: sheet
 title: Group coordination issues by cause || اجمع ملاحظات التنسيق حسب السبب
 purpose: Turn a long clash list into a few decisions. || تحويل قائمة تعارضات طويلة إلى قرارات قليلة.
 when: After a clash check. || بعد فحص التعارضات.

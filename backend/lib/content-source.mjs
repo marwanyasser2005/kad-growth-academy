@@ -176,6 +176,7 @@ function readPrompts(problems){
   for(const name of readdirSync(folder).filter(n=>n.endsWith(".txt")).sort())for(const item of readItems(resolve(folder,name))){
     try{
       const prompt=parseRecord(item,PROMPT_SPEC);if(!DATA_CLASSES[prompt.data])throw new Error(`${item.where}: ${item.id} needs data: public, internal or confidential`);
+      prompt.tool??="chat";if(!["chat","files","sheet","image"].includes(prompt.tool))throw new Error(`${item.where}: ${item.id} needs tool: chat, files, sheet or image`);
       prompt.privacy??=DATA_CLASSES[prompt.data];prompts.push(prompt);const slots=(prompt.slots||[]).map(s=>s.id);
       if(!prompt.template?.en||!prompt.template?.ar)throw new Error(`${item.where}: ${item.id} needs the prompt in both languages`);
       for(const l of ["en","ar"]){

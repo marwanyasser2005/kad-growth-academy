@@ -55,6 +55,8 @@
 
 **Assign.** Choose people, one or two lessons and a date. Completed or already assigned lessons are skipped. You can withdraw an open assignment; progress stays.
 
+**Evidence with a document.** People can add a link to a file on your company storage. The academy stores only the link; the access rights of the storage decide who can open it.
+
 **Where your team can grow.** *My team* lists skills whose verified level is below the target or not recorded yet. "Not verified yet" is an open question, not a weakness.
 
 **Verify a skill.** Record only what you observed, with a reason. The person reads it. Nobody can verify or review their own work.

@@ -87,6 +87,7 @@ level: L3
 data: confidential
 input: table
 format: list
+tool: sheet
 title: Question a contractor's schedule || ناقش برنامج المقاول
 purpose: Find precise questions about logic and dates. || إيجاد أسئلة محددة عن العلاقات والمواعيد.
 when: You receive a programme or an update. || عند استلام برنامج أو تحديث.

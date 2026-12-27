@@ -129,5 +129,12 @@ export const MIGRATIONS=[
     CREATE INDEX idx_ai_usage ON ai_usage(user_id,created_at);
     CREATE TABLE deliveries(id INTEGER PRIMARY KEY AUTOINCREMENT,channel TEXT NOT NULL CHECK(channel IN ('mail','teams')),user_id TEXT REFERENCES users(id) ON DELETE CASCADE,notification_id TEXT REFERENCES notifications(id) ON DELETE CASCADE,data TEXT NOT NULL DEFAULT '{}',status TEXT NOT NULL DEFAULT 'waiting' CHECK(status IN ('waiting','sent','failed')),attempts INTEGER NOT NULL DEFAULT 0,next_at TEXT NOT NULL,error TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,sent_at TEXT);
     CREATE INDEX idx_deliveries_next ON deliveries(status,next_at);`);addColumn(db,"preferences","mail","TEXT NOT NULL DEFAULT 'important'");
+  },
+  // 8: a document behind evidence, recordings of workshops, password recovery by email and private calendar addresses.
+  db=>{
+    addColumn(db,"evidence","link","TEXT NOT NULL DEFAULT ''");addColumn(db,"workshops","recording","TEXT NOT NULL DEFAULT ''");
+    db.exec(`CREATE TABLE password_resets(token_hash TEXT PRIMARY KEY,user_id ${user},created_at TEXT NOT NULL,expires_at TEXT NOT NULL) WITHOUT ROWID;
+    CREATE INDEX idx_resets_user ON password_resets(user_id);
+    CREATE TABLE calendar_links(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,token_hash TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,last_used_at TEXT);`);
   }
 ];

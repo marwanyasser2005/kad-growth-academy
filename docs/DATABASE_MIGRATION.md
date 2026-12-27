@@ -3,7 +3,7 @@
 ## What happens at start-up
 
 1. The service reads the version of the file (`PRAGMA user_version`).
-2. If it is older, a complete copy is written first: `kad-elevate.before-v7.sqlite` in the same folder.
+2. If it is older, a complete copy is written first: `kad-elevate.before-v8.sqlite` in the same folder.
 3. Every missing step runs once, each in its own transaction. If a step fails, it leaves no trace and the service does not start.
 4. If the file is newer than the program, the service refuses to start.
 
@@ -16,6 +16,7 @@
 | 5 | 4.0 | Company articles with versions, searchable documents |
 | 6 | 4.0 | Content studio with versions |
 | 7 | 4.0 | Ideas, AI usage without texts, queue of messages |
+| 8 | 4.0 | Document link of evidence, recording of a workshop, password links, calendar addresses |
 
 No step removes or renames a table or column. The test `tests/migrations.test.mjs` upgrades a real database of release 3.0 and compares every record.
 
@@ -26,12 +27,12 @@ No step removes or renames a table or column. The test `tests/migrations.test.mj
 The safe way is:
 
 1. Stop the service.
-2. Put `kad-elevate.before-v7.sqlite` in place of `kad-elevate.sqlite` and delete the files that end in `-wal` and `-shm`.
+2. Put `kad-elevate.before-v8.sqlite` in place of `kad-elevate.sqlite` and delete the files that end in `-wal` and `-shm`.
 3. Start release 3.0.
 
 Work saved after the upgrade is not in that copy.
 
-Release 3.0 can also open a database of version 7, because nothing was removed. Signing in, reading and saving progress were tested. It ignores the new tables, and accounts created or changed with it do not receive roles of 4.0. Use this only to bridge a short time.
+Release 3.0 can also open a database of version 8, because nothing was removed. Signing in, reading and saving progress were tested. It ignores the new tables, and accounts created or changed with it do not receive roles of 4.0. Use this only to bridge a short time.
 
 ## Adding a step
 

@@ -59,7 +59,7 @@
 
 ## الإشعارات والبريد
 
-تظهر المواعيد والردود واختبارات المراجعة في صفحة **الإشعارات**. من تبويب **الإعدادات** تختار الأنواع التي تهمك. وإذا شغّلت شركتك البريد فاختر من المكان نفسه: المهم فقط أو كل شيء أو لا شيء.
+تظهر المواعيد والردود واختبارات المراجعة في صفحة **الإشعارات**. من تبويب **الإعدادات** تختار الأنواع التي تهمك. وإذا شغّلت شركتك البريد فاختر من المكان نفسه: المهم فقط أو كل شيء أو لا شيء. وإذا سمحت بعناوين التقويم فأنشئ عنوانك هناك ليقرأ Outlook مواعيدك، ولا تشاركه مع أحد.
 
 ## أين يُحفظ عملي؟
 
@@ -87,7 +87,7 @@
 
 **Privacy.** Your manager sees completed lessons, best scores and assignments, plus evidence and plans that you share yourself. Nobody else reads your notes, reflections, drafts, self-ratings or the text of your applications. An administrator can export your server data for a formal request; you are notified when this happens. You can download your own copy in Settings.
 
-**Notices.** Due dates, answers and review checks appear on the page *Notifications*. Choose the types you want in its settings. If your company sends emails, choose there between important ones, all or none.
+**Notices.** Due dates, answers and review checks appear on the page *Notifications*. Choose the types you want in its settings. If your company sends emails, choose there between important ones, all or none. If it allows calendar addresses, create yours there, let Outlook read it, and do not pass it on.
 
 **Saving.** In personal mode everything stays in this browser, so export a backup from Settings before you change device. In Team mode progress is on the company server; notes, drafts and self-ratings stay in the browser. Without a connection you can keep working, and the work is sent later.
 

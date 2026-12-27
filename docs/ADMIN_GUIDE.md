@@ -66,7 +66,9 @@ Example Lead,lead@example.com,Head of Architecture,architecture,department-manag
 
 ## البريد وTeams
 
-متوقفان افتراضيًا. يضبط مسؤول الخادم العنوان أولًا ([DEPLOYMENT.md](DEPLOYMENT.md))، ثم تُشغّلهما من **الميزات والذكاء الاصطناعي**. ابدأ بوضع الاختبار الذي يكتب الرسائل في مجلد ولا يرسلها. تصل بالبريد المواعيد والملاحظات والورش والإرشاد فقط، دون نص التعليق نفسه، ويستطيع كل شخص إيقافها من **الإشعارات ← الإعدادات**.
+متوقفان افتراضيًا. يضبط مسؤول الخادم العنوان أولًا ([DEPLOYMENT.md](DEPLOYMENT.md))، ثم تُشغّلهما من **الميزات والذكاء الاصطناعي**. ابدأ بوضع الاختبار الذي يكتب الرسائل في مجلد ولا يرسلها. تصل بالبريد المواعيد والملاحظات والورش والإرشاد فقط، دون نص التعليق نفسه، ويستطيع كل شخص إيقافها من **الإشعارات ← الإعدادات**. ومع تشغيل البريد يظهر في صفحة الدخول رابط «نسيت كلمة المرور؟».
+
+**عناوين التقويم الخاصة** متوقفة أيضًا. إذا سمحت بها ينشئ كل موظف عنوانًا يقرأ منه Outlook مواعيده. ومن لديه العنوان يرى العناوين والتواريخ، لذلك نبّه الموظفين ألا يشاركوه.
 
 ## الوثائق والذكاء الاصطناعي
 
@@ -88,7 +90,9 @@ Example Lead,lead@example.com,Head of Architecture,architecture,department-manag
 
 **Rules and data.** Set the pass mark, when right answers appear, a waiting time after a failed final test, and how long old notifications, audit entries and AI usage are kept. Raising the pass mark takes no finished lesson away.
 
-**Email and Teams.** Off by default. The server needs an address first ([DEPLOYMENT.md](DEPLOYMENT.md)); then switch them on under *Features and AI*. Begin with the test mode, which writes messages to a folder.
+**Private calendar addresses.** Off by default. If you allow them, everybody can create an address that Outlook reads. Tell people not to pass it on.
+
+**Email and Teams.** Off by default. With email, the sign-in page offers a link for a forgotten password. The server needs an address first ([DEPLOYMENT.md](DEPLOYMENT.md)); then switch them on under *Features and AI*. Begin with the test mode, which writes messages to a folder.
 
 **Reports.** Filter, then download CSV or Excel, or print. Definitions stand below the figures. Departments with fewer than five people are combined. There is no ranking of people.
 

@@ -17,6 +17,9 @@ test("calendar files follow the format that calendars expect",()=>{
   assert(text.startsWith("BEGIN:VCALENDAR\r\nVERSION:2.0"));assert(text.includes("SUMMARY:Learning\\, part 1\\; read"));assert(text.includes("DTSTART:20261228T093000"));assert(text.includes("RRULE:FREQ=WEEKLY;COUNT=4"));assert(text.split("\r\n").every(l=>Buffer.byteLength(l)<=75),"long lines are folded");
   assert.equal(localDay(nextWeekday(0,"09:00",new Date(2026,11,27,10,0))),"2027-01-03","today’s time has passed");assert.equal(localDay(nextWeekday(0,"11:00",new Date(2026,11,27,10,0))),"2026-12-27");
 });
+test("whole days and fixed moments are written in their own way",()=>{
+  const text=calendarFile([{id:"a",day:"2026-12-31",title:"Due"},{id:"b",utc:true,start:new Date("2027-01-05T08:30:00Z"),minutes:45,title:"Meeting"}],new Date("2026-12-27T10:00:00Z"));assert.match(text,/DTSTART;VALUE=DATE:20261231\r\nDTEND;VALUE=DATE:20270101/);assert.match(text,/DTSTART:20270105T083000Z\r\nDTEND:20270105T091500Z/);assert.equal(text.match(/BEGIN:VALARM/g).length,1,"no alarm for a whole day");
+});
 test("dates and file names",()=>{assert.equal(localDay(addDays("2026-12-31",1)),"2027-01-01");assert.equal(daysBetween("2026-12-27","2027-01-03"),7);assert.equal(localDay("nonsense"),"");assert.equal(safeFilename("../../etc/passwd"),"-etc-passwd");});
 test("the checker finds data that should not leave the company",()=>{
   for(const [text,id] of [["Write to sara@client.com","email"],["Call 0100 123 4567","phone"],["اتصل على 01001234567","phone"],["Card 4111 1111 1111 1111","id"],["the password is Blue-7","password"],["Total EGP 1,250,000","money"],["المبلغ 3 مليون جنيه","money"],["Ask Eng. Mona","title"],["المهندس كريم","title"],["CONFIDENTIAL draft","secret"],["مستند سري","secret"]])assert(findRisks(text).some(r=>r.id===id),`${id}: ${text}`);

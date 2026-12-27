@@ -23,6 +23,7 @@
 - No advertising, tracking or external analytics.
 - No automatic decision about pay, promotion, discipline or dismissal, and no ranking of employees.
 - No contact with YouTube before somebody presses Play.
+- No calendar address unless the company allows it and the person creates one. It shows titles and dates to everybody who has it.
 - No email unless the company switches it on. An email names the notice, not its private content, and everybody can turn it off.
 - No message to an AI service unless the company has connected one and the person presses Send.
 

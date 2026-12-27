@@ -1,13 +1,13 @@
 import {id,now} from "../db.mjs";
-import {clean,dateOnly,integer,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
+import {clean,dateOnly,httpsLink,integer,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 
 export default function team({one,all,run,transaction,audit,library,settings,gaps,notify,scoped,requirePerson,personView,nameOf}){
   const today=()=>now().slice(0,10),lesson=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف"),skill=value=>oneOf(value,[...settings.skillIds],{en:"Choose a skill",ar:"اختر مهارة"});
-  const evidenceView=rows=>rows.map(e=>({id:e.id,userId:e.user_id,name:e.name,lesson:e.unit_id,summary:e.summary,result:e.result,nextStep:e.next_step,shared:Boolean(e.shared_with_manager),createdAt:e.created_at,updatedAt:e.updated_at,
+  const evidenceView=rows=>rows.map(e=>({id:e.id,userId:e.user_id,name:e.name,lesson:e.unit_id,summary:e.summary,result:e.result,nextStep:e.next_step,link:e.link,shared:Boolean(e.shared_with_manager),createdAt:e.created_at,updatedAt:e.updated_at,
     reviews:all("SELECT r.decision,r.comment,r.created_at at,u.name reviewer FROM reviews r JOIN users u ON u.id=r.reviewer_id WHERE r.evidence_id=? ORDER BY r.created_at DESC,r.rowid DESC",e.id)}));
   function evidenceFields(data,old={}){
     const part=(value,before,en,ar)=>text(value??before??"",{min:30,max:4000,en,ar});
-    return [part(data.summary,old.summary,"What you did","ما فعلته"),part(data.result,old.result,"The result","النتيجة"),part(data.nextStep,old.next_step,"The next step","الخطوة التالية")];
+    return [part(data.summary,old.summary,"What you did","ما فعلته"),part(data.result,old.result,"The result","النتيجة"),part(data.nextStep,old.next_step,"The next step","الخطوة التالية"),httpsLink(data.link??old.link)];
   }
   function record(person,skillId,level,source,note,by,ref=null){run("INSERT INTO skill_records(id,user_id,skill,level,source,note,ref,by_user,created_at) VALUES(?,?,?,?,?,?,?,?,?)",id("skill"),person,skillId,level,source,note,ref,by,now());}
   const managerNotice=(session,kind,en,ar,extra)=>{if(session.user.manager_id)notify(session.user.manager_id,kind,en,ar,extra);};
@@ -16,20 +16,20 @@ export default function team({one,all,run,transaction,audit,library,settings,gap
     ["GET","/api/evidence",({session})=>({body:{items:evidenceView(all("SELECT e.*,u.name FROM evidence e JOIN users u ON u.id=e.user_id WHERE e.user_id=? ORDER BY e.updated_at DESC",session.userId))}})],
     ["POST","/api/evidence",({session,data})=>{
       const unit=lesson(data.unitId),fields=evidenceFields(data),key=id("evidence"),at=now(),shared=data.shared===true;
-      run("INSERT INTO evidence(id,user_id,unit_id,summary,result,next_step,shared_with_manager,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",key,session.userId,unit,...fields,shared?1:0,at,at);
+      run("INSERT INTO evidence(id,user_id,unit_id,summary,result,next_step,link,shared_with_manager,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",key,session.userId,unit,...fields,shared?1:0,at,at);
       audit(session.userId,"evidence_created","evidence",key,{shared});if(shared)managerNotice(session,"feedback",`${session.user.name} shared evidence`,`شارك ${session.user.name} دليلًا`,{bodyEn:library.title(unit).en,bodyAr:library.title(unit).ar,link:"/team/evidence"});
       return {status:201,body:{id:key}};
     }],
     ["PUT","/api/evidence/:id",({session,data,params})=>{
       const row=one("SELECT * FROM evidence WHERE id=? AND user_id=?",params.id,session.userId);if(!row)notFound();
       const fields=evidenceFields(data,row),shared=typeof data.shared==="boolean"?data.shared:Boolean(row.shared_with_manager);
-      run("UPDATE evidence SET summary=?,result=?,next_step=?,shared_with_manager=?,updated_at=? WHERE id=?",...fields,shared?1:0,now(),row.id);audit(session.userId,"evidence_updated","evidence",row.id,{shared});
+      run("UPDATE evidence SET summary=?,result=?,next_step=?,link=?,shared_with_manager=?,updated_at=? WHERE id=?",...fields,shared?1:0,now(),row.id);audit(session.userId,"evidence_updated","evidence",row.id,{shared});
       const first=shared&&!row.shared_with_manager;if(shared)managerNotice(session,"feedback",first?`${session.user.name} shared evidence`:`${session.user.name} updated evidence`,first?`شارك ${session.user.name} دليلًا`:`حدّث ${session.user.name} دليلًا`,{bodyEn:library.title(row.unit_id).en,bodyAr:library.title(row.unit_id).ar,link:"/team/evidence"});return {body:{ok:true}};
     }],
     ["DELETE","/api/evidence/:id",({session,params})=>{if(!run("DELETE FROM evidence WHERE id=? AND user_id=?",params.id,session.userId).changes)notFound();audit(session.userId,"evidence_deleted","evidence",params.id);return {body:{ok:true}};}],
     ["GET","/api/plan",({session})=>{const p=one("SELECT * FROM plans WHERE user_id=?",session.userId);return {body:{shared:Boolean(p),sharedAt:p?.shared_at||null,comments:all("SELECT c.text,c.created_at at,u.name author FROM plan_comments c JOIN users u ON u.id=c.author_id WHERE c.user_id=? ORDER BY c.created_at",session.userId)}};}],
     ["PUT","/api/plan",({session,data})=>{
-      const plan={goals:(Array.isArray(data.goals)?data.goals:[]).slice(0,60).map(g=>({id:clean(g?.id,80),text:clean(g?.text,400),skill:settings.skillIds.has(g?.skill)?g.skill:"",due:/^\d{4}-\d{2}-\d{2}$/.test(g?.due)?g.due:"",done:g?.done===true,evidence:clean(g?.evidence,2000)})).filter(g=>g.text),horizon:["7","30","60","90","quarter","year"].includes(data.horizon)?data.horizon:"90",targetRole:clean(data.targetRole,80),career:clean(data.career,60),reviewAt:dateOnly(data.reviewAt),weekly:integer(data.weekly,15,600,60)},at=now();
+      const plan={goals:(Array.isArray(data.goals)?data.goals:[]).slice(0,60).map(g=>({id:clean(g?.id,80),text:clean(g?.text,400),skill:settings.skillIds.has(g?.skill)?g.skill:"",due:/^\d{4}-\d{2}-\d{2}$/.test(g?.due)?g.due:"",done:g?.done===true,evidence:clean(g?.evidence,2000)})).filter(g=>g.text),interests:strings(data.interests,8,40),horizon:["7","30","60","90","quarter","year"].includes(data.horizon)?data.horizon:"90",targetRole:clean(data.targetRole,80),career:clean(data.career,60),reviewAt:dateOnly(data.reviewAt),weekly:integer(data.weekly,15,600,60)},at=now();
       run("INSERT INTO plans(user_id,data,shared_at,updated_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET data=excluded.data,updated_at=excluded.updated_at",session.userId,JSON.stringify(plan),at,at);
       audit(session.userId,"plan_shared","plan",session.userId);managerNotice(session,"plan",`${session.user.name} shared a development plan`,`شارك ${session.user.name} خطة تطوير`,{link:`/team/person/${session.userId}`});return {body:{ok:true}};
     }],

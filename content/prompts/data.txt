@@ -4,6 +4,7 @@ level: L2
 data: public
 input: notes
 format: code
+tool: sheet
 title: Get a spreadsheet formula || احصل على معادلة
 purpose: Describe columns and get a tested formula. || وصف الأعمدة والحصول على معادلة مختبرة.
 when: You know the result but not the formula. || عندما تعرف النتيجة ولا تعرف المعادلة.
@@ -26,6 +27,7 @@ level: L2
 data: internal
 input: notes
 format: list
+tool: sheet
 title: Plan data cleaning || خطط لتنظيف البيانات
 purpose: List steps before you change anything. || كتابة الخطوات قبل تغيير أي شيء.
 when: A list from several people must be combined. || عند دمج قائمة من عدة أشخاص.
@@ -106,6 +108,7 @@ level: L3
 data: internal
 input: table
 format: text
+tool: sheet
 title: One-minute data story || قصة بيانات في دقيقة
 purpose: Turn a finding into fact, effect, action and limit. || تحويل نتيجة إلى حقيقة وأثر وإجراء وحد.
 when: Before a management meeting. || قبل اجتماع الإدارة.

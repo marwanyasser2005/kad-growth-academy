@@ -59,6 +59,11 @@ Branch: `claude/compassionate-ramanujan-41f6ho` (pull request 1). Never merge or
 | Email and Teams existed only as a sentence in the documentation | Done: built, off by default, tested with local stand-ins |
 | The syntax check missed a duplicate name that stopped the server | Done: every file is parsed |
 | The short fade of a new page lowered the text contrast for a moment, also for people who ask for less motion | Done: no fade with reduced motion |
+| With reduced motion, a transition of 0.01 ms ran on every nested element. On a slow computer the open menu had no readable text for some frames. CI found it | Done: no transitions with reduced motion |
+| Arabic pages said "7 يومًا" instead of "7 أيام", and similar | Done, with a check of every page and every content text |
+| Two of four recommended Arabic font weights were missing | Done: all four, measured without a loss of speed |
+| The checks missed a name that was used without importing it | Done: `npm run check` finds it |
+| No way to recover a password without an administrator, to link a document to evidence, or to add a recording | Done |
 
 ## Milestones
 

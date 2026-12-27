@@ -191,10 +191,10 @@
 .welcome-side strong{font-size:clamp(1.75rem,1.2rem + 2vw,2.625rem);line-height:1.3;font-weight:700;display:block;margin-block-end:var(--s4)}
 .welcome-main{padding:clamp(1.5rem,5vw,4rem);display:grid;align-content:center;gap:var(--s6);max-width:42rem}
 .pick{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
-.pick>button{border:1px solid var(--line-2);border-radius:var(--r3);background:var(--surface);padding:var(--s5);display:grid;gap:var(--s1);text-align:start}
+.pick>button{border:1px solid var(--line-2);border-radius:var(--r3);background:var(--surface);padding:var(--s5);display:grid;gap:var(--s1);align-content:start;text-align:start}
 .pick>button:hover{border-color:var(--ink)}
 .pick b{font-size:1.125rem}
-.pick.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}.pick.wide>button{align-content:start}
+.pick.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
 .stepper{display:flex;gap:var(--s2)}.stepper i{height:4px;flex:1;background:var(--surface-3);border-radius:2px}.stepper i.on{background:var(--ink)}
 @media (max-width:900px){
   .welcome{grid-template-columns:minmax(0,1fr)}.welcome-side{padding:var(--s6) var(--s5);gap:var(--s5)}.welcome-side img{width:9rem}.welcome-side strong{font-size:1.5rem;margin-block-end:var(--s2)}.welcome-side p{font-size:1rem}

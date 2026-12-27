@@ -18,7 +18,7 @@ export function freshState(){
     issues:[],contentOverrides:{},questionOverrides:{},lastLesson:null,lessonFlags:{},unitDrafts:{},skillRatings:{},sectorChecks:{},teamQueue:[],
     // Release 4.
     activities:{},reflections:{},tests:{},testDrafts:{},reviews:{},simulations:{},selfSkills:{},skillHistory:[],
-    plan:{goals:[],pinned:[],hidden:[],targetRole:"",career:"",horizon:"90",reviewAt:"",history:[]},
+    plan:{goals:[],pinned:[],hidden:[],interests:[],targetRole:"",career:"",horizon:"90",reviewAt:"",history:[]},
     prompts:{own:[],values:{}},marks:[],recent:[],onboarding:{journey:"",startedAt:"",done:{}},
     activity:{},notices:{read:[],off:[]},prefs:{sidebar:"open",textSize:"normal",streak:false,setup:false},ideas:[],drafts:{}
   };
@@ -45,7 +45,7 @@ const SHAPE={
   reviews:map(object({at:str(40),d7:maybe(object({at:str(40),percent:num(0,100)})),d30:maybe(object({at:str(40),percent:num(0,100)}))})),
   simulations:map(object({runs:list(object({at:str(40),points:int(0,50),end:str(60),path:list(int(0,10),30)}),50),draft:list(int(0,10),30),reflection:str(LONG)})),
   selfSkills:map(object({level:int(1,5),at:str(40)})),skillHistory:list(object({id,level:int(0,5),at:str(40),source:str(30)}),3000),
-  plan:object({goals:list(object({id,text:str(2000),skill:str(60),due:str(20),done:bool,evidence:str(LONG)}),60),pinned:list(id,200),hidden:list(id,300),targetRole:str(80),career:str(60),horizon:one("7","30","60","90","quarter","year"),reviewAt:str(20),history:list(object({at:str(40),text:str(500)}),200)}),
+  plan:object({goals:list(object({id,text:str(2000),skill:str(60),due:str(20),done:bool,evidence:str(LONG)}),60),pinned:list(id,200),hidden:list(id,300),interests:list(id,20),targetRole:str(80),career:str(60),horizon:one("7","30","60","90","quarter","year"),reviewAt:str(20),history:list(object({at:str(40),text:str(500)}),200)}),
   prompts:object({own:list(object({id,title:str(200),text:str(LONG),at:str(40)}),300),values:map(map(str(LONG),30))}),
   marks:list(object({type:str(30),id,at:str(40),title:maybe(str(300))}),1000),recent:list(object({type:str(30),id,at:str(40),title:maybe(str(300))}),60),onboarding:object({journey:str(60),startedAt:str(40),done:map(str(40),200)}),
   activity:map(object({minutes:num(0,1440),points:num(0,5000)}),4000),notices:object({read:list(str(200),2000),off:list(str(40),40)}),

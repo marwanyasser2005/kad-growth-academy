@@ -47,7 +47,7 @@ Old addresses from releases 1 to 3 are redirected by the table `MOVED`.
 
 ## Loading
 
-The first view needs the page, one style sheet, about 88 KiB of script (before compression), two fonts and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
+The first view needs the page, one style sheet, about 90 KiB of script (before compression), two preloaded fonts (other weights follow when a page uses them) and `catalog.json`. `details.json` and the page file travel at the same time. Lessons and answer keys are one file per module, so opening a lesson does not load the curriculum. The service worker stores the frame at the first visit, and content when it is first opened. It never stores anything under `/api/`.
 
 ## The record
 
@@ -61,7 +61,7 @@ The build writes questions and keys into separate files. Personal mode loads a k
 
 ## API
 
-JSON over HTTPS, 104 routes (106 with single sign-on). Every route declares the permission it needs in one place, and `tests/permissions.test.mjs` checks the complete table for every role. Errors have the form `{"error":{"code","message"}}` in the language of the reader.
+JSON over HTTPS, 111 routes (113 with single sign-on). Every route declares the permission it needs in one place, and `tests/permissions.test.mjs` checks the complete table for every role. Errors have the form `{"error":{"code","message"}}` in the language of the reader.
 
 Roles and permissions are in `backend/lib/roles.mjs`. Who may see whom is decided in `scopeSql` in `backend/api.mjs`: HR sees everybody, a head the department, a manager the direct reports.
 

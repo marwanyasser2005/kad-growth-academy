@@ -17,6 +17,9 @@ The academy grew from a leadership course into a learning and development platfo
 - **Team mode**: eight roles, content studio, analytics with CSV and Excel, administration of company text, departments with their paths, skill targets and features, optional single sign-on.
 - **Rules without code**: pass mark, when answers appear, waiting time after a failed final test, names of departments and career stages, their lessons and skills, and how long old data is kept.
 - **Results** in the analytics: first answers, baseline against final test, what people remember after 7 and 30 days, verified levels against targets. Managers see where their team can grow, without private data.
+- **Career interests** that move matching lessons up a little, experience that helps for every role, and practice and mentors inside the plan.
+- **Private calendar addresses** for Outlook, off by default. A **link by email** for forgotten passwords when the company uses email.
+- Evidence can link to a document, workshops to a recording.
 - **Email and Teams**, off by default. Email needs a server address and a switch in Administration, and everybody can turn it off. Teams receives company news only.
 - Search in both languages with Arabic spelling variants, a command window (`Ctrl` + `K`), saved and recently opened items. Going back returns to the same place on the page.
 - Your own data on the company server can be downloaded in Settings. If an administrator downloads it, you are told.

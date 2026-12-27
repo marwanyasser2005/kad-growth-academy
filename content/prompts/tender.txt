@@ -4,6 +4,7 @@ level: L3
 data: confidential
 input: table
 format: table
+tool: sheet
 title: Find gaps in BOQ descriptions || اكتشف نواقص أوصاف الكميات
 purpose: Find duplicates and missing references without touching numbers. || إيجاد التكرار والإحالات الناقصة دون لمس الأرقام.
 when: Before the BOQ is issued. || قبل إصدار جدول الكميات.
@@ -24,6 +25,7 @@ level: L3
 data: confidential
 input: table
 format: table
+tool: sheet
 title: Prepare tender clarifications || تجهيز توضيحات الطرح
 purpose: Sort bidder questions and draft neutral answers. || فرز أسئلة المتقدمين وصياغة ردود محايدة.
 when: During the tender period. || أثناء فترة الطرح.
@@ -63,6 +65,7 @@ level: L3
 data: confidential
 input: text
 format: table
+tool: files
 title: Compare technical offers || قارن العروض الفنية
 purpose: List facts side by side, and leave the choice to people. || عرض الحقائق جنبًا إلى جنب وترك الاختيار للأشخاص.
 when: Several technical offers must be compared. || عند مقارنة عدة عروض فنية.

@@ -51,7 +51,11 @@ See [AI_INTEGRATION.md](AI_INTEGRATION.md). In short: off by default, key only o
 
 ## Messages
 
-Email and Teams are off by default and need a server setting and a switch. An email says that there is a notice and links to it; comments, evidence and results stay inside. The Teams channel gets company news without names. Passwords are never sent. The address of the mail server and the webhook stay on the server.
+Email and Teams are off by default and need a server setting and a switch. An email says that there is a notice and links to it; comments, evidence and results stay inside. The Teams channel gets company news without names. Passwords are never sent. A password link holds 32 random bytes, works once for 30 minutes, ends every session and is stored only as a fingerprint. The page gives the same answer for known and unknown addresses. The address of the mail server and the webhook stay on the server.
+
+## Calendar addresses
+
+Off by default. Whoever holds the address of a person can read the titles and dates of due lessons, workshops and mentoring meetings, but nothing else, and cannot change anything. Only a fingerprint is stored. A person can replace or remove the address, and it stops working when the account is deactivated. The own log of the academy leaves it out; the log of a proxy in front of it may contain it.
 
 ## Data at rest
 

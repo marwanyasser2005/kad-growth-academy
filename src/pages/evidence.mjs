@@ -4,6 +4,7 @@ import {on,refresh,redraw} from "../core/kit.mjs";
 import {SCALE} from "../core/skills.mjs";
 import {T,dateText,number,tr} from "../core/store.mjs";
 import {can,request} from "../core/team.mjs";
+import {icon} from "../ui/icons.mjs";
 import {button,chips,closeDialog,confirmDialog,empty,field,fieldError,linkButton,openDialog,pageHead,segments,select,tag,textarea,toast} from "../ui/components.mjs";
 import {teamTabs} from "./team.mjs";
 let items=[],mine=false,filter="waiting";
@@ -19,7 +20,7 @@ export const page={
 };
 const part=(title,text)=>`<div><p class="small muted">${title}</p><p class="pre prose">${esc(text)}</p></div>`;
 export const evidenceCard=(e,own,foot="",level=3)=>`<article class="card stack"><div class="card-head" style="margin:0"><div><h${level} style="font-size:var(--t-card)">${own?"":`${esc(e.name)}: `}<a href="#/lesson/${e.lesson}">${esc(tr(lessonCard(e.lesson)?.title||e.lesson))}</a></h${level}><p class="tiny muted">${dateText(e.updatedAt)}</p></div>${own&&!e.shared?tag(T("Private","خاص"),"line","lock"):e.reviews.length&&!waiting(e)?tag(e.reviews[0].decision==="acknowledged"?T("Accepted","مقبول"):T("One more step","خطوة إضافية"),e.reviews[0].decision==="acknowledged"?"ok":"warn"):tag(T("Waiting for review","بانتظار المراجعة"),"info")}</div>
-  ${part(T("What was done","ما تم فعله"),e.summary)}${part(T("Result","النتيجة"),e.result)}${part(T("Next step","الخطوة التالية"),e.nextStep)}
+  ${part(T("What was done","ما تم فعله"),e.summary)}${part(T("Result","النتيجة"),e.result)}${part(T("Next step","الخطوة التالية"),e.nextStep)}${e.link?`<p class="small">${icon("link","s")} <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${T("Open the document","افتح المستند")}</a> <span class="tiny muted"><bdi>${esc(new URL(e.link).hostname)}</bdi></span></p>`:""}
   ${e.reviews.map(r=>`<div class="why-line"><b>${esc(r.reviewer)}</b> <span class="tiny muted">${dateText(r.at)} · ${r.decision==="acknowledged"?T("accepted","قبول"):T("one more step","خطوة إضافية")}</span><p class="pre">${esc(r.comment)}</p></div>`).join("")}${foot}</article>`;
 const card=e=>evidenceCard(e,mine,`<div class="actions">${mine?`${button(T("Edit","تعديل"),{action:"ev-edit",small:true,attrs:`data-id="${e.id}"`})}${button(T("Delete","حذف"),{action:"ev-delete",small:true,variant:"quiet",attrs:`data-id="${e.id}"`})}`:button(T("Review","راجع"),{action:"ev-review",small:true,variant:waiting(e)?"primary":"",attrs:`data-id="${e.id}"`})}</div>`,2);
 const val=id=>document.getElementById(id)?.value||"";

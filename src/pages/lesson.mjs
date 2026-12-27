@@ -8,7 +8,7 @@ import {T,isDone,myDepartment,nMinutes,nMoreLetters,nQuestions,number,passMark,p
 import {can,request,signedIn} from "../core/team.mjs";
 import {activityMarkup} from "../ui/activity.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,button,closeDialog,external,field,fieldError,helpLink,levelName,openDialog,row,rows,tag,textarea,textLink,ticks,toast} from "../ui/components.mjs";
+import {alert,button,closeDialog,external,field,fieldError,helpLink,input,levelName,openDialog,row,rows,tag,textarea,textLink,ticks,toast} from "../ui/components.mjs";
 import {lessonCode,lessonRow,markButton,skillName} from "../ui/learning.mjs";
 import {questionMarkup,setAnswers,startOrder} from "../ui/questions.mjs";
 import {missing} from "./missing.mjs";
@@ -102,8 +102,9 @@ on({
     saveApplication(lesson.id,text);toast(isDone(lesson.id)?T("Saved. The lesson is complete.","تم الحفظ. اكتمل الدرس."):T("Application saved.","تم حفظ التطبيق."));return refresh();},
   "click share-evidence":()=>evidenceDialog(lesson.id,{summary:progressOf(lesson.id).application||""}),
   "submit evidence":async form=>{
-    const data={unitId:form.dataset.id,summary:val("ev-summary"),result:val("ev-result"),nextStep:val("ev-next"),shared:document.getElementById("ev-shared").checked};let ok=true;
+    const data={unitId:form.dataset.id,summary:val("ev-summary"),result:val("ev-result"),nextStep:val("ev-next"),link:val("ev-link").trim(),shared:document.getElementById("ev-shared").checked};let ok=true;
     for(const [id,key] of [["ev-summary","summary"],["ev-result","result"],["ev-next","nextStep"]])ok=fieldError(id,data[key].trim().length<30?T("Write at least 30 characters.","اكتب 30 حرفًا على الأقل."):"")&&ok;
+    ok=fieldError("ev-link",data.link&&!/^https:\/\/\S+\.\S+/.test(data.link)?T("The link must start with https://","يجب أن يبدأ الرابط بـ https://"):"")&&ok;
     if(!ok)return;await request(form.dataset.edit?"PUT":"POST",form.dataset.edit?`/evidence/${form.dataset.edit}`:"/evidence",data);closeDialog();toast(data.shared?T("Shared with your manager.","تمت المشاركة مع مديرك."):T("Saved privately.","حُفظ بشكل خاص."));return refresh();
   },
   "click lesson-feedback":()=>openDialog({title:T("Report a problem","أبلغ عن مشكلة"),body:`<form class="form" id="feedback-form" data-form="lesson-feedback" novalidate>${field({id:"fb-text",label:T("What is unclear or wrong?","ما غير الواضح أو الخاطئ؟"),control:textarea({id:"fb-text",rows:5,max:2000})})}</form>`,foot:`<button class="btn primary" type="submit" form="feedback-form">${T("Send","إرسال")}</button>`}),
@@ -116,6 +117,6 @@ on({
 const val=id=>document.getElementById(id)?.value||"";
 export function evidenceDialog(unitId,values={},edit=""){
   openDialog({title:T("Share evidence","شارك دليلًا"),body:`<p class="soft small">${T("Your manager sees only what you write here. Remove client names and confidential data.","يرى مديرك فقط ما تكتبه هنا. احذف أسماء العملاء والبيانات السرية.")}</p><form class="form" id="evidence-form" data-form="evidence" data-id="${esc(unitId)}" data-edit="${esc(edit)}" novalidate>
-  ${field({id:"ev-summary",label:T("What did you do?","ماذا فعلت؟"),control:textarea({id:"ev-summary",value:values.summary||"",rows:3})})}${field({id:"ev-result",label:T("What was the result? How do you know?","ما النتيجة؟ وكيف عرفت؟"),control:textarea({id:"ev-result",value:values.result||"",rows:3})})}${field({id:"ev-next",label:T("What will you do next?","ما خطوتك التالية؟"),control:textarea({id:"ev-next",value:values.nextStep||"",rows:2})})}
+  ${field({id:"ev-summary",label:T("What did you do?","ماذا فعلت؟"),control:textarea({id:"ev-summary",value:values.summary||"",rows:3})})}${field({id:"ev-result",label:T("What was the result? How do you know?","ما النتيجة؟ وكيف عرفت؟"),control:textarea({id:"ev-result",value:values.result||"",rows:3})})}${field({id:"ev-next",label:T("What will you do next?","ما خطوتك التالية؟"),control:textarea({id:"ev-next",value:values.nextStep||"",rows:2})})}${field({id:"ev-link",label:T("Link to the document","رابط المستند"),optional:true,hint:T("On your company storage, for example SharePoint. Only people with access there can open it.","على مساحة التخزين في شركتك مثل SharePoint. ولا يفتحه إلا من لديه صلاحية هناك."),control:input({id:"ev-link",type:"url",value:values.link||"",hint:true,attrs:'dir="ltr" maxlength="500" placeholder="https://"'})})}
   <label class="check"><input type="checkbox" id="ev-shared"${values.shared===false?"":" checked"}><span>${T("Share with my manager","شارك مع مديري")}</span></label></form>`,foot:`<button class="btn primary" type="submit" form="evidence-form">${T("Save","حفظ")}</button>`});
 }

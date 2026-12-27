@@ -31,9 +31,9 @@ export function createDelivery({one,all,run,settings,dataDir,config=deliveryConf
   const queue=(channel,userId,notificationId,data,wait)=>run("INSERT INTO deliveries(channel,user_id,notification_id,data,next_at,created_at) VALUES(?,?,?,?,?,?)",channel,userId,notificationId,JSON.stringify(data),later(wait),now());
   const wants=(userId,kind)=>{const choice=one("SELECT mail FROM preferences WHERE user_id=?",userId)?.mail||"important";return choice==="all"||(choice==="important"&&IMPORTANT.includes(kind));};
   const mailer=async()=>send??=config.mail==="outbox"?outbox(resolve(dataDir,"outbox")):await smtp(config);
-  function compose(user,{titleEn,titleAr,bodyEn="",bodyAr="",link="/"}){
+  function compose(user,{titleEn,titleAr,bodyEn="",bodyAr="",link="/",always=false}){
     const arabic=(one("SELECT language FROM preferences WHERE user_id=?",user.id)?.language||"ar")==="ar",title=arabic?titleAr:titleEn,body=arabic?bodyAr:bodyEn,url=`${config.origin}/#${link}`;
-    const lines=arabic?[`مرحبًا ${user.name}،`,"",title,...(body?[body]:[]),"",`افتح الأكاديمية: ${url}`,"","هذه رسالة آلية من KAD ELEVATE Academy. يمكنك إيقاف البريد من صفحة الإشعارات، تبويب الإعدادات."]:[`Hello ${user.name},`,"",title,...(body?[body]:[]),"",`Open the academy: ${url}`,"","This is an automatic message from KAD ELEVATE Academy. You can switch email off on the page Notifications, tab Settings."];
+    const lines=arabic?[`مرحبًا ${user.name}،`,"",title,...(body?[body]:[]),"",`افتح الأكاديمية: ${url}`,"",`هذه رسالة آلية من KAD ELEVATE Academy.${always?"":" يمكنك إيقاف البريد من صفحة الإشعارات، تبويب الإعدادات."}`]:[`Hello ${user.name},`,"",title,...(body?[body]:[]),"",`Open the academy: ${url}`,"",`This is an automatic message from KAD ELEVATE Academy.${always?"":" You can switch email off on the page Notifications, tab Settings."}`];
     // A line break in a name or title must never start a new header.
     return {from:config.from||"academy@localhost",to:user.email,subject:title.replace(/[\r\n]+/g," ").slice(0,200),text:lines.join("\n")};
   }
@@ -64,6 +64,9 @@ export function createDelivery({one,all,run,settings,dataDir,config=deliveryConf
         catch(error){const attempts=row.attempts+1,reason=String(error.code||error.message||"error").slice(0,120);log(Object.assign(new Error(`Message ${row.id} was not delivered (${row.channel}): ${reason}`),{delivery:true}));run("UPDATE deliveries SET attempts=?,error=?,status=?,next_at=? WHERE id=?",attempts,reason,attempts>=MAX_ATTEMPTS?"failed":"waiting",later(60000*2**attempts),row.id);}
       }}finally{busy=false;}
     },
+    ready:()=>mailOn(),
+    // For links that must not be stored: goes out at once and never enters the queue.
+    async direct(userId,content){const user=one("SELECT id,name,email FROM users WHERE id=? AND active=1",userId);if(user&&mailOn())await (await mailer())(compose(user,content));},
     async test(userId){const user=one("SELECT id,name,email FROM users WHERE id=?",userId);await (await mailer())(compose(user,{titleEn:"Test message",titleAr:"رسالة اختبار",bodyEn:"Email from the academy works.",bodyAr:"البريد من الأكاديمية يعمل.",link:"/admin/features"}));},
     tidy(){run("DELETE FROM deliveries WHERE status<>'waiting' AND created_at<?",later(-30*86400000));},
     status(){const count=s=>one("SELECT COUNT(*) n FROM deliveries WHERE status=?",s).n;return {mail:config.mail,teams:Boolean(config.teams),mailOn:mailOn(),teamsOn:teamsOn(),waiting:count("waiting"),failed:count("failed"),lastSent:one("SELECT MAX(sent_at) at FROM deliveries WHERE status='sent' AND error=''").at};}

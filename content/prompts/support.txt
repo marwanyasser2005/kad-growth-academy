@@ -49,6 +49,7 @@ level: L2
 data: internal
 input: text
 format: list
+tool: files
 title: Turn a policy into questions and answers || حوّل سياسة إلى أسئلة وأجوبة
 purpose: Help staff understand an approved text. || مساعدة الموظفين على فهم نص معتمد.
 when: A policy has been approved by the company. || بعد اعتماد السياسة من الشركة.

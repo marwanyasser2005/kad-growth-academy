@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {contentFiles} from "../backend/lib/content-output.mjs";
 import {BADGES,badgeFacts,badgeStatus} from "../src/core/badges.mjs";
 import {buildPlan,recommend,weekPlan} from "../src/core/recommend.mjs";
-import {skillStatus,skillTargets} from "../src/core/skills.mjs";
+import {INTERESTS,skillStatus,skillTargets} from "../src/core/skills.mjs";
 const catalog=contentFiles()["catalog.json"],{lessons}=catalog,DONE={readConfirmed:true,bestScore:100,application:"a".repeat(90)},order=catalog.academies.flatMap(a=>a.modules.flatMap(m=>m.lessons)),mep=catalog.departments.find(d=>d.id==="mep"),stage=id=>catalog.stages.find(s=>s.id===id);
 const now=Date.parse("2026-12-27T00:00:00Z"),status=extra=>skillStatus({skill:"listening",lessons,target:{level:3,basis:"proposed"},now,...extra}),passAll=Object.fromEntries(lessons.map(l=>[l.id,{bestScore:100}]));
 
@@ -26,6 +26,7 @@ test("every recommendation says why; assigned lessons come first and cannot be h
 test("gaps, goals and mistakes move lessons forward; finished lessons disappear",()=>{
   const gap={negotiation:{skill:"negotiation",gap:3}},rank=(list,id)=>list.findIndex(i=>i.lesson.id===id),base=recommend({lessons,order,department:mep,stage:stage("senior")}),more=recommend({lessons,order,department:mep,stage:stage("senior"),statuses:gap,goalSkills:["negotiation"],missed:{"connect-negotiate":2}});
   assert.deepEqual(more.slice(0,2).map(i=>i.lesson.id),["connect-listen","connect-negotiate"],"the lesson it builds on comes directly before it");assert(rank(base,"connect-negotiate")!==1);assert(!recommend({lessons,order,progress:{"connect-negotiate":DONE},statuses:gap}).some(i=>i.lesson.id==="connect-negotiate"));
+  const likes=INTERESTS.find(i=>i.id==="clients"),liked=recommend({lessons,order,department:mep,stage:stage("senior"),interests:[likes]}).filter(i=>i.reasons.some(r=>r.code==="interest"));assert(liked.length>=3&&liked.every(i=>likes.skills.includes(i.lesson.skills[0])));for(const i of INTERESTS)for(const s of i.skills)assert(catalog.skills.some(x=>x.id===s),`${i.id}: ${s}`);
   const start=recommend({lessons,order});assert.deepEqual(start.map(i=>i.lesson.id),order.slice(0,3),"without any information the academy starts at the beginning");assert.deepEqual(recommend({lessons,order,progress:Object.fromEntries(lessons.map(l=>[l.id,DONE]))}),[]);
 });
 test("a lesson waits for the lesson it builds on",()=>{

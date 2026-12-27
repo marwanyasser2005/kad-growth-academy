@@ -10,6 +10,7 @@ import {createDelivery} from "./lib/delivery.mjs";
 import {createDocuments} from "./lib/documents.mjs";
 import {createCompletion} from "./lib/completion.mjs";
 import {createGaps} from "./lib/gaps.mjs";
+import calendarRoutes from "./routes/calendar.mjs";
 import authRoutes from "./routes/auth.mjs";
 import learningRoutes from "./routes/learning.mjs";
 import peopleRoutes from "./routes/people.mjs";
@@ -62,7 +63,7 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
   const completion=createCompletion(database,{library,settings}),gaps=createGaps(database,{library,settings});
   const context={...database,library,settings,completion,gaps,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
-  const routes=[authRoutes,learningRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
+  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 
   async function handle(req,url){
@@ -85,7 +86,7 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
   }
   let cleaned="";
   function housekeeping(){
-    limiter.prune();run("DELETE FROM sessions WHERE expires_at<=? OR last_seen_at<=?",now(),new Date(Date.now()-IDLE_MINUTES*60000).toISOString());
+    limiter.prune();run("DELETE FROM sessions WHERE expires_at<=? OR last_seen_at<=?",now(),new Date(Date.now()-IDLE_MINUTES*60000).toISOString());run("DELETE FROM password_resets WHERE expires_at<=?",now());
     // Old entries go once a day, by the periods that the company set.
     const day=now().slice(0,10);if(day===cleaned)return;cleaned=day;
     delivery.remind(library.title);delivery.tidy();
