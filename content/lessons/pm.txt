@@ -40,14 +40,14 @@ q: A client asks for “just one more” layout after approval. What do you do f
 q: Which scope line prevents most disputes? || أي بند نطاق يمنع معظم الخلافات؟
 + “Two concept options, one revision round, furniture selection excluded” || «بديلان للفكرة، جولة تعديل واحدة، دون اختيار الأثاث»
 - “Full design services as needed” || «خدمات تصميم كاملة حسب الحاجة»
-- “All drawings required to complete the project successfully” || «كل الرسومات اللازمة لإتمام المشروع بنجاح»
+- “All drawings that are required to complete the whole project successfully and on time” || «كل الرسومات اللازمة لإتمام المشروع كله بنجاح وفي الموعد المحدد»
 - “Concept design to the client’s satisfaction” || «تصميم الفكرة حتى رضا العميل»
 ? Quantities, rounds and exclusions are measurable. || الكميات والجولات والاستثناءات قابلة للقياس.
 q: The client moves the kitchen after the MEP drawings are finished. What do you send? || نقل العميل المطبخ بعد انتهاء رسومات الـMEP. ماذا ترسل؟
 + The effect on MEP, structure, time and fee, with a decision date || الأثر على الـMEP والإنشائي والوقت والأتعاب مع موعد للقرار
 - The revised architectural plan only || المخطط المعماري المعدل فقط
 - A complaint about late changes || شكوى من التغييرات المتأخرة
-- Nothing until all of the drawings are updated || لا شيء حتى تُحدَّث كل الرسومات
+- Nothing until all of the drawings are updated and the change is finished || لا شيء حتى تُحدَّث كل الرسومات في كل التخصصات وينتهي التغيير تمامًا
 ? The client should decide knowing the whole effect. || يجب أن يقرر العميل وهو يعرف الأثر الكامل.
 q: You decide to do a small extra for free. What should you still do? || قررت تنفيذ إضافة صغيرة مجانًا. ما الذي يجب أن تفعله رغم ذلك؟
 + Record it as an agreed extra || سجلها كإضافة متفق عليها
@@ -110,7 +110,7 @@ q: How do you test that a handover worked? || كيف تختبر نجاح الت�
 + Ask the receiver to explain the status and their first step || اطلب من المستلم شرح الحالة وخطوته الأولى
 - Check that the email was opened || تحقق من فتح البريد
 - Ask “is everything clear?” || اسأل «هل كل شيء واضح؟»
-- Wait to see whether there are complaints || انتظر لترى هل توجد شكاوى
+- Wait a week to see whether the receiver has any complaints || انتظر أسبوعًا لترى هل لدى المستلم أي شكاوى من العمل
 ? Explaining back exposes gaps that “yes” hides. || إعادة الشرح تكشف الفجوات التي تخفيها كلمة «نعم».
 q: A colleague leaves for two weeks tomorrow. What matters most in the handover? || سيغادر زميل غدًا لأسبوعين. ما الأهم في التسليم؟
 + Open commitments with dates and contacts || الالتزامات المفتوحة بمواعيدها وجهات اتصالها
@@ -120,7 +120,7 @@ q: A colleague leaves for two weeks tomorrow. What matters most in the handover?
 ? Promises due soon are what fail first. || الوعود القريبة هي أول ما يتعثر.
 q: You receive an incomplete package. What is the best action? || استلمت حزمة غير مكتملة. ما أفضل تصرف؟
 + List what is missing and agree what you can start safely || اذكر الناقص واتفق على ما يمكن البدء فيه بأمان
-- Start everything using your own assumptions || ابدأ كل شيء بافتراضاتك
+- Start everything using your own assumptions and explain them later || ابدأ كل شيء بافتراضاتك الخاصة ثم اشرحها لاحقًا إذا سُئلت
 - Return it without comment || أعدها دون تعليق
 - Wait silently until the rest arrives || انتظر بصمت حتى يصل الباقي
 ? A clear gap list keeps work moving without hidden risk. || قائمة النواقص الواضحة تبقي العمل مستمرًا دون مخاطر خفية.
@@ -170,13 +170,13 @@ do match: Match the reply with its status. || وصّل الرد بحالته.
 q: Which reply closes a client comment properly? || أي رد يغلق ملاحظة العميل بشكل صحيح؟
 + “Done: door D-12 widened to 1.2 m, sheet A-104 rev C.” || «تم: توسيع الباب D-12 إلى 1.2 م، اللوحة A-104 إصدار C.»
 - “Noted with thanks.” || «عُلم مع الشكر.»
-- “The team is looking into it and it will be reflected in the coming submission.” || «الفريق يدرس الأمر وسينعكس في التسليم القادم.»
+- “The team is looking into it and it will be reflected in the coming submission.” || «الفريق يدرس الأمر حاليًا، وسينعكس ذلك في التسليم القادم للرسومات.»
 - “Please see the drawings.” || «يرجى مراجعة الرسومات.»
 ? The client can verify it in seconds. || يستطيع العميل التحقق منه في ثوانٍ.
 q: You disagree with a client comment for safety reasons. How do you respond? || تختلف مع ملاحظة عميل لأسباب تتعلق بالسلامة. كيف ترد؟
 + Mark it not adopted, give the reason, and offer an alternative || سجلها غير معتمدة مع السبب واقترح بديلًا
 - Leave it out of the log and hope that it is forgotten || احذفها من السجل على أمل أن تُنسى
-- Do it anyway, since the client asked || نفذها على أي حال لأن العميل طلبها
+- Do it anyway, since the client asked for it and pays for the work || نفذها على أي حال لأن العميل طلبها وهو من يدفع مقابل العمل
 - Say “noted” to avoid an argument || اكتب «عُلم» لتجنب الجدل
 ? An open reason protects people and trust. || السبب الواضح يحمي الناس والثقة.
 q: The same comment appears in four projects. What is the right level of action? || تكررت الملاحظة نفسها في أربعة مشروعات. ما مستوى الإجراء الصحيح؟
@@ -242,7 +242,7 @@ q: Which document defines the scope if people disagree? || أي مستند يح�
 ? Memory changes. The signed text does not. || الذاكرة تتغير والنص الموقع لا يتغير.
 q: Which measure of success can be checked? || أي مقياس نجاح يمكن التحقق منه؟
 + 12 classrooms in use on 15 September || 12 فصلًا قيد الاستخدام يوم 15 سبتمبر
-- A modern learning environment || بيئة تعلم حديثة
+- A modern learning environment for everyone || بيئة تعلم حديثة ومريحة لكل الطلاب والمعلمين
 - A happy client || عميل سعيد
 - A strong design || تصميم قوي
 ? Number, use and date make it testable. || العدد والاستخدام والموعد تجعله قابلًا للاختبار.
@@ -295,7 +295,7 @@ q: How far do you break work down? || إلى أي حد تقسم العمل؟
 + Until one person can own and finish each package in a short time || حتى يستطيع شخص تولي كل حزمة وإنهاءها في وقت قصير
 - Until there are exactly 100 lines || حتى يصبح هناك 100 سطر بالضبط
 - Until every hour has its own line || حتى يصبح لكل ساعة سطر
-- Only to the name of the department, so that the plan stays short || إلى اسم القسم فقط حتى تبقى الخطة قصيرة
+- Only to the name of the department, so that the plan stays short || إلى اسم القسم فقط، حتى تبقى الخطة قصيرة ويسهل عرضها على الإدارة
 ? Too rough hides gaps; too fine costs more than it helps. || التقسيم الخشن يخفي النواقص والدقيق جدًا يكلف أكثر مما يفيد.
 q: What is most often missing in design plans? || ما الذي يغيب غالبًا عن خطط التصميم؟
 + Coordination and checking || التنسيق والمراجعة
@@ -526,13 +526,13 @@ q: Which is an acceptance criterion? || أي عبارة معيار قبول؟
 ? It can be answered with yes or no. || يمكن الإجابة عنه بنعم أو لا.
 q: The check found 40 errors and issue is tomorrow. What was planned badly? || كشفت المراجعة 40 خطأ والإصدار غدًا. ما الذي خُطط له بشكل سيئ؟
 + The time to correct what the check finds || وقت تصحيح ما تكشفه المراجعة
-- The number of sheets || عدد اللوحات
+- The number of sheets in the whole package || عدد اللوحات في الحزمة كلها وترتيبها
 - The name of the checker || اسم المراجع
 - The size of the title block || حجم خانة العنوان
 ? A check without time to correct only documents the problem. || المراجعة دون وقت للتصحيح توثق المشكلة فقط.
 q: Why check levels at 60% and not at 90%? || لماذا تُراجع المناسيب عند 60% وليس 90%؟
 + A wrong level at 60% changes few sheets || لأن المنسوب الخاطئ عند 60% يغيّر لوحات قليلة
-- Levels are not visible at 90% || لأن المناسيب لا تظهر عند 90%
+- Levels are no longer visible on drawings at 90% || لأن المناسيب لا تظهر في الرسومات بعد مرحلة 90%
 - The software requires it || لأن البرنامج يطلب ذلك
 - Clients prefer 60% || لأن العملاء يفضلون 60%
 ? The later the error is found, the more drawings depend on it. || كلما تأخر اكتشاف الخطأ زاد عدد اللوحات المعتمدة عليه.
@@ -575,21 +575,21 @@ do rewrite: Improve this status line. || حسّن سطر الحالة هذا.
 ! "MEP: 27 of 32 sheets checked (plan 30). Open: smoke extraction on level 4. Forecast: 6 June, two days late." || «MEP: روجعت 27 من 32 لوحة (المخطط 30). المفتوح: سحب الدخان في الدور 4. التوقع: 6 يونيو بتأخير يومين.»
 q: "75% complete" has not changed for three months. What do you ask? || «75% مكتمل» لم تتغير منذ ثلاثة أشهر. ماذا تسأل؟
 + "Which items are finished, and which are not?" || «ما البنود المنتهية وما غير المنتهية؟»
-- "Can you write 80% next month?" || «هل يمكن كتابة 80% الشهر القادم؟»
+- "Can you write 80% next month, so that the chart looks right?" || «هل يمكن كتابة 80% الشهر القادم حتى يبدو الرسم صحيحًا؟»
 - "Who prepared the report?" || «من أعد التقرير؟»
 - "Is the font correct?" || «هل الخط صحيح؟»
 ? A count of finished things cannot hide a standstill. || عدّ الأشياء المنتهية لا يخفي التوقف.
 q: When should a status change to amber? || متى تتحول الحالة إلى الأصفر؟
 + When the agreed rule says so, for example a forecast of 5+ days late || عندما تقول القاعدة المتفق عليها ذلك، مثل توقع تأخير 5 أيام أو أكثر
 - When the client is angry || عندما يغضب العميل
-- When the manager feels unsure about the team or the client complains || عندما يشعر المدير بالقلق من الفريق أو يشتكي العميل
+- When the manager feels unsure about the team or the client complains || عندما يشعر المدير بالقلق من أداء الفريق أو يشتكي العميل في أحد الاجتماعات
 - Never before the end || لا تتغير قبل النهاية
 ? Rules make projects comparable and remove emotions. || القواعد تجعل المشروعات قابلة للمقارنة وتبعد الانفعال.
 q: What helps a director most? || ما الأكثر فائدة للمدير؟
 + One decision with options and a date || قرار واحد ببدائل وموعد
 - All emails of the month || كل رسائل الشهر
 - A list of everyone's tasks || قائمة مهام الجميع
-- Ten different charts || عشرة رسوم مختلفة
+- Ten different charts without a comment || عشرة رسوم مختلفة دون أي تعليق عليها
 ? A decision can be taken in minutes if it is prepared. || يمكن اتخاذ القرار في دقائق إذا كان مُجهزًا.
 apply: Write the first page of your next report: finished against plan, change, forecast, one decision. Time how long a colleague needs to understand it. || اكتب الصفحة الأولى من تقريرك القادم: المنجز مقابل المخطط والتغيير والتوقع وقرار واحد. وقِس وقت فهم زميل لها.
 reflect: Which bad news did you put on the last page? || أي خبر سيئ وضعته في الصفحة الأخيرة؟
@@ -638,7 +638,7 @@ q: A task with six days of float is four days late. What do you do? || مهمة 
 ? Two days of float remain. One more slip makes it critical. || بقي يومان من الفائض، وتأخير آخر يجعلها حرجة.
 q: Why inform the client early, even if you hope to recover? || لماذا تبلغ العميل مبكرًا حتى لو تأمل في التعويض؟
 + The client can adjust, and your notice stays valid || لأن العميل يستطيع التكيف ويبقى إشعارك صالحًا
-- To move the blame || لنقل اللوم
+- To move the blame to somebody else in good time || لنقل اللوم إلى طرف آخر في الوقت المناسب قبل النقاش
 - So that the delay is no longer your responsibility || حتى لا يعود التأخير مسؤوليتك
 - To stop the work || لإيقاف العمل
 ? Late information removes options for everyone. || المعلومات المتأخرة تلغي الخيارات للجميع.
@@ -694,7 +694,7 @@ q: What is a baseline? || ما هو خط الأساس؟
 + A saved copy of the agreed plan, for comparison || نسخة محفوظة من الخطة المتفق عليها للمقارنة
 - The first activity || أول نشاط
 - The line at the bottom of the chart || الخط أسفل الرسم
-- The newest update || أحدث تحديث
+- The newest update that the planner has received || أحدث تحديث وصل إلى المخطط من كل الفرق هذا الأسبوع
 ? Without it nobody can say what has moved. || دونه لا يستطيع أحد تحديد ما الذي تحرك.
 q: Why are activities without a successor a warning? || لماذا يعد النشاط دون لاحق تحذيرًا؟
 + Their delay is not passed on to anything || لأن تأخيرها لا ينتقل إلى أي شيء
@@ -710,7 +710,7 @@ m: Which facts do you read first in a contractor's schedule? || ما أول ما
 ? These two show whether the project will be late and why. || يوضحان هل سيتأخر المشروع ولماذا.
 q: What does the data date tell you? || ماذا يخبرك تاريخ البيانات؟
 + Up to which day the progress is recorded || حتى أي يوم سُجل التقدم
-- When the file was printed || متى طُبع الملف
+- When the file was printed for the meeting || متى طُبع الملف من أجل الاجتماع
 - The end of the project || نهاية المشروع
 - The birthday of the planner || عيد ميلاد المخطط
 ? An old data date means that you are reading history. || تاريخ البيانات القديم يعني أنك تقرأ الماضي.

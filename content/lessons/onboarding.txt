@@ -48,7 +48,7 @@ q: You do not know why a task is urgent. What do you ask first? || لا تعرف
 q: Where do you find the company's official structure and internal rules? || أين تجد الهيكل الرسمي للشركة وقواعدها الداخلية؟
 + From your manager or HR, in the current company documents || من مديرك أو الموارد البشرية في مستندات الشركة الحالية
 - In this academy's list of departments || في قائمة أقسام هذه الأكاديمية
-- From the website of another consultancy || من موقع مكتب آخر
+- From the website of another consultancy that has a good reputation || من موقع مكتب استشاري آخر له سمعة جيدة في المجال نفسه
 - From an AI assistant || من مساعد ذكاء اصطناعي
 ? The academy shows common functions. Only company documents are official. || تعرض الأكاديمية وظائف شائعة، والرسمي هو مستندات الشركة فقط.
 apply: Draw your current project on one page: client, disciplines, contractor, stage and your task. Ask a colleague to correct it. || ارسم مشروعك الحالي في صفحة: العميل والتخصصات والمقاول والمرحلة ومهمتك. واطلب من زميل تصحيحها.
@@ -95,7 +95,7 @@ q: Your first task is ready. What do you do before you say it is finished? || أ
 + Compare it with the office template and ask for one check || تقارنها بقالب المكتب وتطلب مراجعة واحدة
 - Send it to the whole team || ترسلها للفريق كله
 - Start the next task to show speed || تبدأ المهمة التالية لإظهار السرعة
-- Wait a few days to see if someone finds a problem || تنتظر أيامًا لترى هل يجد أحد مشكلة
+- Wait a few days to see whether someone finds a problem in it || تنتظر أيامًا قليلة لترى هل يجد أحد مشكلة فيها
 ? The first task teaches you the standard, so use it for that. || المهمة الأولى تعلمك المستوى المطلوب، فاستفد منها.
 q: You are stuck for more than half an hour. What is best? || أنت متوقف منذ أكثر من نصف ساعة. ما الأفضل؟
 + Show what you tried and ask a precise question || توضح ما جربته وتطرح سؤالًا محددًا
@@ -158,13 +158,13 @@ q: You tried the agreed step and it did not work. What do you do? || جربت ا
 + Tell your mentor what happened and what you learned || تخبر مرشدك بما حدث وما تعلمته
 - Cancel the next meeting || تلغي اللقاء القادم
 - Say it went well || تقول إنها نجحت
-- Ask for a mentor who has more experience || تطلب مرشدًا أكثر خبرة
+- Ask for another mentor who has more experience with this || تطلب مرشدًا آخر لديه خبرة أكثر في هذا الأمر
 ? A failed try is the best material for the next talk. || المحاولة غير الناجحة أفضل مادة للحديث التالي.
 q: Who should assess your performance formally? || من يقيّم أداءك رسميًا؟
 + Your manager, through the company's process || مديرك من خلال إجراء الشركة
 - Your mentor || مرشدك
 - This academy || هذه الأكاديمية
-- Your colleagues in a chat group || زملاؤك في مجموعة دردشة
+- Your colleagues in a chat group, by majority || زملاؤك في مجموعة دردشة بالأغلبية
 ? A mentor can be open because they do not assess you. || يستطيع المرشد أن يكون صريحًا لأنه لا يقيّمك.
 apply: Prepare one mentoring talk: your question, one example, what you tried. After it, write the agreed step and its result. || جهّز جلسة إرشاد: سؤالك ومثال وما جربته. وبعدها اكتب الخطوة المتفق عليها ونتيجتها.
 reflect: Which skill would you like to learn from a specific person here? || أي مهارة تود تعلمها من شخص محدد هنا؟

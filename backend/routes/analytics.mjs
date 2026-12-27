@@ -1,13 +1,12 @@
 // Learning figures for HR, heads of department and management. Definitions are shown beside the figures in the browser.
 import {now} from "../db.mjs";
 import {toCsv} from "../../src/core/csv.mjs";
-import {clean} from "../lib/http.mjs";
+import {clean,dateOnly} from "../lib/http.mjs";
 import {workbook} from "../lib/xlsx.mjs";
 const SMALL=5;
 export default function analytics({one,all,audit,library,settings,scoped}){
-  const day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:"";
   function build(session,url){
-    const q=key=>clean(url.searchParams.get(key),60),filter={from:day(q("from")),to:day(q("to")),department:q("department"),stage:q("stage"),academy:q("academy"),module:q("module"),status:q("status")},today=now().slice(0,10);
+    const q=key=>clean(url.searchParams.get(key),60),filter={from:dateOnly(q("from")),to:dateOnly(q("to")),department:q("department"),stage:q("stage"),academy:q("academy"),module:q("module"),status:q("status")},today=now().slice(0,10);
     const people=scoped(session).filter(p=>(!filter.department||p.department===filter.department)&&(!filter.stage||p.stage===filter.stage)),ids=new Set(people.map(p=>p.id)),byId=new Map(people.map(p=>[p.id,p]));
     const cards=new Map(library.catalog.lessons.map(l=>[l.id,l])),inCourse=l=>{const c=cards.get(l);return Boolean(c)&&(!filter.academy||c.academy===filter.academy)&&(!filter.module||c.module===filter.module);},lessons=[...cards.values()].filter(l=>inCourse(l.id));
     const inside=at=>Boolean(at)&&(!filter.from||at.slice(0,10)>=filter.from)&&(!filter.to||at.slice(0,10)<=filter.to),mine=r=>ids.has(r.user_id);

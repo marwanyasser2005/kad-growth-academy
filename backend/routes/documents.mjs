@@ -6,7 +6,7 @@ export default function documentsRoutes({one,all,run,transaction,audit,settings,
   const manager=session=>session.can("documents"),view=d=>({id:d.id,title:d.title,name:d.file_name,size:d.size,category:d.category,audience:parse(d.audience,[]),reviewAt:d.review_at,status:d.status,version:d.version,updatedAt:d.updated_at,uploadedBy:nameOf(d.uploaded_by)});
   const readable=(session,d)=>manager(session)||(d.status==="approved"&&(a=>!a.length||a.includes(session.user.department))(parse(d.audience,[])));
   return [
-    ["GET","/api/documents",({session})=>({body:{ai:ai.enabled(),manage:manager(session),approve:manager(session),items:all("SELECT * FROM documents ORDER BY updated_at DESC").filter(d=>readable(session,d)).map(view)}}),null,{feature:"documents"}],
+    ["GET","/api/documents",({session})=>({body:{ai:ai.enabled(),embeddings:ai.hasEmbeddings()?ai.label:"",manage:manager(session),approve:manager(session),items:all("SELECT * FROM documents ORDER BY updated_at DESC").filter(d=>readable(session,d)).map(view)}}),null,{feature:"documents"}],
     ["POST","/api/documents",async({session,data})=>{
       const title=text(data.title,{min:3,max:160,en:"The title",ar:"العنوان"}),name=clean(data.name,160).replace(/[\\/]/g,"_"),buffer=Buffer.from(typeof data.data==="string"?data.data:"","base64"),audience=strings(data.audience,30,40).filter(d=>settings.departmentIds().has(d)),review=dateOnly(data.reviewAt);
       if(!buffer.length)reject(400,"UNREADABLE_FILE","The file is empty","الملف فارغ");if(buffer.length>MAX)reject(413,"TOO_LARGE","The file is larger than 10 MB","حجم الملف أكبر من 10 ميجابايت");

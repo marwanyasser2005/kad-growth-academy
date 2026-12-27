@@ -23,5 +23,10 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "openid-client": "6.9.1",
+    "pdfjs-dist": "6.5.438"
   }
 }

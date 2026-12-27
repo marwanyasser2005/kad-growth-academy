@@ -4,7 +4,7 @@ import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {fileURLToPath,pathToFileURL} from "node:url";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
-const FOLDERS=["src","src/core","src/ui","src/pages","backend","backend/lib","backend/routes","scripts","tests","tests/e2e"];
+const FOLDERS=["src","src/core","src/ui","src/pages","backend","backend/lib","backend/routes","scripts","tests","tests/helpers","tests/e2e"];
 export function lint({fix=false}={}){
   const files=FOLDERS.flatMap(d=>{try{return readdirSync(resolve(root,d)).filter(f=>f.endsWith(".mjs")).map(f=>`${d}/${f}`);}catch{return [];}}),text=new Map(files.map(f=>[f,readFileSync(resolve(root,f),"utf8")])),problems=[];
   const exported=new Map([...text].map(([f,s])=>{

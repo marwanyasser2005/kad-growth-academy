@@ -82,5 +82,5 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
     limiter.prune();run("DELETE FROM sessions WHERE expires_at<=? OR last_seen_at<=?",now(),new Date(Date.now()-IDLE_MINUTES*60000).toISOString());
     run("DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at<?",new Date(Date.now()-180*86400000).toISOString());
   }
-  return {handle,housekeeping,context};
+  return {handle,housekeeping,context,routes};
 }

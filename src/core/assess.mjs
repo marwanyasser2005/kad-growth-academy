@@ -17,13 +17,18 @@ export function shuffled(list,seed){
   for(let i=out.length-1;i>0;i--){const j=Math.floor(next()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
   return out;
 }
-// Spreads the questions over the lessons. Questions that were wrong before come first, new ones next.
+// Up to half of a test repeats questions that were wrong last time. The rest is spread evenly over the lessons,
+// and questions that nobody has seen in the last tests come first.
 export function pickQuestions({lessons,count,seed,wrong=[],seen=[]}){
-  const bad=new Set(wrong),old=new Set(seen),rank=q=>bad.has(q.id)?0:old.has(q.id)?2:1;
-  const queues=shuffled(lessons,`${seed}:lessons`).map(lesson=>shuffled(lesson.check,`${seed}:${lesson.id}`).sort((a,b)=>rank(a)-rank(b)));
-  const total=queues.reduce((sum,q)=>sum+q.length,0),out=[];
-  while(out.length<Math.min(count??total,total))for(const queue of queues){if(queue.length&&out.length<(count??total))out.push(queue.shift().id);}
-  return shuffled(out,`${seed}:order`);
+  const all=lessons.flatMap(l=>l.check.map(q=>({id:q.id,lesson:l.id}))),target=Math.min(count??all.length,all.length),bad=new Set(wrong),old=new Set(seen),used=new Map();
+  const out=shuffled(all.filter(q=>bad.has(q.id)),`${seed}:again`).slice(0,Math.ceil(target/2)),taken=new Set(out.map(q=>q.id)),note=id=>used.set(id,(used.get(id)||0)+1);
+  for(const q of out)note(q.lesson);
+  const queues=new Map(shuffled(lessons,`${seed}:lessons`).map(l=>[l.id,shuffled(l.check,`${seed}:${l.id}`).filter(q=>!taken.has(q.id)).sort((x,y)=>old.has(x.id)-old.has(y.id))]));
+  while(out.length<target){
+    let next=null;for(const [id,queue] of queues)if(queue.length&&(next===null||(used.get(id)||0)<(used.get(next)||0)))next=id;
+    out.push({id:queues.get(next).shift().id,lesson:next});note(next);
+  }
+  return shuffled(out.map(q=>q.id),`${seed}:order`);
 }
 export function answered(question,answer){
   if(question.type==="single")return question.options.some(o=>o.id===answer);

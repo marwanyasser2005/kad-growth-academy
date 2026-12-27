@@ -105,7 +105,7 @@ a> An alarm rings at 38°C || إنذار يعمل عند 38 درجة
 b> A system groups similar complaints || نظام يجمع الشكاوى المتشابهة
 q: What is the main difference between normal software and machine learning? || ما الفرق الرئيسي بين البرامج العادية وتعلم الآلة؟
 + Software follows written rules; machine learning learns patterns from examples || البرامج تتبع قواعد مكتوبة، وتعلم الآلة يتعلم أنماطًا من أمثلة
-- Machine learning is always more accurate || تعلم الآلة أدق دائمًا
+- Machine learning is always more accurate than software, because it has seen more data || تعلم الآلة أدق دائمًا من البرامج، لأنه اطلع على بيانات أكثر بكثير
 - Software needs the internet; machine learning does not || البرامج تحتاج الإنترنت وتعلم الآلة لا يحتاجه
 - There is no difference || لا يوجد فرق
 ? Learned patterns give likely answers, not guaranteed ones. || الأنماط المتعلمة تعطي إجابات محتملة وليست مضمونة.
@@ -163,7 +163,7 @@ a> That a polite tone is usual || أن النبرة المهذبة معتادة
 b> What happens on site if it stays late || ما يحدث في الموقع إذا استمر التأخير
 q: What is "context" in an AI conversation? || ما هو «السياق» في محادثة الذكاء الاصطناعي؟
 + All the text and files the model can use for this answer || كل النصوص والملفات التي يستخدمها النموذج لهذه الإجابة
-- Everything stored on your computer || كل ما هو محفوظ على جهازك
+- Everything that is stored on your computer and in your mail || كل ما هو محفوظ على جهازك وفي بريدك الإلكتروني وملفاتك
 - The history of the company || تاريخ الشركة
 - The language and the country in which the tool was built || اللغة والبلد اللذان صُنعت فيهما الأداة
 ? What is not in the context, or in its training, the model can only guess. || ما ليس في السياق أو في التدريب لا يستطيع النموذج إلا تخمينه.
@@ -284,7 +284,7 @@ a> Ten questions for a kick-off meeting || عشرة أسئلة لاجتماع ا
 c> A change in a structural element || تغيير في عنصر إنشائي
 q: What decides first which AI tool you may use? || ما الذي يحدد أولًا أي أداة يمكنك استخدامها؟
 + The kind of data and the company's approval || نوع البيانات واعتماد الشركة
-- The number of users worldwide || عدد المستخدمين في العالم
+- The number of users that the tool has worldwide || عدد مستخدمي الأداة حول العالم كله
 - The speed of the answer || سرعة الإجابة
 - The design of the app || تصميم التطبيق
 ? A fast answer does not repair a data leak. || الإجابة السريعة لا تصلح تسرب البيانات.
@@ -455,14 +455,14 @@ do order: Order these sources from strongest to weakest for a fire-code requirem
 q: What is the best use of AI at the start of a research task? || ما أفضل استخدام للذكاء الاصطناعي في بداية البحث؟
 + Listing questions, terms and kinds of sources || كتابة الأسئلة والمصطلحات وأنواع المصادر
 - Writing the final conclusions || كتابة الاستنتاجات النهائية
-- Creating a reference list without links || إنشاء قائمة مراجع دون روابط
+- Creating a finished reference list without any links || إنشاء قائمة مراجع جاهزة دون أي روابط للتحقق
 - Choosing the answer you like || اختيار الإجابة التي تفضلها
 ? It opens the field. The facts come from sources. || يفتح المجال، والحقائق تأتي من المصادر.
 q: A manufacturer's brochure says its product saves 60% energy. How do you use it? || كتيب مصنع يقول إن منتجه يوفر 60% من الطاقة. كيف تستخدمه؟
 + As a claim; look for test conditions and an independent source || كادعاء؛ تبحث عن ظروف الاختبار ومصدر مستقل
 - As a proven fact || كحقيقة مثبتة
 - As a design value || كقيمة تصميمية
-- You double-check it by asking the salesperson || تتحقق منه بسؤال مندوب المبيعات
+- As true, as soon as the salesperson has confirmed it by phone as well || كمعلومة صحيحة بعد أن يؤكدها مندوب المبيعات هاتفيًا أيضًا
 ? The number may be true only under special conditions. || قد يكون الرقم صحيحًا في ظروف خاصة فقط.
 m: What belongs in a source note? || ما الذي يُكتب في ملاحظة المصدر؟
 + Title, publisher and date || العنوان والناشر والتاريخ
@@ -522,7 +522,7 @@ q: The formula works on five normal rows. What else do you test? || نجحت ا�
 q: A chat assistant says that 214 + 389 + 117 = 710. What do you do? || يقول المساعد إن 214 + 389 + 117 = 710. ماذا تفعل؟
 + Calculate it in the spreadsheet; the sum is 720 || تحسبها في الجدول؛ المجموع 720
 - Accept it, computers add correctly || تقبلها لأن الحاسوب يجمع بشكل صحيح
-- Use the average of both numbers || تستخدم متوسط الرقمين
+- Use the average of both numbers, to be on the safe side || تستخدم متوسط الرقمين لتكون في الجانب الآمن
 - Ask it to add more slowly || تطلب منه الجمع ببطء
 ? Text prediction is not arithmetic. || توقع النص ليس عملية حسابية.
 apply: Ask AI for one formula using only a description and an invented example. Test it with normal and bad rows and record what you found. || اطلب معادلة باستخدام وصف ومثال مبتكر فقط. اختبرها بصفوف عادية وخاطئة وسجّل ما وجدته.
@@ -563,7 +563,7 @@ do match: Match the English word with its force in a specification. || وصّل 
 = shall not || shall not || Prohibition || منع
 q: What do you compare first in a translated technical letter? || ما أول ما تقارنه في خطاب فني مترجم؟
 + Numbers, units, dates and negations || الأرقام والوحدات والتواريخ والنفي
-- The length of both texts || طول النصين
+- The length of both texts and the number of paragraphs || طول النصين وعدد الفقرات في كل نص منهما
 - The beauty of the sentences || جمال الجمل
 - The font || الخط
 ? These errors change the action on site. || هذه الأخطاء تغيّر التنفيذ في الموقع.
@@ -747,7 +747,7 @@ q: Your answer contains the number 80 cm, which was only in your example. What h
 + The tool copied a detail from the example || نسخت الأداة تفصيلة من المثال
 - It measured the door || قاست الباب
 - It found the code requirement || وجدت اشتراط الكود
-- It is a coincidence, keep it || صدفة، أبقه
+- It is a coincidence, and it is safe to keep it || صدفة لا أكثر، ويمكن إبقاء الرقم بأمان
 ? Examples guide form, but their facts can leak into the result. || الأمثلة توجه الشكل، لكن حقائقها قد تتسرب إلى النتيجة.
 q: What makes a template useful for others? || ما الذي يجعل القالب مفيدًا للآخرين؟
 + Clear placeholders and a filled example || أماكن تعبئة واضحة ومثال معبأ
@@ -797,7 +797,7 @@ do order: Order the stages for comparing a specification with a design. || رت�
 q: Why extract before you judge? || لماذا نستخرج قبل أن نحكم؟
 + You can check a list, but not a hidden judgment || لأن القائمة يمكن مراجعتها والحكم الخفي لا يمكن
 - It makes the answer longer and more professional || لأنها تجعل الإجابة أطول وأكثر مهنية
-- The tool prefers lists || لأن الأداة تفضل القوائم
+- The tool prefers lists and refuses to give a judgment || لأن الأداة تفضل القوائم وترفض إعطاء أي حكم
 - Judgment is never needed || لأن الحكم غير مطلوب أبدًا
 ? Errors in the list are visible before they affect the conclusion. || تظهر أخطاء القائمة قبل أن تؤثر في الاستنتاج.
 q: A long request is ambiguous. What is the best instruction? || طلب طويل غامض. ما أفضل تعليمات؟
@@ -810,7 +810,7 @@ q: Your known test requirement is missing from the list. What do you conclude? |
 + The list is incomplete; work in smaller parts || القائمة غير مكتملة؛ اعمل على أجزاء أصغر
 - The requirement was not important || الاشتراط غير مهم
 - The document changed || تغيّر المستند
-- Everything else is correct || كل ما عداه صحيح
+- Everything else is correct; add the missing one and go on || كل ما عداه صحيح؛ أضف الاشتراط الناقص وتابع العمل
 ? If one known item is missing, unknown ones may be missing too. || إذا غاب بند معروف فقد تغيب بنود مجهولة أيضًا.
 apply: Choose a public or general document of more than ten pages. Extract one type of requirement in stages and record what the tool missed. || اختر مستندًا عامًا من أكثر من عشر صفحات. استخرج نوعًا واحدًا من الاشتراطات على مراحل وسجّل ما فات الأداة.
 reflect: Which of your big tasks would be easier with a check in the middle? || أي مهمة كبيرة لديك ستصبح أسهل بمراجعة في المنتصف؟
@@ -861,7 +861,7 @@ q: Prompt A gives nicer text and one false number. Prompt B gives plain, correct
 q: Why change only one part of a prompt at a time? || لماذا نغيّر جزءًا واحدًا من الأمر في كل مرة؟
 + To know which change made the difference || لمعرفة أي تغيير صنع الفرق
 - To save electricity || لتوفير الكهرباء
-- Tools allow only one change || لأن الأدوات تسمح بتغيير واحد
+- Tools allow only one change in each conversation || لأن الأدوات تسمح بتغيير واحد في كل محادثة
 - To make the test longer || لإطالة الاختبار
 ? Otherwise you cannot learn from the result. || وإلا فلن تتعلم من النتيجة.
 q: What is a fair test for two prompts? || ما الاختبار العادل لأمرين؟
@@ -928,7 +928,7 @@ q: Which text is really anonymous? || أي نص مجهول فعلًا؟
 q: You pasted a confidential paragraph by mistake. What first? || لصقت فقرة سرية بالخطأ. ما أول خطوة؟
 + Report it immediately to the responsible person || إبلاغ المسؤول فورًا
 - Delete the chat and forget it || حذف المحادثة ونسيان الأمر
-- Wait to see if something happens || الانتظار لمعرفة ما سيحدث
+- Wait to see if something happens before you tell anybody || الانتظار لمعرفة ما سيحدث قبل إخبار أي شخص
 - Paste more text to hide it || لصق نص أكثر لإخفائها
 ? Early reporting allows the company to act. Honest mistakes happen. || الإبلاغ المبكر يتيح للشركة التصرف، والأخطاء الصادقة تحدث.
 apply: Take one text you would like help with. Write its class, remove everything that could identify a client, person or project, and note what you removed. || خذ نصًا تريد مساعدة فيه. اكتب تصنيفه واحذف كل ما قد يكشف عميلًا أو شخصًا أو مشروعًا وسجّل ما حذفته.
@@ -988,7 +988,7 @@ q: Which setup limits the damage best? || أي إعداد يحد من الضرر
 q: An AI summary praises one supplier strangely. What do you do? || يمدح الملخص موردًا بشكل غريب. ماذا تفعل؟
 + Open that offer and look for hidden or odd instructions || تفتح العرض وتبحث عن تعليمات مخفية أو غريبة
 - Choose the supplier || تختار المورد
-- Run the same request again and accept it || تعيد الطلب نفسه وتقبله
+- Run the same request again and accept the result if it is the same || تعيد الطلب نفسه وتقبل النتيجة إذا بقيت كما هي
 - Delete the other offers || تحذف العروض الأخرى
 ? A surprising result deserves a look at its source. || النتيجة المفاجئة تستحق نظرة على مصدرها.
 apply: Take a general document from outside. Ask for facts with page numbers using clear marks, check three of them and write a rule that your team could use. || خذ مستندًا خارجيًا عامًا. اطلب حقائق بأرقام الصفحات مع تحديد النص بوضوح وراجع ثلاثًا منها واكتب قاعدة يستخدمها فريقك.
@@ -1100,13 +1100,13 @@ c> Decide who is dismissed || تحديد من يُنهى عمله
 q: What makes an agent different from a workflow? || ما الذي يميز الوكيل عن مسار العمل؟
 + It chooses its next step itself || يختار خطوته التالية بنفسه
 - It is always cheaper || أرخص دائمًا
-- It needs no data || لا يحتاج بيانات
+- It needs no data from the company || لا يحتاج أي بيانات من الشركة كلها
 - It cannot make mistakes || لا يخطئ
 ? That freedom is the benefit and the risk. || هذه الحرية هي الفائدة والخطر معًا.
 q: The steps of a task are known and always the same. What do you choose? || خطوات المهمة معروفة وثابتة دائمًا. ماذا تختار؟
 + A fixed workflow, with AI in one step if needed || مسارًا ثابتًا مع الأداة في خطوة عند الحاجة
 - A fully free agent || وكيلًا بحرية كاملة
-- Several agents that talk to each other || عدة وكلاء يتحدثون معًا
+- Several agents that talk to each other and decide together || عدة وكلاء يتحدثون معًا ويتخذون القرار فيما بينهم
 - A bigger model || نموذجًا أكبر
 ? Simple designs are easier to test, explain and repair. || التصميم البسيط أسهل في الاختبار والشرح والإصلاح.
 q: Which action always needs a person's approval? || أي إجراء يحتاج دائمًا موافقة شخص؟
@@ -1164,7 +1164,7 @@ q: Why must access be checked before retrieval? || لماذا تُراجع ال�
 q: The system answers from an outdated document. What is the real fix? || أجاب النظام من مستند قديم. ما الحل الحقيقي؟
 + Remove or mark old versions in the library || إزالة الإصدارات القديمة من المكتبة أو تمييزها
 - Ask the question more politely || طرح السؤال بلطف أكثر
-- Use a more expensive model || استخدام نموذج أغلى
+- Use a more expensive model that knows which text is newer || استخدام نموذج أغلى يعرف وحده أي النصوص هو الأحدث
 - Tell users to remember the year || مطالبة المستخدمين بتذكر السنة
 ? The answer can only be as current as the documents. || لا تكون الإجابة أحدث من المستندات.
 q: What should the assistant do when the documents contain no answer? || ماذا يفعل المساعد عندما لا توجد إجابة في المستندات؟
@@ -1219,7 +1219,7 @@ q: What is structured output? || ما هي المخرجات المنظمة؟
 ? Fixed fields allow automatic checks. || الحقول الثابتة تتيح مراجعة آلية.
 q: Overall accuracy is 98%. What do you ask next? || الدقة الإجمالية 98%. ما سؤالك التالي؟
 + Which fields contain the errors, and what do they cost? || أي الحقول فيها الأخطاء؟ وما تكلفتها؟
-- How to reach 99% in the presentation || كيف نصل إلى 99% في العرض
+- How to present the result so that it sounds like 99 percent || كيف نعرض النتيجة حتى تبدو وكأنها 99 بالمئة
 - Whether to delete the manual process today || هل نلغي العمل اليدوي اليوم
 - Which color the report should have || ما لون التقرير
 ? 2% wrong names is a nuisance. 2% wrong quantities is money. || 2% أسماء خاطئة إزعاج، أما 2% كميات خاطئة فمال.
@@ -1274,18 +1274,18 @@ a> Draft site-report texts from cleaned notes || صياغة تقارير موق�
 q: What should exist before a test starts? || ما الذي يجب أن يوجد قبل بدء الاختبار؟
 + Cases with known answers and a pass mark || حالات بإجابات معروفة ودرجة نجاح
 - A logo for the project || شعار للمشروع
-- A company-wide announcement || إعلان لكل الشركة
+- A company-wide announcement with a start date || إعلان لكل الشركة مع تاريخ بدء محدد ومعلن
 - Contracts for three years || عقود لثلاث سنوات
 ? Without known answers you can only measure how it feels. || دون إجابات معروفة لا تقيس إلا الانطباع.
 q: The tool finds 29 of 30 clauses but invents two more. Your rule was "nothing invented". What now? || وجدت الأداة 29 من 30 بندًا لكنها اختلقت اثنين. وكانت قاعدتك «لا اختلاق». ماذا الآن؟
 + It fails the test; improve it or stop || فشلت في الاختبار؛ تُحسَّن أو تتوقف
-- It passes, 29 is a very good number || نجحت، 29 رقم ممتاز
+- It passes, because 29 is a very good number || نجحت لأن 29 رقم ممتاز في أي اختبار من هذا النوع
 - Change the rule || تغيير القاعدة
 - Ignore the two clauses || تجاهل البندين
 ? Rules written before the test protect you from good moods after it. || القواعد المكتوبة قبل الاختبار تحميك من الحماس بعده.
 q: A question list with 10 fixed answers solves the problem. What do you recommend? || قائمة أسئلة بعشر إجابات ثابتة تحل المشكلة. بماذا توصي؟
 + Publish the list; no AI is needed || نشر القائمة؛ لا حاجة للذكاء الاصطناعي
-- Build a chatbot to look modern || بناء روبوت لنبدو متطورين
+- Build a chatbot for it, so that the office looks modern || بناء روبوت محادثة لها حتى يبدو المكتب متطورًا
 - Train a new model || تدريب نموذج جديد
 - Wait for a better AI || انتظار ذكاء اصطناعي أفضل
 ? The cheapest reliable answer wins. || أرخص حل موثوق هو الأفضل.

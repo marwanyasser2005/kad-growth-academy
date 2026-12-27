@@ -34,7 +34,7 @@ a> Issues are opened and closed in the platform every week || تُفتح الم�
 b> The launch email was sent || أُرسل بريد الإطلاق
 q: Which measure shows real adoption of a shared model platform? || أي مقياس يوضح الاعتماد الحقيقي لمنصة النماذج المشتركة؟
 + The share of issues raised and closed in it each week || نسبة الملاحظات المفتوحة والمغلقة داخلها أسبوعيًا
-- The number of people who attended the training || عدد من حضروا التدريب
+- The number of people who attended the training at the start || عدد من حضروا التدريب التمهيدي في بداية المشروع كله
 - The number of licenses purchased || عدد التراخيص المشتراة
 - Positive comments at the launch || التعليقات الإيجابية يوم الإطلاق
 ? Use in daily work is the evidence. || الاستخدام في العمل اليومي هو الدليل.
@@ -47,7 +47,7 @@ q: Site engineers ignore the new reporting app. What do you do first? || يتج�
 q: Who are the best first users of a new checklist? || من أفضل أول مستخدمين لقائمة فحص جديدة؟
 + Respected people who do the work and speak honestly || أشخاص موثوقون ينفذون العمل ويتحدثون بصدق
 - Only the people who designed it || من صمموها فقط
-- New employees, because they cannot object || الموظفون الجدد لأنهم لا يعترضون
+- New employees, because they are not yet able to object || الموظفون الجدد لأنهم لا يستطيعون الاعتراض بعد
 - Senior managers only || كبار المديرين فقط
 ? Credible users improve the tool and influence others. || المستخدم الموثوق يحسّن الأداة ويؤثر في غيره.
 q: When should the old process be switched off? || متى يُوقف الإجراء القديم؟
@@ -110,7 +110,7 @@ q: A form moved from paper to PDF, and approval still takes two weeks. What happ
 ? The waiting is in the steps, not in the paper. || الانتظار في الخطوات وليس في الورق.
 q: What should come first? || ما الذي يأتي أولًا؟
 + A clear work problem and who suffers from it || مشكلة عمل واضحة ومن يعاني منها
-- A comparison of ten software products || مقارنة عشرة برامج
+- A comparison of ten software products with their prices || مقارنة بين عشرة برامج مختلفة مع أسعارها
 - A new department || قسم جديد
 - A launch event || حفل إطلاق
 ? The problem tells you whether you need software at all. || المشكلة توضح إن كنت تحتاج برنامجًا أصلًا.
@@ -167,7 +167,7 @@ q: Which is the best evidence for level 4? || ما أفضل دليل على ال
 + A chart of review days per month || رسم بعدد أيام المراجعة شهريًا
 - A new software license || ترخيص برنامج جديد
 - A manager's opinion || رأي المدير
-- A long procedure document || مستند إجراء طويل
+- A long procedure document with a signature || مستند إجراء طويل عليه توقيع المدير
 ? Level 4 means that time and errors are measured. || المستوى 4 يعني قياس الوقت والأخطاء.
 q: A process is at level 1. A team wants to automate it. What do you advise? || إجراء في المستوى 1 ويريد فريق أتمتته. بماذا تنصح؟
 + Agree one way of working first || الاتفاق على طريقة عمل واحدة أولًا
@@ -280,13 +280,13 @@ q: Which date format sorts correctly in a folder? || أي صيغة تاريخ ت
 q: Why avoid the word "final" in names? || لماذا نتجنب كلمة «نهائي» في الأسماء؟
 + The next change makes it untrue || التغيير التالي يجعلها غير صحيحة
 - It is too long || لأنها طويلة
-- Clients do not like it || لأن العملاء لا يحبونها
+- Clients do not like it and ask questions || لأن العملاء لا يحبونها ويسألون عنها
 - Computers cannot read it || لأن الأجهزة لا تقرؤها
 ? A revision letter stays true after the next change. || حرف الإصدار يبقى صحيحًا بعد التغيير التالي.
 q: A new revision is issued. What happens to the old file? || صدر إصدار جديد. ماذا يحدث للملف القديم؟
 + It moves to the archive and stays readable || ينتقل إلى الأرشيف ويبقى قابلًا للقراءة
 - It is deleted at once || يُحذف فورًا
-- It stays next to the new one || يبقى بجوار الجديد
+- It stays next to the new one, so that both are easy to find || يبقى بجوار الجديد حتى يسهل العثور على الاثنين معًا
 - It is renamed "old" || يُعاد تسميته «قديم»
 ? You may need it as a record, but nobody should use it by mistake. || قد تحتاجه كسجل، لكن لا يجب استخدامه بالخطأ.
 apply: Clean one folder you use weekly: name pattern, one current version, archive. Record how many files you moved and the pattern you used. || نظّف مجلدًا تستخدمه أسبوعيًا: نمط تسمية ونسخة حالية واحدة وأرشيف. سجّل عدد الملفات المنقولة والنمط المستخدم.
@@ -394,7 +394,7 @@ b> A request for a new layout next week || طلب مخطط جديد الأسبو
 q: A message needs 90 minutes of work. What do you do? || رسالة تحتاج 90 دقيقة عمل. ماذا تفعل؟
 + Reserve time in the calendar and tell the sender when || تحجز وقتًا في التقويم وتخبر المرسل بالموعد
 - Leave it unread as a reminder || تتركها غير مقروءة كتذكير
-- Start at once, whatever you are doing || تبدأ فورًا مهما كان ما تفعله
+- Start at once, whatever you are doing, so that it leaves the inbox || تبدأ فورًا مهما كان ما تفعله حتى تختفي من البريد الوارد
 - Forward it to yourself || تحوّلها إلى نفسك
 ? Work needs time, not a mark in the inbox. || العمل يحتاج وقتًا وليس علامة في البريد.
 q: Where should a client's written approval be kept? || أين يُحفظ اعتماد العميل المكتوب؟
@@ -452,7 +452,7 @@ do spot: Select the habits that make a sheet dangerous. || اختر العادا
 q: You need the total area per floor from 900 rows. What is the quickest reliable way? || تحتاج إجمالي المساحة لكل دور من 900 صف. ما أسرع طريقة موثوقة؟
 + A pivot table with floor and sum of area || جدول محوري بالدور ومجموع المساحة
 - Add the numbers by hand || جمع الأرقام يدويًا
-- Copy each floor to a new file || نسخ كل دور في ملف جديد
+- Copy each floor to a new file and add the numbers there || نسخ كل دور في ملف جديد ثم جمع الأرقام هناك
 - Color the rows and count them || تلوين الصفوف وعدّها
 ? It groups, sums and updates from one table. || يجمّع ويجمع ويتحدث من جدول واحد.
 q: The tax rate changes. In a good workbook, how many cells do you edit? || تغيرت نسبة الضريبة. كم خلية تعدّل في ملف جيد؟
@@ -510,17 +510,17 @@ q: What is the main benefit of recorded cleaning steps? || ما الفائدة �
 + They can be repeated in the same way next month || يمكن تكرارها بالطريقة نفسها الشهر القادم
 - They make the source file smaller || تجعل ملف المصدر أصغر
 - They remove the need to check || تلغي الحاجة إلى المراجعة
-- They hide errors from readers || تخفي الأخطاء عن القراء
+- They hide errors, so that the report always looks clean || تخفي الأخطاء حتى يبدو التقرير نظيفًا دائمًا
 ? Repeatable steps save time and make errors visible. || الخطوات القابلة للتكرار توفر الوقت وتظهر الأخطاء.
 q: After refresh the total fell by 30%. What do you check first? || بعد التحديث انخفض الإجمالي 30%. ما أول ما تراجعه؟
 + Whether all source files were loaded || هل تم تحميل كل ملفات المصدر
 - The colors of the chart || ألوان الرسم
 - The size of the screen || حجم الشاشة
-- The names of the worksheets || أسماء أوراق العمل
+- The names of the worksheets and their order || أسماء أوراق العمل وترتيبها داخل الملف
 ? A missing or renamed file is the most common reason. || الملف الناقص أو المعاد تسميته هو السبب الأكثر شيوعًا.
 q: The same name is typed in five ways every month. What is the best long-term fix? || يُكتب الاسم نفسه بخمس طرق كل شهر. ما أفضل حل طويل المدى؟
 + Offer a fixed list in the input form || توفير قائمة ثابتة في نموذج الإدخال
-- Correct it by hand each month || تصحيحه يدويًا كل شهر
+- Correct it by hand each month before the report || تصحيحه يدويًا كل شهر قبل إعداد التقرير
 - Delete the rows with typing errors || حذف الصفوف التي بها أخطاء
 - Ask people to be careful || مطالبة الناس بالحرص
 ? Prevention at the source is cheaper than cleaning. || المنع من المصدر أرخص من التنظيف.
@@ -573,7 +573,7 @@ q: Total time is 16 days and work time is 2.5 hours. Where is the improvement? |
 ? Almost all of the time is waiting, so faster work changes little. || معظم الوقت انتظار، لذلك العمل الأسرع لا يغير كثيرًا.
 q: Which source shows how a process really runs? || أي مصدر يوضح كيف تعمل العملية فعلًا؟
 + One real case followed with the people involved || حالة حقيقية تُتتبع مع المشاركين فيها
-- The written manual || الدليل المكتوب
+- The written manual, even if nobody has followed it for years || الدليل المكتوب حتى لو لم يتبعه أحد منذ سنوات
 - The manager's memory || ذاكرة المدير
 - A detailed template from another well-known office || قالب مفصل من مكتب آخر معروف
 ? The manual describes the plan, not the exceptions. || الدليل يصف الخطة وليس الاستثناءات.
@@ -629,7 +629,7 @@ q: Which change should come last? || أي تغيير يأتي أخيرًا؟
 ? Automating waste makes waste faster. || أتمتة الهدر تجعل الهدر أسرع.
 q: You want to remove a check on fire doors to save a day. What is right? || تريد حذف مراجعة أبواب الحريق لتوفير يوم. ما الصحيح؟
 + Keep it, and shorten the waiting around it || إبقاؤها وتقصير الانتظار حولها
-- Remove it for small projects || حذفها في المشروعات الصغيرة
+- Remove it for small projects, where errors cost less || حذفها في المشروعات الصغيرة حيث تكلفة الخطأ أقل
 - Remove it and add a note || حذفها وإضافة ملاحظة
 - Let the contractor do it || تركها للمقاول
 ? Safety checks are not waste. The queue in front of them may be. || مراجعات السلامة ليست هدرًا، لكن الانتظار أمامها قد يكون كذلك.
@@ -680,7 +680,7 @@ b> "Printed pages fell from 4,100 to 2,900." || «انخفضت الصفحات ا
 a> "We think errors will fall." || «نظن أن الأخطاء ستنخفض.»
 q: Reply time fell, but returned replies doubled. What is your conclusion? || انخفض زمن الرد لكن الردود المعادة تضاعفت. ما استنتاجك؟
 + It is faster, but quality got worse; do not expand yet || أصبح أسرع لكن الجودة ساءت؛ لا تتوسع بعد
-- Full success, because time is the main goal || نجاح كامل لأن الوقت هو الهدف
+- Full success, because time was the main goal; expand it now || نجاح كامل لأن الوقت كان الهدف الرئيسي؛ توسّع فيه الآن
 - The data must be wrong || لا بد أن البيانات خاطئة
 - Quality is not part of the test || الجودة ليست جزءًا من الاختبار
 ? The guard measure exists for exactly this case. || المقياس الحارس موجود لهذه الحالة تحديدًا.
@@ -748,7 +748,7 @@ q: A task happens 40 times a month. Automation saves 6 minutes each time and nee
 q: Which sign tells you a task is not ready? || أي علامة تدل على أن المهمة غير جاهزة؟
 + Two people describe the rule differently || شخصان يصفان القاعدة بشكل مختلف
 - It happens every day || تحدث كل يوم
-- It uses a standard form || تستخدم نموذجًا موحدًا
+- It uses a standard form that everybody fills in || تستخدم نموذجًا موحدًا يملؤه الجميع بالطريقة نفسها
 - It takes only a few minutes || تستغرق دقائق قليلة
 ? A machine needs one clear rule. || تحتاج الآلة إلى قاعدة واحدة واضحة.
 q: What is a careful first version? || ما النسخة الأولى الحذرة؟
@@ -812,7 +812,7 @@ q: Which field is better as a list of choices? || أي حقل أفضل كقائ�
 ? Lists prevent typing errors in codes. || القوائم تمنع أخطاء كتابة الأكواد.
 q: You test a flow with five perfect requests, and it works. What is missing? || اختبرت المسار بخمسة طلبات مثالية ونجح. ما الناقص؟
 + A test with wrong or missing data || اختبار ببيانات خاطئة أو ناقصة
-- A nicer color for the form || لون أجمل للنموذج
+- A nicer color for the form and its buttons || لون أجمل للنموذج والأزرار التي بداخله
 - A longer description || وصف أطول
 - Nothing || لا شيء
 ? Real requests are not perfect. The bad case shows the weakness. || الطلبات الحقيقية ليست مثالية، والحالة الخاطئة تُظهر الضعف.
@@ -870,7 +870,7 @@ q: A supplier asks you to email your API key for support. What do you do? || ط�
 + Refuse, and ask IT for a safe way || ترفض وتسأل تقنية المعلومات عن طريقة آمنة
 - Send it and change it next year || ترسله وتغيّره العام القادم
 - Send only the first half || ترسل نصفه الأول فقط
-- Post it in the project channel || تنشره في قناة المشروع
+- Post it in the project channel, where only colleagues can read it || تنشره في قناة المشروع حيث يقرؤه الزملاء فقط
 ? A key opens the system for anyone who holds it. || المفتاح يفتح النظام لأي شخص يحمله.
 apply: Find data that is typed twice in your office. Draw source, arrow and destination. Write what travels, how often and what happens with an error. || ابحث عن بيانات تُكتب مرتين في مكتبك. ارسم المصدر والسهم والوجهة. اكتب ما ينتقل وكم مرة وماذا يحدث عند الخطأ.
 reflect: Which two systems in your work disagree most often? || أي نظامين في عملك يختلفان أكثر؟
@@ -974,13 +974,13 @@ q: What does the "I" in BIM remind us of? || بماذا يذكرنا حرف I ف
 ? Geometry without reliable information helps only the eye. || الشكل دون معلومات موثوقة يفيد العين فقط.
 q: Two models do not align. What do you check first? || نموذجان لا يتطابقان. ما أول ما تراجعه؟
 + Shared coordinates and units || الإحداثيات المشتركة والوحدات
-- The colors of the walls || ألوان الحوائط
+- The colors and materials of the walls || ألوان الحوائط وخاماتها في كل دور من المبنى
 - The number of clashes || عدد التعارضات
 - The rendering quality || جودة الإظهار
 ? Clash results mean nothing until the models share one reference. || نتائج التعارض بلا معنى قبل توحيد المرجع.
 q: How detailed should a model be? || ما مدى التفصيل المطلوب في النموذج؟
 + As detailed as its agreed use at this stage needs || بقدر ما يحتاجه الاستخدام المتفق عليه في هذه المرحلة
-- As detailed as the software allows || بقدر ما يسمح البرنامج
+- As detailed as the software allows, because details are never wrong || بقدر ما يسمح البرنامج، لأن زيادة التفاصيل لا تضر أبدًا في أي مرحلة
 - The same in all stages || نفسه في كل المراحل
 - As detailed as in the last project || مثل آخر مشروع
 ? Detail has a cost. The use decides if it is worth it. || للتفصيل تكلفة، والاستخدام يحدد هل يستحق.
@@ -1031,7 +1031,7 @@ c> Comparing land use by district || مقارنة استخدامات الأرا�
 q: The imported model appears far from the site. What is the likely cause? || ظهر النموذج المستورد بعيدًا عن الموقع. ما السبب المرجح؟
 + Different origin or coordinate system || اختلاف نقطة الأصل أو نظام الإحداثيات
 - The file was saved in an older format || حُفظ الملف بصيغة أقدم
-- Too many trees || أشجار كثيرة جدًا
+- Too many trees and other objects around the building || كثرة الأشجار والعناصر الأخرى حول المبنى في النموذج
 - A slow computer || جهاز بطيء
 ? Location depends on a shared reference, not on the file size. || الموقع يعتمد على مرجع مشترك وليس على حجم الملف.
 q: Which statement about a digital twin is correct? || أي عبارة صحيحة عن التوأم الرقمي؟
@@ -1150,17 +1150,17 @@ q: Why do foundations come before AI search? || لماذا تأتي الأسس �
 + AI search repeats the disorder it finds in the documents || لأن البحث الذكي يكرر الفوضى الموجودة في المستندات
 - Because AI is only for large companies || لأن الذكاء الاصطناعي للشركات الكبيرة فقط
 - Because folders are cheaper to buy || لأن المجلدات أرخص
-- Because clients demand it || لأن العملاء يطلبون ذلك
+- Because clients always ask for folders before they ask for AI || لأن العملاء يطلبون المجلدات دائمًا قبل الذكاء الاصطناعي
 ? If old and new versions are mixed, the answers will be mixed too. || إذا اختلطت الإصدارات القديمة والجديدة اختلطت الإجابات أيضًا.
 q: Who is a good digital champion? || من هو السفير الرقمي الجيد؟
 + A respected colleague who uses the tool and helps others || زميل موثوق يستخدم الأداة ويساعد غيره
-- The person who talks most about technology || أكثر شخص يتحدث عن التقنية
+- The person who talks most about technology and buys every new tool || أكثر شخص يتحدث عن التقنية ويشتري كل أداة جديدة
 - An external salesperson || مندوب مبيعات خارجي
 - The newest intern, alone || أحدث متدرب بمفرده
 ? People copy someone they trust in daily work. || يقلد الناس من يثقون به في العمل اليومي.
 q: After a quarter one step brings no benefit. What is the healthy reaction? || بعد ربع سنة لم تحقق خطوة أي فائدة. ما رد الفعل السليم؟
 + Find out why, then change it or stop it || معرفة السبب ثم التعديل أو الإيقاف
-- Continue, because it is in the plan || الاستمرار لأنها في الخطة
+- Continue, because it is in the plan and was approved || الاستمرار لأنها في الخطة وقد تم اعتمادها
 - Hide the result || إخفاء النتيجة
 - Add two more steps || إضافة خطوتين أخريين
 ? A roadmap is a learning tool, not a promise carved in stone. || الخارطة أداة تعلم وليست وعدًا لا يتغير.
@@ -1213,7 +1213,7 @@ q: A tool saves 2 hours a week each, but only 5 of 20 people use it. What is the
 ? Benefit comes only from people who use it: 5 × 2. || تأتي الفائدة ممن يستخدمونها فقط: 5 × 2.
 q: What makes a trial useful for a decision? || ما الذي يجعل التجربة مفيدة للقرار؟
 + A rule written before it starts: continue if…, stop if… || قاعدة مكتوبة قبل البدء: نستمر إذا… ونتوقف إذا…
-- A long list of participants || قائمة مشاركين طويلة
+- A long list of participants from every department of the office || قائمة طويلة بالمشاركين من كل أقسام المكتب دون استثناء
 - A discount from the supplier if the order comes this month || خصم من المورد إذا تم الطلب هذا الشهر
 - A final party || حفل ختامي
 ? Without a rule people read any result as success. || دون قاعدة يقرأ الناس أي نتيجة كنجاح.

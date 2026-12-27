@@ -1,6 +1,6 @@
 // Small helpers without application knowledge.
-export function esc(value=""){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+export function esc(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 export const cls=(...names)=>names.filter(Boolean).join(" ");
 export function debounce(fn,wait){let timer;const run=(...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),wait);};run.cancel=()=>clearTimeout(timer);return run;}

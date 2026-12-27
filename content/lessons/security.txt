@@ -40,7 +40,7 @@ q: You clicked a bad link and closed the page. What next? || ضغطت رابطً
 + Report it at once, with time and screenshot || تبلغ فورًا مع الوقت وصورة
 - Wait to see if something happens || تنتظر لترى هل يحدث شيء
 - Restart the computer and forget it || تعيد تشغيل الجهاز وتنسى
-- Delete the email and tell nobody || تحذف البريد ولا تخبر أحدًا
+- Delete the email and tell nobody, to avoid trouble || تحذف البريد ولا تخبر أحدًا لتجنب المشكلات
 ? Minutes matter, and nobody should be punished for an honest report. || الدقائق مهمة، ولا ينبغي معاقبة أحد على إبلاغ صادق.
 m: Which signs should make you stop? || أي علامات تجعلك تتوقف؟
 + An unexpected attachment from an unknown sender || مرفق غير متوقع من مرسل مجهول
@@ -97,7 +97,7 @@ q: An unexpected sign-in request appears on your phone. What do you do? || ظه�
 q: Which password is strongest? || أي كلمة مرور أقوى؟
 + river-carpet-lemon-eighteen || river-carpet-lemon-eighteen
 - P@ssw0rd1 || P@ssw0rd1
-- Your birthday backwards || تاريخ ميلادك بالعكس
+- Your birthday backwards with a dot || تاريخ ميلادك بالعكس مع نقطة
 - KADesigns2026 || KADesigns2026
 ? Several random words are long and hard to guess. || كلمات عشوائية عدة تكون طويلة وصعبة التخمين.
 q: A colleague on leave needs a file and asks for your password. What do you do? || زميل في إجازة يحتاج ملفًا ويطلب كلمة مرورك. ماذا تفعل؟
@@ -152,13 +152,13 @@ q: What is the safest way to confirm new bank details? || ما أكثر طريق
 ? The attacker controls the email, but not your records. || المهاجم يتحكم في البريد وليس في سجلاتك.
 q: The voice on the phone sounds exactly like your manager and asks for a code. What do you do? || صوت على الهاتف يشبه مديرك تمامًا ويطلب رمزًا. ماذا تفعل؟
 + Hang up and call the manager's known number || تنهي المكالمة وتتصل برقم المدير المعروف
-- Give the code, the voice is clear || تعطيه الرمز لأن الصوت واضح
+- Give the code, because the voice is clearly the manager's || تعطيه الرمز لأن الصوت هو صوت المدير بكل وضوح
 - Ask for the date of birth || تسأل عن تاريخ الميلاد
 - Send the code by message || ترسل الرمز برسالة
 ? Voices can be copied. A call-back reaches the real person. || يمكن تقليد الأصوات، ومعاودة الاتصال تصل للشخص الحقيقي.
 q: A visitor says IT sent him to repair the server. Nobody told you. What do you do? || زائر يقول إن تقنية المعلومات أرسلته لإصلاح الخادم ولم يخبرك أحد. ماذا تفعل؟
 + Ask him to wait and call IT yourself || تطلب منه الانتظار وتتصل بتقنية المعلومات بنفسك
-- Open the room, he has a uniform || تفتح الغرفة لأنه يرتدي زيًا
+- Open the room, because he has a uniform and a badge || تفتح الغرفة لأنه يرتدي زي الشركة ويحمل بطاقة عليها اسمه
 - Let him call IT from his phone || تدعه يتصل من هاتفه
 - Send him away rudely || تطرده بفظاظة
 ? Friendly and firm: the check takes two minutes. || بلطف وحزم: التحقق يستغرق دقيقتين.
@@ -215,7 +215,7 @@ q: You sent a confidential file to the wrong person. What first? || أرسلت �
 ? Removing access may still help, and the company may have duties toward the client. || قد تفيد إزالة الصلاحية، وقد تكون على الشركة واجبات تجاه العميل.
 q: You want to finish work at home. Which way is right? || تريد إكمال العمل في المنزل. أي طريقة صحيحة؟
 + The company device or approved remote access || جهاز الشركة أو الدخول عن بُعد المعتمد
-- Sending files to your private mail || إرسال الملفات لبريدك الشخصي
+- Sending the files to your private mail for one evening || إرسال الملفات إلى بريدك الشخصي لليلة واحدة فقط
 - A USB stick without protection || ذاكرة USB دون حماية
 - A free file-sharing site || موقع مشاركة مجاني
 ? Approved tools keep control over client data. || الأدوات المعتمدة تحافظ على التحكم في بيانات العميل.
@@ -259,14 +259,14 @@ b> Installing a free PDF tool from an unknown site || تثبيت أداة PDF م
 a> Reporting a lost phone at once || الإبلاغ عن هاتف مفقود فورًا
 q: Your laptop is stolen on Friday evening. What do you do? || سُرق حاسوبك مساء الخميس. ماذا تفعل؟
 + Call the security contact now || تتصل بجهة الأمن الآن
-- Wait until Sunday || تنتظر حتى الأحد
+- Wait until Sunday morning, then report it || تنتظر حتى صباح الأحد ثم تبلغ
 - Buy a new one first || تشتري جهازًا جديدًا أولًا
 - Post about it online || تنشر عنه على الإنترنت
 ? IT can block accounts within minutes. || تستطيع تقنية المعلومات إيقاف الحسابات خلال دقائق.
 q: Why are updates urgent? || لماذا التحديثات عاجلة؟
 + Attackers know the hole as soon as the update is published || لأن المهاجمين يعرفون الثغرة بمجرد نشر التحديث
 - They make the screen brighter || لأنها تجعل الشاشة أوضح
-- Old software stops working on the day of the update || لأن البرامج القديمة تتوقف يوم التحديث
+- Old software stops working on the day on which the update appears || لأن البرامج القديمة تتوقف عن العمل في يوم ظهور التحديث
 - They delete old files || لأنها تحذف الملفات القديمة
 ? The published fix also shows where the weakness was. || الإصلاح المنشور يكشف أيضًا مكان الضعف.
 q: Which place is best for the current project file? || ما أفضل مكان للملف الحالي للمشروع؟
@@ -323,7 +323,7 @@ q: A journalist calls about the incident. What do you say? || يتصل صحفي 
 + "Please contact our spokesperson." || «يرجى التواصل مع المتحدث الرسمي.»
 - What you know so far || ما تعرفه حتى الآن
 - "No comment, it was not our fault." || «لا تعليق، لم يكن خطأنا.»
-- The name of the client || اسم العميل
+- The name of the client, but nothing else || اسم العميل فقط دون أي تفاصيل أخرى
 ? Early details are often wrong and can harm people. || التفاصيل المبكرة غالبًا غير دقيقة وقد تضر الناس.
 q: You caused the incident by clicking. What is best for you and the company? || تسببت في الحادث بضغطة. ما الأفضل لك وللشركة؟
 + Say so immediately || تقول ذلك فورًا

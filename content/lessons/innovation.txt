@@ -40,7 +40,7 @@ q: “Why?” was answered with “she forgot.” What is the next question? || 
 + “What in the process relied only on memory?” || «ما الذي اعتمد على الذاكرة وحدها في الإجراء؟»
 - “How can we make sure she does not forget again?” || «كيف نضمن ألا تنسى مرة أخرى؟»
 - “Has she forgotten things before?” || «هل نسيت أشياء من قبل؟»
-- “Should she still work on this project?” || «هل تستمر في هذا المشروع؟»
+- “Should she still work on this project after this?” || «هل ينبغي أن تستمر في العمل على هذا المشروع بعد ما حدث؟»
 ? Look for the missing support, such as a checklist or reminder. || ابحث عن الدعم الناقص مثل قائمة فحص أو تذكير.
 q: Water leaks appeared in 3 of 10 villas. What analysis step helps most? || ظهر تسرب مياه في 3 من 10 فلل. ما خطوة التحليل الأنفع؟
 + Compare what differs between the three and the seven: crew, detail, date, exposure || قارن ما يختلف بين الثلاث والسبع: الطاقم والتفصيلة والتاريخ والتعرض
@@ -109,14 +109,14 @@ q: A risky shortcut worked this time. What should the review say? || نجح اخ
 q: When should you write the expected result? || متى تكتب النتيجة المتوقعة؟
 + When you decide, before you know what happens || عند اتخاذ القرار وقبل معرفة ما سيحدث
 - At the project closing meeting || في اجتماع إغلاق المشروع
-- When someone asks for a report || عندما يطلب أحدهم تقريرًا
+- When someone asks for a report about the decision || عندما يطلب أحدهم تقريرًا مكتوبًا عن القرار
 - After the first results appear || بعد ظهور النتائج الأولى
 ? Written expectations keep the later comparison honest. || التوقع المكتوب يحافظ على صدق المقارنة لاحقًا.
 q: Which is a real lesson learned? || أي مما يلي درس مستفاد حقيقي؟
 + “Tender checklist now includes a finishes check; Mona owns it.” || «قائمة الطرح تتضمن الآن فحص التشطيبات، ومنى مسؤولة عنه.»
 - “We should communicate better in future projects.” || «ينبغي أن نتواصل أفضل في المشروعات القادمة.»
 - “The contractor asked too many questions.” || «طرح المقاول أسئلة كثيرة جدًا.»
-- “It was a difficult but very useful experience for the whole team.” || «كانت تجربة صعبة لكنها مفيدة جدًا للفريق كله.»
+- “It was a difficult but very useful experience for the whole team.” || «كانت تجربة صعبة على الجميع، لكنها مفيدة جدًا للفريق كله في النهاية.»
 ? Something specific changed, with an owner. || تغيّر شيء محدد وله مسؤول.
 q: The review meeting becomes defensive. What helps? || تحول اجتماع المراجعة إلى دفاع عن النفس. ما الذي يساعد؟
 + Start with the timeline and your own missed signal || ابدأ بالتسلسل الزمني وبإشارة فاتتك أنت
@@ -126,7 +126,7 @@ q: The review meeting becomes defensive. What helps? || تحول اجتماع ا
 ? Facts and a leader’s example make honesty safer. || الحقائق وقدوة القائد تجعل الصدق أكثر أمانًا.
 q: How soon should a completed submission be reviewed? || متى تُراجع تجربة تسليم مكتمل؟
 + Within about a week, for 20 minutes, while details are fresh || خلال أسبوع تقريبًا ولمدة 20 دقيقة والتفاصيل ما زالت حاضرة
-- At the end of the year with all projects || في نهاية العام مع كل المشروعات
+- At the end of the year, when all projects can be compared at once || في نهاية العام حين يمكن مقارنة كل المشروعات معًا في جلسة واحدة طويلة
 - Only if the client complained || فقط إذا اشتكى العميل
 - When the team has a free day || عندما يكون لدى الفريق يوم فارغ
 ? Short and soon beats long and late. || القصير والقريب أفضل من الطويل والمتأخر.
@@ -356,7 +356,7 @@ q: Which assumption do you test first? || أي افتراض تختبره أول�
 ? If it fails, you save all other work. || إذا فشل فأنت توفر كل العمل الباقي.
 q: The target was 15 details, and you got 4. What is honest? || كان الهدف 15 تفصيلة وحصلت على 4. ما الصادق؟
 + The assumption is not confirmed; find out why || لم يتأكد الافتراض؛ اعرف السبب
-- 4 is a good start, let us program it || 4 بداية جيدة، لنبدأ البرمجة
+- 4 is a good start, so let us program the full version now || 4 بداية جيدة، فلنبدأ برمجة النسخة الكاملة الآن
 - Change the target to 4 || تغيير الهدف إلى 4
 - Hide the result || إخفاء النتيجة
 ? The result saved you from building the wrong thing. || النتيجة أنقذتك من بناء الشيء الخطأ.
@@ -364,7 +364,7 @@ q: What is a good prototype for an automatic report? || ما النموذج ال
 + Two reports made by hand and used in a real meeting || تقريران أُعدّا يدويًا واستُخدما في اجتماع حقيقي
 - A finished program || برنامج مكتمل
 - A logo || شعار
-- A presentation that explains the finished report || عرض يشرح التقرير النهائي
+- A presentation that explains the finished report to management || عرض تقديمي يشرح شكل التقرير النهائي وألوانه للإدارة
 ? You see whether the report helps before you automate it. || ترى هل يفيد التقرير قبل أتمتته.
 apply: Take one idea. Write three assumptions, choose the riskiest, set your "yes" number and run a test of at most two days. || خذ فكرة. اكتب ثلاثة افتراضات واختر الأخطر وحدد رقم «نعم» ونفّذ اختبارًا ليومين بحد أقصى.
 reflect: Which project would a two-day test have saved you? || أي مشروع كان اختبار يومين سيوفره عليك؟
@@ -407,7 +407,7 @@ do order: Put the three-minute pitch in order. || رتب العرض القصير
 q: How should you describe the 50% from your one-week test? || كيف تصف نسبة 50% من تجربة الأسبوع؟
 + "Measured with two people for one week" || «مُقاسة مع شخصين لمدة أسبوع»
 - "Proven saving for the company" || «توفير مثبت للشركة»
-- "Around half, maybe more" || «حوالي النصف أو أكثر»
+- "Around half, maybe even more in busy weeks" || «حوالي النصف وربما أكثر في الأسابيع المزدحمة»
 - "A 50% cost reduction" || «خفض التكلفة 50%»
 ? The size of the test belongs to the number. || حجم الاختبار جزء من الرقم.
 q: The director says: "We tried that years ago." What is a good reply? || يقول المدير: «جربنا هذا منذ سنوات.» ما الرد الجيد؟
@@ -418,7 +418,7 @@ q: The director says: "We tried that years ago." What is a good reply? || يقو
 ? The old reason is the most useful information in the room. || السبب القديم أهم معلومة في الغرفة.
 q: What do you ask for at the end? || ماذا تطلب في النهاية؟
 + A small step with time, people and a date || خطوة صغيرة بوقت وأشخاص وموعد
-- General support || دعمًا عامًا
+- General support for the idea from everybody || دعمًا عامًا للفكرة من الجميع
 - The full budget for three years || الميزانية الكاملة لثلاث سنوات
 - Applause || التصفيق
 ? A small yes is easy to give and easy to check. || الموافقة الصغيرة سهلة ويسهل مراجعتها.

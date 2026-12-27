@@ -2,14 +2,14 @@
 import {catalog,details,loadDetails,loadFile} from "../core/content.mjs";
 import {prepare,search} from "../core/search.mjs";
 import {T,tr} from "../core/store.mjs";
-import {request,team} from "../core/team.mjs";
+import {can,request,team} from "../core/team.mjs";
 import {NAV} from "./shell.mjs";
 
 let lessonIndex=null,lessonCount=0,fullIndex=null;
 const both=pair=>pair?`${pair.en} ${pair.ar}`:"";
 function lessonDocs(){
   return catalog.lessons.map(l=>{const a=catalog.academies.find(x=>x.id===l.academy),m=a?.modules.find(x=>x.id===l.module);
-    return {type:"lesson",id:l.id,path:`/lesson/${l.id}`,title:l.title,note:a?.title,text:[both(l.summary),l.keywords,both(a?.title),both(m?.title),...l.skills.map(s=>both(catalog.skills.find(x=>x.id===s)?.title))].join(" ")};});
+    return {type:"lesson",id:l.id,path:`/lesson/${l.id}`,weight:2,title:l.title,note:a?.title,tags:[both(a?.title),both(m?.title),l.keywords,...l.skills.map(s=>both(catalog.skills.find(x=>x.id===s)?.title))].join(" "),text:both(l.summary)};});
 }
 export function findLessons(text){
   if(!text.trim())return catalog.lessons;
@@ -22,7 +22,8 @@ export async function buildIndex(){
   if(fullIndex&&lessonCount===catalog.lessons.length)return fullIndex;
   await loadDetails();const knowledge=await loadFile("knowledge.json");lessonCount=catalog.lessons.length;
   const docs=[
-    ...catalog.academies.map(a=>({type:"academy",id:a.id,path:`/academies/${a.id}`,title:a.title,note:a.summary,weight:4,text:`${both(a.summary)} ${a.modules.map(m=>both(m.title)).join(" ")}`})),
+    ...catalog.academies.map(a=>({type:"academy",id:a.id,path:`/academies/${a.id}`,title:a.title,note:a.summary,weight:6,tags:a.modules.map(m=>both(m.title)).join(" "),text:both(a.summary)})),
+    ...details.journeys.map(j=>({type:"page",id:`journey-${j.id}`,path:"/onboarding",title:j.title,note:j.summary,text:both(j.summary)})),
     ...lessonDocs(),
     ...catalog.simulations.map(s=>({type:"sim",id:s.id,path:`/practice/sim/${s.id}`,title:s.title,note:s.summary,text:both(s.summary)})),
     ...details.prompts.map(p=>({type:"prompt",id:p.id,path:`/ai/prompts/${p.id}`,title:p.title,note:p.purpose,weight:-2,text:`${both(p.purpose)} prompt أمر`})),
@@ -32,7 +33,7 @@ export async function buildIndex(){
     ...catalog.skills.map(s=>({type:"skill",id:s.id,path:`/skills/${s.id}`,title:s.title,note:s.summary,weight:-1,text:both(s.summary)})),
     ...catalog.sectors.map(s=>({type:"sector",id:s.id,path:`/knowledge/sectors/${s.id}`,title:s.title,note:s.intro,text:`${both(s.intro)} ${s.words||""}`})),
     ...catalog.departments.map(d=>({type:"department",id:d.id,path:`/knowledge/departments/${d.id}`,title:d.title,note:d.focus,text:both(d.focus)})),
-    ...details.videos.lessons.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:{en:v.source,ar:v.source},weight:-3,text:""})),
+    ...details.videos.lessons.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:{en:v.source,ar:v.source},weight:-12,text:""})),
     ...knowledge.faq.map(f=>({type:"faq",id:f.id,path:`/help?q=${f.id}`,title:f.title,note:f.answer,weight:-1,text:both(f.answer)}))
   ];
   return fullIndex=prepare(docs);
@@ -44,8 +45,8 @@ async function companyArticles(text){
   try{return (await request("GET",`/knowledge?q=${encodeURIComponent(text.trim().slice(0,200))}`)).items.slice(0,8).map(a=>({type:"article",id:a.id,path:`/knowledge/article/${a.id}`,title:{en:a.title,ar:a.title},note:{en:a.summary,ar:a.summary}}));}catch{return [];}
 }
 export async function findAll(text,{limit=60,types=null}={}){
-  const [index,articles]=await Promise.all([buildIndex(),types?[]:companyArticles(text)]),pages=NAV().flatMap(([,items])=>items).map(([path,,label])=>({type:"page",id:path,path,title:{en:label,ar:label},note:null,text:""}));
+  const [index,articles]=await Promise.all([buildIndex(),types?[]:companyArticles(text)]),pages=NAV().flatMap(([,items])=>items).filter(x=>!x[4]||[].concat(x[4]).some(can)).map(([path,,label])=>({type:"page",id:path,path,title:{en:label,ar:label},note:null,text:""}));
   const found=search(index,text,{limit,types});
-  return [...search(prepare(pages),text,{limit:4,types}),...found.slice(0,3),...articles,...found.slice(3)];
+  return [...search(prepare(pages),text,{limit:4,types,strict:true}),...found.slice(0,3),...articles,...found.slice(3)];
 }
 export const noteText=doc=>{const t=tr(doc.note);return t?t.slice(0,140):"";};

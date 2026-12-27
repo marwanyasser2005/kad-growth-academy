@@ -59,7 +59,7 @@ q: Which question reveals most about a school’s needs? || أي سؤال يكش
 q: Halfway through concept, a new “must-have” appears. What do you check first? || في منتصف الفكرة ظهر بند «ضروري» جديد. ماذا تراجع أولًا؟
 + What it replaces or changes in the approved criteria || ما الذي يستبدله أو يغيره في المعايير المعتمدة
 - Whether the team likes it || هل يعجب الفريق
-- Whether it can be hidden in the plan || هل يمكن إخفاؤه في المخطط
+- Whether it can be hidden in the plan without changing the elevation || هل يمكن إخفاؤه في المخطط دون تغيير أي شيء في الواجهة
 - Whether another project did it || هل نُفذ في مشروع آخر
 ? Approved criteria are the reference for change. || المعايير المعتمدة هي مرجع التغيير.
 apply: Take one adjective from a current brief and turn it into three measurable criteria. || خذ وصفًا واحدًا من موجز حالي وحوّله إلى ثلاثة معايير قابلة للقياس.
@@ -187,7 +187,7 @@ q: The model shows no clashes, but a valve sits behind a fixed wall. What was mi
 ? Good coordination includes how people reach things. || التنسيق الجيد يشمل كيفية وصول الناس إلى العناصر.
 q: You receive 800 clashes. What is the best first action? || استلمت 800 تعارض. ما أفضل إجراء أول؟
 + Group them by cause and location, then rank the groups by effect || اجمعها حسب السبب والموقع ثم رتب المجموعات حسب الأثر
-- Share the full list equally between all the teams || وزع القائمة كاملة بالتساوي على الفرق
+- Share the full list equally between all the teams, so that nobody is overloaded || وزع القائمة كاملة بالتساوي على كل الفرق حتى لا يتحمل فريق أكثر من غيره
 - Fix the easiest ones first || ابدأ بأسهلها
 - Increase the tolerance until most of them disappear || زِد سماحية الفحص حتى يختفي معظمها
 ? A few causes usually create most items. || غالبًا ما تنتج معظم البنود عن أسباب قليلة.
@@ -249,7 +249,7 @@ q: Which message leaves the least doubt? || أي رسالة لا تترك مجا
 q: A colleague asks for your unfinished file “just to have a look.” What do you do? || طلب زميل ملفك غير المكتمل «للاطلاع فقط». ماذا تفعل؟
 + Show it on screen, or share a marked preliminary copy through the agreed route || اعرضه على الشاشة أو شارك نسخة مبدئية مميزة عبر المسار المتفق عليه
 - Send it by chat to be helpful || أرسله عبر الدردشة للمساعدة
-- Send the file by email at once, and ask them to be careful because it is unfinished || إرسال الملف بالبريد فورًا مع طلب الحذر لأنه غير مكتمل
+- Send the file by email at once, and ask them to be very careful because it is unfinished || إرسال الملف بالبريد فورًا مع طلب الحذر الشديد في استخدامه لأنه ما زال غير مكتمل
 - Send it and ask them not to use it || أرسله واطلب ألا يستخدمه
 ? Loose copies outlive good intentions. || النسخ المتفرقة تبقى أطول من النوايا الحسنة.
 q: The site used an old revision. Which fix lasts? || استخدم الموقع إصدارًا قديمًا. أي حل يدوم؟
@@ -266,7 +266,7 @@ q: What does a “shared” status usually tell other disciplines? || ماذا �
 ? Construction needs a published or authorized issue. || التنفيذ يحتاج إصدارًا منشورًا ومعتمدًا.
 q: You find two files with the same number and different content. What is the first step? || وجدت ملفين بنفس الرقم ومحتوى مختلف. ما الخطوة الأولى؟
 + Stop using both, and confirm the current one with its owner || أوقف استخدام الاثنين وتأكد من الحالي مع المسؤول
-- Use the one with the most recent modification date || استخدم الأحدث في تاريخ التعديل
+- Use the one with the most recent modification date and delete the other || استخدم الأحدث في تاريخ التعديل واحذف الملف الآخر نهائيًا
 - Merge the two files yourself || ادمج الملفين بنفسك
 - Delete the smaller file || احذف الملف الأصغر حجمًا
 ? The owner confirms; the date alone can mislead. || المسؤول هو من يؤكد، فالتاريخ وحده قد يضلل.
@@ -324,7 +324,7 @@ q: Reviews are always squeezed to the last hour. What is the best fix? || تُض
 + Book review time in the programme as a task with an owner || احجز وقت المراجعة في البرنامج كمهمة لها مسؤول
 - Ask reviewers to work faster || اطلب من المراجعين العمل أسرع
 - Skip the review for small packages || تجاوز المراجعة للحزم الصغيرة
-- Let the client find the remaining errors || اترك العميل يكتشف باقي الأخطاء
+- Let the client find the remaining errors, since they read everything || اترك العميل يكتشف باقي الأخطاء لأنه يقرأ كل شيء على أي حال
 ? Planned time is protected time. || الوقت المخطط وقت محمي.
 q: A peer finds nine errors in your sheet. What is the most useful response? || وجد زميل تسعة أخطاء في لوحتك. ما الاستجابة الأنفع؟
 + Correct them and add the repeated type to your list || صححها وأضف النوع المتكرر إلى قائمتك
@@ -334,7 +334,7 @@ q: A peer finds nine errors in your sheet. What is the most useful response? || 
 ? Errors become learning when the list improves. || تتحول الأخطاء إلى تعلم عندما تتحسن القائمة.
 q: A check reveals a serious level error one hour before the issue. What do you do? || كشفت المراجعة خطأ جسيمًا في المنسوب قبل الإصدار بساعة. ماذا تفعل؟
 + Tell the lead now: hold the affected sheets, issue the rest with a note || أبلغ القائد الآن: أوقف اللوحات المتأثرة وأصدر الباقي مع ملاحظة
-- Issue everything, then correct it in the next revision || أصدر كل شيء ثم صحح في الإصدار التالي
+- Issue everything on time, then correct it in the next revision without a word || أصدر كل شيء في موعده، ثم صحح الخطأ في الإصدار التالي دون أي إشارة إليه
 - Fix it alone and tell nobody || أصلحه وحدك ولا تخبر أحدًا
 - Delay without giving a reason || أجّل دون ذكر سبب
 ? A partial, honest issue is safer than a complete, wrong one. || الإصدار الجزئي الصادق أكثر أمانًا من الكامل الخاطئ.
@@ -389,7 +389,7 @@ q: When does a cost check influence design most? || متى يكون لمراجع
 + At concept, while the form and the grid can still change || في مرحلة الفكرة عندما يمكن تغيير الشكل والشبكة
 - When tenders are returned || عند عودة عروض الطرح
 - During construction || أثناء التنفيذ
-- After the finishes are selected and the bidders have replied || بعد اختيار التشطيبات ورد المتقدمين
+- After the finishes are selected and all the bidders have replied with prices || بعد اختيار التشطيبات ووصول ردود كل المتقدمين بأسعارهم التفصيلية
 ? Early choices carry most of the cost. || الاختيارات المبكرة تحمل معظم التكلفة.
 q: A curved concrete detail looks great, but no local crew has built it. What do you do? || تفصيلة خرسانية منحنية رائعة لكن لا يوجد طاقم محلي نفذها. ماذا تفعل؟
 + Test buildability early with a specialist, and prepare a simpler alternative || اختبر قابلية التنفيذ مبكرًا مع متخصص وجهّز بديلًا أبسط
@@ -463,7 +463,7 @@ q: Which specification sentence is measurable? || أي جملة مواصفات �
 ? Both sides can verify it. || يستطيع الطرفان التحقق منها.
 q: One bidder calls you for a clarification. What do you do? || اتصل بك أحد المتقدمين لطلب توضيح. ماذا تفعل؟
 + Ask for it in writing and send the answer to all bidders || اطلبه كتابةً وأرسل الإجابة إلى كل المتقدمين
-- Answer by phone, as it is only a small matter || أجب هاتفيًا لأنها مسألة بسيطة
+- Answer by phone, as it is only a small matter and time is short || أجب هاتفيًا لأنها مسألة بسيطة والوقت المتبقي للطرح قصير
 - Refuse any clarification || ارفض أي توضيح
 - Answer him first and the others later || أجبه أولًا ثم الآخرين لاحقًا
 ? Equal information keeps the tender fair and comparable. || تساوي المعلومات يجعل الطرح عادلًا وقابلًا للمقارنة.
@@ -477,7 +477,7 @@ q: The BOQ omits an item shown on the drawings. What should you do before issuin
 + Add it, then search for similar omissions in the same trade || أضفه ثم ابحث عن نواقص مشابهة في نفس الأعمال
 - Leave it, as the drawings cover it || اتركه لأن الرسومات تغطيه
 - Mention it to the preferred bidder || اذكره للمتقدم المفضل
-- Add a general note saying “all works included” || أضف ملاحظة عامة «شامل كل الأعمال»
+- Add a general note saying that all works are included in the price || أضف ملاحظة عامة تقول إن السعر يشمل كل الأعمال المطلوبة
 ? One omission often shows a gap in the take-off. || النقص الواحد يشير غالبًا إلى فجوة في الحصر.
 apply: Trace one item through the drawing, the specification and the BOQ, and fix any difference. || تتبع بندًا واحدًا في الرسومات والمواصفات وجدول الكميات وصحح أي اختلاف.
 reflect: Which clause do bidders ask about on every tender? || أي بند يسأل عنه المتقدمون في كل طرح؟
@@ -593,7 +593,7 @@ q: A resort lobby faces west. What do you study first? || تواجه ردهة م
 q: Which landscape choice saves water with the least loss of comfort? || أي اختيار للاندسكيب يوفر المياه بأقل خسارة للراحة؟
 + Native shade trees, less lawn, and drip irrigation with treated water where allowed || أشجار ظل محلية ومسطحات أقل وري بالتنقيط بمياه معالجة حيث يُسمح
 - Artificial grass everywhere || عشب صناعي في كل مكان
-- The same lawn area, watered at noon when the plants look dry and tired || مساحة العشب نفسها مع الري ظهرًا عندما تبدو النباتات جافة
+- The same lawn area, watered every day at noon, because the plants look dry and tired by then || مساحة العشب نفسها مع الري يوميًا ظهرًا عندما تبدو النباتات جافة ومتعبة
 - No planting at all || عدم الزراعة نهائيًا
 ? Shade and efficient water use work together. || الظل وكفاءة المياه يعملان معًا.
 q: The client’s brochure says “40% energy saving.” No study exists. What do you advise? || يقول كتيب العميل «توفير 40% من الطاقة» ولا توجد دراسة. بماذا تنصح؟
@@ -661,7 +661,7 @@ q: A supplier offers you a paid trip during product selection. What do you do? |
 ? Even the appearance of influence harms trust. || حتى مظهر التأثير يضر الثقة.
 q: The client asks you to reduce an escape stair below the code. How do you respond? || طلب العميل تقليل سلم هروب عن اشتراط الكود. كيف ترد؟
 + Refuse that reduction, explain why, and offer compliant ways to gain area || ارفض هذا التخفيض واشرح السبب واقترح طرقًا متوافقة لكسب المساحة
-- Do it with a signed letter in which the client accepts the full responsibility || تنفيذه بخطاب موقع يتحمل فيه العميل المسؤولية كاملة
+- Do it with a signed letter in which the client accepts the full responsibility || تنفيذه مع خطاب موقّع من العميل يتحمل فيه المسؤولية كاملة عن أي نتيجة لاحقة
 - Do it, and note it on the drawing || نفذه واكتب ملاحظة على اللوحة
 - Let the authority discover it || دع الجهة الرسمية تكتشفه
 ? A signature cannot transfer the public’s safety. || التوقيع لا ينقل مسؤولية سلامة الناس.
@@ -679,7 +679,7 @@ q: You want to post a site photo of an unannounced project. What do you do? || �
 ? Photos can reveal location, design and progress. || قد تكشف الصور الموقع والتصميم ومراحل التقدم.
 q: You discover your own past mistake in an issued drawing. Nobody has noticed. What now? || اكتشفت خطأ سابقًا لك في لوحة صادرة ولم يلاحظه أحد. ماذا الآن؟
 + Report it now with its possible effect and a correction || أبلغ عنه الآن مع أثره المحتمل والتصحيح
-- Correct it silently in the next revision || صححه بصمت في الإصدار التالي
+- Correct it silently in the next revision, so that nobody worries || صححه بصمت في الإصدار التالي حتى لا يقلق أحد في الفريق
 - Wait to see if the contractor asks || انتظر لترى هل يسأل المقاول
 - Discuss it only with a close colleague || ناقشه مع زميل مقرب فقط
 ? Early honesty limits harm and protects everyone. || الصدق المبكر يقلل الضرر ويحمي الجميع.
@@ -738,7 +738,7 @@ q: When should reviewers write their comments? || متى يكتب المراجع
 ? Independent reading finds more, and nobody copies the first speaker. || القراءة المستقلة تكتشف أكثر ولا يقلد أحد أول متحدث.
 q: Two "must" items are open. The deadline is near. What is a sound result? || بندان «يجب» ما زالا مفتوحين والموعد قريب. ما النتيجة السليمة؟
 + Go with conditions: owner and date for both, no work that depends on them || استمرار بشروط: مسؤول وموعد لكل منهما دون عمل يعتمد عليهما
-- Go, because the deadline matters more, and solve them at tender stage || الاستمرار لأن الموعد أهم وحلهما في مرحلة الطرح
+- Go, because the deadline matters more than two comments, and solve them at tender stage || الاستمرار لأن الموعد أهم من الملاحظتين، ويمكن حلهما لاحقًا في مرحلة الطرح
 - Stop the whole project || إيقاف المشروع كله
 - Delete the two comments || حذف الملاحظتين
 ? Conditions keep work moving and protect against rework. || الشروط تحافظ على سير العمل وتحمي من الإعادة.
@@ -786,7 +786,7 @@ a> A wrong level copied from an old file || منسوب خاطئ منقول من 
 c> The operator needs 20% more storage after approval || يحتاج المشغل 20% تخزين إضافي بعد الاعتماد
 q: Which question comes first after a change request? || ما أول سؤال بعد طلب تغيير؟
 + What does it affect, in every discipline? || ما الذي يتأثر في كل تخصص؟
-- How quickly can we draw it? || ما أسرع وقت لرسمه؟
+- How quickly can we draw it and send it to the client? || ما أسرع وقت لرسمه وإرساله إلى العميل؟
 - Who is to blame? || من المسؤول عن الخطأ؟
 - Can we hide it in the next issue? || هل يمكن إخفاؤه في الإصدار القادم؟
 ? The full effect decides whether and how it should be done. || الأثر الكامل يحدد هل وكيف يُنفذ.
@@ -843,14 +843,14 @@ do match: Match the work with the usual unit. || وصّل العمل بالوح�
 q: The drawing shows two cladding types, the BOQ has one item. What is the risk? || الرسم به نوعان من التكسيات والجدول بند واحد. ما الخطر؟
 + Bidders price different things under the same number || يسعّر المتقدمون أشياء مختلفة تحت الرقم نفسه
 - The façade becomes lighter || تصبح الواجهة أخف
-- None, because the total area stays the same || لا خطر لأن المساحة الكلية تبقى نفسها
+- None, because the total area stays the same in every case || لا خطر لأن المساحة الكلية تبقى نفسها في كل الأحوال
 - The drawing must be deleted || يجب حذف الرسم
 ? Prices can no longer be compared, and a claim may follow. || لا يمكن مقارنة الأسعار وقد تتبعها مطالبة.
 q: A floor has 800 m² of tiles. The BOQ says 8,000 m². What do you do? || أرضية بها 800 م² بلاط والجدول يذكر 8,000 م². ماذا تفعل؟
 + Report the item with your quick estimate and the sheet || تبلغ عن البند مع تقديرك السريع ورقم اللوحة
 - Correct it yourself in the issued file || تصححه بنفسك في الملف الصادر
 - Assume that it includes all buildings || تفترض أنه يشمل كل المباني
-- Say nothing, cost is not your field || لا تقول شيئًا لأن التكلفة ليست تخصصك
+- Say nothing, because cost is not your field and it was checked || لا تقول شيئًا لأن التكلفة ليست تخصصك وقد راجعها غيرك
 ? A quick estimate finds the extra zero. The owner of the BOQ corrects it. || التقدير السريع يكشف الصفر الزائد، وصاحب الجدول يصححه.
 q: Which document says how good the material must be? || أي مستند يحدد مستوى جودة المادة؟
 + The specification || المواصفات
@@ -957,13 +957,13 @@ do order: Put the steps in order when work will be covered at 4 pm. || رتب ا
 > Close with evidence || الإغلاق بدليل
 q: What must an NCR contain? || ما الذي يجب أن يحتويه تقرير عدم المطابقة؟
 + Location, measured fact and the contract requirement || المكان والحقيقة المقاسة واشتراط العقد
-- The inspector's opinion of the contractor || رأي المفتش في المقاول
+- The inspector's opinion of the contractor and of earlier projects || رأي المفتش في المقاول وفي مشروعاته السابقة كلها
 - The cost of the project || تكلفة المشروع
 - A list of all workers || قائمة بكل العمال
 ? Fact and requirement together prove the difference. || الحقيقة والاشتراط معًا يثبتان الفرق.
 q: You see a person working at an open edge without protection. What first? || رأيت شخصًا يعمل عند حافة مفتوحة دون حماية. ما أول خطوة؟
 + Get the work stopped through the site safety route now || إيقاف العمل الآن عبر مسار السلامة في الموقع
-- Write a detailed report in the office || كتابة تقرير مفصل في المكتب
+- Write a detailed report in the office and send it tomorrow || كتابة تقرير مفصل في المكتب وإرساله صباح اليوم التالي
 - Take many photos and leave || التقاط صور كثيرة والمغادرة
 - Mention it in the weekly meeting || ذكره في الاجتماع الأسبوعي
 ? People first. The record follows. || الإنسان أولًا ثم السجل.

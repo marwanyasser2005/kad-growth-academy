@@ -1,6 +1,7 @@
 import {esc} from "../core/dom.mjs";
 import {catalog,department,details,stage} from "../core/content.mjs";
 import {on,redraw,refresh} from "../core/kit.mjs";
+import {parseCsv} from "../core/csv.mjs";
 import {normalize} from "../core/search.mjs";
 import {skillTargets} from "../core/skills.mjs";
 import {T,dateText,nAccounts,number,timeText,tr} from "../core/store.mjs";
@@ -104,9 +105,3 @@ on({
   "change ad-audit":el=>{view.type=el.value;return refresh({fields:false});},
   "click ad-older":async()=>{const more=await request("GET",`/admin/audit?before=${data.items.at(-1).id}${view.type?`&type=${encodeURIComponent(view.type)}`:""}`);data.items.push(...more.items);return redraw();}
 });
-// CSV with quotes, as Excel writes it. A semicolon is accepted, too.
-export function parseCsv(text){
-  const mark=/^[^\n]*;/.test(text)&&!/^[^\n]*,/.test(text)?";":",",rows=[];let row=[],cell="",quoted=false;
-  for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(c==='"')quoted=false;else cell+=c;}else if(c==='"')quoted=true;else if(c===mark){row.push(cell);cell="";}else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell="";}else if(c!=="\r")cell+=c;}
-  row.push(cell);rows.push(row);return rows.map(r=>r.map(x=>x.trim())).filter(r=>r.some(Boolean));
-}

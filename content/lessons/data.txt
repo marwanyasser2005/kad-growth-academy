@@ -38,7 +38,7 @@ q: Two reports show different areas for one building. What do you ask first? || 
 + Which definition of area each one uses || أي تعريف للمساحة يستخدمه كل منهما
 - Which of the two reports is the newer one || أي التقريرين أحدث
 - Who is more senior || من الأقدم
-- What the average is || ما المتوسط
+- What the average of both numbers is || ما متوسط الرقمين المذكورين في التقريرين
 ? Net and gross can both be right. || قد يكون الصافي والإجمالي صحيحين معًا.
 q: "80% of clients are satisfied." What is missing? || «80% من العملاء راضون». ما الناقص؟
 + How many were asked, and how || كم عميلًا سُئل وكيف
@@ -99,7 +99,7 @@ q: Five spellings of one discipline exist. What is the lasting solution? || خم
 q: You want to add "date of birth" to a workshop form. What do you ask? || تريد إضافة «تاريخ الميلاد» لنموذج ورشة عمل. ماذا تسأل؟
 + "Do we really need it, and for what?" || «هل نحتاجه فعلًا؟ ولماذا؟»
 - "Should it be required?" || «هل يكون إلزاميًا؟»
-- "Which format is nicer?" || «أي صيغة أجمل؟»
+- "Which format is nicer for the dashboard?" || «أي صيغة أجمل في لوحة المتابعة؟»
 - Nothing, more data is better || لا شيء، البيانات الأكثر أفضل
 ? Data you do not collect cannot leak. || البيانات التي لا تجمعها لا يمكن أن تتسرب.
 q: Before cleaning a data file you should… || قبل تنظيف ملف بيانات يجب أن…
@@ -154,7 +154,7 @@ q: Values: 1, 2, 2, 3, 27. Which number describes a usual case best? || القي
 ? Four of the five values lie close to 2. || أربع من خمس قيم قريبة من 2.
 q: Errors: March 4, April 6. What can you conclude? || الأخطاء: مارس 4 وأبريل 6. ماذا تستنتج؟
 + Not much yet; collect more months || القليل حتى الآن؛ اجمع شهورًا أكثر
-- Quality is falling by 50% || الجودة تنخفض 50%
+- Quality is falling by 50% every month || الجودة تنخفض بنسبة 50% في كل شهر جديد
 - The team needs new people || الفريق يحتاج أشخاصًا جددًا
 - May will have 8 errors || مايو سيكون به 8 أخطاء
 ? Two points always form a line. That is not a trend. || نقطتان تصنعان خطًا دائمًا، وهذا ليس اتجاهًا.
@@ -210,7 +210,7 @@ q: Delays and meetings rise together. What is the most useful next step? || يز
 q: Which finding is closest to a cause? || أي نتيجة أقرب إلى سبب؟
 + Two similar teams, one change, different result || فريقان متشابهان وتغيير واحد ونتيجة مختلفة
 - One team improved last year || فريق تحسّن العام الماضي
-- A chart in which both lines rise together || رسم يرتفع فيه الخطان معًا
+- A chart in which both lines rise together for years || رسم يرتفع فيه الخطان معًا على مدى عدة سنوات متتالية
 - The opinion of an expert || رأي خبير
 ? Only the change differs, so it is the best explanation. || الاختلاف الوحيد هو التغيير، فهو أفضل تفسير.
 q: How do you write a pattern whose cause you do not know? || كيف تكتب نمطًا لا تعرف سببه؟
@@ -258,18 +258,18 @@ do match: Match the measure with the guard that protects it. || وصّل الم�
 q: A team is measured only by speed. What will probably happen? || يُقاس فريق بالسرعة فقط. ماذا يحدث غالبًا؟
 + Checking gets shorter and errors rise || تقصر المراجعة وتزيد الأخطاء
 - Quality improves by itself || تتحسن الجودة وحدها
-- The team works fewer hours || يعمل الفريق ساعات أقل
+- The team works fewer hours and errors fall || يعمل الفريق ساعات أقل وتنخفض الأخطاء
 - Nothing || لا شيء
 ? People protect the number they are judged by. || يحمي الناس الرقم الذي يُحكم عليهم به.
 q: Which KPI has a complete idea behind it? || أي مؤشر وراءه فكرة مكتملة؟
 + Median days to answer an RFI, monthly, from the log || وسيط أيام الرد على الاستفسار شهريًا من السجل
 - Better coordination between all of the disciplines || تنسيق أفضل بين كل التخصصات
-- Happy clients || عملاء سعداء
+- Happy clients in all of the projects of this year || رضا كل العملاء في كل مشروعات المكتب هذا العام كاملًا
 - Many innovations || ابتكارات كثيرة
 ? It says what, how often and from where. || يوضح ماذا وكم مرة ومن أين.
 q: A team has three people. You publish "errors per person". What is the problem? || فريق من ثلاثة أشخاص ونشرت «الأخطاء لكل شخص». ما المشكلة؟
 + It exposes individuals and stops honest reporting || يكشف الأفراد ويوقف الإبلاغ الصادق
-- The numbers are too small to print || الأرقام أصغر من أن تُطبع
+- The numbers are too small to print on a single sheet || الأرقام أصغر من أن تُطبع في صفحة واحدة
 - It needs a pie chart || يحتاج رسمًا دائريًا
 - There is no problem || لا توجد مشكلة
 ? Next month the errors will be hidden, not solved. || الشهر القادم ستُخفى الأخطاء ولن تُحل.
@@ -370,21 +370,21 @@ do order: Put the dashboard work in order. || رتب عمل لوحة المتا�
 > Publish with the right access || النشر بالصلاحيات المناسبة
 q: People do not use the dashboard. What do you do first? || لا يستخدم الناس لوحة المتابعة. ما أول خطوة؟
 + Ask which decision they need to take, and when || تسأل أي قرار يحتاجون إلى اتخاذه ومتى
-- Add more charts || تضيف رسومًا أكثر
+- Add more charts until everybody finds something useful || تضيف رسومًا أكثر حتى يجد كل شخص شيئًا مفيدًا له
 - Change the colors || تغيّر الألوان
 - Send a reminder with the link every morning || ترسل تذكيرًا بالرابط كل صباح
 ? A dashboard lives only if it helps a real decision. || لا تعيش اللوحة إلا إذا خدمت قرارًا حقيقيًا.
 q: A number differs from the monthly report. What is the likely reason? || رقم يختلف عن التقرير الشهري. ما السبب المرجح؟
 + Different definition or refresh date || تعريف أو تاريخ تحديث مختلف
 - The computer is wrong || الجهاز مخطئ
-- The report uses another font || التقرير بخط آخر
+- The report uses another font and other colors || التقرير يستخدم خطًا آخر وألوانًا أخرى
 - Dashboards always differ || اللوحات تختلف دائمًا
 ? Show definition and date, and most disputes end. || اعرض التعريف والتاريخ وستنتهي معظم الخلافات.
 q: The dashboard contains sick days by name. Who should see it? || تحتوي اللوحة على أيام المرض بالأسماء. من يراها؟
 + Only the people whose job requires it || من يتطلب عمله ذلك فقط
 - Everyone, for transparency || الجميع للشفافية
 - All managers || كل المديرين
-- Anyone who has the link || أي شخص لديه الرابط
+- Anyone who has the link and asks politely || أي شخص لديه الرابط ويطلب بلطف
 ? Health data is personal and needs strict access. || البيانات الصحية شخصية وتحتاج صلاحيات صارمة.
 apply: Sketch a one-page dashboard for one meeting: user, decision, three questions, definitions. Test the paper version in the meeting and record what was used. || ارسم لوحة في صفحة لاجتماع واحد: المستخدم والقرار وثلاثة أسئلة والتعريفات. اختبر النسخة الورقية وسجّل ما استُخدم.
 reflect: Which chart would nobody miss tomorrow? || أي رسم لن يفتقده أحد غدًا؟

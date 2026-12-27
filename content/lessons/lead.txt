@@ -109,7 +109,7 @@ q: Which instruction delegates an outcome? || أي تعليمات تفوض نت�
 ? It gives a result, a date and a decision space. || تعطي نتيجة وموعدًا ومساحة قرار.
 q: You delegated façade studies and now feel tempted to check hourly. What helps most? || فوضت دراسات الواجهة وتشعر برغبة في المتابعة كل ساعة. ما الأنفع؟
 + Keep to the agreed checkpoint and name what would need an earlier call || التزم بنقطة المتابعة المتفق عليها وحدد ما يستدعي اتصالًا أبكر
-- Take the study back until the person proves that they can work alone || استرجع الدراسة حتى يثبت الشخص قدرته على العمل بمفرده
+- Take the study back until the person proves that they can work without help || استرجع الدراسة منه حتى يثبت الشخص أنه قادر على العمل بمفرده دون مساعدة
 - Ask a colleague to watch the progress and report to you || اطلب من زميل متابعة التقدم وإبلاغك
 - Avoid all contact until the final deadline || تجنب أي تواصل حتى الموعد النهائي
 ? A checkpoint plus a trigger gives control without taking ownership back. || نقطة المتابعة مع إشارة الطوارئ تحقق السيطرة دون سحب المسؤولية.
@@ -510,19 +510,19 @@ b> Update the sheet list || تحديث قائمة اللوحات
 a> Protect the team from a promise nobody can keep || حماية الفريق من وعد لا يمكن الوفاء به
 q: What is the clearest sign that you still work as an engineer, not as a lead? || ما أوضح علامة على أنك ما زلت تعمل كمهندس وليس كقائد؟
 + The most urgent drawings are always on your desk || أكثر الرسومات إلحاحًا دائمًا على مكتبك
-- You join project meetings || تحضر اجتماعات المشروع
+- You join project meetings, although you do not present anything || تحضر اجتماعات المشروع رغم أنك لا تعرض شيئًا فيها
 - You check samples of the work || تراجع عينات من العمل
 - You ask questions about the plan || تسأل عن الخطة
 ? When the lead holds the urgent work, the team waits for one person. || عندما يحمل القائد العمل العاجل ينتظر الفريق شخصًا واحدًا.
 q: A colleague who wanted your job is quiet in meetings. What is the best first step? || زميل كان يريد منصبك صامت في الاجتماعات. ما أفضل خطوة أولى؟
 + Talk with them alone, and ask how they see their role || تتحدث معه على انفراد وتسأله كيف يرى دوره
 - Give them the least important tasks || تعطيه أقل المهام أهمية
-- Tell the team that the decision is final || تخبر الفريق أن القرار نهائي
+- Tell the whole team that the decision is final and needs no discussion || تخبر الفريق كله أن القرار نهائي ولا يحتاج إلى نقاش
 - Wait until they accept it || تنتظر حتى يتقبل الأمر
 ? An early, honest talk often turns a rival into your strongest partner. || الحديث المبكر الصادق يحول المنافس غالبًا إلى أقوى شريك.
 q: In the first week you see a process you dislike. What do you do? || في الأسبوع الأول لاحظت إجراءً لا يعجبك. ماذا تفعل؟
 + Ask why it exists and who depends on it || تسأل عن سبب وجوده ومن يعتمد عليه
-- Replace it to show leadership || تستبدله لإظهار القيادة
+- Replace it at once, to show that a new leader has arrived || تستبدله فورًا لإظهار أن قائدًا جديدًا قد وصل
 - Ignore it from now on || تتجاهله من الآن
 - Complain to your manager || تشكو لمديرك
 ? Some strange steps protect something important. || بعض الخطوات الغريبة تحمي شيئًا مهمًا.
@@ -624,7 +624,7 @@ do spot: Select the parts that weaken this message to the team. || اختر ال
 q: Which thank-you teaches the team most? || أي شكر يعلّم الفريق أكثر؟
 + "Your sketch let the site continue the same day." || «رسمك التوضيحي سمح للموقع بالاستمرار في اليوم نفسه.»
 - "You are the best!" || «أنت الأفضل!»
-- "Thanks for staying until midnight." || «شكرًا على بقائك حتى منتصف الليل.»
+- "Thanks for staying until midnight again, that is the right attitude." || «شكرًا على بقائك حتى منتصف الليل مرة أخرى، هذا هو الالتزام المطلوب.»
 - "Good work, as always." || «عمل جيد كالعادة.»
 ? It connects a behavior with its effect. || يربط السلوك بأثره.
 q: A strong team member seems less engaged. What do you do first? || يبدو عضو قوي في الفريق أقل تفاعلًا. ما أول ما تفعله؟
@@ -684,11 +684,11 @@ q: What does psychological safety mean? || ماذا يعني الأمان الن
 + People can raise problems without fear of humiliation || يستطيع الناس طرح المشكلات دون خوف من الإهانة
 - Nobody is ever corrected || لا يُصحَّح لأحد أبدًا
 - Everyone agrees with each other || الجميع متفق دائمًا
-- Deadlines are flexible for everyone who has a good reason || المواعيد مرنة لكل من لديه سبب جيد
+- Deadlines are always flexible for everyone who has a good reason || المواعيد مرنة دائمًا لكل من لديه سبب جيد ومقنع للتأخير
 ? Safety is about speaking. Standards stay high. || الأمان يخص الحديث، والمعايير تبقى عالية.
 q: The number of reported near-errors doubled after you changed how you react. How do you read it? || تضاعف عدد الأخطاء الوشيكة المبلغ عنها بعد أن غيّرت رد فعلك. كيف تفسر ذلك؟
 + Probably people now report what they used to hide || غالبًا أصبح الناس يبلغون عما كانوا يخفونه
-- The team has suddenly become careless || أصبح الفريق مهملًا فجأة
+- The team has suddenly become careless and needs stricter rules || أصبح الفريق مهملًا فجأة ويحتاج إلى قواعد أشد
 - The reporting should be stopped || يجب إيقاف الإبلاغ
 - Each reporter needs a warning || كل من يبلغ يحتاج إنذارًا
 ? More early reports usually mean more trust. Check whether late errors fall. || زيادة الإبلاغ المبكر تعني غالبًا ثقة أكبر. راجع هل انخفضت الأخطاء المتأخرة.
@@ -743,11 +743,11 @@ q: What belongs in the opening of the talk? || ما الذي يناسب بداي
 + Recent facts, their effect and the purpose of the meeting || حقائق حديثة وأثرها والغرض من اللقاء
 - What other colleagues say about the person || ما يقوله الزملاء عن الشخص
 - A comparison with a better colleague || مقارنة بزميل أفضل
-- Friendly talk for 15 minutes to hide the subject || حديث ودي 15 دقيقة لإخفاء الموضوع
+- Friendly talk for 15 minutes, so that the real subject comes as a surprise || حديث ودي 15 دقيقة حتى يأتي الموضوع الحقيقي كمفاجأة
 ? Facts keep the talk fair and short. || الحقائق تجعل الحديث عادلًا وقصيرًا.
 q: The engineer says a family illness is the reason. What do you do? || يقول المهندس إن السبب مرض في الأسرة. ماذا تفعل؟
 + Thank them, keep it private and ask HR about support options || تشكره وتحافظ على الخصوصية وتسأل الموارد البشرية عن خيارات الدعم
-- Tell the team about the illness, so that they understand the delays || تخبر الفريق عن المرض حتى يتفهموا التأخير
+- Tell the whole team about the illness, so that everybody understands the delays || تخبر الفريق كله عن المرض حتى يتفهم الجميع سبب التأخير ولا يشتكوا منه
 - Ask for medical details || تطلب تفاصيل طبية
 - Say that private life is not relevant || تقول إن الحياة الخاصة لا تهم
 ? Share only what is needed, with those who must know. || شارك فقط ما يلزم مع من يجب أن يعرف.
@@ -875,7 +875,7 @@ q: What has first priority after an accident on site? || ما الأولوية �
 ? People first. Everything else can wait for minutes or hours. || الناس أولًا، وكل ما عداهم يمكن أن ينتظر دقائق أو ساعات.
 q: Which decision may you take quickly in a crisis? || أي قرار يمكن اتخاذه بسرعة في الأزمة؟
 + Pausing an upload while a data leak is checked || إيقاف رفع الملفات أثناء فحص تسرب بيانات
-- Ending the contract with the client || إنهاء العقد مع العميل
+- Ending the contract with the client before the facts are known || إنهاء العقد مع العميل قبل معرفة الحقائق كاملة
 - Changing the structural system || تغيير النظام الإنشائي
 - Announcing who is to blame || إعلان المسؤول عن الخطأ
 ? A pause is reversible. The others are hard to undo. || الإيقاف المؤقت يمكن الرجوع عنه، والباقي يصعب التراجع عنه.

@@ -20,7 +20,8 @@ const fail={
 };
 async function anthropicAdapter(config){
   let Anthropic;try{({default:Anthropic}=await import("@anthropic-ai/sdk"));}catch{throw new Error("The package @anthropic-ai/sdk is not installed. Run: npm install --include=optional");}
-  const client=new Anthropic({apiKey:config.key,...(config.baseUrl?{baseURL:config.baseUrl}:{}),timeout:config.timeout,maxRetries:1});
+  // Address and key are always given here, so that no other setting of the machine can redirect a request.
+  const client=new Anthropic({apiKey:config.key,baseURL:config.baseUrl||"https://api.anthropic.com",timeout:config.timeout,maxRetries:1});
   return async({system,messages,maxTokens,signal})=>{
     try{
       // Streaming keeps long answers clear of idle timeouts; the SDK puts the final message together.

@@ -38,7 +38,7 @@ q: Requests to your department are often incomplete. What helps most? || الط�
 ? Make the right way the easy way. || اجعل الطريقة الصحيحة هي الأسهل.
 q: Which measure best shows good internal service? || أي مقياس يوضح جودة الخدمة الداخلية بشكل أفضل؟
 + The share of requests completed right the first time || نسبة الطلبات المكتملة بشكل صحيح من المرة الأولى
-- The number of emails that were sent || عدد الرسائل المرسلة
+- The number of emails that were sent and answered each week || عدد الرسائل التي أُرسلت والتي تم الرد عليها في كل أسبوع
 - The number of hours worked || عدد ساعات العمل
 - How busy the team feels || مدى شعور الفريق بالانشغال
 ? It captures both quality and speed for the user. || يجمع بين الجودة والسرعة للمستفيد.
@@ -50,7 +50,7 @@ q: An engineer needs a payment certificate today, but one paper is missing. What
 ? Clear next steps respect both the control and the person. || الخطوة الواضحة تحترم الضوابط والشخص معًا.
 q: The BIM team gets “urgent” model fixes from everyone. What agreement would help? || يتلقى فريق BIM إصلاحات «عاجلة» من الجميع. أي اتفاق يساعد؟
 + Two levels: blocks a submission today, or by the next planned update || مستويان: يعطل تسليم اليوم، أو ضمن التحديث المخطط التالي
-- First come, first served in all cases || الأسبقية لمن يصل أولًا في كل الحالات
+- First come, first served in all cases, because that is fair to everybody || الأسبقية لمن يصل أولًا في كل الحالات لأن ذلك عادل للجميع بلا استثناء
 - Priority for the oldest employees || الأولوية للموظفين الأقدم
 - Every request must be called urgent only by email || ألا يُسمى الطلب عاجلًا إلا بالبريد
 ? A shared definition replaces the loudest voice. || التعريف المشترك يحل محل الصوت الأعلى.
@@ -102,13 +102,13 @@ a> "What worries you most about this project?" || «ما أكثر ما يقلق�
 q: A client asks for a solution. What do you explore first? || طلب عميل حلًا محددًا. ما أول ما تستكشفه؟
 + What the solution should achieve || ما الذي يجب أن يحققه الحل
 - The cheapest supplier || أرخص مورد
-- Whether we have drawn it before || هل رسمناه من قبل
+- Whether we have drawn something like it before || هل رسمنا شيئًا مشابهًا له من قبل
 - The size of the logo || حجم الشعار
 ? The aim may be reached in a better way. || قد يتحقق الهدف بطريقة أفضل.
 q: Which expectation causes trouble most often if nobody discusses it? || أي توقع يسبب مشكلات غالبًا إذا لم يناقش؟
 + How changes and extra rounds are handled || طريقة التعامل مع التغييرات والجولات الإضافية
 - The color of the folder || لون المجلد
-- The type of coffee in meetings || نوع القهوة في الاجتماعات
+- How many people attend the first meeting with the client || عدد الأشخاص الذين يحضرون الاجتماع الأول مع العميل
 - The name of the server || اسم الخادم
 ? Extra work without an agreement hurts both sides. || العمل الإضافي دون اتفاق يضر الطرفين.
 q: After the first meeting you send a one-page summary. Why? || بعد أول اجتماع ترسل ملخصًا في صفحة. لماذا؟
@@ -224,7 +224,7 @@ q: Why state exclusions clearly? || لماذا توضح الاستثناءات؟
 + Both sides know what the fee covers || حتى يعرف الطرفان ما تغطيه الأتعاب
 - To make the offer longer || لإطالة العرض
 - To frighten the client || لتخويف العميل
-- The law forbids extra work || لأن القانون يمنع العمل الإضافي
+- The law forbids any extra work after signature || لأن القانون يمنع أي عمل إضافي بعد التوقيع
 ? Clear limits prevent the first dispute. || الحدود الواضحة تمنع أول خلاف.
 apply: Rewrite the first page of a proposal, or a short internal offer: need, answer, proof, limits. Ask someone to find a sentence that fits any company. || أعد كتابة الصفحة الأولى من عرض أو عرض داخلي قصير: الحاجة والإجابة والدليل والحدود. واطلب من شخص إيجاد جملة تصلح لأي شركة.
 reflect: Why did your last successful offer win? Do you know, or do you guess? || لماذا نجح آخر عرض لك؟ هل تعرف أم تخمن؟
@@ -268,7 +268,7 @@ q: The fee is 500,000 and the cost 460,000. The client pays in eight months. Wha
 + There is a margin of 40,000, but the office must finance eight months || الهامش 40,000 لكن على المكتب تمويل ثمانية أشهر
 - The project loses 40,000 || يخسر المشروع 40,000
 - There is no problem at all || لا توجد أي مشكلة
-- There is no problem, because the margin of 40,000 is certain || لا توجد مشكلة لأن الهامش 40,000 مضمون
+- There is no problem, because the margin of 40,000 is certain from the first day || لا توجد مشكلة لأن الهامش البالغ 40,000 مضمون من اليوم الأول
 ? Salaries cannot wait eight months. || الرواتب لا تنتظر ثمانية أشهر.
 q: Which work costs the office most? || أي عمل يكلف المكتب أكثر؟
 + Drawing the same thing twice || رسم الشيء نفسه مرتين
@@ -278,7 +278,7 @@ q: Which work costs the office most? || أي عمل يكلف المكتب أكث
 ? Nobody pays for the second time. || لا أحد يدفع ثمن المرة الثانية.
 q: The client asks for a "small" extra. What do you do first? || طلب العميل إضافة «صغيرة». ما أول ما تفعله؟
 + Estimate the hours and tell the project manager || تقدّر الساعات وتخبر مدير المشروع
-- Do it quickly, so that it stays small || تنفذها بسرعة حتى تبقى صغيرة
+- Do it quickly and quietly, so that it stays a small thing || تنفذها بسرعة وهدوء حتى تبقى مسألة صغيرة
 - Refuse || ترفض
 - Hide the hours in another task || تخفي الساعات في مهمة أخرى
 ? The manager can decide: free, paid or later. || يستطيع المدير القرار: مجانًا أو مدفوعًا أو لاحقًا.
@@ -324,12 +324,12 @@ a> An invitation to a public seminar || دعوة إلى ندوة عامة
 q: What is a good first question at an event? || ما أول سؤال جيد في فعالية؟
 + "What are you working on at the moment?" || «على ماذا تعمل حاليًا؟»
 - "How big is your budget?" || «كم ميزانيتكم؟»
-- "Can you give us a project?" || «هل يمكنك إعطاؤنا مشروعًا؟»
+- "Can you give us a project in the next few weeks?" || «هل يمكنك إعطاؤنا مشروعًا خلال الأسابيع القادمة؟»
 - "Do you know who I am?" || «هل تعرف من أنا؟»
 ? It opens a talk about their world. || يفتح حديثًا عن عالمهم.
 q: Someone asks about a confidential project. What do you say? || سألك أحدهم عن مشروع سري. ماذا تقول؟
 + "I cannot talk about that one, but this published project is similar." || «لا أستطيع الحديث عنه، لكن هذا المشروع المنشور مشابه.»
-- A few interesting details, but without the name of the client or the city || بعض التفاصيل المثيرة دون اسم العميل أو المدينة
+- A few interesting details, but without the name of the client or the city || بعض التفاصيل المثيرة عن المشروع دون ذكر اسم العميل أو المدينة
 - "Keep it between us, but…" || «ليبقَ هذا بيننا، لكن…»
 - Nothing, and you walk away || لا شيء وتبتعد
 ? Discretion is the best advertisement for a consultant. || التكتم أفضل إعلان للاستشاري.
@@ -337,7 +337,7 @@ q: When should you follow up? || متى تتابع؟
 + Within about two days, with something useful || خلال يومين تقريبًا وبشيء مفيد
 - After a year || بعد سنة
 - Only if they write first || فقط إذا كتبوا أولًا
-- The same night with five messages || في الليلة نفسها بخمس رسائل
+- The same night with five messages and your brochure || في الليلة نفسها بخمس رسائل ومعها كتيب الشركة
 ? They still remember you, and you show reliability. || ما زالوا يتذكرونك وتُظهر أنك تفي بوعدك.
 apply: Contact three people from your professional circle with something useful. Record what you gave and what came back. || تواصل مع ثلاثة أشخاص من دائرتك المهنية بشيء مفيد. سجّل ما قدمته وما عاد إليك.
 reflect: Who helped you in your career, and when did you last thank them? || من ساعدك في مسارك؟ ومتى شكرته آخر مرة؟

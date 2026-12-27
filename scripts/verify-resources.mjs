@@ -1,38 +1,12 @@
-import {writeFile,mkdir} from "node:fs/promises";
-import {fileURLToPath} from "node:url";
-import {resolve,dirname} from "node:path";
-import {curriculum} from "../src/data/curriculum.mjs";
-
-const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
-const report={
- checkedAt:new Date().toISOString(),method:"public_youtube_oembed",
- meaning:"Metadata resolution only. This is NOT a playback, caption, transcript, licensing, or quiz-alignment audit.",
- resources:[]
-};
-for(const lesson of curriculum.lessons){
- const watchUrl=`https://www.youtube.com/watch?v=${lesson.youtubeId}`;
- const endpoint=new URL("https://www.youtube.com/oembed");
- endpoint.searchParams.set("url",watchUrl);endpoint.searchParams.set("format","json");
- const result={lessonId:lesson.id,youtubeId:lesson.youtubeId,url:watchUrl};
- try{
-  const response=await fetch(endpoint,{signal:AbortSignal.timeout(10000),redirect:"follow"});
-  result.httpStatus=response.status;
-  if(!response.ok)result.status="needs_review";
-  else{
-   const body=await response.json();
-   if(typeof body.title!=="string"||typeof body.author_name!=="string")throw new Error("Unexpected metadata");
-   result.status="metadata_resolved";result.title=body.title;result.author=body.author_name;
-  }
- }catch(error){
-  result.status="not_verified";
-  result.error=error instanceof Error?error.message:"Request failed";
- }
- report.resources.push(result);
- console.log(`${result.lessonId}: ${result.status}`);
- await new Promise(resolve=>setTimeout(resolve,250));
-}
-await mkdir(resolve(root,"evidence"),{recursive:true});
-await writeFile(resolve(root,"evidence/source-check.json"),JSON.stringify(report,null,2)+"\n");
-const unresolved=report.resources.filter(r=>r.status!=="metadata_resolved").length;
-console.log(`Saved evidence/source-check.json; ${unresolved} of ${report.resources.length} unresolved.`);
-if(unresolved)process.exitCode=1;
+// Looks up the title of every public video through YouTube's oEmbed service, and asks every source page for its
+// headers. Needs an internet connection. It shows that an address exists. It does not check playback, captions,
+// licences or whether a lesson still fits the page: a person does that.  npm run verify:sources
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {loadContent} from "../backend/lib/content-source.mjs";
+const root=resolve(import.meta.dirname,".."),{sources}=loadContent(),{lessons}=JSON.parse(readFileSync(resolve(root,"content/library/videos.json"),"utf8")),rows=[];
+const video=async v=>{const url=new URL("https://www.youtube.com/oembed");url.searchParams.set("url",`https://www.youtube.com/watch?v=${v.youtubeId}`);url.searchParams.set("format","json");const r=await fetch(url,{signal:AbortSignal.timeout(10000)});if(!r.ok)return {status:r.status};const data=await r.json();return {status:200,title:data.title,author:data.author_name};};
+const page=async s=>{let r=await fetch(s.url,{method:"HEAD",signal:AbortSignal.timeout(10000),redirect:"follow"});if([403,405,501].includes(r.status))r=await fetch(s.url,{signal:AbortSignal.timeout(10000),redirect:"follow"});return {status:r.status,...(r.url!==s.url?{movedTo:r.url}:{})};};
+for(const [kind,list,look] of [["video",lessons,video],["source",sources,page]])for(const item of list){let result;try{result=await look(item);}catch(error){result={status:0,error:error.cause?.code||error.name};}rows.push({kind,id:item.id,...result});console.log(`${result.status===200?"ok   ":"check"} ${kind} ${item.id} ${result.status||result.error}`);}
+mkdirSync(resolve(root,"tmp"),{recursive:true});const file=resolve(root,"tmp/source-check.json");writeFileSync(file,JSON.stringify({checkedAt:new Date().toISOString(),rows},null,1));
+const open=rows.filter(r=>r.status!==200).length;console.log(`${rows.length-open} of ${rows.length} answered. Details: ${file}`);if(open)process.exitCode=1;

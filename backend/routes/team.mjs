@@ -24,7 +24,7 @@ export default function team({one,all,run,transaction,audit,library,settings,not
       const row=one("SELECT * FROM evidence WHERE id=? AND user_id=?",params.id,session.userId);if(!row)notFound();
       const fields=evidenceFields(data,row),shared=typeof data.shared==="boolean"?data.shared:Boolean(row.shared_with_manager);
       run("UPDATE evidence SET summary=?,result=?,next_step=?,shared_with_manager=?,updated_at=? WHERE id=?",...fields,shared?1:0,now(),row.id);audit(session.userId,"evidence_updated","evidence",row.id,{shared});
-      if(shared)managerNotice(session,"feedback",`${session.user.name} updated evidence`,`حدّث ${session.user.name} دليلًا`,{bodyEn:library.title(row.unit_id).en,bodyAr:library.title(row.unit_id).ar,link:"/team/evidence"});return {body:{ok:true}};
+      const first=shared&&!row.shared_with_manager;if(shared)managerNotice(session,"feedback",first?`${session.user.name} shared evidence`:`${session.user.name} updated evidence`,first?`شارك ${session.user.name} دليلًا`:`حدّث ${session.user.name} دليلًا`,{bodyEn:library.title(row.unit_id).en,bodyAr:library.title(row.unit_id).ar,link:"/team/evidence"});return {body:{ok:true}};
     }],
     ["DELETE","/api/evidence/:id",({session,params})=>{if(!run("DELETE FROM evidence WHERE id=? AND user_id=?",params.id,session.userId).changes)notFound();audit(session.userId,"evidence_deleted","evidence",params.id);return {body:{ok:true}};}],
     ["GET","/api/plan",({session})=>{const p=one("SELECT * FROM plans WHERE user_id=?",session.userId);return {body:{shared:Boolean(p),sharedAt:p?.shared_at||null,comments:all("SELECT c.text,c.created_at at,u.name author FROM plan_comments c JOIN users u ON u.id=c.author_id WHERE c.user_id=? ORDER BY c.created_at",session.userId)}};}],

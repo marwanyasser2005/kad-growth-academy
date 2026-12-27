@@ -56,7 +56,7 @@ q: What is the best result of AI research before a workshop? || ما أفضل ن
 + Better questions and a list to verify || أسئلة أفضل وقائمة للتحقق
 - A finished concept || فكرة مكتملة
 - A decision by the tool || قرار من الأداة
-- A long text for the report || نص طويل للتقرير
+- A long text that goes into the report as it is || نص طويل يدخل التقرير كما هو دون تعديل
 ? The workshop needs directions, and the team decides. || تحتاج الورشة اتجاهات والفريق يقرر.
 apply: Prepare one page of research for a design question: five strategies, their risks, and what you verified with a source. || جهّز صفحة بحث لسؤال تصميمي: خمس استراتيجيات ومخاطرها وما تحققت منه بمصدر.
 reflect: Which precedent does your office always repeat? Does it still fit? || أي مشروع مشابه يكرره مكتبك دائمًا؟ وهل ما زال مناسبًا؟
@@ -113,11 +113,11 @@ q: What can an image tool judge? || ما الذي تستطيع أداة الصو
 + Nothing technical; it only creates a picture || لا شيء فني؛ هي تنشئ صورة فقط
 - Whether the beam is strong enough || هل الكمرة قوية بما يكفي
 - Whether the ramp follows the code || هل المنحدر مطابق للكود
-- The cost of the façade || تكلفة الواجهة
+- The cost of the façade and its delivery time || تكلفة الواجهة ومدة توريدها إلى الموقع
 ? Realistic is not the same as possible. || الواقعي بصريًا ليس بالضرورة ممكنًا.
 q: You want to use a photo of a finished building as input. What do you check? || تريد استخدام صورة مبنى قائم كمدخل. ماذا تراجع؟
 + Whether you have the right to use the photo || هل لديك حق استخدام الصورة
-- Whether it is large enough || هل حجمها كافٍ
+- Whether it is large enough and has good contrast || هل حجمها كافٍ وهل تباين الألوان جيد فيها
 - Whether the sky is blue || هل السماء زرقاء
 - Whether the building is famous || هل المبنى مشهور
 ? Photos belong to someone, even online. || الصور لها أصحاب حتى على الإنترنت.
@@ -246,7 +246,7 @@ q: You find a changed dimension without a revision cloud. What do you do? || و�
 ? It could be intended or an error. Only the issuer knows. || قد يكون مقصودًا أو خطأ، والمُصدر وحده يعرف.
 q: Which change is most urgent? || أي تغيير أكثر إلحاحًا؟
 + "Not" was added to a fire requirement || إضافة نفي إلى اشتراط حريق
-- A new font in the header || خط جديد في الترويسة
+- A new font in the header of every single page || خط جديد في ترويسة كل صفحة من المستند
 - A corrected spelling mistake || تصحيح خطأ إملائي
 - A new page number || رقم صفحة جديد
 ? One small word can turn a requirement around. || كلمة صغيرة قد تعكس الاشتراط.
@@ -361,7 +361,7 @@ b> "It will surely leak." || «سيسرب بالتأكيد.»
 a> "Flood test started at 10:20." || «بدأ اختبار الغمر الساعة 10:20.»
 q: Which note gives AI the best input? || أي ملاحظة أفضل مدخل للأداة؟
 + "Note 5, 11:15, level 1, room 104: tile hollow at 6 points, photos 9–11" || «ملاحظة 5، 11:15، الدور 1، غرفة 104: البلاط مُطبّل في 6 نقاط، صور 9–11»
-- "The tiles in room 104 are a disaster again, somebody must do something" || «البلاط في غرفة 104 كارثة مرة أخرى، يجب أن يتصرف أحد»
+- "The tiles in room 104 are a disaster again, somebody must do something soon" || «البلاط في الغرفة 104 كارثة مرة أخرى، ويجب أن يتصرف أحد قبل الزيارة القادمة»
 - "See photos" || «انظر الصور»
 - "Room 104 again!" || «الغرفة 104 مرة أخرى!»
 ? Place, time, fact and photo can all be checked. || يمكن مراجعة المكان والوقت والحقيقة والصورة.
@@ -561,7 +561,7 @@ q: What should the first version of a script do? || ماذا يجب أن تفع�
 q: The script gives the error "function not found". What is likely? || أعطى السكربت خطأ «الوظيفة غير موجودة». ما الأرجح؟
 + The AI used a function that does not exist in your version || استخدمت الأداة وظيفة غير موجودة في إصدارك
 - Your model is damaged || نموذجك تالف
-- The doors in the model have no size or no level || الأبواب في النموذج بلا مقاس أو دور
+- The doors in the model have no size or no level, so they are skipped || الأبواب في النموذج بلا مقاس أو دور فيتم تخطيها
 - The internet is slow || الإنترنت بطيء
 ? Give the tool the message and your version, or check the official help. || أعطِ الأداة الرسالة والإصدار أو راجع المساعدة الرسمية.
 q: Who decides the fire rating of a door? || من يحدد تصنيف حريق الباب؟
@@ -618,7 +618,7 @@ q: AI suggests "earthquake, 12% probability". How do you treat the number? || ت
 + Delete it; seismic design follows code and specialists || تحذفه؛ التصميم الزلزالي يتبع الكود والمتخصصين
 - Enter it in the register || تدخله في السجل
 - Round it to 10% || تقرّبه إلى 10%
-- Ask the client whether they agree with this percentage || تسأل العميل هل يوافق على هذه النسبة
+- Ask the client first whether they agree with this percentage || تسأل العميل هل يوافق على هذه النسبة قبل إدخالها في السجل
 ? The probability has no source. || الاحتمال بلا مصدر.
 q: Which AI risk do you keep? || أي خطر من الأداة تحتفظ به؟
 + The one for which you find a sign in your project || الذي تجد له إشارة في مشروعك
