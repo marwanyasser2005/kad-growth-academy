@@ -1,0 +1,186 @@
+=== rfi-draft
+group: engineering
+level: L2
+data: internal
+input: notes
+format: letter
+title: Draft a clear RFI || مسودة استفسار واضح
+purpose: Turn a site doubt into one answerable question. || تحويل شك في الموقع إلى سؤال واحد يمكن الرد عليه.
+when: Documents are missing or contradict each other. || عند نقص المستندات أو تعارضها.
+prompt.en: Draft an RFI from these notes: {notes}\nParts: location; what document A says; what document B says; one question; our proposal (only if given); needed by and why; attachments. Use only numbers from my notes. List missing references at the end.
+prompt.ar: اكتب مسودة استفسار من هذه الملاحظات: {notes}\nالأجزاء: المكان، وما يقوله المستند الأول، وما يقوله الثاني، وسؤال واحد، ومقترحنا (إن ذُكر فقط)، والموعد المطلوب وسببه، والمرفقات. استخدم الأرقام الموجودة في ملاحظاتي فقط. واكتب المراجع الناقصة في النهاية.
+slot: notes || Notes || الملاحظات || door D-12, plan A-203 rev C 90 cm, schedule 100 cm, wall tomorrow 14:00 || الباب D-12، المسقط A-203 إصدار C 90 سم، الجدول 100 سم، الحائط غدًا 14:00
+output: An RFI with one question || استفسار بسؤال واحد
+check: Sheet numbers and revisions are real || أرقام اللوحات والإصدارات حقيقية
+check: A marked sketch is attached || رسم مؤشر عليه مرفق
+mistake: Collecting several questions in one RFI || جمع عدة أسئلة في استفسار واحد
+improve: Ask what a reader could misunderstand. || اسأل ما الذي قد يُساء فهمه.
+depts: supervision architecture structure mep
+
+=== rfi-reply
+group: engineering
+level: L3
+data: internal
+input: notes
+format: letter
+title: Word an RFI reply || صياغة رد على استفسار
+purpose: Put a decision that you have made into clear words. || وضع قرار اتخذته في كلمات واضحة.
+when: The engineer has decided and the references are known. || بعد قرار المهندس ومعرفة المراجع.
+prompt.en: Write a reply of at most 100 words. Decision: {decision}. Reference: {reference}. Conditions: {conditions}. Effect on time or cost: {effect}.\nUse only these facts. Do not add sheet numbers or guarantees. If something is missing, write [missing].
+prompt.ar: اكتب ردًا بحد أقصى 100 كلمة. القرار: {decision}. المرجع: {reference}. الشروط: {conditions}. الأثر على الوقت أو التكلفة: {effect}.\nاستخدم هذه الحقائق فقط. لا تضف أرقام لوحات أو ضمانات. وإذا نقص شيء فاكتب [ناقص].
+slot: decision || Decision || القرار || keep landing level +4.20 || يبقى منسوب البسطة +4.20
+slot: reference || Reference || المرجع || S-311 rev B || S-311 إصدار B
+slot: conditions || Conditions || الشروط || handrail height unchanged || ارتفاع الدرابزين دون تغيير
+slot: effect || Effect || الأثر || none || لا يوجد
+output: A reply with decision, reference and conditions || رد بالقرار والمرجع والشروط
+check: The responsible engineer has read it || قرأه المهندس المسؤول
+check: The sheet was opened || فُتحت اللوحة
+mistake: Letting the tool choose the decision || ترك الأداة تختار القرار
+improve: Update the drawing in the same week. || حدّث الرسم في الأسبوع نفسه.
+depts: structure mep architecture supervision
+
+=== site-report
+group: engineering
+level: L2
+data: internal
+input: notes
+format: report
+title: Site report from numbered notes || تقرير موقع من ملاحظات مرقمة
+purpose: Order observations without adding conclusions. || ترتيب الملاحظات دون إضافة استنتاجات.
+when: The same day after a visit. || في يوم الزيارة نفسه.
+prompt.en: Order these site notes into a report: {notes}\nKeep note numbers and photo numbers. Table: no., location, observation, requirement (only if given), action, owner. Do not judge quality, do not add causes. List missing information at the end. Write in {language}.
+prompt.ar: رتب ملاحظات الموقع هذه في تقرير: {notes}\nاحتفظ بأرقام الملاحظات والصور. جدول: الرقم والمكان والملاحظة والاشتراط (إن ذُكر فقط) والإجراء والمسؤول. لا تحكم على الجودة ولا تضف أسبابًا. واكتب المعلومات الناقصة في النهاية. اكتب بـ{language}.
+slot: notes || Notes || الملاحظات || 5, 11:15, L1 room 104, 6 hollow tiles, photos 9–11 || 5، 11:15، دور 1 غرفة 104، 6 بلاطات مُطبّلة، صور 9–11
+slot: language || Language || اللغة || Arabic and English || العربية والإنجليزية
+output: A table with evidence for each line || جدول بدليل لكل سطر
+check: Each line has a note number || لكل سطر رقم ملاحظة
+check: The visitor signs || يوقّع من زار الموقع
+mistake: Accepting an added cause || قبول سبب مضاف
+improve: Take one wide and one close photo. || التقط صورة عامة وأخرى قريبة.
+depts: supervision
+
+=== ncr-draft
+group: engineering
+level: L3
+data: internal
+input: notes
+format: report
+title: Draft a non-conformance report || مسودة تقرير عدم مطابقة
+purpose: State fact, requirement and difference neutrally. || ذكر الحقيقة والاشتراط والفرق بحياد.
+when: Work does not meet a requirement and danger has been handled. || عندما لا يحقق العمل اشتراطًا وبعد التعامل مع أي خطر.
+prompt.en: Draft an NCR. Location and time: {location}. Measured: {measured}. Requirement and source: {requirement}. Photos: {photos}.\nNeutral wording. State the difference as a number. Ask the contractor for a proposed correction and date. Do not suggest a repair method and do not blame anyone.
+prompt.ar: اكتب مسودة تقرير عدم مطابقة. المكان والوقت: {location}. المقاس: {measured}. الاشتراط ومصدره: {requirement}. الصور: {photos}.\nصياغة محايدة. اذكر الفرق كرقم. اطلب من المقاول اقتراح تصحيح وموعد. لا تقترح طريقة إصلاح ولا تلم أحدًا.
+slot: location || Location || المكان || level 3, axes B–C/4–5, 11:40 || الدور 3، محاور B–C/4–5، 11:40
+slot: measured || Measured value || القيمة المقاسة || cover 15 mm at 7 points || غطاء 15 مم في 7 نقاط
+slot: requirement || Requirement || الاشتراط || 25 mm, drawing S-001 note 6 (example) || 25 مم، لوحة S-001 ملاحظة 6 (مثال)
+slot: photos || Photos || الصور || 3–9 || 3–9
+output: A neutral NCR draft || مسودة تقرير محايدة
+check: The requirement was read at its source || قُرئ الاشتراط من مصدره
+check: Work that will be covered is on hold || أُوقف العمل الذي سيُغطى
+mistake: Using it as a threat || استخدامه كتهديد
+improve: Add how the correction will be verified. || أضف كيفية التحقق من التصحيح.
+depts: supervision quality
+
+=== submittal-check
+group: engineering
+level: L3
+data: internal
+input: text
+format: table
+title: Compare a submittal with the clause || قارن الاعتماد بالبند
+purpose: Prepare a comparison for the engineer's decision. || تجهيز مقارنة لقرار المهندس.
+when: A product data sheet arrives. || عند وصول بيانات منتج.
+prompt.en: Requirement text: {requirement}\nProduct data: {product}\nTable: requirement (exact words), submitted value, difference, evidence given yes/no, question. Write "not found" where the data sheet says nothing. Do not decide approval. Mark units that differ.
+prompt.ar: نص الاشتراط: {requirement}\nبيانات المنتج: {product}\nجدول: الاشتراط (بنصه) والقيمة المقدمة والفرق ووجود الدليل نعم/لا والسؤال. اكتب «غير موجود» حيث لا تذكر البيانات شيئًا. لا تقرر الاعتماد. وحدد الوحدات المختلفة.
+slot: requirement || Clause text || نص البند || Tiles shall be 60 x 60 cm, matt, slip resistance class R10 (example) || Tiles shall be 60 x 60 cm, matt, slip resistance class R10 (مثال)
+slot: product || Product data || بيانات المنتج || 600 x 600 mm, satin, no slip data || 600 × 600 مم، نصف لامع، دون بيانات انزلاق
+output: A comparison table with open questions || جدول مقارنة بأسئلة مفتوحة
+check: Values were compared with the original sheet || قورنت القيم بالأصل
+check: The engineer writes the status || المهندس يكتب الحالة
+mistake: Using marketing text as proof || استخدام نص تسويقي كإثبات
+improve: Ask for the test report by its number. || اطلب تقرير الاختبار برقمه.
+depts: supervision architecture mep interior
+
+=== inspection-list
+group: engineering
+level: L2
+data: internal
+input: notes
+format: list
+title: Inspection checklist for one work item || قائمة فحص لبند واحد
+purpose: Prepare what to look at before the work is covered. || تجهيز ما يُفحص قبل تغطية العمل.
+when: The day before an inspection. || قبل الفحص بيوم.
+prompt.en: Create a checklist for inspecting {item} at the moment {moment}. Known requirements: {requirements}. Maximum 12 points, yes / no / comment, in order of the walk. Mark each point that needs a value from the specification as [check specification]. Add three photos to take.
+prompt.ar: أنشئ قائمة لفحص {item} عند {moment}. الاشتراطات المعروفة: {requirements}. 12 بندًا بحد أقصى، نعم / لا / ملاحظة، بترتيب السير. حدد كل بند يحتاج قيمة من المواصفات بـ[راجع المواصفات]. وأضف ثلاث صور يجب التقاطها.
+slot: item || Work item || البند || bathroom waterproofing || عزل حمام
+slot: moment || Moment || التوقيت || before tiling || قبل التبليط
+slot: requirements || Requirements || الاشتراطات || flood test planned for Tuesday || اختبار الغمر يوم الثلاثاء
+output: A one-page list for the phone || قائمة صفحة واحدة للهاتف
+check: Values come from the project's specification || القيم من مواصفات المشروع
+check: The site safety rules are known || قواعد سلامة الموقع معروفة
+mistake: Using it for another project without a review || استخدامها لمشروع آخر دون مراجعة
+improve: Add the error that you saw last time. || أضف الخطأ الذي رأيته آخر مرة.
+depts: supervision quality
+
+=== coordination-list
+group: engineering
+level: L3
+data: internal
+input: table
+format: table
+title: Group coordination issues by cause || اجمع ملاحظات التنسيق حسب السبب
+purpose: Turn a long clash list into a few decisions. || تحويل قائمة تعارضات طويلة إلى قرارات قليلة.
+when: After a clash check. || بعد فحص التعارضات.
+prompt.en: Here is a list of coordination issues (number, location, elements, disciplines): {issues}\nGroup them by likely cause. Table: cause, issue numbers, disciplines, question that would solve the whole group. Keep every number: the total must equal {total}. List issues that do not fit in a group.
+prompt.ar: هذه قائمة ملاحظات تنسيق (الرقم والمكان والعناصر والتخصصات): {issues}\nاجمعها حسب السبب المحتمل. جدول: السبب وأرقام الملاحظات والتخصصات والسؤال الذي يحل المجموعة. احتفظ بكل رقم: يجب أن يساوي الإجمالي {total}. واكتب ما لا ينتمي لمجموعة.
+slot: issues || Issue list || قائمة الملاحظات || 1, corridor L2, duct/beam, MEP/STR; 2, corridor L2, pipe/beam, MEP/STR || 1، ممر الدور 2، دكت/كمرة، MEP/STR؛ 2، ممر الدور 2، ماسورة/كمرة، MEP/STR
+slot: total || Total number || العدد الإجمالي || 2 || 2
+output: Groups with one question each || مجموعات بسؤال لكل منها
+check: The total number is correct || العدد الإجمالي صحيح
+check: The leads confirm the causes || أكد القادة الأسباب
+mistake: Closing issues because the tool has grouped them || إغلاق الملاحظات لأن الأداة جمعتها
+improve: Start the meeting with the largest group. || ابدأ الاجتماع بأكبر مجموعة.
+depts: bim mep structure architecture
+
+=== calc-explain
+group: engineering
+level: L3
+data: internal
+input: text
+format: text
+title: Explain a calculation in words || اشرح حسابًا بالكلمات
+purpose: Prepare a readable note for reviewers. || تجهيز مذكرة مقروءة للمراجعين.
+when: A checked calculation must be explained to others. || عندما يجب شرح حساب مراجع للآخرين.
+prompt.en: Here is the structure of a calculation I have already checked: {steps}\nExplain it in {words} words for {reader}: purpose, assumptions, method, result, limits. Do not recalculate, do not change numbers and do not say that it is safe or compliant. Ask me if a step is unclear.
+prompt.ar: هذا هيكل حساب راجعته بالفعل: {steps}\nاشرحه في {words} كلمة لـ{reader}: الغرض والافتراضات والطريقة والنتيجة والحدود. لا تُعد الحساب ولا تغيّر الأرقام ولا تقل إنه آمن أو مطابق. واسألني إذا كانت خطوة غير واضحة.
+slot: steps || Steps and results || الخطوات والنتائج || load, span, bending moment, chosen section || الحمل والبحر والعزم والقطاع المختار
+slot: words || Words || عدد الكلمات || 150 || 150
+slot: reader || Reader || القارئ || an architect || معماري
+output: A plain explanation without new numbers || شرح واضح دون أرقام جديدة
+check: Numbers are identical || الأرقام متطابقة
+check: The responsible engineer signs || يوقّع المهندس المسؤول
+mistake: Asking the tool to check the calculation || مطالبة الأداة بمراجعة الحساب
+improve: Add a simple sketch. || أضف رسمًا بسيطًا.
+depts: structure mep
+
+=== bim-script
+group: engineering
+level: L4
+data: internal
+input: notes
+format: code
+title: Read-only model check script || سكربت فحص نموذج للقراءة فقط
+purpose: Get a safe first script that only reports. || الحصول على سكربت أول آمن يعرض فقط.
+when: You repeat the same model check. || عند تكرار الفحص نفسه في النموذج.
+prompt.en: Program: {program} and version. Write a script or list of nodes that only reads and reports. Task: {task}. Elements: {elements}. Parameters: {parameters}.\nShow the number of elements, elements with empty values, and a list. Change nothing in the model. Explain each step in one line, and say which functions depend on the version.
+prompt.ar: البرنامج: {program} والإصدار. اكتب سكربت أو قائمة nodes للقراءة والعرض فقط. المهمة: {task}. العناصر: {elements}. المعاملات: {parameters}.\nاعرض عدد العناصر والعناصر ذات القيم الفارغة وقائمة. لا تغيّر شيئًا في النموذج. واشرح كل خطوة في سطر واذكر الوظائف المرتبطة بالإصدار.
+slot: program || Program || البرنامج || Revit 2024, Dynamo 2.x || Revit 2024 وDynamo 2.x
+slot: task || Task || المهمة || find doors without a fire rating || إيجاد الأبواب دون تصنيف حريق
+slot: elements || Elements || العناصر || doors on level 1 || أبواب الدور 1
+slot: parameters || Parameters || المعاملات || Mark, Type, Fire Rating || Mark وType وFire Rating
+output: A commented read-only script || سكربت مشروح للقراءة فقط
+check: Tested on a copy || اختُبر على نسخة
+check: The count matches a schedule || العدد يطابق جدولًا
+mistake: Running it first in the shared model || تشغيله أولًا في النموذج المشترك
+improve: Ask for a second version only after the report is right. || اطلب نسخة ثانية فقط بعد صحة التقرير.
+depts: bim

@@ -1,0 +1,96 @@
+=== quiz-me
+group: learning
+level: L1
+data: public
+input: text
+format: list
+title: Quiz me on a topic || اختبرني في موضوع
+purpose: Remember actively instead of reading again. || التذكر بنشاط بدل إعادة القراءة.
+when: Some days after a lesson. || بعد الدرس بأيام.
+prompt.en: Ask me five questions about {topic}, one at a time. Start easy. Wait for my answer. Then say what was right, what was missing and why. Use situations from {field}. If you are not sure about a fact, say so. At the end, name one thing I should read again.
+prompt.ar: اطرح عليّ خمسة أسئلة عن {topic} سؤالًا سؤالًا. ابدأ بالسهل. انتظر إجابتي ثم وضّح الصحيح والناقص والسبب. استخدم مواقف من {field}. وإذا لم تكن متأكدًا من حقيقة فقل ذلك. وفي النهاية اذكر شيئًا واحدًا أراجعه.
+slot: topic || Topic || الموضوع || revision control || ضبط الإصدارات
+slot: field || Field || المجال || an engineering consultancy || مكتب استشاري هندسي
+output: A short dialogue with feedback || حوار قصير بملاحظات
+check: Doubtful facts were checked in the lesson || روجعت الحقائق المشكوك فيها في الدرس
+check: You answered before reading || أجبت قبل القراءة
+mistake: Asking for the answers first || طلب الإجابات أولًا
+improve: Repeat after a week. || كرر بعد أسبوع.
+
+=== roleplay-client
+group: learning
+level: L2
+data: public
+input: notes
+format: dialogue
+title: Practice with a difficult client || تدرّب مع عميل صعب
+purpose: Rehearse a conversation safely. || التدرب على محادثة بأمان.
+when: Before a hard meeting or call. || قبل اجتماع أو مكالمة صعبة.
+prompt.en: Play an invented client. Situation: {situation}. Character: {character}. Answer in one to three sentences and react to my tone. Do not help me during the talk. After eight answers stop, and give feedback: what calmed you, what made it worse, one better sentence.
+prompt.ar: العب دور عميل متخيل. الموقف: {situation}. الشخصية: {character}. أجب بجملة إلى ثلاث جمل وتفاعل مع نبرتي. لا تساعدني أثناء الحديث. بعد ثماني إجابات توقف وأعطني ملاحظات: ما الذي هدّأك وما الذي زاد الأمر سوءًا وجملة أفضل.
+slot: situation || Situation || الموقف || drawings are one week late || اللوحات متأخرة أسبوعًا
+slot: character || Character || الشخصية || polite but impatient || مهذب لكنه قليل الصبر
+output: A role-play and feedback || محاكاة وملاحظات
+check: No real client is described || لا يوجد وصف لعميل حقيقي
+check: You tried the better sentence aloud || قلت الجملة الأفضل بصوتك
+mistake: Copying sentences without understanding || نسخ الجمل دون فهم
+improve: Change roles and be the client. || بدّل الأدوار وكن العميل.
+
+=== explain-back
+group: learning
+level: L1
+data: public
+input: text
+format: list
+title: Check my understanding || راجع فهمي
+purpose: Explain in your words and find gaps. || الشرح بكلماتك واكتشاف الفجوات.
+when: After reading something difficult. || بعد قراءة موضوع صعب.
+prompt.en: I will explain {topic} in my own words: "{explanation}". Do not praise. Tell me: what is correct, what is missing, what is wrong or unclear. Ask two questions that test the weakest point. Give one everyday comparison.
+prompt.ar: سأشرح {topic} بكلماتي: «{explanation}». لا تمدحني. أخبرني: ما الصحيح وما الناقص وما الخاطئ أو غير الواضح. اطرح سؤالين يختبران أضعف نقطة. وأعطِ تشبيهًا من الحياة اليومية.
+slot: topic || Topic || الموضوع || critical path || المسار الحرج
+slot: explanation || Your explanation || شرحك || it is the most important task || هو أهم مهمة
+output: Gaps and two test questions || فجوات وسؤالا اختبار
+check: The answer agrees with the lesson or a book || الإجابة تتفق مع الدرس أو كتاب
+check: You wrote the explanation again || أعدت كتابة الشرح
+mistake: Pasting the text from the lesson || لصق نص الدرس
+improve: Explain it to a colleague afterwards. || اشرحه لزميل بعدها.
+
+=== practice-case
+group: learning
+level: L2
+data: public
+input: notes
+format: text
+title: Create a practice case || أنشئ حالة تدريبية
+purpose: Get a realistic invented case for your skill. || الحصول على حالة متخيلة واقعية لمهارتك.
+when: You want more practice than the lesson offers. || عندما تريد تدريبًا أكثر من الدرس.
+prompt.en: Create an invented case for practicing {skill} at level {level} in {field}. Give background, five facts, one missing fact and a task. Do not show a solution. When I answer, review me against: facts used, clarity, next step. No real companies or people.
+prompt.ar: أنشئ حالة متخيلة للتدرب على {skill} بمستوى {level} في {field}. أعطِ خلفية وخمس حقائق وحقيقة ناقصة ومهمة. لا تعرض الحل. وعندما أجيب قيّمني حسب: الحقائق المستخدمة والوضوح والخطوة التالية. دون شركات أو أشخاص حقيقيين.
+slot: skill || Skill || المهارة || negotiating a deadline || التفاوض على موعد
+slot: level || Level || المستوى || intermediate || متوسط
+slot: field || Field || المجال || a design office || مكتب تصميم
+output: A case with a task and later feedback || حالة بمهمة ثم ملاحظات
+check: Technical facts are checked by a specialist || راجع متخصص الحقائق الفنية
+check: You found the missing fact || وجدت الحقيقة الناقصة
+mistake: Using it to assess employees || استخدامها لتقييم الموظفين
+improve: Compare your answer with a colleague's. || قارن إجابتك بإجابة زميل.
+
+=== reading-plan
+group: learning
+level: L1
+data: public
+input: notes
+format: table
+title: Make a small learning plan || ضع خطة تعلم صغيرة
+purpose: Fit learning into a working week. || إدخال التعلم في أسبوع العمل.
+when: At the start of a month. || في بداية الشهر.
+prompt.en: I have {time} a week for four weeks. Goal: {goal}. What I know: {level}.\nTable: week, one topic, one practice at work, one way to check myself. Leave one week with less load. No links and no book titles unless you are sure; mark them "to verify".
+prompt.ar: لدي {time} أسبوعيًا لأربعة أسابيع. الهدف: {goal}. ما أعرفه: {level}.\nجدول: الأسبوع وموضوع واحد وتطبيق واحد في العمل وطريقة للتحقق. اترك أسبوعًا بحمل أقل. دون روابط أو أسماء كتب إلا إذا كنت متأكدًا مع عبارة «للتحقق».
+slot: time || Time || الوقت || 45 minutes || 45 دقيقة
+slot: goal || Goal || الهدف || write better reports || كتابة تقارير أفضل
+slot: level || Current level || المستوى الحالي || basic || أساسي
+output: A four-week table || جدول أربعة أسابيع
+check: Every week has practice || في كل أسبوع تطبيق
+check: The time is realistic || الوقت واقعي
+mistake: Planning only reading || تخطيط القراءة فقط
+improve: Match topics with lessons in the academy. || اربط الموضوعات بدروس الأكاديمية.

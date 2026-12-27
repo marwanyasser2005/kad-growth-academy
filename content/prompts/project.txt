@@ -1,0 +1,144 @@
+=== status-one-page
+group: project
+level: L2
+data: internal
+input: table
+format: report
+title: One-page status report || تقرير حالة في صفحة
+purpose: Show plan, actual, forecast and one decision. || عرض المخطط والفعلي والتوقع وقرار واحد.
+when: Weekly or monthly reporting. || للتقارير الأسبوعية أو الشهرية.
+prompt.en: Write a one-page status report for {reader}. Data: {data}\nStructure: status in one line with evidence; what changed; forecast with reason; the main risk; one decision with two options and a date. Use my numbers only. Do not write "on track" unless the numbers show it.
+prompt.ar: اكتب تقرير حالة في صفحة لـ{reader}. البيانات: {data}\nالهيكل: الحالة في سطر مع الدليل، وما تغيّر، والتوقع مع السبب، والخطر الرئيسي، وقرار واحد ببديلين وموعد. استخدم أرقامي فقط. لا تكتب «ضمن الخطة» إلا إذا أثبتتها الأرقام.
+slot: reader || Reader || القارئ || the projects director || مدير المشروعات
+slot: data || Your data || بياناتك || 44 of 60 sheets issued, plan 52; elevator data late; tender 14 June || صدر 44 من 60 لوحة والمخطط 52، بيانات المصاعد متأخرة، الطرح 14 يونيو
+output: A page that ends with a decision || صفحة تنتهي بقرار
+check: Each number matches the source || كل رقم يطابق مصدره
+check: The forecast has a reason || للتوقع سبب
+mistake: Hiding bad news on the last line || إخفاء الخبر السيئ في آخر سطر
+improve: Ask a critical question the director may raise. || اطلب سؤالًا ناقدًا قد يطرحه المدير.
+depts: pm planning
+
+=== wbs-draft
+group: project
+level: L2
+data: internal
+input: notes
+format: table
+title: Draft a work breakdown || مسودة تقسيم العمل
+purpose: Get a complete first list of deliverables. || الحصول على قائمة أولى كاملة بالمخرجات.
+when: At the start of a stage. || في بداية المرحلة.
+prompt.en: Draft a work breakdown for {stage} of {project}. Contract deliverables: {deliverables}.\nTable: package, deliverable (noun), discipline, depends on, invisible work (coordination, checking, client round). Stop at packages that one person can finish in one to two weeks. List five things teams usually forget. Do not invent deliverables: mark additions as "suggested".
+prompt.ar: ضع مسودة تقسيم عمل لمرحلة {stage} من {project}. مخرجات العقد: {deliverables}.\nجدول: الحزمة والمخرج (اسم) والتخصص ويعتمد على والعمل غير المرئي (تنسيق ومراجعة وجولة عميل). توقف عند حزمة ينهيها شخص في أسبوع إلى أسبوعين. اكتب خمسة أشياء تنساها الفرق عادة. لا تخترع مخرجات وحدد الإضافات بكلمة «مقترح».
+slot: stage || Stage || المرحلة || detailed design || التصميم التفصيلي
+slot: project || Project type || نوع المشروع || a 12-classroom school || مدرسة 12 فصلًا
+slot: deliverables || Deliverables || المخرجات || plans, sections, door schedule, specification || مساقط وقطاعات وجدول أبواب ومواصفات
+output: A table of packages with dependencies || جدول حزم بعلاقاتها
+check: Compared with the contract || قورن بالعقد
+check: Each package can have one owner || يمكن تحديد مسؤول لكل حزمة
+mistake: Using it as a schedule || استخدامه كبرنامج زمني
+improve: Let another discipline search for gaps. || دع تخصصًا آخر يبحث عن النواقص.
+depts: pm planning
+
+=== risk-interfaces
+group: project
+level: L3
+data: internal
+input: notes
+format: table
+title: Find risks at the interfaces || اكتشف المخاطر عند التداخلات
+purpose: Widen the risk list where disciplines meet. || توسيع قائمة المخاطر حيث تلتقي التخصصات.
+when: Before a risk review. || قبل مراجعة المخاطر.
+prompt.en: Project: {project}. Phase: {phase}. Interfaces: {interfaces}.\nList ten risks as cause – event – effect. For each, one question that tests whether it is real in our project, and one early sign. No probabilities and no costs. Avoid general risks such as "delay" or "bad communication".
+prompt.ar: المشروع: {project}. المرحلة: {phase}. التداخلات: {interfaces}.\nاكتب عشرة مخاطر بصيغة سبب – حدث – أثر. لكل منها سؤال يختبر هل هو حقيقي في مشروعنا وإشارة مبكرة. دون احتمالات أو تكاليف. تجنب المخاطر العامة مثل «تأخير» أو «ضعف التواصل».
+slot: project || Project type || نوع المشروع || 150-room hotel || فندق 150 غرفة
+slot: phase || Phase || المرحلة || end of schematic design || نهاية التصميم المبدئي
+slot: interfaces || Interfaces || التداخلات || kitchen, laundry, MEP, operator || المطبخ والمغسلة وMEP والمشغل
+output: Ten testable risks || عشرة مخاطر قابلة للاختبار
+check: Only risks with a sign in this project stay || تبقى فقط المخاطر التي لها إشارة في المشروع
+check: Each has an owner || لكل منها مسؤول
+mistake: Copying all ten into the register || نسخ العشرة كلها في السجل
+improve: Write your own five risks first. || اكتب مخاطرك الخمسة أولًا.
+depts: pm
+
+=== change-impact
+group: project
+level: L3
+data: internal
+input: notes
+format: table
+title: Check the impact of a change || فحص أثر التغيير
+purpose: Prepare questions for all disciplines before a change is accepted. || تجهيز أسئلة لكل التخصصات قبل قبول التغيير.
+when: A client or site asks for a change. || عندما يطلب العميل أو الموقع تغييرًا.
+prompt.en: Requested change: {change}. Stage: {stage}. Disciplines: {disciplines}.\nMake a table: discipline, what might be affected, question to ask, drawings or documents to check. Add questions on time, fee and authority approval. Do not answer the questions and do not estimate cost.
+prompt.ar: التغيير المطلوب: {change}. المرحلة: {stage}. التخصصات: {disciplines}.\nأنشئ جدولًا: التخصص وما قد يتأثر والسؤال والرسومات أو المستندات المطلوب مراجعتها. أضف أسئلة عن الوقت والأتعاب وموافقة الجهات. لا تجب عن الأسئلة ولا تقدّر التكلفة.
+slot: change || Change || التغيير || move meeting room by one bay || نقل غرفة الاجتماعات باكية واحدة
+slot: stage || Stage || المرحلة || after freeze || بعد التثبيت
+slot: disciplines || Disciplines || التخصصات || architecture, structure, MEP, fire || العمارة والإنشائي وMEP والحريق
+output: A question table for the coordination talk || جدول أسئلة لاجتماع التنسيق
+check: Every discipline has answered || أجاب كل تخصص
+check: The answers are written in the change request || الإجابات مكتوبة في طلب التغيير
+mistake: Treating the list as complete || اعتبار القائمة مكتملة
+improve: Draw a ring around the change and compare. || ارسم دائرة حول التغيير وقارن.
+depts: pm architecture
+
+=== schedule-questions
+group: project
+level: L3
+data: confidential
+input: table
+format: list
+title: Question a contractor's schedule || ناقش برنامج المقاول
+purpose: Find precise questions about logic and dates. || إيجاد أسئلة محددة عن العلاقات والمواعيد.
+when: You receive a programme or an update. || عند استلام برنامج أو تحديث.
+prompt.en: Here is an extract of a schedule (activity, start, finish, float, successor): {extract}\nData date: {date}. List: activities without successor; float that changed; dates before the data date that are not complete; steps in the critical path that look unusual. Turn each finding into one neutral question. Say what you cannot judge from this extract.
+prompt.ar: هذا جزء من برنامج زمني (النشاط والبداية والنهاية والفائض واللاحق): {extract}\nتاريخ البيانات: {date}. اكتب: الأنشطة دون لاحق، والفائض الذي تغيّر، والتواريخ السابقة لتاريخ البيانات وغير المكتملة، والخطوات غير المعتادة في المسار الحرج. حوّل كل ملاحظة إلى سؤال محايد. واذكر ما لا يمكنك الحكم عليه من هذا الجزء.
+slot: extract || Extract || الجزء || Tiles L1, 3 May, 20 May, 0, – || بلاط الدور 1، 3 مايو، 20 مايو، 0، –
+slot: date || Data date || تاريخ البيانات || 1 May || 1 مايو
+output: Neutral questions for the contractor || أسئلة محايدة للمقاول
+check: Each finding is visible in the original file || كل ملاحظة ظاهرة في الملف الأصلي
+check: The planner has read the questions || قرأ المخطط الأسئلة
+mistake: Pasting a photo of 1,400 activities || لصق صورة بها 1400 نشاط
+improve: Ask for the native file, too. || اطلب الملف الأصلي أيضًا.
+depts: planning pm
+
+=== delay-notice
+group: project
+level: L3
+data: confidential
+input: notes
+format: letter
+title: Draft a factual delay notice || مسودة إشعار تأخير بالحقائق
+purpose: Record event, effect and next step without emotion. || توثيق الحدث والأثر والخطوة التالية دون انفعال.
+when: An event may affect the programme. || عندما قد يؤثر حدث في البرنامج.
+prompt.en: Draft a factual notice to {party}. Event: {event}. Date: {date}. Effect on activities: {effect}. Requested action: {action}.\nNeutral language, no blame, no claim of rights. Leave [clause] where a contract reference is needed. At most 150 words.
+prompt.ar: اكتب مسودة إشعار بالحقائق إلى {party}. الحدث: {event}. التاريخ: {date}. الأثر على الأنشطة: {effect}. الإجراء المطلوب: {action}.\nلغة محايدة دون لوم أو ادعاء حقوق. اترك [البند] حيث يلزم مرجع تعاقدي. 150 كلمة بحد أقصى.
+slot: party || Addressee || الجهة || the client's representative || ممثل العميل
+slot: event || Event || الحدث || soil report nine days late || تأخر تقرير التربة تسعة أيام
+slot: date || Date || التاريخ || 3 May || 3 مايو
+slot: effect || Effect || الأثر || foundation design starts five days later || يبدأ تصميم الأساسات متأخرًا خمسة أيام
+slot: action || Requested action || الإجراء المطلوب || confirm the delivery date || تأكيد موعد التسليم
+output: A letter for review by the contract specialist || خطاب يراجعه متخصص العقود
+check: Contract form and deadline were checked || روجع شكل الإشعار وموعده في العقد
+check: Evidence is attached || الدليل مرفق
+mistake: Sending it without the project manager || إرساله دون مدير المشروع
+improve: Add a table with planned and new dates. || أضف جدولًا بالمواعيد المخططة والجديدة.
+depts: contracts pm
+
+=== handover-note
+group: project
+level: L1
+data: internal
+input: notes
+format: list
+title: Write a handover note || اكتب ملاحظة تسليم
+purpose: Let a colleague start without calling you. || تمكين زميل من البدء دون الاتصال بك.
+when: Before leave or a change of role. || قبل إجازة أو تغيير دور.
+prompt.en: Turn my notes into a one-page handover for {receiver}: {notes}\nParts: goal of the work; current files with revision; fixed; may change; open questions with contact role; next step for day one. Ask me about anything that is missing before you write.
+prompt.ar: حوّل ملاحظاتي إلى تسليم في صفحة لـ{receiver}: {notes}\nالأجزاء: هدف العمل، والملفات الحالية بالإصدار، والثابت، وما قد يتغير، والأسئلة المفتوحة مع دور جهة الاتصال، والخطوة التالية لليوم الأول. اسألني عن أي نقص قبل الكتابة.
+slot: receiver || Receiver || المستلم || an architect new to the project || معمارية جديدة على المشروع
+slot: notes || Notes || الملاحظات || plan L1 rev C current; west gate open; pool filter not chosen || مسقط L1 إصدار C حالي، البوابة الغربية مفتوحة، فلتر المسبح لم يُختر
+output: A one-page note and questions about gaps || صفحة تسليم وأسئلة عن النواقص
+check: The receiver explained the next step || شرح المستلم الخطوة التالية
+check: File links open || روابط الملفات تعمل
+mistake: Writing it in the last ten minutes || كتابتها في آخر عشر دقائق
+improve: Test it: let the receiver do the first task. || اختبرها: دع المستلم ينفذ أول مهمة.

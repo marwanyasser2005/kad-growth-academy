@@ -155,9 +155,15 @@ export function readRecords(name,spec){
   return readItems(file).map(item=>parseRecord(item,spec));
 }
 const text=value=>value.replace(/\\n/g,"\n").trim();
+// The strongest class of data that a prompt is written for, with the warning that is shown next to it.
+export const DATA_CLASSES={
+  public:{en:"Use general text only. Do not add names, project data or prices.",ar:"استخدم نصًا عامًا فقط، دون أسماء أو بيانات مشروعات أو أسعار."},
+  internal:{en:"Use an approved tool. Remove client names, people and prices first.",ar:"استخدم أداة معتمدة، واحذف أولًا أسماء العملاء والأشخاص والأسعار."},
+  confidential:{en:"Only in a tool that your company has approved for confidential data. If you are not sure, ask first.",ar:"فقط في أداة اعتمدتها شركتك للبيانات السرية. إذا لم تكن متأكدًا فاسأل أولًا."}
+};
 const PROMPT_SPEC={
   pairs:["title","purpose","when","output","privacy","mistake","improve"],lists:{check:"checks"},plain:["group","level","tool","data","input","format"],ids:["depts"],
-  required:["title","purpose","when","output","privacy","mistake","improve","checks","group","level","data","template"],
+  required:["title","purpose","when","output","mistake","improve","checks","group","level","data","template"],
   special:{
     "prompt.en"(record,value){(record.template??={}).en=text(value);},
     "prompt.ar"(record,value){(record.template??={}).ar=text(value);},
@@ -169,7 +175,8 @@ function readPrompts(problems){
   const prompts=[];
   for(const name of readdirSync(folder).filter(n=>n.endsWith(".txt")).sort())for(const item of readItems(resolve(folder,name))){
     try{
-      const prompt=parseRecord(item,PROMPT_SPEC);prompts.push(prompt);const slots=(prompt.slots||[]).map(s=>s.id);
+      const prompt=parseRecord(item,PROMPT_SPEC);if(!DATA_CLASSES[prompt.data])throw new Error(`${item.where}: ${item.id} needs data: public, internal or confidential`);
+      prompt.privacy??=DATA_CLASSES[prompt.data];prompts.push(prompt);const slots=(prompt.slots||[]).map(s=>s.id);
       if(!prompt.template?.en||!prompt.template?.ar)throw new Error(`${item.where}: ${item.id} needs the prompt in both languages`);
       for(const l of ["en","ar"]){
         const used=[...prompt.template[l].matchAll(/\{([a-z_]+)\}/g)].map(m=>m[1]);

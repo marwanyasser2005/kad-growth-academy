@@ -1,0 +1,106 @@
+=== proposal-page-one
+group: business
+level: L3
+data: confidential
+input: notes
+format: text
+title: First page of a proposal || الصفحة الأولى من العرض
+purpose: Begin with the client's need, not with the company. || البدء بحاجة العميل وليس بالشركة.
+when: Drafting a proposal. || عند إعداد عرض.
+prompt.en: Write the first page of a proposal, maximum 200 words. Client's situation: {situation}. Their decision: {decision}. Our approach: {approach}. Proof that I have verified: {proof}.\nNo words such as leading, best, world-class. Mark every claim that needs a source. End with the next step.
+prompt.ar: اكتب الصفحة الأولى من عرض في 200 كلمة بحد أقصى. موقف العميل: {situation}. قراره: {decision}. منهجيتنا: {approach}. دليل تحققت منه: {proof}.\nدون كلمات مثل رائد أو الأفضل أو عالمي. حدد كل ادعاء يحتاج مصدرًا. واختم بالخطوة التالية.
+slot: situation || Situation || الموقف || hospital must stay open during works || يجب أن يبقى المستشفى مفتوحًا أثناء الأعمال
+slot: decision || Decision || القرار || choose a consultant for phasing || اختيار استشاري لتقسيم المراحل
+slot: approach || Approach || المنهجية || three phases, clinics first || ثلاث مراحل تبدأ بالعيادات
+slot: proof || Verified proof || دليل متحقق || [similar project with reference] || [مشروع مشابه مع جهة مرجعية]
+output: One page that fits only this client || صفحة لا تصلح إلا لهذا العميل
+check: Each proof is confirmed || كل دليل مؤكد
+check: Fees and terms were approved || اعتُمدت الأتعاب والشروط
+mistake: Letting AI invent references || ترك الأداة تخترع مراجع
+improve: Let an outsider mark generic sentences. || دع شخصًا من الخارج يحدد الجمل العامة.
+depts: business-development
+
+=== meeting-prep-client
+group: business
+level: L2
+data: internal
+input: notes
+format: list
+title: Prepare a first client meeting || التحضير لأول اجتماع عميل
+purpose: Plan questions, not a sales talk. || تخطيط أسئلة وليس عرض مبيعات.
+when: Before meeting a new client. || قبل مقابلة عميل جديد.
+prompt.en: Client type: {client}. Project idea: {idea}. Time: {minutes} minutes.\nGive five open questions about reasons, users, operation, decisions and worries; one two-sentence introduction of our role using only these facts: {facts}; three things to listen for; a closing question. No assumptions about the budget.
+prompt.ar: نوع العميل: {client}. فكرة المشروع: {idea}. الوقت: {minutes} دقيقة.\nأعطِ خمسة أسئلة مفتوحة عن الأسباب والمستخدمين والتشغيل والقرارات والمخاوف، وتعريفًا بدورنا في جملتين من هذه الحقائق فقط: {facts}، وثلاثة أشياء ننتبه لها، وسؤالًا ختاميًا. دون افتراضات عن الميزانية.
+slot: client || Client type || نوع العميل || owner of a clinic || مالك عيادة
+slot: idea || Idea || الفكرة || new entrance and façade || مدخل وواجهة جديدة
+slot: minutes || Minutes || الدقائق || 40 || 40
+slot: facts || Facts about us || حقائق عنا || architecture and MEP in one office || العمارة وMEP في مكتب واحد
+output: Questions and a short introduction || أسئلة وتعريف قصير
+check: Public facts about the client were checked || روجعت الحقائق المنشورة عن العميل
+check: Two people know who takes notes || اتفق شخصان على من يدوّن
+mistake: Talking for 30 of 40 minutes || الحديث 30 دقيقة من 40
+improve: Send a summary the same day. || أرسل ملخصًا في اليوم نفسه.
+depts: business-development pm
+
+=== case-study
+group: business
+level: L3
+data: confidential
+input: notes
+format: text
+title: Turn a finished project into a case study || حوّل مشروعًا منتهيًا إلى دراسة حالة
+purpose: Tell what was difficult and what helped. || عرض الصعب وما الذي ساعد.
+when: After approval to publish. || بعد الموافقة على النشر.
+prompt.en: Write a case study of 180 words for {channel}. Facts approved for publication: {facts}. Structure: need, difficulty, decision, result. Only results that were measured. No praise words. Suggest three picture captions. List every sentence that needs the client's approval.
+prompt.ar: اكتب دراسة حالة من 180 كلمة لـ{channel}. حقائق معتمدة للنشر: {facts}. الهيكل: الحاجة والصعوبة والقرار والنتيجة. نتائج مُقاسة فقط. دون كلمات مدح. اقترح ثلاثة تعليقات صور. واكتب كل جملة تحتاج موافقة العميل.
+slot: channel || Channel || القناة || the company website || موقع الشركة
+slot: facts || Approved facts || حقائق معتمدة || school extension, classes continued, two phases || توسعة مدرسة، استمرار الدراسة، مرحلتان
+output: A short honest text || نص قصير صادق
+check: The client agreed in writing || وافق العميل كتابيًا
+check: Names of partners are correct || أسماء الشركاء صحيحة
+mistake: Publishing plans or security details || نشر مخططات أو تفاصيل أمنية
+improve: Add one lesson, not only success. || أضف درسًا وليس نجاحًا فقط.
+depts: business-development
+
+=== social-post
+group: business
+level: L1
+data: public
+input: notes
+format: text
+title: Write a professional post || اكتب منشورًا مهنيًا
+purpose: Share one useful idea without advertising. || مشاركة فكرة مفيدة دون إعلان.
+when: For the company's approved channels. || لقنوات الشركة المعتمدة.
+prompt.en: Write a post for {channel}, maximum 90 words, Arabic and English. Idea: {idea}. For: {audience}. One fact I have checked: {fact}. End with a question. No hashtags beyond three, no emojis, no invented numbers, no client names.
+prompt.ar: اكتب منشورًا لـ{channel} في 90 كلمة بحد أقصى بالعربية والإنجليزية. الفكرة: {idea}. الجمهور: {audience}. حقيقة تحققت منها: {fact}. اختم بسؤال. ثلاثة وسوم بحد أقصى دون رموز تعبيرية أو أرقام مختلقة أو أسماء عملاء.
+slot: channel || Channel || القناة || LinkedIn || LinkedIn
+slot: idea || Idea || الفكرة || shade first, glass second || الظل أولًا ثم الزجاج
+slot: audience || Audience || الجمهور || building owners || ملاك المباني
+slot: fact || Checked fact || حقيقة متحققة || west glass receives low afternoon sun || الزجاج الغربي يتلقى شمس العصر المنخفضة
+output: A short bilingual post || منشور قصير باللغتين
+check: Marketing has approved it || اعتمده التسويق
+check: Pictures may be used || الصور مسموح باستخدامها
+mistake: Copying a competitor's text || نسخ نص منافس
+improve: Ask which sentence sounds like advertising. || اسأل أي جملة تبدو إعلانًا.
+depts: business-development
+
+=== complaint-plan
+group: business
+level: L3
+data: confidential
+input: notes
+format: list
+title: Plan the answer to a complaint || خطط للرد على شكوى
+purpose: Separate effect, cause, action and message. || فصل الأثر والسبب والإجراء والرسالة.
+when: A client is unhappy. || عندما يكون العميل غير راضٍ.
+prompt.en: Complaint (no names): {complaint}. Facts found: {facts}. What we can do and when: {action}.\nGive: the effect on the client in one sentence; what is still unknown; a call plan in five steps; a follow-up email of 90 words; what to tell the team without blame. Mark anything that may be a legal or cost claim for the responsible manager.
+prompt.ar: الشكوى (دون أسماء): {complaint}. الحقائق: {facts}. ما نستطيعه ومتى: {action}.\nأعطِ: الأثر على العميل في جملة، وما زال مجهولًا، وخطة مكالمة من خمس خطوات، وبريد متابعة من 90 كلمة، وما نقوله للفريق دون لوم. وحدد أي شيء قد يكون مطالبة قانونية أو مالية للمدير المسؤول.
+slot: complaint || Complaint || الشكوى || wrong stone for the third time || حجر خاطئ للمرة الثالثة
+slot: facts || Facts || الحقائق || comment missing in the log || الملاحظة غير موجودة في السجل
+slot: action || Action || الإجراء || corrected elevations today 4 pm || واجهات مصححة اليوم الساعة 4
+output: A call plan and an email || خطة مكالمة وبريد
+check: You can keep both dates || تستطيع الالتزام بالموعدين
+check: The manager knows about claims || يعلم المدير بأي مطالبة
+mistake: Explaining internal problems to the client || شرح المشكلات الداخلية للعميل
+improve: Call back when it is finished. || عاود الاتصال عند الانتهاء.
+depts: pm business-development

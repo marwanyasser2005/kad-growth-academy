@@ -1,0 +1,395 @@
+=== rfi
+group: site
+title: RFI, request for information || استفسار (RFI)
+meaning: A written question from site about missing or unclear information. || سؤال كتابي من الموقع عن معلومة ناقصة أو غير واضحة.
+lessons: craft-site aie-rfi
+=== submittal
+group: site
+title: Submittal || اعتماد مادة أو معدة
+meaning: Product data or a sample that the contractor sends for review. || بيانات منتج أو عينة يرسلها المقاول للمراجعة.
+lessons: epp-submittals
+=== shop-drawing
+group: site
+title: Shop drawing || رسم ورشة
+meaning: The contractor's drawing that shows how something will be made and fixed. || رسم المقاول الذي يوضح كيف سيُصنع العنصر ويُركب.
+lessons: epp-submittals
+=== transmittal
+group: site
+title: Transmittal || خطاب إرسال
+meaning: A cover note that records what was sent, to whom, when and why. || غلاف يوثق ما أُرسل ولمن ومتى ولماذا.
+lessons: epp-submittals craft-information
+=== ncr
+group: site
+title: NCR, non-conformance report || تقرير عدم مطابقة (NCR)
+meaning: A report that work does not meet a contract requirement. || تقرير بأن العمل لا يحقق اشتراطًا في العقد.
+lessons: epp-ncr
+=== as-built
+group: site
+title: As-built drawings || الرسومات المنفذة (As-built)
+meaning: Drawings that show what was really built, including site changes. || رسومات تعرض ما نُفذ فعلًا مع تغييرات الموقع.
+lessons: epp-handover
+=== snag
+group: site
+title: Snag list || قائمة ملاحظات التشطيب
+meaning: Small defects to correct before or after handover. || عيوب صغيرة تُصحح قبل التسليم أو بعده.
+lessons: epp-handover
+=== om-manual
+group: site
+title: O&M manual || كتيب التشغيل والصيانة
+meaning: Instructions for operating and maintaining a building or system. || تعليمات تشغيل المبنى أو النظام وصيانته.
+lessons: epp-handover
+=== boq
+group: cost
+title: BOQ, bill of quantities || جدول الكميات (BOQ)
+meaning: A list of work items with description, unit and quantity for pricing. || قائمة بنود الأعمال بالوصف والوحدة والكمية للتسعير.
+lessons: epp-boq aie-boq
+=== value-engineering
+group: cost
+title: Value engineering || هندسة القيمة
+meaning: Keeping the function while finding a simpler or cheaper way. || الحفاظ على الوظيفة مع إيجاد طريقة أبسط أو أقل تكلفة.
+lessons: craft-cost
+=== tender
+group: cost
+title: Tender || الطرح
+meaning: The stage in which contractors price the documents and submit offers. || المرحلة التي يسعّر فيها المقاولون المستندات ويقدمون عروضهم.
+lessons: craft-tender
+=== addendum
+group: cost
+title: Addendum || ملحق الطرح
+meaning: An official correction or addition to tender documents, sent to all bidders. || تصحيح أو إضافة رسمية لمستندات الطرح تُرسل لكل المتقدمين.
+lessons: craft-tender
+=== lump-sum
+group: cost
+title: Lump sum || مقطوعية
+meaning: One price for a defined piece of work. || سعر واحد لعمل محدد.
+lessons: epp-boq
+=== variation
+group: cost
+title: Variation, change order || أمر تغيير
+meaning: An approved change of work, time or price under the contract. || تغيير معتمد في العمل أو الوقت أو السعر بموجب العقد.
+lessons: epp-change deliver-scope
+=== scope
+group: project
+title: Scope || نطاق العمل
+meaning: What is included in the work, and what is not. || ما يشمله العمل وما لا يشمله.
+lessons: deliver-scope pm-initiate
+=== wbs
+group: project
+title: WBS, work breakdown structure || هيكل تقسيم العمل (WBS)
+meaning: The work divided into deliverables that can have an owner. || العمل مقسمًا إلى مخرجات لكل منها مسؤول.
+lessons: pm-wbs
+=== milestone
+group: project
+title: Milestone || محطة رئيسية
+meaning: A point in time that marks a decision, an issue or an end. || نقطة زمنية تحدد قرارًا أو إصدارًا أو نهاية.
+lessons: pm-schedule
+=== critical-path
+group: project
+title: Critical path || المسار الحرج
+meaning: The longest chain of linked tasks. It decides the finish date. || أطول سلسلة مهام مترابطة، وهي تحدد موعد الانتهاء.
+lessons: pm-schedule
+=== float
+group: project
+title: Float || الفائض الزمني
+meaning: Days a task may slip before it affects the finish date. || أيام يمكن أن تتأخرها المهمة قبل التأثير على موعد الانتهاء.
+lessons: pm-schedule pm-delay
+=== baseline
+group: project
+title: Baseline || خط الأساس
+meaning: A saved copy of the agreed plan, or the first measurement before a change. || نسخة محفوظة من الخطة المتفق عليها أو أول قياس قبل التغيير.
+lessons: pm-tools dig-measure
+=== risk
+group: project
+title: Risk || خطر
+meaning: Something that may happen and would affect the project. || شيء قد يحدث ويؤثر على المشروع.
+lessons: pm-risk
+=== issue
+group: project
+title: Issue || مشكلة قائمة
+meaning: Something that has already happened and needs action. || شيء حدث بالفعل ويحتاج إجراءً.
+lessons: pm-risk
+=== stakeholder
+group: project
+title: Stakeholder || صاحب مصلحة
+meaning: A person or group that affects the project or is affected by it. || شخص أو جهة تؤثر في المشروع أو تتأثر به.
+lessons: soft-influence
+=== deliverable
+group: project
+title: Deliverable || مخرج
+meaning: A result that is handed over: a drawing set, a report, a model. || نتيجة تُسلَّم مثل مجموعة رسومات أو تقرير أو نموذج.
+lessons: pm-wbs
+=== raci
+group: project
+title: RACI || مصفوفة المسؤوليات (RACI)
+meaning: A table of who is responsible, accountable, consulted and informed. || جدول يوضح من ينفذ ومن يُساءل ومن يُستشار ومن يُبلَّغ.
+lessons: lead-delegate
+=== brief
+group: design
+title: Design brief || موجز المشروع
+meaning: The agreed description of needs, users, limits and success. || الوصف المتفق عليه للاحتياجات والمستخدمين والحدود والنجاح.
+lessons: craft-brief
+=== concept
+group: design
+title: Concept design || التصميم المبدئي للفكرة
+meaning: The stage that tests the main idea and its form. || المرحلة التي تختبر الفكرة الرئيسية وشكلها.
+lessons: craft-stages
+=== schematic
+group: design
+title: Schematic design || التصميم التخطيطي (Schematic)
+meaning: The stage that fixes layout, main systems and sizes. || المرحلة التي تثبت التوزيع والأنظمة الرئيسية والمقاسات.
+lessons: craft-stages
+=== design-freeze
+group: design
+title: Design freeze || تثبيت التصميم
+meaning: A date after which changes need formal approval. || موعد يحتاج أي تغيير بعده إلى اعتماد رسمي.
+lessons: craft-stages epp-change
+=== revision
+group: design
+title: Revision || إصدار معدّل
+meaning: A new controlled version of a drawing or document. || نسخة جديدة مضبوطة من رسم أو مستند.
+lessons: craft-information
+=== coordination
+group: design
+title: Coordination || التنسيق
+meaning: Making the work of all disciplines fit together before it is built. || مواءمة عمل كل التخصصات قبل التنفيذ.
+lessons: craft-coordination
+=== clash
+group: design
+title: Clash || تعارض
+meaning: Two elements that need the same space. || عنصران يحتاجان المكان نفسه.
+lessons: craft-coordination dig-review
+=== mep
+group: design
+title: MEP || الأعمال الكهروميكانيكية (MEP)
+meaning: Mechanical, electrical and plumbing systems. || أنظمة الميكانيكا والكهرباء والسباكة.
+lessons: craft-coordination
+=== passive-design
+group: design
+title: Passive design || التصميم السلبي
+meaning: Using orientation, shade, air and light before equipment. || الاستفادة من التوجيه والظل والهواء والضوء قبل المعدات.
+lessons: craft-sustainability
+=== qa-qc
+group: quality
+title: QA and QC || ضمان الجودة وضبطها (QA/QC)
+meaning: QA plans how to work correctly. QC checks the result. || QA يخطط للعمل الصحيح، وQC يفحص النتيجة.
+lessons: epp-ncr pm-quality
+=== acceptance-criteria
+group: quality
+title: Acceptance criteria || معايير القبول
+meaning: Conditions that say when a result is good enough. || شروط توضح متى تكون النتيجة مقبولة.
+lessons: pm-quality
+=== root-cause
+group: quality
+title: Root cause || السبب الجذري
+meaning: The deeper reason that, once removed, stops the problem from returning. || السبب الأعمق الذي تمنع إزالته عودة المشكلة.
+lessons: solve-root-cause
+=== sop
+group: quality
+title: SOP, standard operating procedure || إجراء تشغيل معياري (SOP)
+meaning: A short written way of doing a repeated task. || طريقة مكتوبة قصيرة لتنفيذ مهمة متكررة.
+lessons: dig-waste
+=== lean
+group: quality
+title: Lean || التفكير الرشيق (Lean)
+meaning: Removing steps that cost time and give no value. || إزالة الخطوات التي تستهلك وقتًا دون قيمة.
+lessons: dig-waste
+=== bottleneck
+group: quality
+title: Bottleneck || عنق الزجاجة
+meaning: The step that limits the speed of the whole process. || الخطوة التي تحد سرعة العملية كلها.
+lessons: dig-process-map
+=== bim
+group: digital
+title: BIM, building information modeling || نمذجة معلومات البناء (BIM)
+meaning: Creating and sharing reliable project information, often around a 3D model. || إنشاء معلومات مشروع موثوقة ومشاركتها، غالبًا حول نموذج ثلاثي الأبعاد.
+lessons: dig-bim
+=== cde
+group: digital
+title: CDE, common data environment || بيئة البيانات المشتركة (CDE)
+meaning: The agreed place where project files are kept with a clear status. || المكان المتفق عليه لحفظ ملفات المشروع بحالة واضحة.
+lessons: dig-bim craft-information
+=== ifc
+group: digital
+title: IFC || صيغة IFC
+meaning: An open format for exchanging building models between programs. || صيغة مفتوحة لتبادل نماذج المباني بين البرامج.
+lessons: dig-exchange
+=== bcf
+group: digital
+title: BCF || صيغة BCF
+meaning: An open format for exchanging model issues and comments. || صيغة مفتوحة لتبادل ملاحظات النماذج.
+lessons: dig-review
+=== gis
+group: digital
+title: GIS || نظم المعلومات الجغرافية (GIS)
+meaning: Systems that connect data with places on a map. || أنظمة تربط البيانات بأماكن على الخريطة.
+lessons: dig-exchange
+=== digital-twin
+group: digital
+title: Digital twin || التوأم الرقمي
+meaning: A digital picture of a real asset that is updated with real data. || تمثيل رقمي لأصل حقيقي يُحدّث ببيانات فعلية.
+lessons: dig-exchange
+=== api
+group: digital
+title: API || واجهة برمجية (API)
+meaning: An agreed way for one program to ask another for data or an action. || طريقة متفق عليها يطلب بها برنامج بيانات أو إجراءً من برنامج آخر.
+lessons: dig-api
+=== automation
+group: digital
+title: Automation || الأتمتة
+meaning: Letting software carry out a clear, repeated task. || ترك البرامج تنفذ مهمة واضحة ومتكررة.
+lessons: dig-automation
+=== no-code
+group: digital
+title: No-code and low-code || أدوات دون كود أو بكود قليل
+meaning: Tools for building simple apps or flows with little or no programming. || أدوات لبناء تطبيقات أو مسارات بسيطة ببرمجة قليلة أو دونها.
+lessons: dig-automation
+=== digital-transformation
+group: digital
+title: Digital transformation || التحول الرقمي
+meaning: Changing the way of working with the help of technology. || تغيير طريقة العمل بمساعدة التقنية.
+lessons: dig-meaning
+=== kpi
+group: data
+title: KPI, key performance indicator || مؤشر أداء رئيسي (KPI)
+meaning: A defined measure that supports a decision. || مقياس معرّف يخدم قرارًا.
+lessons: dat-kpi
+=== median
+group: data
+title: Median || الوسيط
+meaning: The middle value after sorting. Extreme values hardly change it. || القيمة الوسطى بعد الترتيب، ولا تتأثر كثيرًا بالقيم المتطرفة.
+lessons: dat-statistics
+=== correlation
+group: data
+title: Correlation || الارتباط
+meaning: Two values that move together. It does not prove a cause. || قيمتان تتحركان معًا، وهذا لا يثبت سببًا.
+lessons: dat-cause
+=== pivot-table
+group: data
+title: Pivot table || الجدول المحوري
+meaning: A spreadsheet tool that groups and sums data quickly. || أداة في الجداول تجمّع البيانات وتلخصها بسرعة.
+lessons: dig-excel
+=== dashboard
+group: data
+title: Dashboard || لوحة متابعة
+meaning: One page with the few numbers a group needs for its decisions. || صفحة بالأرقام القليلة التي تحتاجها مجموعة لقراراتها.
+lessons: dat-dashboards
+=== llm
+group: ai
+title: LLM, large language model || نموذج لغوي كبير (LLM)
+meaning: An AI model that predicts text from what it learned and what you give it. || نموذج يتوقع النص مما تعلمه ومما تعطيه له.
+lessons: ai-language-models
+=== generative-ai
+group: ai
+title: Generative AI || الذكاء الاصطناعي التوليدي
+meaning: AI that creates new text, images, code or sound. || ذكاء اصطناعي ينشئ نصًا أو صورًا أو كودًا أو صوتًا.
+lessons: ai-what
+=== machine-learning
+group: ai
+title: Machine learning || تعلم الآلة
+meaning: Software that learns patterns from examples instead of fixed rules. || برامج تتعلم أنماطًا من الأمثلة بدل قواعد ثابتة.
+lessons: ai-what
+=== prompt
+group: ai
+title: Prompt || الأمر (Prompt)
+meaning: The instruction and information that you give to an AI tool. || التعليمات والمعلومات التي تعطيها لأداة الذكاء الاصطناعي.
+lessons: ai-prompt-parts
+=== token
+group: ai
+title: Token || رمز نصي (Token)
+meaning: A small piece of text that a language model works with. || جزء صغير من النص يعمل به النموذج اللغوي.
+lessons: ai-language-models
+=== context-window
+group: ai
+title: Context window || نافذة السياق
+meaning: The amount of text a model can use in one conversation. || كمية النص التي يستخدمها النموذج في محادثة واحدة.
+lessons: ai-language-models
+=== hallucination
+group: ai
+title: Hallucination || الهلوسة أو الاختلاق
+meaning: A confident AI statement that is false or has no support. || عبارة واثقة من الأداة خاطئة أو بلا دليل.
+lessons: ai-limits
+=== bias
+group: ai
+title: Bias || التحيز
+meaning: A one-sided pattern that a model has taken from its data. || نمط منحاز أخذه النموذج من بياناته.
+lessons: ai-limits
+=== rag
+group: ai
+title: RAG || توليد معزز بالاسترجاع (RAG)
+meaning: The tool searches documents first and answers from the passages it found. || تبحث الأداة في المستندات أولًا وتجيب من الفقرات التي وجدتها.
+lessons: ai-rag
+=== embedding
+group: ai
+title: Embedding || التمثيل الرقمي للمعنى (Embedding)
+meaning: A list of numbers that represents the meaning of a text. || قائمة أرقام تمثل معنى النص.
+lessons: ai-rag
+=== ai-agent
+group: ai
+title: AI agent || وكيل ذكي
+meaning: AI that plans steps and uses tools to reach a goal. || أداة تخطط خطوات وتستخدم أدوات أخرى للوصول إلى هدف.
+lessons: ai-agents
+=== prompt-injection
+group: ai
+title: Prompt injection || حقن الأوامر
+meaning: Hidden text in outside content that tries to steer an AI tool. || نص مخفي في محتوى خارجي يحاول توجيه الأداة.
+lessons: ai-injection
+=== human-in-the-loop
+group: ai
+title: Human in the loop || إشراك الإنسان في القرار
+meaning: A person checks or approves before the result is used. || يراجع شخص أو يعتمد قبل استخدام النتيجة.
+lessons: ai-accountability ai-agents
+=== ocr
+group: ai
+title: OCR || التعرف الضوئي على النصوص (OCR)
+meaning: Turning a picture of text into text. || تحويل صورة النص إلى نص.
+lessons: ai-documents
+=== phishing
+group: security
+title: Phishing || التصيد الاحتيالي
+meaning: A false message that tries to get a password, money or access. || رسالة مزيفة تحاول الحصول على كلمة مرور أو مال أو دخول.
+lessons: sec-phishing
+=== mfa
+group: security
+title: MFA, multi-factor authentication || التحقق متعدد العوامل (MFA)
+meaning: Signing in with something more than a password. || تسجيل الدخول بشيء إضافي غير كلمة المرور.
+lessons: sec-passwords
+=== social-engineering
+group: security
+title: Social engineering || الهندسة الاجتماعية
+meaning: Tricking people, not computers, to get information. || خداع الأشخاص وليس الأجهزة للحصول على معلومات.
+lessons: sec-requests
+=== ransomware
+group: security
+title: Ransomware || برامج الفدية
+meaning: Harmful software that locks files and asks for money. || برامج ضارة تقفل الملفات وتطلب مالًا.
+lessons: sec-incidents
+=== vpn
+group: security
+title: VPN || شبكة افتراضية خاصة (VPN)
+meaning: A protected connection to the company network. || اتصال محمي بشبكة الشركة.
+lessons: sec-devices
+=== psychological-safety
+group: people
+title: Psychological safety || الأمان النفسي
+meaning: A shared belief that people can speak up without humiliation. || اعتقاد مشترك بأن الناس يستطيعون التحدث دون إهانة.
+lessons: ldr-safety
+=== coaching
+group: people
+title: Coaching || التوجيه بالأسئلة
+meaning: Helping someone find their own answer through questions. || مساعدة شخص على إيجاد إجابته من خلال الأسئلة.
+lessons: lead-coach
+=== delegation
+group: people
+title: Delegation || التفويض
+meaning: Giving a result and the space to decide, with agreed checkpoints. || إعطاء نتيجة ومساحة قرار مع نقاط متابعة متفق عليها.
+lessons: lead-delegate
+=== batna
+group: people
+title: Best alternative (BATNA) || أفضل بديل (BATNA)
+meaning: What you will do if a negotiation does not succeed. || ما ستفعله إذا لم ينجح التفاوض.
+lessons: connect-negotiate
+=== soft-skills
+group: people
+title: Soft skills || المهارات الشخصية
+meaning: Skills for working with people and managing yourself. || مهارات العمل مع الناس وإدارة الذات.
+lessons: connect-listen

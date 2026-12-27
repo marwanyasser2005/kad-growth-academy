@@ -1,0 +1,122 @@
+=== formula-help
+group: data
+level: L2
+data: public
+input: notes
+format: code
+title: Get a spreadsheet formula || احصل على معادلة
+purpose: Describe columns and get a tested formula. || وصف الأعمدة والحصول على معادلة مختبرة.
+when: You know the result but not the formula. || عندما تعرف النتيجة ولا تعرف المعادلة.
+prompt.en: Program: {program}. Columns: {columns}. I want: {result}. Example: {example}. Empty cells: {empty}.\nGive one formula, explain each part, name what could go wrong, and give three test rows with expected results.
+prompt.ar: البرنامج: {program}. الأعمدة: {columns}. أريد: {result}. مثال: {example}. الخلايا الفارغة: {empty}.\nأعطني معادلة واحدة واشرح كل جزء واذكر ما قد يتعطل وثلاثة صفوف اختبار بالنتائج المتوقعة.
+slot: program || Program || البرنامج || Excel || Excel
+slot: columns || Columns || الأعمدة || A date received, B date answered, C discipline || A تاريخ الاستلام، B تاريخ الرد، C التخصص
+slot: result || Result || النتيجة || average working days per discipline || متوسط أيام العمل لكل تخصص
+slot: example || Invented example || مثال مبتكر || 3 May, 5 May, MEP → 2 || 3 مايو، 5 مايو، MEP ← 2
+slot: empty || Empty cells || الخلايا الفارغة || ignore || تجاهلها
+output: A formula with explanation and tests || معادلة بشرح واختبارات
+check: Five rows calculated by hand || خمسة صفوف حُسبت يدويًا
+check: A bad row was tested || اختُبر صف خاطئ
+mistake: Pasting real names or fees || لصق أسماء أو أتعاب حقيقية
+improve: Compare the result with a pivot table. || قارن بجدول محوري.
+
+=== clean-plan
+group: data
+level: L2
+data: internal
+input: notes
+format: list
+title: Plan data cleaning || خطط لتنظيف البيانات
+purpose: List steps before you change anything. || كتابة الخطوات قبل تغيير أي شيء.
+when: A list from several people must be combined. || عند دمج قائمة من عدة أشخاص.
+prompt.en: I have data with these columns: {columns}. Problems I see: {problems}. Final use: {use}.\nWrite a cleaning plan in order, with a check after each step (row count or total). Say which problem should be prevented in the input form and how. Do not delete rows without a reason column.
+prompt.ar: لدي بيانات بهذه الأعمدة: {columns}. المشكلات: {problems}. الاستخدام النهائي: {use}.\nاكتب خطة تنظيف بالترتيب مع مراجعة بعد كل خطوة (عدد الصفوف أو الإجمالي). واذكر أي مشكلة يجب منعها في نموذج الإدخال وكيف. لا تحذف صفوفًا دون عمود للسبب.
+slot: columns || Columns || الأعمدة || date, discipline, sheet, status || التاريخ والتخصص واللوحة والحالة
+slot: problems || Problems || المشكلات || five spellings of Structure, empty dates || خمس طرق لكتابة الإنشائي، تواريخ فارغة
+slot: use || Use || الاستخدام || monthly report of open comments || تقرير شهري بالملاحظات المفتوحة
+output: Ordered steps with checks || خطوات مرتبة بمراجعات
+check: The original file is kept || الملف الأصلي محفوظ
+check: Row counts are recorded || عدد الصفوف مسجل
+mistake: Correcting by hand without a note || التصحيح يدويًا دون تسجيل
+improve: Build the steps as a query. || أنشئ الخطوات كاستعلام.
+
+=== chart-choice
+group: data
+level: L1
+data: public
+input: notes
+format: list
+title: Choose the right chart || اختر الرسم المناسب
+purpose: Match a question with a simple chart. || مواءمة السؤال مع رسم بسيط.
+when: Before you draw numbers for a report. || قبل رسم الأرقام في تقرير.
+prompt.en: Question for the reader: {question}. Data: {data}. Audience: {audience}.\nSuggest the simplest chart, and explain why. Give a title that states the message (with [value] to fill), axis settings, labels and one mistake to avoid. Say when a table would be better.
+prompt.ar: سؤال القارئ: {question}. البيانات: {data}. الجمهور: {audience}.\nاقترح أبسط رسم ووضّح السبب. أعطِ عنوانًا يحمل الرسالة (مع [القيمة]) وإعدادات المحور والتسميات وخطأ يجب تجنبه. وقل متى يكون الجدول أفضل.
+slot: question || Question || السؤال || which discipline waits longest for replies? || أي تخصص ينتظر أطول للرد؟
+slot: data || Data || البيانات || median days for 5 disciplines || وسيط الأيام لخمسة تخصصات
+slot: audience || Audience || الجمهور || discipline leads || قادة التخصصات
+output: A chart choice with title and settings || اختيار رسم بعنوان وإعدادات
+check: Bars start at zero || الأعمدة تبدأ من الصفر
+check: Unit, source and period are shown || الوحدة والمصدر والفترة ظاهرة
+mistake: Choosing the chart first || اختيار الرسم أولًا
+improve: Test it in gray. || اختبره بالرمادي.
+
+=== kpi-card
+group: data
+level: L3
+data: internal
+input: notes
+format: table
+title: Define a KPI || عرّف مؤشر أداء
+purpose: Write a definition that two people calculate in the same way. || كتابة تعريف يحسبه شخصان بالطريقة نفسها.
+when: Before you publish a new measure. || قبل نشر مقياس جديد.
+prompt.en: Goal: {goal}. Decision it should support: {decision}. Data available: {data}.\nPropose one main measure and one guard measure. For each: formula, unit, source, period, owner role, what is excluded, limits. Describe how someone could reach the target and still do harm. No target value: suggest how to find the baseline.
+prompt.ar: الهدف: {goal}. القرار الذي يخدمه: {decision}. البيانات المتاحة: {data}.\nاقترح مقياسًا رئيسيًا ومقياسًا حارسًا. لكل منهما: المعادلة والوحدة والمصدر والفترة ودور المسؤول والمستثنى والحدود. صف كيف يمكن تحقيق الهدف مع إحداث ضرر. دون قيمة مستهدفة: اقترح كيف نجد خط الأساس.
+slot: goal || Goal || الهدف || answer the site faster || الرد على الموقع أسرع
+slot: decision || Decision || القرار || add a deputy for each discipline || إضافة بديل لكل تخصص
+slot: data || Data || البيانات || RFI log with two dates || سجل استفسارات بتاريخين
+output: Two definition cards || بطاقتا تعريف
+check: Two people calculated the same value || حسب شخصان القيمة نفسها
+check: No single person can be recognized || لا يمكن التعرف على شخص بعينه
+mistake: Setting a target before measuring || وضع هدف قبل القياس
+improve: Review after three months. || راجع بعد ثلاثة أشهر.
+depts: quality pm
+
+=== number-critic
+group: data
+level: L3
+data: internal
+input: text
+format: list
+title: Challenge a number || شكّك في رقم
+purpose: Find weak points in a claim before others do. || اكتشاف نقاط ضعف الادعاء قبل غيرك.
+when: A report contains an impressive number. || عندما يحتوي تقرير على رقم مبهر.
+prompt.en: Claim: "{claim}". What I know about it: {known}.\nAsk the ten most important questions about definition, sample, period, comparison, causes and missing data. Mark the three that could change the conclusion. Suggest the cheapest check. Do not say whether the claim is true.
+prompt.ar: الادعاء: «{claim}». ما أعرفه عنه: {known}.\nاطرح أهم عشرة أسئلة عن التعريف والعينة والفترة والمقارنة والأسباب والبيانات الناقصة. حدد الثلاثة التي قد تغيّر الاستنتاج. واقترح أرخص مراجعة. ولا تقل هل الادعاء صحيح.
+slot: claim || Claim || الادعاء || the new form saves 50% of the time || النموذج الجديد يوفر 50% من الوقت
+slot: known || What you know || ما تعرفه || tested for one week with two people || اختُبر أسبوعًا مع شخصين
+output: Questions and a cheap check || أسئلة ومراجعة رخيصة
+check: The three key questions were answered || أُجيبت الأسئلة الثلاثة
+check: The sample size stands beside the number || حجم العينة بجوار الرقم
+mistake: Asking only questions with nice answers || طرح أسئلة إجاباتها مريحة فقط
+improve: Let someone who disagrees read it. || دع شخصًا يخالفك يقرؤه.
+
+=== data-story
+group: data
+level: L3
+data: internal
+input: table
+format: text
+title: One-minute data story || قصة بيانات في دقيقة
+purpose: Turn a finding into fact, effect, action and limit. || تحويل نتيجة إلى حقيقة وأثر وإجراء وحد.
+when: Before a management meeting. || قبل اجتماع الإدارة.
+prompt.en: Finding: {finding}. Audience: {audience}. Basis: {basis}.\nWrite a one-minute text: fact, why it matters to this audience, recommended action, limit, next check. Use only my numbers. Suggest one chart that proves it. Add the hardest question the audience may ask.
+prompt.ar: النتيجة: {finding}. الجمهور: {audience}. الأساس: {basis}.\nاكتب نص دقيقة واحدة: الحقيقة ولماذا تهم هذا الجمهور والإجراء المقترح والحد والمراجعة القادمة. استخدم أرقامي فقط. اقترح رسمًا واحدًا يثبتها. وأضف أصعب سؤال قد يُطرح.
+slot: finding || Finding || النتيجة || a third of rework comes from late lift data || ثلث إعادة العمل من تأخر بيانات المصاعد
+slot: audience || Audience || الجمهور || management || الإدارة
+slot: basis || Basis || الأساس || 41 records, 3 projects || 41 سجلًا و3 مشروعات
+output: A short text and one chart idea || نص قصير وفكرة رسم
+check: The exception is mentioned || ذُكر الاستثناء
+check: The action has an owner || للإجراء مسؤول
+mistake: Starting with the method || البدء بالمنهجية
+improve: Practice it with a timer. || تدرّب عليه بمؤقت.
+depts: realestate pm finance

@@ -1,0 +1,121 @@
+=== process-interview
+group: digital
+level: L2
+data: internal
+input: notes
+format: list
+title: Interview questions for a process map || أسئلة مقابلة لرسم عملية
+purpose: Learn how work really happens. || معرفة كيف يحدث العمل فعلًا.
+when: Before you draw or improve a process. || قبل رسم عملية أو تحسينها.
+prompt.en: Process: {process}. I will talk to: {people}. Write twelve questions that reveal the real steps, waiting, returns, exceptions and workarounds. Start with "Show me the last case". No questions that blame. Add a small table to note step, work time and waiting time.
+prompt.ar: العملية: {process}. سأتحدث مع: {people}. اكتب اثني عشر سؤالًا تكشف الخطوات الفعلية والانتظار والإعادة والاستثناءات والطرق البديلة. ابدأ بـ«أرني آخر حالة». دون أسئلة لوم. وأضف جدولًا صغيرًا للخطوة ووقت العمل ووقت الانتظار.
+slot: process || Process || العملية || submittal review || مراجعة الاعتمادات
+slot: people || People || الأشخاص || document control, MEP, supervision || ضبط المستندات وMEP والإشراف
+output: Questions and a note table || أسئلة وجدول ملاحظات
+check: At least one real case was followed || تُتبعت حالة حقيقية واحدة على الأقل
+check: Everyone involved was asked || سُئل كل المشاركين
+mistake: Asking only the manager || سؤال المدير فقط
+improve: Watch the work after the talk. || راقب العمل بعد الحديث.
+depts: quality ai-digital
+
+=== automation-spec
+group: digital
+level: L3
+data: internal
+input: notes
+format: table
+title: Describe an automation || صف أتمتة
+purpose: Write a short specification that IT can build and test. || كتابة وصف قصير تستطيع تقنية المعلومات بناءه واختباره.
+when: A task passed the readiness check. || بعد اجتياز المهمة لفحص الجاهزية.
+prompt.en: Task: {task}. Happens: {frequency}. Write: trigger; steps as "when … then …"; data used and its class; where a person must approve; errors and what happens then; log; owner and deputy; how to work by hand for a day; five test cases including two bad ones. Mark open decisions.
+prompt.ar: المهمة: {task}. التكرار: {frequency}. اكتب: المحفز، والخطوات بصيغة «عندما… إذن…»، والبيانات وتصنيفها، وأين يوافق شخص، والأخطاء وما يحدث عندها، والسجل، والمسؤول والبديل، وطريقة العمل يدويًا ليوم، وخمس حالات اختبار منها حالتان خاطئتان. وحدد القرارات المفتوحة.
+slot: task || Task || المهمة || remind owners of RFIs older than three days || تذكير أصحاب الاستفسارات بعد ثلاثة أيام
+slot: frequency || Frequency || التكرار || about 25 times a month || نحو 25 مرة شهريًا
+output: A one-page specification || وصف في صفحة
+check: No decision about safety, money or people is automatic || لا قرار آلي عن السلامة أو المال أو الأشخاص
+check: IT has agreed the access || وافقت تقنية المعلومات على الصلاحيات
+mistake: Starting to build before the exceptions are known || البناء قبل معرفة الاستثناءات
+improve: First version informs only. || النسخة الأولى تُبلغ فقط.
+depts: ai-digital it
+
+=== form-design
+group: digital
+level: L2
+data: internal
+input: notes
+format: table
+title: Design a better form || صمم نموذجًا أفضل
+purpose: Ask only what someone uses. || طلب ما يستخدمه أحد فقط.
+when: Requests come back incomplete. || عندما تعود الطلبات ناقصة.
+prompt.en: Form for: {purpose}. The person who decides needs: {needs}. Current fields: {fields}.\nTable: field, keep / change / remove, reason, input type (list, date, number, text), limit, help text. Maximum eight fields. Show personal data separately with the reason for asking.
+prompt.ar: نموذج لـ: {purpose}. يحتاج صاحب القرار: {needs}. الحقول الحالية: {fields}.\nجدول: الحقل وإبقاء / تعديل / حذف والسبب ونوع الإدخال (قائمة أو تاريخ أو رقم أو نص) والحد ونص المساعدة. ثمانية حقول بحد أقصى. واعرض البيانات الشخصية منفصلة مع سبب طلبها.
+slot: purpose || Purpose || الغرض || equipment request || طلب معدات
+slot: needs || Facts for the decision || حقائق القرار || item, cost, project, date || البند والتكلفة والمشروع والتاريخ
+slot: fields || Current fields || الحقول الحالية || 14 fields, 6 always empty || 14 حقلًا، 6 فارغة دائمًا
+output: A shorter form with input types || نموذج أقصر بأنواع إدخال
+check: The approver can decide from it || يستطيع المعتمد القرار منه
+check: Two users filled it without help || ملأه مستخدمان دون مساعدة
+mistake: Making every field required || جعل كل الحقول إلزامية
+improve: Show one filled example. || اعرض مثالًا معبأً.
+depts: hr finance support
+
+=== training-plan-tool
+group: digital
+level: L3
+data: internal
+input: notes
+format: table
+title: Plan the first weeks of a new tool || خطط للأسابيع الأولى لأداة جديدة
+purpose: Support real use instead of one long course. || دعم الاستخدام الفعلي بدل دورة طويلة.
+when: Before a rollout. || قبل التعميم.
+prompt.en: Tool: {tool}. Users: {users}. First real task: {task}.\nPlan four weeks: what users do each week, support, measure of use, old route that closes and when. Include a short message that answers why now, what changes, what stays, who helps. Mention two likely worries and honest answers.
+prompt.ar: الأداة: {tool}. المستخدمون: {users}. أول مهمة حقيقية: {task}.\nخطط لأربعة أسابيع: ما يفعله المستخدمون كل أسبوع والدعم ومقياس الاستخدام والمسار القديم الذي يُغلق ومتى. أضف رسالة قصيرة تجيب: لماذا الآن وما يتغير وما يبقى ومن يساعد. واذكر قلقين محتملين وردًا صادقًا.
+slot: tool || Tool || الأداة || shared issue list || قائمة ملاحظات مشتركة
+slot: users || Users || المستخدمون || 18 designers || 18 مصممًا
+slot: task || First task || أول مهمة || record comments of the next review || تسجيل ملاحظات المراجعة القادمة
+output: A four-week plan and a message || خطة أربعة أسابيع ورسالة
+check: The measure is use, not attendance || المقياس هو الاستخدام وليس الحضور
+check: The old route has an end date || للمسار القديم تاريخ نهاية
+mistake: Launching for everyone on one day || الإطلاق للجميع في يوم واحد
+improve: Start with one project. || ابدأ بمشروع واحد.
+depts: ai-digital it
+
+=== ai-idea-check
+group: digital
+level: L4
+data: internal
+input: notes
+format: table
+title: Check an AI idea || افحص فكرة ذكاء اصطناعي
+purpose: Test problem, data, risk, cost and simpler options. || اختبار المشكلة والبيانات والخطر والتكلفة والبدائل الأبسط.
+when: Before money or time is spent on an AI idea. || قبل إنفاق وقت أو مال على فكرة.
+prompt.en: Idea: {idea}. Who has the problem and how often: {problem}. Data we have: {data}.\nAnswer as a critical adviser: is the problem clear; may we use the data; worst wrong answer and who catches it; cost groups; a simpler solution without AI; a test with known answers, pass mark and stop rule. End with: test, simplify or refuse, with the reason.
+prompt.ar: الفكرة: {idea}. من لديه المشكلة وكم مرة: {problem}. البيانات المتاحة: {data}.\nأجب كمستشار ناقد: هل المشكلة واضحة؟ هل يحق لنا استخدام البيانات؟ ما أسوأ إجابة خاطئة ومن يكتشفها؟ ما مجموعات التكلفة؟ وما الحل الأبسط دون ذكاء اصطناعي؟ وما الاختبار بإجابات معروفة ودرجة نجاح وقاعدة إيقاف؟ واختم بـ: اختبر أو بسّط أو ارفض مع السبب.
+slot: idea || Idea || الفكرة || find requirements in specifications || إيجاد الاشتراطات في المواصفات
+slot: problem || Problem || المشكلة || tender team, 2 days per tender || فريق الطرح، يومان لكل طرح
+slot: data || Data || البيانات || 20 old specifications || 20 مواصفات قديمة
+output: A one-page critical check || فحص ناقد في صفحة
+check: The rule was written before the test || كُتبت القاعدة قبل الاختبار
+check: IT and data owners agreed || وافقت تقنية المعلومات ومسؤولو البيانات
+mistake: Letting the supplier choose the test || ترك المورد يختار الاختبار
+improve: Try the simple solution for a week. || جرّب الحل البسيط أسبوعًا.
+depts: ai-digital it executive
+
+=== prompt-improver
+group: digital
+level: L2
+data: internal
+input: text
+format: text
+title: Improve my prompt || حسّن أمري
+purpose: Find what is missing and get a better version. || إيجاد الناقص والحصول على نسخة أفضل.
+when: An answer was too general or wrong. || عندما كانت الإجابة عامة أو خاطئة.
+prompt.en: Here is my prompt: "{prompt}". The answer was not useful because: {problem}.\nCheck: goal, context, facts, limits, format. Say which part is missing. Ask me up to three questions. Then write an improved prompt with placeholders in curly brackets and a line for "if information is missing".
+prompt.ar: هذا أمري: «{prompt}». لم تكن الإجابة مفيدة لأن: {problem}.\nراجع: الهدف والسياق والحقائق والحدود والشكل. حدد الجزء الناقص. اسألني حتى ثلاثة أسئلة. ثم اكتب أمرًا محسنًا بأماكن تعبئة بين قوسين وسطر لحالة نقص المعلومات.
+slot: prompt || Your prompt || أمرك || Write about safety || اكتب عن السلامة
+slot: problem || What was wrong || المشكلة || only general sentences || جمل عامة فقط
+output: Missing parts, questions, a better prompt || الأجزاء الناقصة وأسئلة وأمر أفضل
+check: Both versions were tested on the same input || اختُبرت النسختان على المدخل نفسه
+check: The new prompt has no confidential data || الأمر الجديد دون بيانات سرية
+mistake: Changing five things at once || تغيير خمسة أشياء دفعة واحدة
+improve: Save the version that worked, with a date. || احفظ النسخة الناجحة بتاريخ.

@@ -1,0 +1,142 @@
+=== brief-questions
+group: design
+level: L2
+data: internal
+input: notes
+format: list
+title: Questions for a client brief || أسئلة موجز العميل
+purpose: Turn wishes into testable criteria. || تحويل الأمنيات إلى معايير قابلة للاختبار.
+when: Before the first design meeting. || قبل أول اجتماع تصميم.
+prompt.en: A client says about a {building}: "{wishes}". Write twelve questions that turn these wishes into criteria: users, numbers, times of use, operation, budget range, unknowns. Group them by who can answer. For each wish, give one example of a testable criterion, marked "example". Do not assume code values.
+prompt.ar: يقول عميل عن {building}: «{wishes}». اكتب اثني عشر سؤالًا يحول هذه الأمنيات إلى معايير: المستخدمون والأعداد وأوقات الاستخدام والتشغيل ونطاق الميزانية والمجهول. اجمعها حسب من يستطيع الإجابة. ولكل أمنية مثال لمعيار قابل للاختبار مع كلمة «مثال». لا تفترض قيم الكود.
+slot: building || Building || المبنى || beach club || نادٍ شاطئي
+slot: wishes || Wishes || الأمنيات || luxury, family-friendly, unique || فخم ومناسب للأسرة ومميز
+output: Grouped questions and example criteria || أسئلة مجمعة وأمثلة معايير
+check: The operator's view is included || رأي المشغل موجود
+check: Examples are not written into the brief as facts || الأمثلة ليست مكتوبة كحقائق في الموجز
+mistake: Sending all questions to the client by email || إرسال كل الأسئلة للعميل بالبريد
+improve: Choose the five that change the design most. || اختر الخمسة الأكثر تأثيرًا في التصميم.
+depts: architecture interior landscape
+
+=== concept-strategies
+group: design
+level: L2
+data: public
+input: notes
+format: table
+title: Explore concept strategies || استكشف استراتيجيات الفكرة
+purpose: Compare ideas by benefit, risk and what to verify. || مقارنة الأفكار بالفائدة والخطر وما يجب التحقق منه.
+when: At the start of a concept. || في بداية الفكرة.
+prompt.en: For a {building} in {climate}, the main question is: {question}. List eight design strategies. Table: strategy, benefit for users, risk, what we must verify locally. Include two unusual ones. Do not name real projects unless you mark them "to verify".
+prompt.ar: لـ{building} في {climate}، السؤال الرئيسي: {question}. اكتب ثماني استراتيجيات تصميمية. جدول: الاستراتيجية وفائدتها للمستخدم والخطر وما يجب التحقق منه محليًا. منها اثنتان غير معتادتين. لا تذكر مشروعات حقيقية إلا مع عبارة «للتحقق».
+slot: building || Building || المبنى || training center || مركز تدريب
+slot: climate || Climate || المناخ || a hot, windy desert climate || مناخ صحراوي حار ومعرض للرياح
+slot: question || Question || السؤال || how to make arrival and breaks comfortable || كيف نجعل الوصول والاستراحات مريحة
+output: A comparison table for a workshop || جدول مقارنة لورشة العمل
+check: Local data is checked || روجعت البيانات المحلية
+check: The team adds its own ideas || أضاف الفريق أفكاره
+mistake: Choosing the idea that is best described || اختيار الفكرة الأفضل وصفًا
+improve: Sketch the two strongest at once. || ارسم أقوى فكرتين فورًا.
+depts: architecture urban landscape
+
+=== option-compare
+group: design
+level: L2
+data: internal
+input: notes
+format: table
+title: Compare design options fairly || قارن البدائل بعدل
+purpose: Put options side by side against agreed criteria. || وضع البدائل جنبًا إلى جنب مقابل معايير متفق عليها.
+when: Before a recommendation to the client. || قبل تقديم توصية للعميل.
+prompt.en: Compare these options: {options}. Criteria in order of weight: {criteria}. Facts: {facts}.\nTable with one row for each criterion. Use only my facts and write "unknown" where data is missing. Then write: which option leads and why, what could change the result, and the two most important missing facts.
+prompt.ar: قارن هذه البدائل: {options}. المعايير حسب الأهمية: {criteria}. الحقائق: {facts}.\nجدول بصف لكل معيار. استخدم حقائقي فقط واكتب «غير معروف» عند نقص البيانات. ثم اكتب: أي بديل يتقدم ولماذا، وما الذي قد يغيّر النتيجة، وأهم حقيقتين ناقصتين.
+slot: options || Options || البدائل || A: atrium, B: courtyard || A: أتريوم، B: فناء
+slot: criteria || Criteria || المعايير || comfort, cost, maintenance || الراحة والتكلفة والصيانة
+slot: facts || Facts || الحقائق || A needs more cooling; B loses 120 m² || يحتاج A تبريدًا أكثر، ويخسر B 120 م²
+output: A table and an honest recommendation || جدول وتوصية صادقة
+check: Weights were agreed before || الأوزان متفق عليها مسبقًا
+check: "Unknown" cells have an owner || لخلايا «غير معروف» مسؤول
+mistake: Changing the criteria until your favorite wins || تغيير المعايير حتى يفوز المفضل
+improve: Ask for the strongest argument against the leader. || اطلب أقوى حجة ضد البديل المتقدم.
+depts: architecture interior mep structure
+
+=== day-in-life
+group: design
+level: L1
+data: public
+input: notes
+format: table
+title: Walk through a user's day || تتبع يوم المستخدم
+purpose: Discover needs that a space list does not show. || اكتشاف احتياجات لا تظهر في قائمة المساحات.
+when: During the brief and concept. || أثناء الموجز والفكرة.
+prompt.en: Describe one working day of a {user} in a {building}, hour by hour, as a table: time, place, action, difficulty, design question. Include one bad moment, such as rain, a queue or a power cut. Mark all assumptions. Finish with five questions to ask a real user.
+prompt.ar: صف يوم عمل لـ{user} في {building} ساعة بساعة في جدول: الوقت والمكان والفعل والصعوبة والسؤال التصميمي. أضف لحظة صعبة مثل المطر أو الطابور أو انقطاع الكهرباء. حدد كل الافتراضات. واختم بخمسة أسئلة لمستخدم حقيقي.
+slot: user || User || المستخدم || night nurse || ممرضة في الوردية الليلية
+slot: building || Building || المبنى || clinic || عيادة
+output: A table of moments and design questions || جدول لحظات وأسئلة تصميمية
+check: A real user has corrected it || صححه مستخدم حقيقي
+check: Assumptions are not shown as research || الافتراضات ليست معروضة كبحث
+mistake: Believing that the story is data || اعتبار القصة بيانات
+improve: Repeat it for the cleaner and the maintenance team. || كررها لعامل النظافة وفريق الصيانة.
+depts: architecture interior
+
+=== review-roles
+group: design
+level: L3
+data: internal
+input: text
+format: list
+title: Review a design in several roles || راجع التصميم بعدة أدوار
+purpose: Find weak points before the real review. || اكتشاف نقاط الضعف قبل المراجعة الحقيقية.
+when: One or two days before a design review. || قبل مراجعة التصميم بيوم أو يومين.
+prompt.en: Here is a text description of a design: {description}. Act one after another as: operator, maintenance technician, first-time visitor in a wheelchair, quantity surveyor. For each role list three critical questions. Do not say that anything complies with a code. End with the five questions that matter most.
+prompt.ar: هذا وصف نصي لتصميم: {description}. تقمص بالتتابع أدوار: المشغل، وفني الصيانة، وزائر لأول مرة على كرسي متحرك، ومهندس الكميات. لكل دور اكتب ثلاثة أسئلة ناقدة. لا تقل إن أي شيء مطابق للكود. واختم بأهم خمسة أسئلة.
+slot: description || Description without client data || الوصف دون بيانات العميل || two-story clinic, entrance from the side street, lifts at the back || عيادة من دورين، مدخل من الشارع الجانبي، المصاعد في الخلف
+output: Critical questions sorted by importance || أسئلة ناقدة مرتبة بالأهمية
+check: Real specialists still review || ما زال المتخصصون يراجعون
+check: Answers are found in the drawings || الإجابات موجودة في الرسومات
+mistake: Taking the answers as a code check || اعتبارها مراجعة كود
+improve: Add the role "contractor who must build it". || أضف دور «المقاول الذي سينفذه».
+depts: architecture interior
+
+=== image-prompt
+group: design
+level: L2
+data: public
+input: notes
+format: text
+title: Describe a mood image || صف صورة إلهام
+purpose: Write a clear image prompt for mood, not for design. || كتابة وصف صورة للأجواء وليس للتصميم.
+when: Early concept talks inside the team. || في نقاشات الفكرة الأولى داخل الفريق.
+prompt.en: Write three image prompts in English for an approved image tool. Subject: {subject}. Mood: {mood}. Materials: {materials}. Eye height, natural light, people of different ages, climate {climate}. No text in the image, no name of an architect, no famous building. Add a caption: "Mood image made with AI, not a design".
+prompt.ar: اكتب ثلاثة أوصاف صور بالإنجليزية لأداة صور معتمدة. الموضوع: {subject}. الأجواء: {mood}. المواد: {materials}. من مستوى النظر وبضوء طبيعي وأشخاص من أعمار مختلفة ومناخ {climate}. دون نص داخل الصورة أو اسم معماري أو مبنى مشهور. وأضف تعليقًا: «صورة إلهام بالذكاء الاصطناعي وليست تصميمًا».
+slot: subject || Subject || الموضوع || shaded school entrance || مدخل مدرسة مظلل
+slot: mood || Mood || الأجواء || calm, welcoming, early morning || هادئ ومرحب، صباح مبكر
+slot: materials || Materials || المواد || light stone, wood, local plants || حجر فاتح وخشب ونباتات محلية
+slot: climate || Climate || المناخ || hot and dry || حار وجاف
+output: Three prompts and a caption || ثلاثة أوصاف وتعليق
+check: Structure and scale are discussed || نوقش الإنشاء والمقياس
+check: The caption stays on the image || التعليق باقٍ على الصورة
+mistake: Showing it as the project || عرضها كأنها المشروع
+improve: Place a real sketch beside the image. || ضع رسمًا حقيقيًا بجوار الصورة.
+depts: architecture interior landscape
+
+=== sustainability-questions
+group: design
+level: L3
+data: internal
+input: notes
+format: table
+title: Early sustainability questions || أسئلة مبكرة للاستدامة
+purpose: Raise demand, shade and water questions while form is still open. || طرح أسئلة الطلب والظل والمياه والشكل ما زال مفتوحًا.
+when: Concept stage. || في مرحلة الفكرة.
+prompt.en: Project: {project}, site: {site}. List questions in this order: reduce demand, use natural air and light, efficient systems, renewables, water, maintenance. Table: question, who can answer, data needed, effect on form. No savings in percent. Mark which questions need a simulation or a specialist.
+prompt.ar: المشروع: {project}، الموقع: {site}. اكتب أسئلة بهذا الترتيب: تقليل الطلب، الهواء والضوء الطبيعي، الأنظمة الكفؤة، الطاقة المتجددة، المياه، الصيانة. جدول: السؤال ومن يجيب والبيانات المطلوبة والأثر على الشكل. دون نسب توفير. وحدد الأسئلة التي تحتاج محاكاة أو متخصصًا.
+slot: project || Project || المشروع || three-story office || مبنى إداري من ثلاثة أدوار
+slot: site || Site || الموقع || west-facing street, no shade || شارع غربي دون ظل
+output: A question table for architecture and MEP || جدول أسئلة للعمارة وMEP
+check: MEP has seen it at concept stage || رآه MEP في مرحلة الفكرة
+check: No claim without evidence || لا ادعاء دون دليل
+mistake: Promising a certificate || الوعد بشهادة
+improve: Mark sun positions on the plan first. || حدد مواضع الشمس على المسقط أولًا.
+depts: architecture mep landscape
