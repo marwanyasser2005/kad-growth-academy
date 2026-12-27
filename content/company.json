@@ -18,13 +18,13 @@
   ],
   "projects": [
     {"title": "Transportation Hub, New Administrative Capital", "sector": "mobility", "url": "https://kadesigns-eg.com/projects/transportation-hub"},
-    {"title": "Cairo LRT Stations", "sector": "mobility", "url": "https://kadesigns-eg.com/projects/cairo-lrt-stations"},
-    {"title": "Al Ula Museum", "sector": "culture", "url": "https://kadesigns-eg.com/projects/al-ula-museum"},
+    {"title": "Cairo LRT Stations", "sector": "mobility", "url": "https://kadesigns-eg.com/projects/cairo-light-rail-train-stations"},
+    {"title": "Al-Ula Museum", "sector": "culture", "url": "https://kadesigns-eg.com/projects/al-ula-regional-museum-and-cultural-center"},
     {"title": "Arar Museum", "sector": "culture", "url": "https://kadesigns-eg.com/projects/arar-museum"},
-    {"title": "Equine Hospital", "sector": "healthcare", "url": "https://kadesigns-eg.com/projects/equine-hospital"},
+    {"title": "Equine Hospital", "sector": "healthcare", "url": "https://kadesigns-eg.com/projects/equine-hospital-marabet-horse-city"},
     {"title": "TU Berlin University", "sector": "education", "url": "https://kadesigns-eg.com/projects/tu-berlin-university"},
-    {"title": "Mivida Business Park", "sector": "mixeduse", "url": "https://kadesigns-eg.com/projects/mivida-business-park"},
-    {"title": "Veneto Marassi", "sector": "hospitality", "url": "https://kadesigns-eg.com/projects/veneto-marassi"}
+    {"title": "Mivida Business Park", "sector": "mixeduse", "url": "https://kadesigns-eg.com/projects/mivida-office-park"},
+    {"title": "Veneto, Marassi", "sector": "hospitality", "url": "https://kadesigns-eg.com/projects/veneto-marassi"}
   ],
   "unknown": [
     {"en": "The official list of departments, job titles and grades", "ar": "القائمة الرسمية للأقسام والمسميات والدرجات"},

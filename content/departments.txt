@@ -229,7 +229,7 @@ title: Project Management || إدارة المشروعات
 focus: Keep scope, time, cost, quality and people moving toward one result. || توجيه النطاق والوقت والتكلفة والجودة والأشخاص نحو نتيجة واحدة.
 interfaces: Client, all disciplines, finance, contractor || العميل، كل التخصصات، المالية، المقاول
 skills: planning-control risk-change communication client-service
-technical: pm-initiate pm-wbs pm-schedule pm-risk deliver-scope pm-progress
+technical: pm-initiate pm-wbs pm-schedule pm-risk deliver-scope pm-progress pm-vendors
 digital: dig-teamwork dig-approval dat-dashboards
 ai: aie-risk ai-summarize aie-minutes
 habit: I keep one visible plan with owners and dates. || أحافظ على خطة واحدة واضحة بمسؤولين ومواعيد.
@@ -266,7 +266,7 @@ title: Quantity Surveying & Cost || حصر الكميات وإدارة التك�
 focus: Give the team reliable quantities and early cost warnings. || تزويد الفريق بكميات موثوقة وتنبيهات مبكرة للتكلفة.
 interfaces: Design disciplines, tendering, contracts, client || تخصصات التصميم، الطرح، العقود، العميل
 skills: cost-tender spreadsheets data-literacy quality
-technical: epp-boq craft-cost craft-tender epp-change pm-resources biz-commercial
+technical: epp-boq craft-cost craft-tender epp-procurement epp-change pm-resources biz-commercial
 digital: dig-excel dig-query dat-quality
 ai: aie-boq ai-spreadsheets aie-revisions
 habit: I keep the source of every quantity. || أحتفظ بمصدر كل كمية.
@@ -296,7 +296,7 @@ title: Tendering & Procurement || الطرح والمشتريات
 focus: Run fair tenders with documents that bidders can price. || إدارة طرح عادل بمستندات يستطيع المتقدمون تسعيرها.
 interfaces: Cost, design disciplines, contracts, bidders || التكلفة، تخصصات التصميم، العقود، المتقدمون
 skills: cost-tender quality communication ethics-sustainability
-technical: craft-tender epp-boq craft-ethics craft-cost biz-proposals epp-submittals
+technical: craft-tender epp-procurement epp-boq craft-ethics craft-cost biz-proposals epp-submittals
 digital: dig-files dig-excel dig-approval
 ai: aie-knowledge aie-boq aie-requirements
 habit: I send every answer to all bidders at the same time. || أرسل كل رد لجميع المتقدمين في الوقت نفسه.
@@ -430,7 +430,7 @@ title: Information Technology || تقنية المعلومات
 focus: Keep systems reliable, secure and easy to use. || الحفاظ على أنظمة موثوقة وآمنة وسهلة الاستخدام.
 interfaces: Every department, vendors, management || كل الأقسام، الموردون، الإدارة
 skills: security automation client-service transformation
-technical: sec-incidents sec-devices sec-sharing deliver-internal-service adapt-adoption dig-cloud
+technical: sec-incidents sec-devices sec-sharing dig-systems deliver-internal-service adapt-adoption dig-cloud
 digital: dig-api dig-monitoring dig-automation
 ai: ai-agents ai-injection ai-feasibility
 habit: I give the least access that a task needs. || أعطي أقل صلاحية تحتاجها المهمة.
@@ -460,7 +460,7 @@ title: Executive Management || الإدارة التنفيذية
 focus: Set direction, protect the company's name and prepare future leaders. || تحديد الاتجاه وحماية اسم الشركة وإعداد قادة المستقبل.
 interfaces: Department managers, clients, partners || مديرو الأقسام، العملاء، الشركاء
 skills: strategy-change commercial transformation leading-people
-technical: lead-strategy lead-scale lead-succession ldr-uncertainty biz-commercial dat-story
+technical: lead-strategy dat-decide lead-scale lead-succession ldr-uncertainty biz-commercial dat-story
 digital: dig-roadmap dig-case dig-maturity
 ai: ai-feasibility ai-accountability ldr-ai-adoption
 habit: I say what we will not do this year. || أقول ما لن ننفذه هذا العام.

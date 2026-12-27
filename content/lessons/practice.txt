@@ -1036,3 +1036,68 @@ apply: Make a handover list for one building part or package: work, tests, docum
 reflect: What did the user of your last project need and not receive? || ما الذي احتاجه مستخدم آخر مشروع لك ولم يحصل عليه؟
 take: Work, tests, documents, people. || العمل والاختبارات والمستندات والأشخاص.
 take: Collect from day one. || اجمع من أول يوم.
+
+=== epp-procurement
+title: Procurement: from specification to delivery || المشتريات: من المواصفة إلى التوريد
+summary: A good specification can still fail when an item arrives late or is replaced. Know what the designer contributes. || قد تفشل المواصفة الجيدة إذا تأخر البند أو استُبدل. اعرف ما الذي يقدمه المصمم.
+level: L2
+skills: cost-tender planning-control
+pre: craft-tender
+review: specialist
+keys: procurement purchasing long lead item supplier alternative technical evaluation مشتريات توريد مورد بديل تقييم فني بنود طويلة التوريد
+goal: Find items with a long lead time early || اكتشاف البنود طويلة التوريد مبكرًا
+goal: Compare offers and alternatives by the same technical criteria || مقارنة العروض والبدائل بالمعايير الفنية نفسها
+why: A lift or a special facade panel can take longer than all the work around it. If nobody asks early, the site waits. || قد يستغرق المصعد أو لوح واجهة خاص وقتًا أطول من كل ما حوله. وإذا لم يسأل أحد مبكرًا فسينتظر الموقع.
+case: The specified air handling unit takes 22 weeks. The contractor proposes another one, "equal and cheaper". The ceiling is already designed around the first. || وحدة مناولة الهواء المحددة تحتاج 22 أسبوعًا، فاقترح المقاول أخرى «مكافئة وأرخص»، بينما صُمم السقف على مقاس الأولى.
+learn: Procurement is everything between the approved design and the item on site: list, inquiry, offers, evaluation, order, production, delivery and check. The client or the contractor usually buys. The designer helps with clear requirements, a technical evaluation, answers to questions and a review of alternatives. Who decides, how many offers are needed and which rules apply comes from the contract, the client and local law. || المشتريات هي كل ما يقع بين التصميم المعتمد ووصول البند إلى الموقع: القائمة وطلب العروض والتقييم والطلب والتصنيع والتوريد والفحص. ويشتري العميل أو المقاول عادة. ويساعد المصمم بمتطلبات واضحة وتقييم فني وإجابة الأسئلة ومراجعة البدائل. أما صاحب القرار وعدد العروض المطلوبة والقواعد السارية فيحددها العقد والعميل والقانون المحلي.
+idea: Ask for lead times during design, not after the tender. || اسأل عن مدد التوريد أثناء التصميم وليس بعد الطرح.
+idea: Describe performance and connections. A brand name alone does not say what must be equal. || صف الأداء ونقاط الاتصال، فالاسم التجاري وحده لا يوضح ما يجب أن يكون مكافئًا.
+idea: Compare an alternative line by line: performance, size, connections, approvals, maintenance, time and cost. || قارن البديل بندًا بندًا: الأداء والمقاس والوصلات والاعتمادات والصيانة والوقت والتكلفة.
+idea: Write the technical result before you look at the price. || اكتب النتيجة الفنية قبل النظر إلى السعر.
+step: List items with long production, large size or special approval. || اكتب البنود ذات التصنيع الطويل أو المقاس الكبير أو الاعتماد الخاص.
+step: Note for each one: needed on site, lead time, latest order date. || سجّل لكل بند: موعد الحاجة في الموقع ومدة التوريد وآخر موعد للطلب.
+step: Give every bidder the same information and the same questions. || أعطِ كل المتقدمين المعلومات والأسئلة نفسها.
+step: Evaluate by criteria that were fixed before the offers arrived. || قيّم بمعايير حُددت قبل وصول العروض.
+step: Check the effect on other disciplines before you recommend an alternative. || راجع الأثر على التخصصات الأخرى قبل التوصية ببديل.
+weak: "The alternative looks fine and saves money. No objection." || «البديل يبدو جيدًا ويوفر المال. لا مانع.»
+strong: "Alternative B meets airflow and noise. It is 140 mm higher and clashes with the level 2 ceiling. Acceptable only with a changed duct route. MEP and architecture confirm by Thursday. Decision: client." || «البديل B يحقق تدفق الهواء ومستوى الضوضاء. ارتفاعه أكبر بـ140 مم ويتعارض مع سقف الدور الثاني. مقبول فقط مع تغيير مسار الدكت. يؤكد MEP والمعماري حتى الخميس. القرار للعميل.»
+diff: The weak reply accepts a risk that nobody has seen. The strong one names what fits, what does not, who checks and who decides. || الرد الضعيف يقبل خطرًا لم يره أحد. أما القوي فيذكر ما يناسب وما لا يناسب ومن يراجع ومن يقرر.
+mistake: Comparing only price and delivery date || مقارنة السعر وموعد التوريد فقط
+mistake: Giving one bidder more information than the others || إعطاء متقدم واحد معلومات أكثر من غيره
+tip: Calculate backwards from the date on site: delivery, production, approval of drawings, ordering. || احسب رجوعًا من موعد الموقع: التوريد والتصنيع واعتماد الرسومات والطلب.
+tip: Keep all questions and answers in one log that every bidder receives. || اجمع كل الأسئلة والإجابات في سجل واحد يصل إلى كل المتقدمين.
+do order: Put the way of a special item in order. || رتّب مسار بند خاص.
+> Performance requirements are written || كتابة متطلبات الأداء
+> Offers are compared by fixed criteria || مقارنة العروض بمعايير ثابتة
+> The order is placed || إصدار أمر الشراء
+> The manufacturer's drawings are approved || اعتماد رسومات المصنّع
+> The item is checked on delivery || فحص البند عند التوريد
+q: A panel is needed on 1 October. Ordering takes 1 week, approval of drawings 3, production 14 and delivery 2. When must the decision be made at the latest? || يجب وجود لوح في الموقع يوم 1 أكتوبر. يستغرق الطلب أسبوعًا واعتماد الرسومات 3 والتصنيع 14 والتوريد أسبوعين. ما آخر موعد للقرار؟
++ In mid-May || منتصف مايو
+- In late June || أواخر يونيو
+- In mid-August || منتصف أغسطس
+- When the site is ready || عندما يصبح الموقع جاهزًا
+? Count every step, not only production: 1 + 3 + 14 + 2 = 20 weeks. || احسب كل الخطوات وليس التصنيع فقط: 1 + 3 + 14 + 2 = 20 أسبوعًا.
+q: A supplier calls and asks how the other offers look. What do you answer? || اتصل مورد وسأل عن العروض الأخرى. بماذا ترد؟
++ You cannot share that; questions go through the common log || لا يمكنك مشاركة ذلك، والأسئلة تُرسل عبر السجل المشترك
+- You give a rough price range, so that the offer becomes better for the client || تذكر نطاقًا تقريبيًا للأسعار ليتحسن العرض لصالح العميل
+- You name the other companies, but not their prices || تذكر أسماء الشركات الأخرى دون أسعارها
+- You say that this offer is the best one so far || تقول إن عرضه هو الأفضل حتى الآن
+? Equal information protects the client, the bidders and you. || تساوي المعلومات يحمي العميل والمتقدمين ويحميك.
+q: An alternative has the same capacity as the specified unit. What is still open? || للبديل نفس سعة الوحدة المحددة. ما الذي لا يزال مفتوحًا؟
++ Size, connections, approvals and maintenance || المقاس والوصلات والاعتمادات والصيانة
+- Nothing, because capacity is what the specification asks for || لا شيء، لأن السعة هي ما تطلبه المواصفة
+- Whether the catalogue of the supplier looks professional enough || هل يبدو كتالوج المورد احترافيًا بما يكفي
+- Whether a colleague already knows the supplier || هل يعرف زميل هذا المورد
+? Capacity is one line of the comparison. The other lines cause the clashes. || السعة بند واحد في المقارنة، والبنود الأخرى هي ما يسبب التعارضات.
+m: Which items probably need an early decision? || أي البنود تحتاج غالبًا قرارًا مبكرًا؟
++ Lifts || المصاعد
++ Custom facade panels || ألواح واجهة بتصنيع خاص
+- Standard door handles from stock || مقابض أبواب قياسية من المخزون
+- White paint for internal walls || دهان أبيض للحوائط الداخلية
+? Long production and a large effect on other work make an item critical. || طول التصنيع وكبر الأثر على بقية الأعمال يجعلان البند حرجًا.
+apply: Choose one project. List three items with a long lead time, calculate the latest order date for each and ask the project lead to check your list. || اختر مشروعًا واكتب ثلاثة بنود طويلة التوريد، واحسب آخر موعد لطلب كل منها، واطلب من قائد المشروع مراجعة القائمة.
+reflect: Which item surprised one of your projects by arriving late? || أي بند فاجأ أحد مشروعاتك بتأخر وصوله؟
+take: Ask for lead times during design. || اسأل عن مدد التوريد أثناء التصميم.
+take: Compare alternatives line by line. || قارن البدائل بندًا بندًا.
+take: The contract says who decides. || العقد يحدد صاحب القرار.

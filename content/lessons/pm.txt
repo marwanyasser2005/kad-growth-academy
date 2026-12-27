@@ -783,3 +783,68 @@ apply: Run one weekly cycle with a small team or alone: goal, board, limit of tw
 reflect: How many tasks have you started and not finished today? || كم مهمة بدأتها ولم تنهها اليوم؟
 take: Fixed frame, flexible inside. || إطار ثابت ومرونة بالداخل.
 take: Finish before you start. || أنهِ قبل أن تبدأ.
+
+=== pm-vendors
+title: Work with vendors and subconsultants || العمل مع الموردين والاستشاريين الفرعيين
+summary: Outside partners are part of your schedule. Agree one scope, one contact and dates that both sides can see. || الشركاء الخارجيون جزء من جدولك. اتفق على نطاق واحد وجهة اتصال واحدة ومواعيد يراها الطرفان.
+level: L2
+skills: planning-control client-service
+keys: vendor coordination supplier subconsultant laboratory interface external partner موردون استشاري فرعي معمل تنسيق خارجي واجهات العمل
+goal: Agree scope, inputs and dates with an outside partner || الاتفاق مع شريك خارجي على النطاق والمدخلات والمواعيد
+goal: Notice a delay before it reaches your own deadline || اكتشاف التأخير قبل أن يصل إلى موعدك
+why: You cannot settle things with an outside partner in the corridor. What is not written will be missing on the last day. || لا يمكنك إنهاء الأمور مع شريك خارجي في الممر. وما لم يُكتب سينقصك في اليوم الأخير.
+case: The acoustics consultant has promised the report "next week" three times. Your ceiling drawings are due on Sunday, and nobody knows who should call. || وعد استشاري الصوتيات بالتقرير «الأسبوع القادم» ثلاث مرات. وموعد رسومات السقف الأحد، ولا أحد يعرف من يجب أن يتصل.
+learn: Vendors, laboratories and subconsultants have their own customers and priorities. Good coordination puts five things in writing: what they deliver, what they need from you, when, in which format, and who speaks for each side. Fees, contract changes and claims belong to the person with that authority, not to everyday coordination. || للموردين والمعامل والاستشاريين الفرعيين عملاء وأولويات أخرى. والتنسيق الجيد يكتب خمسة أشياء: ما الذي يسلمونه، وما الذي يحتاجونه منك، ومتى، وبأي صيغة، ومن يتحدث باسم كل طرف. أما الأتعاب وتغييرات العقد والمطالبات فلصاحب الصلاحية وليست جزءًا من التنسيق اليومي.
+idea: An interface has two sides. Write what you give, not only what you expect. || لكل نقطة تلاقٍ طرفان. اكتب ما ستقدمه وليس ما تنتظره فقط.
+idea: Ask for a small first result early. It shows quality and speed. || اطلب نتيجة أولى صغيرة مبكرًا، فهي توضح الجودة والسرعة.
+idea: One contact on each side prevents three answers to one question. || جهة اتصال واحدة لكل طرف تمنع وصول ثلاث إجابات لسؤال واحد.
+idea: Problems and thanks both go in writing, short and factual. || اكتب المشكلات والشكر معًا بإيجاز وبالوقائع.
+step: Write scope, inputs, result, format and date on one page. || اكتب النطاق والمدخلات والنتيجة والصيغة والموعد في صفحة واحدة.
+step: Hold a 20-minute start call and confirm it in writing. || اعقد مكالمة بداية 20 دقيقة وأكدها كتابة.
+step: Set a check date before the final date. || حدد موعد متابعة قبل الموعد النهائي.
+step: Keep their items in your own schedule and action log. || أدرج بنودهم في جدولك وسجل إجراءاتك.
+step: If a date slips, ask for the reason, a new date and a partial result. || إذا تأخر الموعد فاطلب السبب وموعدًا جديدًا ونتيجة جزئية.
+weak: "Please send the report as soon as possible. The client is waiting and this is very urgent." || «يرجى إرسال التقرير في أقرب وقت. العميل ينتظر والأمر عاجل جدًا.»
+strong: "The reports for rooms 2.01 to 2.08 are due on Tuesday at 12:00. You have our plans of 3 May. If one room is late, please send the other seven. Contact here: Omar." || «تقارير الغرف من 2.01 إلى 2.08 مستحقة يوم الثلاثاء الساعة 12:00. لديكم مساقطنا بتاريخ 3 مايو. إذا تأخرت غرفة فأرسلوا السبع الأخرى. جهة الاتصال لدينا: عمر.»
+diff: Urgency without facts moves nobody. The strong message names rooms, date, basis, a partial solution and one contact. || الاستعجال دون وقائع لا يحرك أحدًا. أما الرسالة القوية فتذكر الغرف والموعد والأساس وحلًّا جزئيًا وجهة اتصال واحدة.
+mistake: Changing dimensions by phone and not writing it down || تغيير الأبعاد هاتفيًا دون كتابتها
+mistake: Promising an extra fee without the authority to do so || الوعد بأتعاب إضافية دون صلاحية
+tip: Put a check three days before every outside delivery in your calendar. || ضع في تقويمك متابعة قبل كل تسليم خارجي بثلاثة أيام.
+tip: Thank a partner who reports a problem early. You want the next early call, too. || اشكر الشريك الذي يبلغ عن مشكلة مبكرًا، فأنت تريد الاتصال المبكر القادم أيضًا.
+do sort: Who handles it? || من يتولى الأمر؟
+[a] Everyday coordination || التنسيق اليومي
+[b] The person with contract authority || صاحب صلاحية العقد
+a> Which file format do you need? || ما صيغة الملف المطلوبة؟
+b> The partner asks for an extra fee || يطلب الشريك أتعابًا إضافية
+a> Can room 2.05 come on Monday? || هل يمكن إرسال الغرفة 2.05 الاثنين؟
+b> The scope grows by one building || زاد النطاق بمقدار مبنى
+a> Who receives the next revision? || من يستلم الإصدار القادم؟
+q: An outside report is due on Thursday and your own issue is on Sunday. When do you ask for its status? || تقرير خارجي مستحق الخميس وإصدارك أنت الأحد. متى تسأل عن حالته؟
++ On Monday, while there is still time to react || الاثنين، بينما لا يزال هناك وقت للتصرف
+- On Thursday evening, because that is the agreed date || مساء الخميس لأنه الموعد المتفق عليه
+- On Sunday morning, when you begin to put the package together || صباح الأحد عندما تبدأ بتجميع الحزمة
+- Never, because partners dislike reminders || لا تسأل أبدًا لأن الشركاء لا يحبون التذكير
+? A check before the date leaves room for another solution. || المتابعة قبل الموعد تترك مجالًا لحل آخر.
+q: A laboratory says that it will be four days late. Which first answer helps most? || أبلغك المعمل بأنه سيتأخر أربعة أيام. أي رد أول أكثر فائدة؟
++ "What can you send on the old date, and what is missing?" || «ماذا يمكنكم إرساله في الموعد الأصلي؟ وما الناقص؟»
+- "This is not acceptable, and our client will hear about it today." || «هذا غير مقبول، وسيعرف العميل به اليوم.»
+- "No problem at all, just send everything when it is ready." || «لا مشكلة إطلاقًا، أرسلوا كل شيء عندما يجهز.»
+- "Then we will have to look for another laboratory." || «إذن سنبحث عن معمل آخر.»
+? A partial result often protects the next step. || النتيجة الجزئية كثيرًا ما تحمي الخطوة التالية.
+q: Two of your colleagues gave a supplier different dimensions. What do you do? || أعطى اثنان من زملائك المورد أبعادًا مختلفة. ماذا تفعل؟
++ Send one corrected sheet and name one contact || أرسل ورقة واحدة مصححة وحدد جهة اتصال واحدة
+- Let the supplier choose the dimension that seems more logical || اترك المورد يختار البعد الذي يبدو منطقيًا أكثر
+- Ask the supplier to call both colleagues before starting || اطلب من المورد الاتصال بالزميلين قبل البدء
+- Wait until the supplier notices the difference || انتظر حتى يلاحظ المورد الاختلاف
+? One source and one contact end the confusion on both sides. || مصدر واحد وجهة اتصال واحدة ينهيان الالتباس لدى الطرفين.
+m: What belongs on the one page that you agree with a partner? || ما الذي يُكتب في الصفحة التي تتفقان عليها؟
++ What the partner needs from you || ما يحتاجه الشريك منك
++ Format and date of the result || صيغة النتيجة وموعدها
+- Your opinion about the partner's last project || رأيك في آخر مشروع للشريك
+- Private phone numbers of the whole team || أرقام الهواتف الشخصية لكل الفريق
+? The page describes the work between you. Opinions and private data do not belong there. || الصفحة تصف العمل بينكما، ولا مكان فيها للآراء والبيانات الشخصية.
+apply: Choose one outside partner of your project. Write scope, your inputs, format, check date and contact on one page and confirm it with them. || اختر شريكًا خارجيًا في مشروعك. اكتب النطاق ومدخلاتك والصيغة وموعد المتابعة وجهة الاتصال في صفحة واحدة وأكدها معه.
+reflect: What is an outside partner waiting for from you right now? || ما الذي ينتظره منك شريك خارجي الآن؟
+take: Write both sides of the interface. || اكتب طرفي نقطة التلاقي.
+take: Check before the date, not on it. || تابع قبل الموعد وليس فيه.
+take: Money and contract go to the person with authority. || المال والعقد لصاحب الصلاحية.

@@ -1,7 +1,7 @@
 // The learning record: loading, saving, backups and records of every earlier release.
 import test from "node:test";
 import assert from "node:assert/strict";
-import {canIssueRecord,checksumString,lessonComplete,unitComplete,validateTextFields,validYoutubeId} from "../src/core/engine.mjs";
+import {applicationProblem,canIssueRecord,checksumString,lessonComplete,unitComplete,validateTextFields,validYoutubeId} from "../src/core/engine.mjs";
 import {recordFromLegacy} from "../src/core/idb.mjs";
 import {SCHEMA_VERSION,STORAGE_KEY,accountKey,backupPayload,freshState,loadState,recoverStorage,saveState,validateImport} from "../src/core/state.mjs";
 const copy=x=>JSON.parse(JSON.stringify(x)),TEXT="A specific workplace action with observed evidence and a clear adjustment for the next attempt.";
@@ -53,4 +53,9 @@ test("backup files written by releases 2.1 and 3.0 still open",()=>{
 });
 test("the split browser database of release 2.1 is rebuilt",()=>{
   const record=recordFromLegacy({metadata:{updatedAt:"t",deviceProfileId:"d",issues:[]},preferences:{language:"ar",reducedMotion:false,highContrast:false,theme:"dark"},profile:{name:"A"},lessonProgress:{},unitProgress:{"lead-trust":{readConfirmed:true}},notes:[{id:"n",text:"kept"}]}),s=validateImport(record);assert.equal(s.theme,"dark");assert.equal(s.unitProgress["lead-trust"].readConfirmed,true);assert.equal(s.notes[0].text,"kept");assert.equal(recordFromLegacy({}),null);
+});
+test("an application needs length and different words",()=>{
+  assert.equal(applicationProblem("too short"),"short");assert.equal(applicationProblem("a".repeat(120)),"words");assert.equal(applicationProblem("done done done ".repeat(10)),"words");
+  assert.equal(applicationProblem("I sent the door schedule on Sunday with one question for the contractor, and the answer came on the same day."),"");
+  assert.equal(applicationProblem("كتبت ثلاثة معايير للمدخل واتفقت عليها مع قائد الفريق قبل إصدار الرسومات يوم الثلاثاء، فلم نحتج إلى مراجعة ثانية."),"");
 });

@@ -393,3 +393,23 @@ group: people
 title: Soft skills || المهارات الشخصية
 meaning: Skills for working with people and managing yourself. || مهارات العمل مع الناس وإدارة الذات.
 lessons: connect-listen
+=== long-lead
+group: cost
+title: Long-lead item || بند طويل التوريد
+meaning: An item whose ordering, production and delivery take so long that it must be decided early. || بند يحتاج طلبه وتصنيعه وتوريده وقتًا طويلًا، لذلك يجب اتخاذ قراره مبكرًا.
+lessons: epp-procurement
+=== source-of-truth
+group: digital
+title: Single source of truth || مصدر واحد للمعلومة
+meaning: The one place where a fact is kept and corrected. Other places only link to it. || المكان الوحيد الذي تُحفظ فيه المعلومة وتُصحح، وترتبط به الأماكن الأخرى.
+lessons: dig-systems
+=== erp
+group: digital
+title: ERP || نظام ERP
+meaning: Enterprise resource planning: software that joins finance, contracts, hours and purchasing in one system. || تخطيط موارد المؤسسة: برنامج يجمع المالية والعقود والساعات والمشتريات في نظام واحد.
+lessons: dig-systems
+=== crm
+group: digital
+title: CRM || نظام CRM
+meaning: Customer relationship management: software for contacts, inquiries and offers. || إدارة علاقات العملاء: برنامج لجهات الاتصال والاستفسارات والعروض.
+lessons: dig-systems

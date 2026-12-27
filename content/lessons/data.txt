@@ -444,3 +444,68 @@ apply: Turn one table into a one-minute story with fact, effect, action, limit. 
 reflect: Which important number do you know that has never led to action? || أي رقم مهم تعرفه ولم يؤدِّ إلى إجراء؟
 take: What, so what, now what. || ماذا ولماذا يهم وما العمل.
 take: Show the limits yourself. || اعرض الحدود بنفسك.
+
+=== dat-decide
+title: Decide with data and know its limits || قرّر بالبيانات واعرف حدودها
+summary: Begin with the decision, agree what would change your mind, then look at the numbers. || ابدأ بالقرار، واتفق على ما قد يغيّر رأيك، ثم انظر إلى الأرقام.
+level: L3
+skills: data-literacy problem-solving
+pre: dat-cause
+keys: data-driven decision making evidence data culture responsible sharing اتخاذ القرار بالبيانات مؤسسة تعتمد على البيانات دليل مشاركة البيانات
+goal: Name the decision before you collect numbers || تحديد القرار قبل جمع الأرقام
+goal: Combine data, experience and risk in one recommendation || الجمع بين البيانات والخبرة والمخاطر في توصية واحدة
+goal: Share results without exposing people || مشاركة النتائج دون كشف الأشخاص
+why: Numbers that arrive after the decision only decorate it. || الأرقام التي تصل بعد القرار ليست إلا زينة له.
+case: The office considers checking all drawings twice. One side says that it is slow, the other that it prevents rework. Both have opinions and nobody has numbers. || يفكر المكتب في مراجعة كل الرسومات مرتين. يقول طرف إنها بطيئة، ويقول الآخر إنها تمنع إعادة العمل. الكل لديه رأي ولا أحد لديه أرقام.
+learn: A data-driven team does not let numbers decide alone. It asks four questions. Which decision is open? What would we do if the result is high, and what if it is low? Which data is good enough? What do the numbers not show? If every result leads to the same action, you do not need the analysis. || الفريق الذي يعتمد على البيانات لا يترك القرار للأرقام وحدها، بل يسأل أربعة أسئلة. ما القرار المطروح؟ ماذا سنفعل إذا كانت النتيجة مرتفعة وماذا لو كانت منخفضة؟ ما البيانات الكافية؟ وما الذي لا تظهره الأرقام؟ وإذا كانت كل النتائج تقود إلى الإجراء نفسه فلا حاجة إلى التحليل.
+idea: Write down before the analysis which result would change your mind. || اكتب قبل التحليل النتيجة التي قد تغيّر رأيك.
+idea: If a decision can be reversed, good data today is better than perfect data in three months. || إذا كان الرجوع عن القرار ممكنًا فالبيانات الجيدة اليوم أفضل من المثالية بعد ثلاثة أشهر.
+idea: Experience explains numbers, and numbers test experience. || الخبرة تفسر الأرقام، والأرقام تختبر الخبرة.
+idea: Share results about people as groups, for a stated reason and with those who need them. || شارك النتائج عن الأشخاص كمجموعات ولسبب معلن ومع من يحتاجها فقط.
+step: Write the decision, the options and the date. || اكتب القرار والبدائل والموعد.
+step: Choose two or three measures and a limit for each. || اختر مقياسين أو ثلاثة وحدًّا لكل منها.
+step: Check source, period and missing cases. || راجع المصدر والفترة والحالات الناقصة.
+step: Recommend one option and name the main uncertainty. || أوصِ ببديل واحد واذكر أهم نقطة غير مؤكدة.
+step: Set the day on which you will check the effect. || حدد اليوم الذي ستراجع فيه الأثر.
+weak: "The data shows that a second check is useful. Please see the 14 charts attached." || «توضح البيانات أن المراجعة الثانية مفيدة. مرفق 14 رسمًا بيانيًا.»
+strong: "Decision: a second check for structural openings only. In 20 packages, 31 of 38 late clashes were there. It costs three hours per package. Uncertain: all packages came from one project. We look again in May." || «القرار: مراجعة ثانية للفتحات الإنشائية فقط. في 20 حزمة كان هناك 31 من 38 تعارضًا متأخرًا. التكلفة ثلاث ساعات لكل حزمة. غير المؤكد: كل الحزم من مشروع واحد. نراجع مرة أخرى في مايو.»
+diff: Fourteen charts leave the work to the reader. The strong version gives a decision, its reason, its price, its weak point and a date. || أربعة عشر رسمًا تترك العمل للقارئ. أما النسخة القوية فتعطي القرار وسببه وتكلفته ونقطة ضعفه وموعد مراجعته.
+mistake: Searching until one number supports the opinion you already had || البحث حتى تجد رقمًا يدعم رأيك السابق
+mistake: Comparing people when the question was about a process || مقارنة الأشخاص بينما السؤال عن طريقة العمل
+tip: Let a colleague who disagrees read the analysis first. || دع زميلًا يخالفك الرأي يقرأ التحليل أولًا.
+tip: "We do not know yet" is a valid result. Write it down. || «لا نعرف بعد» نتيجة صحيحة، فاكتبها.
+do order: Put the steps of a decision with data in order. || رتّب خطوات القرار المبني على البيانات.
+> Name the decision and the options || تحديد القرار والبدائل
+> Agree which result would change your mind || الاتفاق على النتيجة التي قد تغيّر الرأي
+> Check whether the data is good enough || التأكد من أن البيانات كافية
+> Recommend one option with its uncertainty || التوصية ببديل واحد مع ذكر غير المؤكد
+> Look at the effect on a fixed date || مراجعة الأثر في موعد محدد
+q: Which question comes first? || أي سؤال يأتي أولًا؟
++ What will we do differently, depending on the result? || ماذا سنفعل بشكل مختلف حسب النتيجة؟
+- Which chart type looks most convincing on a slide? || أي نوع من الرسوم يبدو أكثر إقناعًا على الشريحة؟
+- How much data can we get out of all our systems? || ما كمية البيانات التي يمكن استخراجها من كل أنظمتنا؟
+- Which tool do we have to buy for the analysis? || ما الأداة التي يجب شراؤها للتحليل؟
+? Without a possible action the analysis changes nothing. || دون إجراء ممكن لا يغيّر التحليل شيئًا.
+q: The result contradicts the experience of a senior engineer. What is best? || تتعارض النتيجة مع خبرة مهندس أول. ما الأفضل؟
++ Look together at cases that explain the difference || راجعا معًا حالات تفسر الاختلاف
+- Follow the numbers, because experience is only an opinion || اتبع الأرقام لأن الخبرة مجرد رأي
+- Follow the engineer, because numbers are often wrong || اتبع المهندس لأن الأرقام كثيرًا ما تخطئ
+- Take the average of both views and continue || خذ متوسط الرأيين وأكمل
+? A contradiction often reveals a missing case or a hidden condition. || كثيرًا ما يكشف التناقض حالة ناقصة أو شرطًا خفيًا.
+q: You analyzed errors in drawings. Which names belong in the report for the whole office? || حللت أخطاء الرسومات. أي أسماء توضع في التقرير الموجه للمكتب كله؟
++ None; show types of errors and stages || لا أسماء؛ اعرض أنواع الأخطاء ومراحلها
+- The three people with the highest number of errors || أكثر ثلاثة أشخاص في عدد الأخطاء
+- All names, so that everybody can learn from them || كل الأسماء حتى يتعلم الجميع منها
+- Only the names of people who have left the company || أسماء من تركوا الشركة فقط
+? The goal is a better process. Names create fear and hide the next error. || الهدف طريقة عمل أفضل. ذكر الأسماء يسبب الخوف ويخفي الخطأ التالي.
+m: When is a quick decision with incomplete data reasonable? || متى يكون القرار السريع ببيانات غير مكتملة معقولًا؟
++ It can be reversed at low cost || عندما يمكن الرجوع عنه بتكلفة قليلة
++ Waiting costs more than a small mistake || عندما تكلف مدة الانتظار أكثر من خطأ صغير
+- It concerns structural safety || عندما يخص السلامة الإنشائية
+- The contract asks for verified values || عندما يطلب العقد قيمًا متحققًا منها
+? Small, reversible decisions may be quick. Safety and contract duties need complete evidence. || القرارات الصغيرة القابلة للرجوع قد تكون سريعة، أما السلامة والتزامات العقد فتحتاج دليلًا كاملًا.
+apply: Take one open decision in your team. Write the options, two measures and the result that would change your mind. Show it to the person who decides and record the answer. || اختر قرارًا مفتوحًا في فريقك. اكتب البدائل ومقياسين والنتيجة التي قد تغيّر رأيك. اعرضه على صاحب القرار وسجّل رده.
+reflect: When did a number last change your opinion? || متى غيّر رقم رأيك آخر مرة؟
+take: Decision first, data second. || القرار أولًا ثم البيانات.
+take: Say what would change your mind. || اذكر ما قد يغيّر رأيك.
+take: Numbers support responsibility. They do not replace it. || الأرقام تدعم المسؤولية ولا تحل محلها.

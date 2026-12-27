@@ -1,0 +1,42 @@
+# Database upgrades
+
+## What happens at start-up
+
+1. The service reads the version of the file (`PRAGMA user_version`).
+2. If it is older, a complete copy is written first: `kad-elevate.before-v7.sqlite` in the same folder.
+3. Every missing step runs once, each in its own transaction. If a step fails, it leaves no trace and the service does not start.
+4. If the file is newer than the program, the service refuses to start.
+
+| Version | Release | Content |
+|---|---|---|
+| 1 | 3.0 | Department and career stage, one open assignment per person and lesson |
+| 2 | 4.0 | Eight roles, settings, notifications, profile fields |
+| 3 | 4.0 | Tests on the server, verified skills, shared plans, certificates, external certificates, feedback |
+| 4 | 4.0 | Onboarding, mentoring, workshops |
+| 5 | 4.0 | Company articles with versions, searchable documents |
+| 6 | 4.0 | Content studio with versions |
+| 7 | 4.0 | Ideas, AI usage without texts |
+
+No step removes or renames a table or column. The test `tests/migrations.test.mjs` upgrades a real database of release 3.0 and compares every record.
+
+**Roles.** Administrators of 3.0 become administrator and HR. Managers stay managers. Everybody else is an employee.
+
+## Going back
+
+The safe way is:
+
+1. Stop the service.
+2. Put `kad-elevate.before-v7.sqlite` in place of `kad-elevate.sqlite` and delete the files that end in `-wal` and `-shm`.
+3. Start release 3.0.
+
+Work saved after the upgrade is not in that copy.
+
+Release 3.0 can also open a database of version 7, because nothing was removed. Signing in, reading and saving progress were tested. It ignores the new tables, and accounts created or changed with it do not receive roles of 4.0. Use this only to bridge a short time.
+
+## Adding a step
+
+Add a function to the end of `MIGRATIONS` in `backend/migrations.mjs`. Only add tables, columns or indexes. Extend `tests/migrations.test.mjs`, and add new tables that hold personal data to `PERSONAL` in `backend/routes/admin.mjs`; a test fails when one is forgotten.
+
+## Records in the browser
+
+The browser record has its own version. Records and backup files of releases 1 to 3 are upgraded when they are opened: completed lessons, scores, applications, notes, saved items, cases and ratings are kept. A half-finished quiz of release 3.0 starts again, because its questions changed.

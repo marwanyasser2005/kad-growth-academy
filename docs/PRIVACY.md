@@ -1,0 +1,53 @@
+# Privacy
+
+**Proposed text. The company and its legal adviser must review and complete it before use.** It describes how the software works. It is no statement of compliance with Egypt's Personal Data Protection Law, the UAE data protection law, GDPR or any other rule.
+
+## What is stored, and where
+
+| Data | Personal mode | Team mode | Who can see it |
+|---|---|---|---|
+| Completed lessons, scores, dates | Browser | Also server | You, your manager, the head of your department, HR |
+| Text of an application inside a lesson | Browser | Also server | You. Others only if you share it as evidence |
+| Notes, reflections, drafts, self-ratings, filled templates, own prompts | Browser | Browser only | You |
+| Goals and development plan | Browser | Server only while you share them | You and your manager |
+| Evidence that you share | – | Server | You, your manager, the head, HR |
+| Verified skills, reviews, certificates | – | Server | You, your manager, the head, HR |
+| Mentoring notes | – | Server | The two people of the pair |
+| Articles, ideas | – | Server | The audience that the page names |
+| Name, work email, department, stage, manager | Browser (name and department only) | Server | Administrators, HR, your manager. Colleagues only if you appear in the directory by your own choice |
+| Sign-in time, network address and browser type | – | Server | Administrators see sign-in times and the network address of failed attempts |
+| AI requests | – | Time, tool and size, no text. If you report an answer, the question and the answer are stored, too | Administrators see totals and reported answers |
+
+## What never happens
+
+- No advertising, tracking or external analytics.
+- No automatic decision about pay, promotion, discipline or dismissal, and no ranking of employees.
+- No contact with YouTube before somebody presses Play.
+- No message to an AI service unless the company has connected one and the person presses Send.
+
+## Small groups
+
+Analytics combine departments with fewer than five people. A head sees an average skill level only for five or more people. HR can see named rows, because it supports people with their learning.
+
+## Your rights in the software
+
+- **Copy.** Settings gives you your browser record and, in Team mode, everything the server holds about you.
+- **Correction.** You change your own texts. HR or the administrator corrects names, department and stage.
+- **Removal.** You delete the browser record yourself. An administrator can erase the server data of a deactivated account. Company articles stay without your name. The audit log keeps an anonymous entry. Backups keep the data until they are deleted.
+- **Notice.** When an administrator downloads your data, you receive a notification.
+
+## Shared computers
+
+Sign out and choose to remove the local copy. Otherwise the record stays in that browser until the next sign-in of the same person, and other people with access to the same browser profile could read it.
+
+## The company must decide
+
+- [ ] Purpose and legal basis, and how employees are informed
+- [ ] Contact person for privacy
+- [ ] How long records, audit log and backups are kept. The software deletes read notifications after 180 days and expired sessions; everything else stays until somebody deletes it
+- [ ] Who receives the roles HR and administrator
+- [ ] Location of the server and of backups
+- [ ] Contract with an AI provider, if one is connected
+- [ ] What happens to the data of people who leave
+
+The contact and the approved text can be entered in **Administration → Company** and then appear on the privacy page.

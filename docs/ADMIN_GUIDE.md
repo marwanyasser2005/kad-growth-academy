@@ -1,0 +1,88 @@
+# دليل مسؤول النظام والموارد البشرية
+
+[English version below](#administrator-guide)
+
+## الأدوار
+
+كل شخص «موظف» تلقائيًا، ويمكن إضافة أكثر من دور له. امنح أقل دور يكفي للعمل.
+
+| الدور | ماذا يضيف؟ |
+|---|---|
+| مرشد | يظهر كمرشد ويسجل جلسات الإرشاد |
+| مدير | يرى تعلم من يتبعونه مباشرة، ويكلّف ويراجع الأدلة ويتحقق من المهارات |
+| رئيس قسم | مثل المدير لكل القسم، مع التحليلات وقرارات الأفكار |
+| كاتب محتوى | يكتب الدروس في استوديو المحتوى |
+| مراجع محتوى | يراجع الدروس والمقالات ويعتمدها |
+| الموارد البشرية والتعلم | كل الأشخاص والتقارير والنشر والورش والوثائق وبيانات الشركة |
+| مسؤول النظام | الحسابات والإعدادات الفنية وسجل التدقيق، ولا يرى نصوص التعلم |
+
+## أول يوم
+
+1. أنشئ الحساب الأول بالأمر `npm run team:bootstrap`، ثم غيّر كلمة المرور المؤقتة.
+2. **إدارة النظام ← الشركة**: الترحيب وجهات الاتصال والمواعيد والسياسات (بروابط `https`) ونص الخصوصية بعد اعتماده.
+3. **إدارة النظام ← الأقسام**: عدّل الأسماء، وأخفِ ما لا يوجد لديكم، وأضف الناقص، وأكد ما راجعته الإدارة. يظهر أي قسم غير مؤكد كاقتراح.
+4. **إدارة النظام ← مستهدفات المهارات**: اعتمد مستوى كل مهارة لكل مرحلة، أو اترك الاقتراح.
+5. **إدارة النظام ← الأشخاص والأدوار**: أضف الأشخاص أو استورد ملف CSV.
+6. **إدارة النظام ← الميزات والذكاء الاصطناعي**: أوقف ما لا تريدونه الآن، مثل الإرشاد أو الأفكار.
+
+## استيراد الأشخاص
+
+ملف CSV بترميز UTF-8، السطر الأول فيه أسماء الأعمدة، وبحد أقصى 300 شخص في المرة:
+
+```csv
+name,email,title,department,stage,manager,roles
+Example Person,person@example.com,Architect,architecture,senior,lead@example.com,
+Example Lead,lead@example.com,Head of Architecture,architecture,department-manager,,manager head
+```
+
+`department` و`stage` هما الرمز المختصر الظاهر في الصفحة. بعد الاستيراد تظهر كلمات المرور المؤقتة **مرة واحدة**، فانسخ القائمة وسلّم كل كلمة لصاحبها بطريقة آمنة ولا تحتفظ بها. لا ترسل المنصة أي بريد.
+
+## أعمال متكررة
+
+| المطلوب | المكان |
+|---|---|
+| نسي شخص كلمة المرور | الأشخاص والأدوار ← المزيد ← إعادة كلمة المرور |
+| جهاز مفقود | الأشخاص والأدوار ← المزيد ← تسجيل الخروج من كل الأجهزة |
+| ترك شخص العمل | المزيد ← إيقاف الحساب. تبقى سجلاته ولا يستطيع الدخول |
+| طلب نسخة من البيانات أو محوها | المزيد ← تنزيل البيانات الشخصية أو محوها. يصل الشخص إشعار بالتنزيل. المحو نهائي ويتطلب إيقاف الحساب أولًا |
+| من فعل ماذا | سجل التدقيق، ويمكن تصديره |
+
+راجع قائمة المسؤولين كل ثلاثة أشهر، وأبقِ مسؤولَين اثنين على الأقل.
+
+## استوديو المحتوى
+
+كل درس يمر بخمس حالات: مسودة ← قيد المراجعة ← معتمد ← منشور ← مؤرشف.
+
+- افتح أي درس لتعديله، أو أنشئ درسًا جديدًا. الأصل محفوظ دائمًا ويمكن الرجوع إليه.
+- لا يستطيع الكاتب اعتماد عمله، والنشر للموارد البشرية.
+- قبل الإرسال تظهر قائمة بما ينقص: لغة، أو سؤال، أو شرح.
+- يبقى سجل من أكملوا الدرس عند تعديله أو أرشفته.
+- بلاغات الموظفين تظهر في الاستوديو، ويصل ردك إلى صاحب البلاغ.
+
+## التقارير
+
+في **التحليلات** اختر الفترة والقسم والمرحلة والأكاديمية، ثم نزّل CSV أو Excel أو اطبع. تعريف كل رقم مكتوب أسفل الصفحة. تُجمع الأقسام الأقل من 5 أشخاص معًا. لا يوجد ترتيب للموظفين، ولا تستخدم الأرقام لقرارات الأجر أو الترقية أو الجزاء.
+
+## الوثائق والذكاء الاصطناعي
+
+الاثنان اختياريان ويحتاجان موافقة الشركة أولًا. اقرأ [AI_INTEGRATION.md](AI_INTEGRATION.md) قبل رفع أي وثيقة حقيقية.
+
+---
+
+# Administrator guide
+
+**Roles.** Everybody is an employee. Add mentor, manager, head of department, author, reviewer, HR and learning, or administrator as needed, and give the smallest role that is enough.
+
+**First day.** Create the first account with `npm run team:bootstrap`. In Administration fill in the company text, check departments and skill targets, add or import people, and switch off features that you do not need yet.
+
+**Import.** A UTF-8 CSV file with the columns shown above, 300 people at most each time. Temporary passwords appear once. Copy the list, hand each one over safely and do not keep it. The academy sends no email.
+
+**People.** *More* next to a name gives a temporary password, ends all sessions, downloads the data of a person (who is told about it) or erases a deactivated account for good. Deactivating keeps the records.
+
+**Content studio.** Draft → review → approved → published → archived. The author cannot approve their own work, and HR publishes. Problems are listed before sending. Versions can be restored, and completion records stay.
+
+**Reports.** Filter, then download CSV or Excel, or print. Definitions stand below the figures. Departments with fewer than five people are combined. There is no ranking of people.
+
+**Every three months.** Review who is administrator, restore a backup as a test, and look at failed sign-ins in the audit log.
+
+**Technical work.** [DEPLOYMENT.md](DEPLOYMENT.md), [BACKUP_AND_RESTORE.md](BACKUP_AND_RESTORE.md), [SECURITY.md](SECURITY.md).

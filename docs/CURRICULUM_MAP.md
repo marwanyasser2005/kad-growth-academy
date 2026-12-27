@@ -2,20 +2,20 @@
 
 This file is written by `npm run curriculum` from the content folder. Do not edit it by hand.
 
-12 academies, 155 lessons, 39.0 hours, 547 lesson questions. Every lesson has ideas, a worked situation, a weak and a better example, steps, an activity, a check, a task at work and three points to remember, in Arabic and English.
+12 academies, 160 lessons, 40.3 hours, 567 lesson questions. Every lesson has ideas, a worked situation, a weak and a better example, steps, an activity, a check, a task at work and three points to remember, in Arabic and English.
 
 Levels: L1 foundation, L2 application, L3 independent practice, L4 advanced. **S** marks a lesson that a technical specialist of the company must review before it is used as guidance for project work.
 
 | Code | Academy | Modules | Lessons | Hours | Questions |
 | --- | --- | --- | --- | --- | --- |
-| SOFT | Soft skills essentials · أساسيات المهارات الشخصية | 5 | 28 | 7.0 | 112 |
+| SOFT | Soft skills essentials · أساسيات المهارات الشخصية | 5 | 29 | 7.3 | 116 |
 | LDR | Leadership and management · القيادة والإدارة | 4 | 15 | 3.8 | 59 |
-| DIG | Digital transformation · التحول الرقمي | 6 | 21 | 5.3 | 65 |
+| DIG | Digital transformation · التحول الرقمي | 6 | 22 | 5.5 | 69 |
 | AI | AI essentials · أساسيات الذكاء الاصطناعي | 5 | 22 | 5.6 | 68 |
 | AIE | AI for engineering and architecture · الذكاء الاصطناعي للهندسة والعمارة | 3 | 10 | 2.5 | 30 |
-| EPP | Engineering professional practice · الممارسة المهنية الهندسية | 5 | 16 | 4.0 | 68 |
-| PMD | Project management and delivery · إدارة المشروعات والتسليم | 4 | 13 | 3.3 | 47 |
-| DAT | Data literacy and analytics · الثقافة في البيانات والتحليل | 2 | 8 | 2.0 | 24 |
+| EPP | Engineering professional practice · الممارسة المهنية الهندسية | 5 | 17 | 4.3 | 72 |
+| PMD | Project management and delivery · إدارة المشروعات والتسليم | 4 | 14 | 3.5 | 51 |
+| DAT | Data literacy and analytics · الثقافة في البيانات والتحليل | 2 | 9 | 2.3 | 28 |
 | SEC | Cybersecurity and digital responsibility · الأمن السيبراني والمسؤولية الرقمية | 2 | 6 | 1.5 | 18 |
 | BIZ | Business and client excellence · التميز في الأعمال وخدمة العميل | 2 | 6 | 1.5 | 20 |
 | INV | Innovation and continuous improvement · الابتكار والتحسين المستمر | 2 | 7 | 1.8 | 27 |
@@ -31,6 +31,7 @@ Communicate, influence, collaborate and manage yourself in a multidisciplinary o
 | --- | --- | --- | --- | --- | --- |
 | `connect-listen` | Listen to understand · الاستماع للفهم | L1 | 15 | Listening and relationships |  |
 | `soft-speaking` | Speak so people act · تحدّث بحيث يتصرف الناس | L1 | 15 | Writing and speaking clearly |  |
+| `soft-nonverbal` | What your voice, face and body say · ماذا يقول صوتك ووجهك وجسدك | L1 | 16 | Presenting and influencing, Writing and speaking clearly |  |
 | `soft-email` | Write emails that get answers · اكتب بريدًا يحصل على رد | L1 | 16 | Writing and speaking clearly, Client and service excellence |  |
 | `connect-updates` | Write decision-ready updates · كتابة تحديثات تساعد على القرار | L1 | 15 | Writing and speaking clearly |  |
 | `connect-meetings` | Design useful meetings · تصميم اجتماعات مفيدة | L2 | 15 | Writing and speaking clearly, Teamwork and conflict |  |
@@ -128,6 +129,7 @@ Work digitally, improve processes, automate safely and plan change that lasts.
 | `dig-meaning` | What digital transformation really means · المعنى الحقيقي للتحول الرقمي | L1 | 15 | Digital transformation |  |
 | `dig-maturity` | How digital are we today? · ما مستوى نضجنا الرقمي اليوم؟ | L2 | 15 | Digital transformation, Process improvement |  |
 | `dig-cloud` | Cloud, sync and access · السحابة والمزامنة والصلاحيات | L1 | 15 | Digital collaboration, Security awareness |  |
+| `dig-systems` | Which system holds what · أي نظام يحفظ أي معلومة | L1 | 16 | Digital transformation, Digital collaboration |  |
 
 **2. Digital productivity · الإنتاجية الرقمية**
 
@@ -280,6 +282,7 @@ From brief to handover: stages, coordination, checking, cost, tender, site and e
 | `craft-cost` | Design to cost and buildability · التصميم وفق التكلفة وقابلية التنفيذ | L3 | 15 | Cost, quantities and tender, Brief and design stages | S |
 | `epp-boq` | Read and check a BOQ · قراءة جدول الكميات ومراجعته | L2 | 15 | Cost, quantities and tender, Checking and quality | S |
 | `craft-tender` | Prepare consistent tender documents · إعداد مستندات طرح متسقة | L3 | 15 | Cost, quantities and tender, Checking and quality | S |
+| `epp-procurement` | Procurement: from specification to delivery · المشتريات: من المواصفة إلى التوريد | L2 | 16 | Cost, quantities and tender, Planning and control | S |
 
 **4. Construction and handover · التنفيذ والتسليم**
 
@@ -317,6 +320,7 @@ Start, plan, control and close projects with facts, not hope.
 | `pm-resources` | Hours, fees and budget · الساعات والأتعاب والميزانية | L3 | 15 | Planning and control, Commercial awareness |  |
 | `pm-risk` | Risks and issues · المخاطر والمشكلات | L2 | 15 | Risk, scope and change |  |
 | `pm-quality` | Plan quality into the project · تخطيط الجودة داخل المشروع | L3 | 15 | Checking and quality, Planning and control |  |
+| `pm-vendors` | Work with vendors and subconsultants · العمل مع الموردين والاستشاريين الفرعيين | L2 | 16 | Planning and control, Client and service excellence |  |
 
 **3. Control and deliver · المتابعة والتسليم**
 
@@ -355,6 +359,7 @@ Read numbers correctly, choose useful measures and tell a clear story.
 | `dat-charts` | Choose and draw honest charts · اختر رسومًا بيانية صادقة | L2 | 15 | Charts and reporting |  |
 | `dat-dashboards` | Dashboards and Power BI basics · لوحات المتابعة وأساسيات Power BI | L3 | 15 | Charts and reporting, Spreadsheets and data tools |  |
 | `dat-story` | Tell the story in the numbers · اروِ قصة الأرقام | L3 | 15 | Charts and reporting, Presenting and influencing |  |
+| `dat-decide` | Decide with data and know its limits · قرّر بالبيانات واعرف حدودها | L3 | 16 | Data literacy, Thinking and problem solving |  |
 
 ## SEC · Cybersecurity and digital responsibility · الأمن السيبراني والمسؤولية الرقمية
 
@@ -446,11 +451,11 @@ Understand a design consultancy, settle in fast and use your mentor well.
 | BIM & Digital Engineering · نمذجة معلومات البناء والهندسة الرقمية | Proposed | Digital engineering and BIM; Coordination and information; Automation; Checking and quality | Control revisions and files; Coordinate across disciplines; BIM for everyone; Exchange models and map data; Review designs digitally; Check before you issue | Decide what to automate; How systems talk: APIs; Keep an automation healthy | AI and scripts for BIM work; Read documents with AI: OCR and extraction; Agents and AI workflows |
 | Infrastructure · البنية التحتية | Published | Coordination and information; Digital engineering and BIM; Checking and quality; Risk, scope and change | Control revisions and files; Coordinate across disciplines; Read and check a BOQ; Prepare consistent tender documents; Support the site professionally; Control design changes | Exchange models and map data; Spreadsheets you can trust; BIM for everyone | Extract requirements from specifications; Compare document revisions; Quantities and BOQ extraction |
 | Site Supervision · الإشراف على التنفيذ | Published | Site and construction support; Checking and quality; Writing and speaking clearly; Ethics, safety and sustainability | Support the site professionally; Site observations and non-conformance; Submittals, shop drawings, transmittals; Practice with integrity and safety; Handover and close-out; Control revisions and files | Name and organize files; Edit together without chaos; Review designs digitally | Site reports and coordination minutes; Draft RFIs and replies; Compare document revisions |
-| Project Management · إدارة المشروعات | Published | Planning and control; Risk, scope and change; Writing and speaking clearly; Client and service excellence | Start a project well; Break the work down; Schedule and critical path; Risks and issues; Align client and scope; Report progress that leads to decisions | Edit together without chaos; Forms and approval flows; Dashboards and Power BI basics | Risk and progress support; Summaries, minutes and action items; Site reports and coordination minutes |
+| Project Management · إدارة المشروعات | Published | Planning and control; Risk, scope and change; Writing and speaking clearly; Client and service excellence | Start a project well; Break the work down; Schedule and critical path; Risks and issues; Align client and scope; Report progress that leads to decisions; Work with vendors and subconsultants | Edit together without chaos; Forms and approval flows; Dashboards and Power BI basics | Risk and progress support; Summaries, minutes and action items; Site reports and coordination minutes |
 | Planning & Scheduling · التخطيط والجدولة | Proposed | Planning and control; Risk, scope and change; Charts and reporting; Spreadsheets and data tools | Break the work down; Schedule and critical path; Hours, fees and budget; Report progress that leads to decisions; Handle delays; Planning tools: from list to Primavera | Spreadsheets you can trust; Clean data once, refresh forever; Choose and draw honest charts | Risk and progress support; Spreadsheet help from AI; Reports, presentations and planning |
-| Quantity Surveying & Cost · حصر الكميات وإدارة التكلفة | Proposed | Cost, quantities and tender; Spreadsheets and data tools; Data literacy; Checking and quality | Read and check a BOQ; Design to cost and buildability; Prepare consistent tender documents; Control design changes; Hours, fees and budget; Commercial awareness | Spreadsheets you can trust; Clean data once, refresh forever; Collect clean data | Quantities and BOQ extraction; Spreadsheet help from AI; Compare document revisions |
+| Quantity Surveying & Cost · حصر الكميات وإدارة التكلفة | Proposed | Cost, quantities and tender; Spreadsheets and data tools; Data literacy; Checking and quality | Read and check a BOQ; Design to cost and buildability; Prepare consistent tender documents; Procurement: from specification to delivery; Control design changes; Hours, fees and budget; Commercial awareness | Spreadsheets you can trust; Clean data once, refresh forever; Collect clean data | Quantities and BOQ extraction; Spreadsheet help from AI; Compare document revisions |
 | Contracts · العقود | Proposed | Risk, scope and change; Commercial awareness; Writing and speaking clearly; Negotiation | Align client and scope; Control design changes; Commercial awareness; Handle delays; Negotiate interests; Prepare consistent tender documents | Name and organize files; Forms and approval flows; Edit together without chaos | Extract requirements from specifications; Review, approve and record; Compare document revisions |
-| Tendering & Procurement · الطرح والمشتريات | Proposed | Cost, quantities and tender; Checking and quality; Writing and speaking clearly; Ethics, safety and sustainability | Prepare consistent tender documents; Read and check a BOQ; Practice with integrity and safety; Design to cost and buildability; Write proposals that win; Submittals, shop drawings, transmittals | Name and organize files; Spreadsheets you can trust; Forms and approval flows | Find project knowledge again; Quantities and BOQ extraction; Extract requirements from specifications |
+| Tendering & Procurement · الطرح والمشتريات | Proposed | Cost, quantities and tender; Checking and quality; Writing and speaking clearly; Ethics, safety and sustainability | Prepare consistent tender documents; Procurement: from specification to delivery; Read and check a BOQ; Practice with integrity and safety; Design to cost and buildability; Write proposals that win; Submittals, shop drawings, transmittals | Name and organize files; Spreadsheets you can trust; Forms and approval flows | Find project knowledge again; Quantities and BOQ extraction; Extract requirements from specifications |
 | Quality Assurance & Control · ضمان الجودة وضبطها | Proposed | Checking and quality; Process improvement; Coordination and information; Data literacy | Check before you issue; Plan quality into the project; Site observations and non-conformance; Run a design review; Find contributing causes; Review the decision | Map how work really happens; Measure an improvement honestly; Review designs digitally | Review, approve and record; Compare document revisions; Judge and improve AI answers |
 | Document Control · ضبط المستندات | Proposed | Coordination and information; Digital collaboration; Checking and quality; Security awareness | Control revisions and files; Close the feedback loop; Submittals, shop drawings, transmittals; Design the handover; Check before you issue; Handover and close-out | Name and organize files; Edit together without chaos; Forms and approval flows | Compare document revisions; Read documents with AI: OCR and extraction; What may I put into an AI tool? |
 | Real Estate & Urban Economics · الاستشارات العقارية والاقتصاد الحضري | Published | Data literacy; Charts and reporting; Commercial awareness; Presenting and influencing | What a number really tells you; Averages, spread and trends; Correlation is not cause; Tell the story in the numbers; Commercial awareness; Present a recommendation | Spreadsheets you can trust; Clean data once, refresh forever; Dashboards and Power BI basics | Research with sources; Spreadsheet help from AI; Reports, presentations and planning |
@@ -458,9 +463,9 @@ Understand a design consultancy, settle in fast and use your mentor well.
 | Human Resources · الموارد البشرية | Proposed | Coaching and feedback; Client and service excellence; Security awareness; Writing and speaking clearly | Improve internal service; Coach for ownership; Handle a performance problem; Get the most from a mentor; Share client files safely; Motivate and recognize people | Forms and approval flows; Name and organize files; Choose measures that matter | What may I put into an AI tool?; Write and rewrite with AI; Review, approve and record |
 | Finance & Accounting · المالية والمحاسبة | Proposed | Spreadsheets and data tools; Data literacy; Security awareness; Client and service excellence | Verify unusual requests; Improve internal service; Collect clean data; Choose measures that matter; Commercial awareness; Hours, fees and budget | Spreadsheets you can trust; Clean data once, refresh forever; Forms and approval flows | Spreadsheet help from AI; What may I put into an AI tool?; Reports, presentations and planning |
 | Administration & Business Support · الإدارة والخدمات المساندة | Published | Client and service excellence; Digital collaboration; Writing and speaking clearly; Managing yourself | Improve internal service; Write emails that get answers; Listen to understand; Choose priorities; Verify unusual requests; Professional conduct every day | Control your inbox and calendar; Name and organize files; Forms and approval flows | Write and rewrite with AI; Summaries, minutes and action items; Translate and work in two languages |
-| Information Technology · تقنية المعلومات | Proposed | Security awareness; Automation; Client and service excellence; Digital transformation | When something goes wrong; Devices, updates and remote work; Share client files safely; Improve internal service; Lead adoption; Cloud, sync and access | How systems talk: APIs; Keep an automation healthy; Decide what to automate | Agents and AI workflows; Instructions hidden in documents; Is this AI idea worth it? |
+| Information Technology · تقنية المعلومات | Proposed | Security awareness; Automation; Client and service excellence; Digital transformation | When something goes wrong; Devices, updates and remote work; Share client files safely; Which system holds what; Improve internal service; Lead adoption; Cloud, sync and access | How systems talk: APIs; Keep an automation healthy; Decide what to automate | Agents and AI workflows; Instructions hidden in documents; Is this AI idea worth it? |
 | AI & Digital Transformation · الذكاء الاصطناعي والتحول الرقمي | Proposed | Digital transformation; Automation; Responsible AI; Process improvement | Map how work really happens; Measure an improvement honestly; Build a digital roadmap; Write a digital business case; Lead adoption; Find a problem worth solving | Decide what to automate; How systems talk: APIs; Keep an automation healthy | Agents and AI workflows; Asking your own documents: RAG; Is this AI idea worth it? |
-| Executive Management · الإدارة التنفيذية | Proposed | Strategy and change; Commercial awareness; Digital transformation; Leading people | Translate strategy; Lead systems that scale; Build leadership capacity; Lead through uncertainty and crisis; Commercial awareness; Tell the story in the numbers | Build a digital roadmap; Write a digital business case; How digital are we today? | Is this AI idea worth it?; Review, approve and record; Lead your team into AI |
+| Executive Management · الإدارة التنفيذية | Proposed | Strategy and change; Commercial awareness; Digital transformation; Leading people | Translate strategy; Decide with data and know its limits; Lead systems that scale; Build leadership capacity; Lead through uncertainty and crisis; Commercial awareness; Tell the story in the numbers | Build a digital roadmap; Write a digital business case; How digital are we today? | Is this AI idea worth it?; Review, approve and record; Lead your team into AI |
 
 ## Career stages
 
@@ -519,37 +524,37 @@ Levels 1 to 5 by career stage for a person in Architecture, as an example. The r
 | Skill | Group | Lessons |
 | --- | --- | --- |
 | Listening and relationships · الاستماع وبناء العلاقات | people | 4 |
-| Writing and speaking clearly · الكتابة والحديث بوضوح | people | 12 |
-| Presenting and influencing · العرض والتأثير | people | 7 |
+| Writing and speaking clearly · الكتابة والحديث بوضوح | people | 13 |
+| Presenting and influencing · العرض والتأثير | people | 8 |
 | Teamwork and conflict · العمل الجماعي وإدارة الخلاف | people | 10 |
 | Negotiation · التفاوض | people | 4 |
 | Managing yourself · إدارة الذات | people | 11 |
-| Thinking and problem solving · التفكير وحل المشكلات | people | 8 |
+| Thinking and problem solving · التفكير وحل المشكلات | people | 9 |
 | Leading people · قيادة الأفراد | leadership | 11 |
 | Coaching and feedback · التوجيه والتغذية الراجعة | leadership | 6 |
 | Strategy and change · الاستراتيجية والتغيير | leadership | 9 |
-| Digital collaboration · التعاون الرقمي | digital | 8 |
+| Digital collaboration · التعاون الرقمي | digital | 9 |
 | Spreadsheets and data tools · الجداول وأدوات البيانات | digital | 5 |
 | Process improvement · تحسين العمليات | digital | 9 |
 | Automation · الأتمتة | digital | 7 |
 | Digital engineering and BIM · الهندسة الرقمية ونمذجة معلومات البناء | digital | 5 |
-| Digital transformation · التحول الرقمي | digital | 9 |
+| Digital transformation · التحول الرقمي | digital | 10 |
 | AI literacy · الثقافة الأساسية في الذكاء الاصطناعي | ai | 4 |
 | Prompting · صياغة الأوامر | ai | 10 |
 | Responsible AI · الاستخدام المسؤول للذكاء الاصطناعي | ai | 13 |
 | AI in engineering work · الذكاء الاصطناعي في العمل الهندسي | ai | 11 |
-| Data literacy · الثقافة في البيانات | data | 7 |
+| Data literacy · الثقافة في البيانات | data | 8 |
 | Charts and reporting · الرسوم والتقارير | data | 4 |
 | Brief and design stages · الموجز ومراحل التصميم | engineering | 7 |
 | Coordination and information · التنسيق وإدارة المعلومات | engineering | 10 |
 | Checking and quality · المراجعة والجودة | engineering | 14 |
 | Site and construction support · دعم الموقع والتنفيذ | engineering | 6 |
-| Cost, quantities and tender · التكلفة والكميات والطرح | engineering | 4 |
+| Cost, quantities and tender · التكلفة والكميات والطرح | engineering | 5 |
 | Ethics, safety and sustainability · الأخلاقيات والسلامة والاستدامة | engineering | 3 |
-| Planning and control · التخطيط والمتابعة | delivery | 13 |
+| Planning and control · التخطيط والمتابعة | delivery | 15 |
 | Risk, scope and change · المخاطر والنطاق والتغيير | delivery | 8 |
 | Security awareness · الوعي الأمني | security | 9 |
-| Client and service excellence · التميز في خدمة العميل | business | 10 |
+| Client and service excellence · التميز في خدمة العميل | business | 11 |
 | Commercial awareness · الوعي التجاري | business | 7 |
 | Innovation and improvement · الابتكار والتحسين | business | 7 |
 
@@ -562,6 +567,7 @@ Levels 1 to 5 by career stage for a person in Architecture, as an example. The r
 - `craft-cost` Design to cost and buildability · التصميم وفق التكلفة وقابلية التنفيذ
 - `epp-boq` Read and check a BOQ · قراءة جدول الكميات ومراجعته
 - `craft-tender` Prepare consistent tender documents · إعداد مستندات طرح متسقة
+- `epp-procurement` Procurement: from specification to delivery · المشتريات: من المواصفة إلى التوريد
 - `craft-site` Support the site professionally · دعم الموقع باحتراف
 - `epp-submittals` Submittals, shop drawings, transmittals · الاعتمادات ورسومات الورشة وخطابات الإرسال
 - `epp-ncr` Site observations and non-conformance · ملاحظات الموقع وعدم المطابقة

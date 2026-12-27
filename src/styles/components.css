@@ -56,6 +56,9 @@
 .switch input:checked::before{inset-inline-start:calc(100% - 1.3125rem)}
 .form{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr)}
 .form-grid{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+fieldset>legend.label{margin-block-end:var(--s2)}
+.btn:disabled,.icon-btn:disabled{opacity:.4}
+.form-grid.tight{gap:0 var(--s4);max-block-size:18rem;overflow-y:auto;border:1px solid var(--line);border-radius:var(--r2);padding:var(--s2) var(--s4)}
 .upload{border:1px dashed var(--control-line);border-radius:var(--r2);padding:var(--s6);display:grid;justify-items:center;gap:var(--s2);text-align:center;background:var(--surface)}
 .upload.over{border-color:var(--info);background:var(--info-soft)}
 /* ---- Tabs, filters, pager ---- */
@@ -129,6 +132,7 @@ a.row:hover,button.row:hover,.row:has(>.row-main>a.cover:hover){background:var(-
 .row-mark.done{background:var(--ok-soft);color:var(--ok)}
 /* ---- Tables ---- */
 .table-wrap{position:relative;border:1px solid var(--line);border-radius:var(--r3);background:var(--surface);overflow-x:auto}
+.table td>.input{min-width:9.5rem}
 .table{font-size:var(--t-small);line-height:1.55}
 .table th{text-align:start;font-weight:600;color:var(--text-2);font-size:var(--t-meta);background:var(--surface-2);white-space:nowrap}
 .table th,.table td{padding:.6875rem var(--s4);border-block-end:1px solid var(--line);vertical-align:middle}

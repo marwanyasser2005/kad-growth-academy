@@ -47,12 +47,17 @@ test("reports from learners are answered",async()=>{
   await e.post("/api/feedback",{lesson:"connect-listen",text:"The second step is not clear for site teams."});const [report]=(await reviewer.get("/api/studio")).data.reports;assert.equal((await author.post(`/api/studio/reports/${report.id}/close`,{reply:"Thank you, changed."})).code,"FORBIDDEN");
   await reviewer.post(`/api/studio/reports/${report.id}/close`,{reply:"Thank you, the step was changed."});assert((await e.get("/api/notifications")).data.items.some(n=>n.title==="Your report was answered"));
 });
+const article={title:"Door schedule: three checks before issue",summary:"A short list that prevents most comments.",body:"Check the fire rating against the plan, the swing against the furniture, and the count against the schedule.",category:"lesson",language:"en",tags:["doors"],audience:["architecture"],links:["https://example.com/doors"]};
 test("company articles: approval by another person, audience and versions",async()=>{
-  const article={title:"Door schedule: three checks before issue",summary:"A short list that prevents most comments.",body:"Check the fire rating against the plan, the swing against the furniture, and the count against the schedule.",category:"lesson",language:"en",tags:["doors"],audience:["architecture"],links:["https://example.com/doors"]};
   assert.equal((await e.post("/api/knowledge",{...article,links:["http://example.com"]})).code,"INVALID_LINK");const {id}=(await e.post("/api/knowledge",article)).data,step=(c,status,note)=>c.post(`/api/knowledge/${id}/status`,{status,note});
   assert.equal((await t.as.outsider.get(`/api/knowledge/${id}`)).status,404);await step(e,"review");assert.equal((await e.put(`/api/knowledge/${id}`,article)).code,"FORBIDDEN");assert.equal((await step(e,"approved")).code,"INVALID_STATUS");await step(reviewer,"approved");assert.equal((await step(e,"published")).code,"INVALID_STATUS");await step(reviewer,"published");
   assert.equal((await t.as.manager.get(`/api/knowledge/${id}`)).data.article.title,article.title);assert.equal((await t.as.outsider.get(`/api/knowledge/${id}`)).status,404,"another department does not see it");
   assert.equal((await t.as.manager.get("/api/knowledge?q=fire%20doors")).data.items.length,1);assert.equal((await t.as.outsider.get("/api/knowledge?q=doors")).data.items.length,0);
   await e.put(`/api/knowledge/${id}`,{...article,title:"A new draft title",version:1});assert.equal((await t.as.manager.get(`/api/knowledge/${id}`)).data.article.title,article.title,"readers keep the published version");assert.equal((await e.put(`/api/knowledge/${id}`,{...article,version:1})).code,"CONFLICT");
   await e.post(`/api/knowledge/${id}/restore`,{version:1});assert.equal((await e.get(`/api/knowledge/${id}`)).data.article.title,article.title);assert.deepEqual(t.logged,[]);
+});
+test("a reviewer who changes an article needs a second reviewer to approve it",async()=>{
+  const {id}=(await e.post("/api/knowledge",{...article,title:"Check the shaft before you issue"})).data,go=(c,status)=>c.post(`/api/knowledge/${id}/status`,{status});await go(e,"review");
+  const version=(await reviewer.get(`/api/knowledge/${id}`)).data.version;assert.equal((await reviewer.put(`/api/knowledge/${id}`,{...article,title:"Check the shaft twice before you issue",version})).status,200);await go(reviewer,"review");
+  const own=await go(reviewer,"approved");assert.deepEqual([own.status,own.code],[403,"INVALID_STATUS"]);assert.equal((await go(hr,"approved")).status,200);
 });

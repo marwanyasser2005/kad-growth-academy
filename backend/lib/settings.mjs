@@ -17,11 +17,11 @@ export function createSettings({one,run,audit},library){
     features:v=>Object.fromEntries(Object.keys(FEATURES).map(k=>[k,typeof v[k]==="boolean"?v[k]:read("features")[k]])),
     skillTargets:v=>Object.fromEntries(Object.entries(v).filter(([k,n])=>stages.has(k)&&isObject(n)).map(([k,n])=>[k,Object.fromEntries(Object.entries(n).filter(([s,l])=>skills.has(s)&&Number.isInteger(l)&&l>=0&&l<=5))])),
     departments(v){
-      const changes={};for(const [k,c] of Object.entries(isObject(v.changes)?v.changes:{}))if(departments.has(k)&&isObject(c))changes[k]={...(clean(c.title?.en)&&clean(c.title?.ar)?{title:pair(c.title,80)}:{}),hidden:c.hidden===true,confirmed:c.confirmed===true};
+      const path=c=>Object.fromEntries([["skills",8,id=>skills.has(id)],["technical",12,id=>library.has(id)],["digital",8,id=>library.has(id)],["ai",8,id=>library.has(id)]].filter(([k])=>Array.isArray(c[k])).map(([k,max,known])=>[k,strings(c[k],max).filter(known)])),changes={};for(const [k,c] of Object.entries(isObject(v.changes)?v.changes:{}))if(departments.has(k)&&isObject(c))changes[k]={...(clean(c.title?.en)&&clean(c.title?.ar)?{title:pair(c.title,80)}:{}),hidden:c.hidden===true,confirmed:c.confirmed===true,...path(c)};
       const added=(Array.isArray(v.added)?v.added:[]).slice(0,40).map(d=>{
         const key=clean(d?.id,40);if(!/^[a-z][a-z0-9-]{1,38}$/.test(key)||departments.has(key))reject(400,"INVALID_DEPARTMENT","Use a new short name with small letters for the department","استخدم رمزًا جديدًا قصيرًا بحروف إنجليزية صغيرة للقسم");
         const title=pair(d.title,80);if(!title.en||!title.ar)reject(400,"INVALID_DEPARTMENT","A department needs a name in both languages","يحتاج القسم إلى اسم باللغتين");
-        return {id:key,title,focus:pair(d.focus,300),skills:strings(d.skills,8).filter(s=>skills.has(s)),technical:strings(d.technical,12).filter(l=>library.has(l)),digital:strings(d.digital,8).filter(l=>library.has(l)),ai:strings(d.ai,8).filter(l=>library.has(l))};
+        return {id:key,title,focus:pair(d.focus,300),skills:[],technical:[],digital:[],ai:[],...path(isObject(d)?d:{})};
       });
       if(new Set(added.map(d=>d.id)).size!==added.length)reject(400,"INVALID_DEPARTMENT","Two departments use the same short name","قسمان يستخدمان الرمز نفسه");
       return {changes,added};

@@ -24,6 +24,7 @@ a:hover{text-decoration-color:currentColor}
 strong,b{font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:disabled{cursor:default}
 img,svg,video,iframe{display:block;max-width:100%}
 table{border-collapse:collapse;width:100%}
 hr{border:0;border-top:1px solid var(--line);margin:var(--s6) 0}

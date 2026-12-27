@@ -1227,3 +1227,66 @@ apply: Write a one-page case for one improvement: problem number, full first-yea
 reflect: Which past purchase would have failed this test? || أي شراء سابق كان سيفشل في هذا الاختبار؟
 take: Your own number, full cost, stop rule. || رقمك أنت والتكلفة الكاملة وقاعدة الإيقاف.
 take: Benefit needs use. || الفائدة تحتاج استخدامًا.
+
+=== dig-systems
+title: Which system holds what || أي نظام يحفظ أي معلومة
+summary: An office works with several business systems. Know the job of each one and where the one true entry lives. || يعمل المكتب بعدة أنظمة. اعرف وظيفة كل نظام وأين توجد المعلومة الأصلية.
+level: L1
+skills: transformation digital-collaboration
+pre: dig-cloud
+keys: enterprise software ERP CRM CDE document system HR system source of truth digital workplace أنظمة المؤسسة برامج الشركة إدارة الوثائق مصدر واحد للمعلومة نظام مالي
+goal: Name the main kinds of business software and their job || تسمية الأنواع الرئيسية لبرامج العمل ووظيفة كل منها
+goal: Find the one right place for a piece of information || تحديد المكان الصحيح لكل معلومة
+why: When the same date stands in four systems, somebody works with the wrong one. || عندما يوجد التاريخ نفسه في أربعة أنظمة فسيعمل أحدهم بالتاريخ الخطأ.
+case: The start date of a project is in an email, in the finance system, in the planning file and on a slide. Each shows another day. The team books the laboratory for the wrong week. || تاريخ بدء المشروع موجود في بريد وفي النظام المالي وفي ملف التخطيط وعلى شريحة، وكل منها يعرض يومًا مختلفًا. فحجز الفريق المعمل في الأسبوع الخطأ.
+learn: Enterprise software is used by many people for a shared job. Common kinds are a document system or common data environment for drawings and records, a finance or ERP system for contracts, hours and invoices, a customer system (CRM) for contacts and offers, an HR system for employee matters, and a planning tool for schedules. Each has an owner, access rights and rules. Which products your company uses is a question for IT. || برامج المؤسسة يستخدمها كثيرون لعمل مشترك. ومن أنواعها الشائعة: نظام وثائق أو بيئة بيانات مشتركة للرسومات والسجلات، ونظام مالي أو ERP للعقود والساعات والفواتير، ونظام عملاء CRM لجهات الاتصال والعروض، ونظام موارد بشرية لشؤون الموظفين، وأداة تخطيط للجداول الزمنية. ولكل نظام مسؤول وصلاحيات وقواعد. أما المنتجات التي تستخدمها شركتك فاسأل عنها تقنية المعلومات.
+idea: Each fact has one home. Other places link to it or read from it. || لكل معلومة مكان أصلي واحد، والأماكن الأخرى ترتبط به أو تقرأ منه.
+idea: A system knows only what people enter. Late entries give wrong reports. || النظام لا يعرف إلا ما يدخله الناس، والإدخال المتأخر ينتج تقارير خاطئة.
+idea: Access follows the job. You do not need to see everything to work well. || الصلاحية تتبع العمل. لا تحتاج رؤية كل شيء لتعمل جيدًا.
+idea: A private spreadsheet that replaces a system becomes a second truth. || الجدول الخاص الذي يحل محل النظام يصبح نسخة ثانية من الحقيقة.
+step: Name the kind of fact you need: drawing, sum, date or contact. || حدد نوع المعلومة: رسم أم مبلغ أم تاريخ أم جهة اتصال.
+step: Go to the system that owns this kind of fact. || اذهب إلى النظام المسؤول عن هذا النوع.
+step: Check date and status before you use it. || راجع التاريخ والحالة قبل الاستخدام.
+step: Share a link, not a copy. || شارك رابطًا وليس نسخة.
+step: Report a wrong entry to its owner. || أبلغ المسؤول عن الإدخال الخاطئ.
+weak: "I keep my own list of fees. The finance system is never up to date." || «أحتفظ بقائمة أتعاب خاصة بي، فالنظام المالي غير محدث دائمًا.»
+strong: "The fee for stage 3 is in the finance system. The entry was two weeks old, so I asked the owner for an update. My report links to it." || «أتعاب المرحلة 3 موجودة في النظام المالي. كان الإدخال قديمًا منذ أسبوعين فطلبت تحديثه من المسؤول، وتقريري مرتبط به.»
+diff: A private list hides the problem and creates a second truth. The strong version repairs the source for everybody. || القائمة الخاصة تخفي المشكلة وتصنع نسخة ثانية. أما النسخة القوية فتصلح المصدر للجميع.
+mistake: Correcting a number in the report but not in the system || تصحيح الرقم في التقرير دون النظام
+mistake: Asking for access to everything, just in case || طلب صلاحية على كل شيء من باب الاحتياط
+tip: Draw a small map: five kinds of information and one system for each. || ارسم خريطة صغيرة: خمسة أنواع من المعلومات ونظام واحد لكل منها.
+tip: If two systems disagree, ask which one has an owner for this fact. || إذا اختلف نظامان فاسأل أيهما له مسؤول عن هذه المعلومة.
+do match: Match the information with its usual home. || وصّل المعلومة بمكانها المعتاد.
+= Approved drawing || رسم معتمد || Document system || نظام الوثائق
+= Invoice and fee || فاتورة وأتعاب || Finance or ERP system || النظام المالي أو ERP
+= Contact at a possible client || جهة اتصال لدى عميل محتمل || Customer system (CRM) || نظام العملاء CRM
+= Leave balance || رصيد الإجازات || HR system || نظام الموارد البشرية
+q: The schedule and the finance system show different start dates. What do you do first? || يعرض الجدول الزمني والنظام المالي تاريخي بدء مختلفين. ما أول ما تفعله؟
++ Ask which system owns the date and have it corrected there || اسأل أي نظام مسؤول عن التاريخ واطلب تصحيحه فيه
+- Use the later date, because it gives the team more time || استخدم التاريخ المتأخر لأنه يمنح الفريق وقتًا أطول
+- Write both dates in the report and leave the choice to the reader || اكتب التاريخين في التقرير واترك الاختيار للقارئ
+- Create a new list with the date that seems right to you || أنشئ قائمة جديدة بالتاريخ الذي تراه صحيحًا
+? One owner and one home end the contradiction. || وجود مسؤول واحد ومكان واحد ينهي التناقض.
+q: The monthly report shows fewer working hours than the team remembers. What is the most likely reason? || يعرض التقرير الشهري ساعات عمل أقل مما يتذكره الفريق. ما السبب الأرجح؟
++ Some hours were entered late || بعض الساعات أُدخلت متأخرة
+- The report was opened by two people at the same time || فتح التقرير شخصان في الوقت نفسه
+- The system cannot add up long lists of numbers || النظام لا يستطيع جمع قوائم طويلة
+- The system was bought many years ago || النظام اشتُري منذ سنوات طويلة
+? A system repeats what was entered. It cannot know what is missing. || النظام يكرر ما أُدخل فيه ولا يعرف ما ينقصه.
+q: You need one client address. A colleague offers you the password of the customer system. What is right? || تحتاج عنوان عميل واحد، ويعرض عليك زميل كلمة مرور نظام العملاء. ما الصحيح؟
++ Ask for the address or for your own read access || اطلب العنوان أو صلاحية قراءة باسمك
+- Use the password once and then forget it || استخدم كلمة المرور مرة واحدة ثم انسها
+- Let the colleague sign in and work on that screen || دع الزميل يسجل الدخول واعمل على شاشته
+- Export the complete contact list for the next time || صدّر قائمة الاتصال كاملة للمرات القادمة
+? Access belongs to a person. Ask for the smallest one that solves your task. || الصلاحية تخص شخصًا بعينه. اطلب أقل صلاحية تكفي لمهمتك.
+m: Which habits protect one source of truth? || أي العادات تحمي وجود مصدر واحد للمعلومة؟
++ Sharing a link to the record || مشاركة رابط السجل
++ Telling the owner about a wrong entry || إبلاغ المسؤول عن إدخال خاطئ
+- Saving your own copy to be on the safe side || حفظ نسخة خاصة بك للاحتياط
+- Renaming the file before you pass it on || تغيير اسم الملف قبل تمريره
+? Links and owners keep one version. Copies start a second one. || الروابط والمسؤولون يحافظون على نسخة واحدة، والنسخ تبدأ نسخة ثانية.
+apply: Choose five facts of your project, for example fee, approved plan, next deadline, client contact and team hours. Write where each one lives and who owns it. Ask about the ones you do not know. || اختر خمس معلومات من مشروعك مثل الأتعاب والمسقط المعتمد والموعد القادم وجهة اتصال العميل وساعات الفريق. اكتب مكان كل منها والمسؤول عنها، واسأل عما لا تعرفه.
+reflect: Which private list of yours has become a second truth? || أي قائمة خاصة لديك أصبحت نسخة ثانية من الحقيقة؟
+take: Each fact has one home and one owner. || لكل معلومة مكان واحد ومسؤول واحد.
+take: Link to it instead of copying it. || اربط بها بدل نسخها.
+take: Repair the source, not your copy. || أصلح المصدر وليس نسختك.

@@ -20,7 +20,9 @@ export default function knowledge({one,all,run,transaction,audit,settings,notify
   const event=(key,status,note,by)=>run("INSERT INTO article_events(article_id,status,note,by_user,created_at) VALUES(?,?,?,?,?)",key,status,note,by,now());
   const keep=(key,version,data,by)=>run("INSERT INTO article_versions(article_id,version,data,by_user,created_at) VALUES(?,?,?,?,?)",key,version,JSON.stringify(data),by,now());
   const find=key=>one("SELECT * FROM articles WHERE id=?",key)||notFound();
-  function next(session,row){return Object.entries(STEPS[row.status]).filter(([to,review])=>review?reviewer(session)&&!(to==="approved"&&row.author_id===session.userId):row.author_id===session.userId||reviewer(session)).map(([to])=>to);}
+  // Two people see every article: neither its author nor the person who changed it last can approve it.
+  const involved=(session,row)=>[row.author_id,one("SELECT by_user FROM article_versions WHERE article_id=? AND version=?",row.id,row.version)?.by_user].includes(session.userId);
+  function next(session,row){return Object.entries(STEPS[row.status]).filter(([to,review])=>review?reviewer(session)&&!(to==="approved"&&involved(session,row)):row.author_id===session.userId||reviewer(session)).map(([to])=>to);}
   const editable=(session,row)=>(row.author_id===session.userId&&row.status!=="review")||reviewer(session);
   function change(row,data,by){const version=row.version+1;run("UPDATE articles SET data=?,status='draft',version=?,updated_at=? WHERE id=?",JSON.stringify(data),version,now(),row.id);keep(row.id,version,data,by);}
   return [
@@ -41,7 +43,7 @@ export default function knowledge({one,all,run,transaction,audit,settings,notify
       transaction(()=>{change(row,fields(data),session.userId);audit(session.userId,"article_updated","article",row.id);});return {body:{id:row.id}};
     }],
     ["POST","/api/knowledge/:id/status",({session,params,data})=>{
-      const row=find(params.id);if(!visible(session,row))notFound();const to=oneOf(data.status,Object.keys(STEPS)),note=clean(data.note,1000);if(!next(session,row).includes(to))reject(403,"INVALID_STATUS",to==="approved"&&row.author_id===session.userId?"Somebody else has to approve your article":"This change is not possible now",to==="approved"&&row.author_id===session.userId?"يجب أن يعتمد مقالك شخص آخر":"هذا التغيير غير ممكن الآن");
+      const row=find(params.id);if(!visible(session,row))notFound();const to=oneOf(data.status,Object.keys(STEPS)),note=clean(data.note,1000);if(!next(session,row).includes(to)){const own=to==="approved"&&row.status==="review"&&reviewer(session)&&involved(session,row);reject(403,"INVALID_STATUS",own?"Somebody else has to approve your text":"This change is not possible now",own?"يجب أن يعتمد نصك شخص آخر":"هذا التغيير غير ممكن الآن");}
       transaction(()=>{
         run("UPDATE articles SET status=?,updated_at=? WHERE id=?",to,now(),row.id);if(to==="approved")run("UPDATE articles SET approved_by=? WHERE id=?",session.userId,row.id);
         if(to==="published")run("UPDATE articles SET live=data,live_version=version,published_at=? WHERE id=?",now(),row.id);if(to==="archived")run("UPDATE articles SET live=NULL,live_version=NULL WHERE id=?",row.id);

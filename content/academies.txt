@@ -9,7 +9,7 @@ outcome: Write and speak so that people can act || الكتابة والحديث
 outcome: Turn disagreement into a better decision || تحويل الخلاف إلى قرار أفضل
 outcome: Manage time, pressure and learning || إدارة الوقت والضغط والتعلم
 -- communicate: Communicate clearly || التواصل بوضوح
-lessons: connect-listen soft-speaking soft-email connect-updates connect-meetings soft-remote
+lessons: connect-listen soft-speaking soft-nonverbal soft-email connect-updates connect-meetings soft-remote
 -- influence: Present and influence || العرض والتأثير
 lessons: connect-recommend soft-present soft-story soft-influence connect-negotiate
 -- relationships: Work well with others || العمل الجيد مع الآخرين
@@ -45,7 +45,7 @@ outcome: Store, share and find work without confusion || حفظ العمل وم�
 outcome: Map a process and remove waste || رسم عملية وإزالة الهدر
 outcome: Decide what to automate, and what not to || تحديد ما يُؤتمت وما لا يُؤتمت
 -- foundations: Digital foundations || الأسس الرقمية
-lessons: dig-meaning dig-maturity dig-cloud
+lessons: dig-meaning dig-maturity dig-cloud dig-systems
 -- productivity: Digital productivity || الإنتاجية الرقمية
 lessons: dig-files dig-teamwork dig-inbox dig-excel dig-query
 -- process: Process improvement || تحسين العمليات
@@ -104,7 +104,7 @@ lessons: craft-brief craft-stages epp-design-review epp-change
 -- coordination: Coordination and checking || التنسيق والمراجعة
 lessons: craft-coordination craft-information craft-checking
 -- cost: Cost and tender || التكلفة والطرح
-lessons: craft-cost epp-boq craft-tender
+lessons: craft-cost epp-boq craft-tender epp-procurement
 -- construction: Construction and handover || التنفيذ والتسليم
 lessons: craft-site epp-submittals epp-ncr epp-handover
 -- responsibility: Responsibility || المسؤولية
@@ -121,7 +121,7 @@ outcome: Report progress that leads to decisions || عرض تقدم يقود إ�
 -- start: Start well || بداية سليمة
 lessons: pm-initiate pm-wbs deliver-scope
 -- plan: Plan the work || تخطيط العمل
-lessons: pm-schedule pm-resources pm-risk pm-quality
+lessons: pm-schedule pm-resources pm-risk pm-quality pm-vendors
 -- control: Control and deliver || المتابعة والتسليم
 lessons: pm-progress pm-delay deliver-handover deliver-close-loop
 -- methods: Tools and methods || الأدوات والأساليب
@@ -138,7 +138,7 @@ outcome: Build honest charts and dashboards || إعداد رسوم ولوحات 
 -- read: Read data || قراءة البيانات
 lessons: dat-basics dat-quality dat-statistics dat-cause
 -- show: Measure and show || القياس والعرض
-lessons: dat-kpi dat-charts dat-dashboards dat-story
+lessons: dat-kpi dat-charts dat-dashboards dat-story dat-decide
 === security
 code: SEC
 icon: shield-check

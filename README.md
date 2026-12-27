@@ -3,7 +3,7 @@
 منصة تعلّم وتطوير مهني ثنائية اللغة لموظفي كاد ديزاينز (Kader & Associates Designs).
 **تعلّم. طبّق. ارتقِ.** · Learn. Apply. Elevate.
 
-12 أكاديمية، 155 درسًا قصيرًا، 547 سؤالًا، 19 محاكاة، 78 أمرًا جاهزًا للذكاء الاصطناعي، 27 نموذج عمل، و26 مسار قسم. كل نص موجود بالعربية والإنجليزية.
+12 أكاديمية، 160 درسًا قصيرًا، 567 سؤالًا، 19 محاكاة، 78 أمرًا جاهزًا للذكاء الاصطناعي، 27 نموذج عمل، و26 مسار قسم. كل نص موجود بالعربية والإنجليزية.
 
 - دليل الموظف: [docs/EMPLOYEE_GUIDE.md](docs/EMPLOYEE_GUIDE.md)
 - دليل المدير: [docs/MANAGER_GUIDE.md](docs/MANAGER_GUIDE.md)
@@ -89,4 +89,4 @@ docs/       Guides and reports
 
 ## Please note
 
-The academy is not an official KAD policy, not an accredited training provider and not a source of engineering approval. Departments, career stages and skill targets are proposals until the company confirms them. Twelve lessons are marked for review by a technical specialist. Names, logo and trademark belong to KADesigns; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
+The academy is not an official KAD policy, not an accredited training provider and not a source of engineering approval. Departments, career stages and skill targets are proposals until the company confirms them. Thirteen lessons are marked for review by a technical specialist. Names, logo and trademark belong to KADesigns; see [LICENSE-NOTICE.md](LICENSE-NOTICE.md).

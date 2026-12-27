@@ -1,7 +1,7 @@
 import {answered} from "../core/assess.mjs";
 import {esc,uid} from "../core/dom.mjs";
 import {catalog,details,lessonCard,loadLesson,moduleOf} from "../core/content.mjs";
-import {UNIT_APPLICATION_MIN} from "../core/engine.mjs";
+import {UNIT_APPLICATION_MIN,applicationProblem} from "../core/engine.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {confirmRead,saveApplication,submitLessonCheck} from "../core/learning.mjs";
 import {T,isDone,myDepartment,nMinutes,nQuestions,number,persist,persistSoon,progressOf,remember,state,tr} from "../core/store.mjs";
@@ -91,7 +91,10 @@ on({
   "click lesson-retry":()=>{results.delete(lesson.id);seeds.delete(lesson.id);if(state.unitDrafts[lesson.id])delete state.unitDrafts[lesson.id].answers;persist();return refresh({focus:"#check input,#check select"});},
   "input lesson-apply":el=>{draft(lesson.id).application=el.value.slice(0,4000);saveDraft();document.getElementById("apply-count").textContent=`${number(el.value.trim().length)} / ${number(UNIT_APPLICATION_MIN)}`;fieldError("apply-text","");},
   "input lesson-reflect":el=>{state.reflections[lesson.id]=el.value.slice(0,4000);saveDraft();},
-  "click save-application":()=>{const text=document.getElementById("apply-text").value;if(text.trim().length<UNIT_APPLICATION_MIN){fieldError("apply-text",T(`Please add ${number(UNIT_APPLICATION_MIN-text.trim().length)} more characters: what you did and what changed.`,`أضف ${number(UNIT_APPLICATION_MIN-text.trim().length)} حرفًا أخرى: ماذا فعلت وما الذي تغيّر.`));document.getElementById("apply-text").focus();return;}saveApplication(lesson.id,text);toast(isDone(lesson.id)?T("Saved. The lesson is complete.","تم الحفظ. اكتمل الدرس."):T("Application saved.","تم حفظ التطبيق."));return refresh();},
+  "click save-application":()=>{
+    const text=document.getElementById("apply-text").value,problem=applicationProblem(text),left=UNIT_APPLICATION_MIN-text.trim().length;
+    if(problem){fieldError("apply-text",problem==="short"?T(`Please add ${number(left)} more characters: what you did and what changed.`,`أضف ${number(left)} حرفًا أخرى: ماذا فعلت وما الذي تغيّر.`):T("Describe it in your own words: what you did, with whom, and what changed.","اكتب بكلماتك: ماذا فعلت ومع من وما الذي تغيّر."));document.getElementById("apply-text").focus();return;}
+    saveApplication(lesson.id,text);toast(isDone(lesson.id)?T("Saved. The lesson is complete.","تم الحفظ. اكتمل الدرس."):T("Application saved.","تم حفظ التطبيق."));return refresh();},
   "click share-evidence":()=>evidenceDialog(lesson.id,{summary:progressOf(lesson.id).application||""}),
   "submit evidence":async form=>{
     const data={unitId:form.dataset.id,summary:val("ev-summary"),result:val("ev-result"),nextStep:val("ev-next"),shared:document.getElementById("ev-shared").checked};let ok=true;

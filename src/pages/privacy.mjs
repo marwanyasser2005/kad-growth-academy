@@ -8,7 +8,7 @@ const DATA=()=>[
   [T("Notes, drafts, reflections, self-ratings, prompts, filled templates","الملاحظات والمسودات والتأملات والتقييم الذاتي والأوامر والنماذج المعبأة"),T("In this browser","في هذا المتصفح"),T("Never sent","لا تُرسل أبدًا"),T("Only you","أنت فقط")],
   [T("Goals and development plan","الأهداف وخطة التطوير"),T("In this browser","في هذا المتصفح"),T("Only after you press Share","فقط بعد الضغط على «مشاركة»"),T("You, and your manager while you share it","أنت، ومديرك طوال مدة المشاركة")],
   [T("Evidence, ideas, articles, mentoring notes","الأدلة والأفكار والمقالات وملاحظات الإرشاد"),"—",T("On the company server","على خادم الشركة"),T("The people that the page names before you send","الأشخاص الذين تذكرهم الصفحة قبل الإرسال")],
-  [T("Messages to an AI service","الرسائل إلى خدمة الذكاء الاصطناعي"),"—",T("Sent to the provider your company approved. The academy stores time, tool and size, not the text.","تُرسل إلى المزود الذي اعتمدته شركتك. وتحفظ الأكاديمية الوقت والأداة والحجم وليس النص."),T("The provider, under your company’s contract","المزود وفق عقد شركتك")]
+  [T("Messages to an AI service","الرسائل إلى خدمة الذكاء الاصطناعي"),"—",T("Sent to the provider your company approved. The academy stores time, tool and size, not the text. If you report an answer, your administrators receive the question and the answer.","تُرسل إلى المزود الذي اعتمدته شركتك. وتحفظ الأكاديمية الوقت والأداة والحجم وليس النص. وإذا أبلغت عن إجابة فسيصل السؤال والإجابة إلى مسؤولي النظام."),T("The provider, under your company’s contract","المزود وفق عقد شركتك")]
 ];
 export const page={
   title:()=>T("Privacy","الخصوصية"),

@@ -1786,3 +1786,67 @@ reflect: When were you completely sure and wrong? What did you miss? || متى �
 take: Fact, assumption, opinion. || حقيقة وافتراض ورأي.
 take: Search for the opposite. || ابحث عن العكس.
 take: Start with the cheapest check. || ابدأ بأرخص اختبار.
+
+=== soft-nonverbal
+title: What your voice, face and body say || ماذا يقول صوتك ووجهك وجسدك
+summary: People notice pauses, posture and tone before they judge your words. Use them on purpose and read them with care. || يلاحظ الناس الوقفات والوضعية ونبرة الصوت قبل الحكم على الكلام. استخدمها بقصد واقرأها بحذر.
+level: L1
+skills: presenting communication
+keys: nonverbal communication body language voice tone eye contact gesture التواصل غير اللفظي لغة الجسد نبرة الصوت التواصل البصري إيماءة
+goal: Support your message with voice, pauses and posture || دعم رسالتك بالصوت والوقفات والوضعية
+goal: Notice signals without guessing what people think || ملاحظة الإشارات دون تخمين ما يفكر فيه الناس
+why: A correct answer that is spoken to the floor sounds like a guess. In front of a client that can cost a second meeting. || الإجابة الصحيحة التي تُقال والعين على الأرض تبدو تخمينًا. وقد يكلف ذلك اجتماعًا ثانيًا مع العميل.
+case: You present the facade options. You look at the screen, speak fast and fold your arms. The client turns to your director: "Are you sure about this?" || تعرض بدائل الواجهة وأنت تنظر إلى الشاشة وتتحدث بسرعة وذراعاك متشابكتان. فيلتفت العميل إلى مديرك: «هل أنتم متأكدون؟»
+learn: Nonverbal signals are tone, speed, pauses, eye contact, distance, gestures and posture. They support words or weaken them. There is no fixed dictionary: folded arms can mean doubt, a cold room or habit, and meanings differ between cultures. So use your own signals on purpose, and treat the signals of others as a reason to ask, not as proof. || الإشارات غير اللفظية هي النبرة والسرعة والوقفات والنظر والمسافة والإيماءات والوضعية. وهي تدعم الكلام أو تضعفه. ولا يوجد لها قاموس ثابت، فالذراعان المتشابكتان قد تعنيان الشك أو برودة الغرفة أو مجرد عادة، ويختلف المعنى بين الثقافات. لذلك استخدم إشاراتك بقصد، واعتبر إشارات الآخرين سببًا للسؤال وليست دليلًا.
+idea: One pause after the main point works better than a louder voice. || وقفة واحدة بعد النقطة الرئيسية أقوى من رفع الصوت.
+idea: Look at people when you give the decision, and at the drawing when you explain it. || انظر إلى الناس عند ذكر القرار، وإلى الرسم عند شرحه.
+idea: Slow down for numbers, dates and names. Speed sounds like doubt. || تمهّل عند الأرقام والتواريخ والأسماء، فالسرعة توحي بالشك.
+idea: One signal proves nothing. A sudden change is worth a question. || إشارة واحدة لا تثبت شيئًا، أما التغير المفاجئ فيستحق سؤالًا.
+step: Stand or sit so that you see faces, not only the screen. || اجلس أو قف بحيث ترى الوجوه وليس الشاشة فقط.
+step: Say the main sentence slowly, then stay silent for two seconds. || قل الجملة الرئيسية ببطء ثم اصمت ثانيتين.
+step: Put the pen down and point at the place you are talking about. || ضع القلم وأشر إلى المكان الذي تتحدث عنه.
+step: When a face changes, ask: "What would you like to check?" || عندما تتغير ملامح أحدهم اسأل: «ما الذي تود التأكد منه؟»
+weak: Fast, towards the screen: "So, um, option two is more or less within the budget, I think." || بسرعة وباتجاه الشاشة: «يعني البديل الثاني تقريبًا ضمن الميزانية على ما أظن.»
+strong: Towards the client, slowly: "Option two is within the budget." Pause. Hand on the plan: "This entrance is what changes for visitors." || باتجاه العميل وببطء: «البديل الثاني ضمن الميزانية.» وقفة. ثم اليد على المسقط: «هذا المدخل هو ما يتغير للزوار.»
+diff: Both versions carry the same fact. The second one shows that the speaker stands behind it. || تحمل النسختان المعلومة نفسها، لكن الثانية تُظهر أن المتحدث واثق منها.
+mistake: Deciding from one gesture that somebody is angry or not honest || الحكم من إيماءة واحدة بأن شخصًا غاضب أو غير صادق
+mistake: Practising gestures and forgetting the content || التدرب على الإيماءات ونسيان المحتوى
+tip: Record two minutes of yourself. Listen once without the picture and watch once without the sound. || سجّل لنفسك دقيقتين، ثم استمع مرة دون صورة وشاهد مرة دون صوت.
+tip: In a video call look into the camera for your first and last sentence. || في مكالمة الفيديو انظر إلى الكاميرا في أول جملة وآخر جملة.
+do sort: What supports the message, and what weakens it? || ما الذي يدعم الرسالة؟ وما الذي يضعفها؟
+[a] Supports it || يدعمها
+[b] Weakens it || يضعفها
+a> A pause after the recommendation || وقفة بعد التوصية
+b> Reading the slide with your back to the room || قراءة الشريحة وظهرك للحضور
+a> Slower speech for dates and sums || إبطاء الكلام عند التواريخ والمبالغ
+b> Tapping the pen while the client speaks || النقر بالقلم أثناء حديث العميل
+a> Pointing at the exact place on the drawing || الإشارة إلى المكان المحدد في الرسم
+q: The client leans back and folds their arms while you explain the cost. What is best? || تراجع العميل في مقعده وشبك ذراعيه أثناء شرحك للتكلفة. ما الأفضل؟
++ Stop and ask what they would like to check || توقف واسأل عما يود التأكد منه
+- Speak faster, so that you finish before the mood becomes worse || أسرع في الكلام لتنتهي قبل أن يسوء المزاج
+- Tell them that there is really no reason to be angry || قل له إنه لا يوجد أي سبب يدعو للغضب
+- Assume that the budget is rejected and offer a discount || افترض أن الميزانية مرفوضة واعرض خصمًا
+? The signal can have many reasons. A short question finds the real one. || قد تكون للإشارة أسباب كثيرة، والسؤال القصير يكشف السبب الحقيقي.
+q: One sentence of your ten-minute presentation has to be remembered. How do you say it? || يجب أن يتذكر الحضور جملة واحدة من عرض مدته عشر دقائق. كيف تقولها؟
++ Slowly, followed by a short silence || ببطء ثم صمت قصير
+- Much louder than everything else in the presentation || بصوت أعلى بكثير من بقية العرض
+- Quickly, so that nobody has time to object || بسرعة حتى لا يجد أحد وقتًا للاعتراض
+- On every slide again, each time in a larger font || على كل شريحة مرة أخرى وبخط أكبر
+? Silence gives listeners time to take the sentence in. || الصمت يمنح المستمعين وقتًا لاستيعاب الجملة.
+q: A colleague from another country avoids eye contact in reviews. What do you do? || يتجنب زميل من بلد آخر التواصل البصري في المراجعات. ماذا تفعل؟
++ Judge the content of the answers and ask open questions || احكم على مضمون الإجابات واطرح أسئلة مفتوحة
+- Report that the colleague is probably hiding a problem || أبلغ بأن الزميل يخفي مشكلة على الأرجح
+- Insist on eye contact during the whole conversation || أصرّ على التواصل البصري طوال الحديث
+- Leave the colleague out of the next client meetings || استبعد الزميل من اجتماعات العملاء القادمة
+? Habits of eye contact differ between people and cultures. || عادات التواصل البصري تختلف بين الأشخاص والثقافات.
+m: What helps listeners to trust a technical answer? || ما الذي يساعد المستمعين على الثقة في إجابة فنية؟
++ Looking at the person who asked || النظر إلى من طرح السؤال
++ Saying openly what you still have to check || قول ما لا يزال يحتاج إلى مراجعة بوضوح
+- Answering before the question is finished || الإجابة قبل انتهاء السؤال
+- Smiling while a defect is discussed || الابتسام أثناء مناقشة عيب
+? Attention and honesty build trust. Hurry and a smile at the wrong moment do the opposite. || الانتباه والصدق يبنيان الثقة، والتسرع أو الابتسام في وقت غير مناسب يهدمانها.
+apply: In your next meeting say one important sentence slowly, look at the person who decides, and pause. Write down what the others did next. || في اجتماعك القادم قل جملة مهمة واحدة ببطء، وانظر إلى صاحب القرار ثم توقف. اكتب ماذا فعل الآخرون بعدها.
+reflect: Which habit do others notice when you are under pressure? || ما العادة التي يلاحظها الآخرون عليك تحت الضغط؟
+take: Pause after the main point. || توقف بعد النقطة الرئيسية.
+take: People for the decision, the drawing for the detail. || العين على الناس عند القرار وعلى الرسم عند التفصيل.
+take: A signal is a reason to ask, not proof. || الإشارة سبب للسؤال وليست دليلًا.
