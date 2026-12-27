@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFileSync,readdirSync} from "node:fs";
+import {join,resolve} from "node:path";
 import {createLimiter,csrfFor,hashPassword,parseCookies,passwordProblem,safeEqual,sha256,temporaryPassword,validEmail,validPassword,verifyPassword} from "../backend/security.mjs";
 import {clean,dateOnly,httpsLink,strings} from "../backend/lib/http.mjs";
 import {esc} from "../src/core/dom.mjs";
@@ -27,4 +29,10 @@ test("input checks",()=>{
 test("text from people never becomes markup",()=>{
   assert.equal(esc('<img src=x onerror="x()">'),"&lt;img src=x onerror=&quot;x()&quot;&gt;");assert.equal(esc("' &"),"&#39; &amp;");assert.equal(esc(null),"");assert.equal(esc(undefined),"");
   const html=richText('# Title\n<script>alert(1)</script> **bold**\n- one\n- https://a.example/?q="><img src=x onerror=alert(1)>\n1. first\njavascript:alert(1) [x](javascript:alert(1))');assert(!/<script|<img|href="javascript/i.test(html),html);assert.match(html,/<h3>Title<\/h3>/);assert.match(html,/<b>bold<\/b>/);assert.match(html,/rel="noopener noreferrer nofollow"/);assert.equal(richText(null),"");
+});
+test("no file of the project holds a key, a private address or a real mailbox",()=>{
+  const root=resolve(import.meta.dirname,".."),skip=new Set(["node_modules",".git","dist","tmp","evidence"]),files=[];(function walk(dir){for(const e of readdirSync(dir,{withFileTypes:true})){if(skip.has(e.name)||e.name===".env")continue;const p=join(dir,e.name);if(e.isDirectory())walk(p);else if(/\.(mjs|json|md|txt|html|css|yml|yaml|cmd|sh|example|webmanifest)$|Dockerfile|_headers/.test(e.name))files.push(p);}})(root);assert(files.length>200);
+  const patterns=[/-----BEGIN [A-Z ]*PRIVATE KEY/,/\bsk-[A-Za-z0-9_-]{20,}/,/\bAKIA[0-9A-Z]{16}\b/,/\bgh[pousr]_[A-Za-z0-9]{30,}/,/\bxox[abp]-[0-9A-Za-z-]{10,}/,/\bAIza[0-9A-Za-z_-]{30,}/,/https:\/\/[a-z0-9-]+\.webhook\.office\.com\/\S+/],found=[];
+  for(const file of files){const text=readFileSync(file,"utf8");for(const p of patterns)if(p.test(text))found.push(`${file.slice(root.length+1)}: ${p}`);if(!/package-lock\.json$|LICENSE/.test(file))for(const m of text.match(/[\w.+-]+@(?!example\.|e\.|x\.|[\w-]+\.example)[\w-]+\.(?:com|net|org|eg|ae)\b/gi)||[])if(!/^(?:sara|name|user|someone|info|you|noreply)@|@(?:client|anthropic|company)\./i.test(m))found.push(`${file.slice(root.length+1)}: ${m}`);}
+  assert.deepEqual(found,[]);
 });

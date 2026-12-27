@@ -1,10 +1,10 @@
-// The commands that an administrator types: first account, backup, restore and demo data.
+// The commands that an administrator types: first account, backup, restore and demo data. And the links in the documents.
 import test from "node:test";
 import assert from "node:assert/strict";
 import {execFile} from "node:child_process";
-import {mkdtempSync,readdirSync,rmSync,writeFileSync} from "node:fs";
+import {existsSync,mkdtempSync,readFileSync,readdirSync,rmSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
-import {join,resolve} from "node:path";
+import {dirname,join,resolve} from "node:path";
 import {DatabaseSync} from "node:sqlite";
 const root=resolve(import.meta.dirname,"..");
 const tool=(name,args,env)=>new Promise(done=>execFile(process.execPath,["--disable-warning=ExperimentalWarning",resolve(root,"backend",name),...args],{cwd:root,env:{PATH:process.env.PATH,KAD_TEAM_PORT:"9",...env}},(error,stdout,stderr)=>done({code:error?.code||0,out:stdout+stderr})));
@@ -23,4 +23,14 @@ test("bootstrap, backup, restore",async()=>{
 });
 test("demo data uses invented people in an empty folder only",async()=>{
   const dir=mkdtempSync(join(tmpdir(),"kad-demo-"));try{const made=await tool("demo.mjs",[dir],{});assert.equal(made.code,0,made.out);const file=join(dir,"kad-elevate.sqlite");assert.equal(count(file),20);assert.equal(count(file,"SELECT COUNT(*) n FROM users WHERE email NOT LIKE '%@example.com' OR name NOT LIKE '%Demo'"),0);assert.notEqual((await tool("demo.mjs",[dir],{})).code,0,"a second run does not touch existing accounts");}finally{rmSync(dir,{recursive:true,force:true});}
+});
+test("every link between the documents leads to a file and a heading that exist",()=>{
+  const files=[...["README.md","CHANGELOG.md","LICENSE-NOTICE.md","backend/README.md"],...readdirSync(resolve(root,"docs")).filter(f=>f.endsWith(".md")).map(f=>`docs/${f}`),...readdirSync(resolve(root,"docs/archive")).filter(f=>f.endsWith(".md")).map(f=>`docs/archive/${f}`)],read=f=>readFileSync(resolve(root,f),"utf8").replace(/```[\s\S]*?```/g,"");
+  // The same names that GitHub gives to headings.
+  const anchors=text=>{const seen=new Map();return new Set([...text.matchAll(/^#{1,6} (.+)$/gm)].map(([,h])=>{const slug=h.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{Nd}\p{Pc}\- ]/gu,"").replaceAll(" ","-"),n=seen.get(slug)||0;seen.set(slug,n+1);return n?`${slug}-${n}`:slug;}));},broken=[];let count=0;
+  for(const file of files)for(const [,target] of read(file).matchAll(/\]\(([^)\s]+)\)/g)){
+    if(/^[a-z]+:/i.test(target))continue;count++;const [path,hash]=decodeURIComponent(target).split("#"),to=path?resolve(root,dirname(file),path):resolve(root,file);
+    if(!existsSync(to))broken.push(`${file}: ${target}`);else if(hash&&to.endsWith(".md")&&!anchors(readFileSync(to,"utf8")).has(hash))broken.push(`${file}: ${target} (heading)`);
+  }
+  assert.deepEqual(broken,[]);assert(count>50,String(count));
 });

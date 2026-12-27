@@ -26,7 +26,7 @@ tip: On a phone, press and hold a link to see its address. Do not open it. || ف
 tip: Save the internal contact for security questions today. || احفظ اليوم جهة الاتصال الداخلية للأسئلة الأمنية.
 do spot: Select the warning signs in this message. || اختر علامات التحذير في هذه الرسالة.
 . "Dear colleague," || «الزميل العزيز،»
-* From: it-help@kad-designs-login.com || من: it-help@kad-designs-login.com || The address imitates the company but is a different domain. || العنوان يقلد الشركة لكنه نطاق مختلف.
+* From: it-help@kad-login.example || من: it-help@kad-login.example || The address imitates the company but is a different domain. || العنوان يقلد الشركة لكنه نطاق مختلف.
 * "Your account closes in 20 minutes." || «سيُغلق حسابك خلال 20 دقيقة.» || It creates time pressure. || يصنع ضغط الوقت.
 . "Your IT team" || «فريق تقنية المعلومات»
 * "Reply with your password so that we can check it." || «أرسل كلمة المرور حتى نراجعها.» || Nobody may ask for your password. || لا يحق لأحد طلب كلمة مرورك.
