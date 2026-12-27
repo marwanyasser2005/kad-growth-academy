@@ -236,8 +236,8 @@
         "ar": "التخطيط العمراني والمخطط العام"
       },
       "focus": {
-        "en": "Balance land use, movement, phasing and value across whole communities.",
-        "ar": "موازنة استخدامات الأراضي والحركة والمراحل والقيمة في مجتمعات كاملة."
+        "en": "Balance land use, movement, phasing and value across whole communities, with care for views, tourism and heritage.",
+        "ar": "موازنة استخدامات الأراضي والحركة والمراحل والقيمة في مجتمعات كاملة، مع مراعاة الإطلالات والسياحة والتراث."
       },
       "interfaces": {
         "en": "Infrastructure, Landscape, Real Estate, authorities, developers",
@@ -261,8 +261,8 @@
         {
           "id": "urban-s3",
           "text": {
-            "en": "I explain planning trade-offs in simple language.",
-            "ar": "أشرح مفاضلات التخطيط بلغة بسيطة."
+            "en": "I test visual and heritage impact before the layout is fixed.",
+            "ar": "أختبر الأثر البصري والتراثي قبل تثبيت المخطط."
           }
         },
         {
@@ -323,7 +323,7 @@
       "icon": "sun",
       "title": {
         "en": "Landscape",
-        "ar": "تنسيق المواقع"
+        "ar": "تنسيق الحدائق (اللاندسكيب)"
       },
       "focus": {
         "en": "Create outdoor places people use, with planting and water choices that suit the climate.",
@@ -862,7 +862,7 @@
       "icon": "chart",
       "title": {
         "en": "Real Estate & Urban Economics",
-        "ar": "الاستشارات العقارية والاقتصاد العمراني"
+        "ar": "الاستشارات العقارية والاقتصاد الحضري"
       },
       "focus": {
         "en": "Connect design decisions with demand, value and long-term feasibility.",

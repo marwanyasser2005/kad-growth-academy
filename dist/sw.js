@@ -1,4 +1,4 @@
-const CACHE="kad-elevate-a3bc07ba94a3";
+const CACHE="kad-elevate-294c30f5b3ff";
 const SHELL=["./","./manifest.webmanifest","./assets/kad-logo.png"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("kad-elevate-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));

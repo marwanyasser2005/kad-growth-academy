@@ -13,8 +13,12 @@
         "ar": "منازل وأماكن مشتركة يجب أن تنجح للأسر لعقود، وللمطور من اليوم الأول."
       },
       "projects": [
-        "Moon Valley 2 Compound",
-        "Fanadir Town Houses"
+        "VALLIS",
+        "MIST",
+        "31WEST",
+        "Park Central",
+        "Taj City Gardens",
+        "Moon Valley 2 Compound"
       ],
       "drivers": [
         {
@@ -221,10 +225,11 @@
       },
       "projects": [
         "D.O.S.E",
-        "Bungalows Resort",
+        "Abu Tig Hill",
         "Veneto, Marassi",
-        "Magawish Jungle Resort",
-        "Swissotel Living Jeddah"
+        "Soul Luxury Beach Resort",
+        "Swissotel Living Jeddah",
+        "Fanadir Town Houses"
       ],
       "drivers": [
         {
@@ -431,8 +436,10 @@
       },
       "projects": [
         "Il-Bosco Radical 1",
+        "Mivida Business Park",
         "The Place, Mivida",
-        "MIST",
+        "Campus+, District 5",
+        "Al-Rajhi Tower",
         "Mercedes Showroom"
       ],
       "drivers": [
@@ -639,7 +646,9 @@
         "ar": "أماكن آمنة وواضحة وصحية يتحرك فيها مئات الأطفال والعاملين في الدقيقة نفسها."
       },
       "projects": [
-        "AIS, Belle Vie"
+        "AIS, Belle Vie",
+        "AIS, Uptown Cairo",
+        "TU Berlin University"
       ],
       "drivers": [
         {
@@ -844,7 +853,9 @@
         "en": "Clinical safety, clean flows and calm spaces, planned with the people who will work there.",
         "ar": "سلامة إكلينيكية ومسارات نظيفة وأماكن هادئة تُخطط مع من سيعملون فيها."
       },
-      "projects": [],
+      "projects": [
+        "Equine Hospital"
+      ],
       "drivers": [
         {
           "en": "Separate clean, dirty, public and patient routes",
@@ -1049,7 +1060,8 @@
         "ar": "حركة واضحة وآمنة لأعداد كبيرة جدًا من الناس يوميًا وفي الطوارئ."
       },
       "projects": [
-        "Transportation Hub"
+        "Transportation Hub",
+        "Cairo LRT Stations"
       ],
       "drivers": [
         {
@@ -1244,6 +1256,216 @@
       ]
     },
     {
+      "id": "culture",
+      "icon": "star",
+      "title": {
+        "en": "Museums & public buildings",
+        "ar": "المتاحف والمباني العامة"
+      },
+      "intro": {
+        "en": "Places that protect valuable objects, tell a clear story and welcome everyone.",
+        "ar": "أماكن تحمي مقتنيات ثمينة وتروي قصة واضحة وترحب بالجميع."
+      },
+      "projects": [
+        "Al-Ula Museum",
+        "Al Qassem Museum",
+        "Arar Museum",
+        "El-Ehsaa Museum",
+        "Ghamama Museum"
+      ],
+      "drivers": [
+        {
+          "en": "The story and the visitor route, agreed before the form",
+          "ar": "القصة ومسار الزائر متفق عليهما قبل الشكل"
+        },
+        {
+          "en": "Stable climate and controlled light for the collection",
+          "ar": "مناخ ثابت وإضاءة مضبوطة للمقتنيات"
+        },
+        {
+          "en": "Security that visitors hardly notice",
+          "ar": "أمن لا يكاد يلاحظه الزائر"
+        },
+        {
+          "en": "Respect for the place, its heritage and its views",
+          "ar": "احترام المكان وتراثه وإطلالاته"
+        },
+        {
+          "en": "Access for all ages and abilities",
+          "ar": "إتاحة لكل الأعمار والقدرات"
+        }
+      ],
+      "risks": [
+        {
+          "en": "Exhibition design starts after the building is fixed",
+          "ar": "بدء تصميم العرض بعد تثبيت المبنى"
+        },
+        {
+          "en": "Daylight or humidity damages sensitive objects",
+          "ar": "تلف مقتنيات حساسة بسبب الضوء أو الرطوبة"
+        },
+        {
+          "en": "Large objects cannot reach the gallery",
+          "ar": "تعذر وصول القطع الكبيرة إلى قاعة العرض"
+        }
+      ],
+      "questions": [
+        {
+          "en": "What will be shown, who owns it, and what conditions does it need?",
+          "ar": "ما الذي سيُعرض؟ ومن يملكه؟ وما الظروف التي يحتاجها؟"
+        },
+        {
+          "en": "What should a visitor remember an hour later?",
+          "ar": "ما الذي يجب أن يتذكره الزائر بعد ساعة؟"
+        },
+        {
+          "en": "Which heritage or visual limits apply to the site?",
+          "ar": "ما القيود التراثية أو البصرية على الموقع؟"
+        },
+        {
+          "en": "Who will run the building, and with how many staff?",
+          "ar": "من سيدير المبنى؟ وبكم موظف؟"
+        }
+      ],
+      "units": [
+        "craft-brief",
+        "connect-listen",
+        "craft-coordination",
+        "solve-judgment"
+      ],
+      "check": [
+        {
+          "id": "sector-culture-q1",
+          "prompt": {
+            "en": "The architect wants a glass roof above old textiles. What do you do first?",
+            "ar": "يريد المعماري سقفًا زجاجيًا فوق منسوجات قديمة. ماذا تفعل أولًا؟"
+          },
+          "options": [
+            {
+              "id": "o0",
+              "text": {
+                "en": "Add curtains to the drawings",
+                "ar": "إضافة ستائر إلى الرسومات"
+              }
+            },
+            {
+              "id": "o1",
+              "text": {
+                "en": "Choose a darker glass type that keeps the original roof idea",
+                "ar": "اختيار زجاج أغمق يحافظ على فكرة السقف الأصلية"
+              }
+            },
+            {
+              "id": "o2",
+              "text": {
+                "en": "Move the textiles after opening if they fade",
+                "ar": "نقل المنسوجات بعد الافتتاح إذا بهتت"
+              }
+            },
+            {
+              "id": "o3",
+              "text": {
+                "en": "Get the light and climate limits from the conservator",
+                "ar": "الحصول على حدود الإضاءة والمناخ من مختص الحفظ"
+              }
+            }
+          ],
+          "correctId": "o3",
+          "explanation": {
+            "en": "Light damage cannot be reversed, so the limit comes first.",
+            "ar": "تلف الضوء لا يمكن إصلاحه، لذلك يأتي الحد أولًا."
+          },
+          "type": "scenario"
+        },
+        {
+          "id": "sector-culture-q2",
+          "prompt": {
+            "en": "The collection list is not final at concept stage. How do you proceed?",
+            "ar": "قائمة المقتنيات غير نهائية في مرحلة الفكرة. كيف تتابع؟"
+          },
+          "options": [
+            {
+              "id": "o0",
+              "text": {
+                "en": "Stop until the full list arrives",
+                "ar": "التوقف حتى وصول القائمة كاملة"
+              }
+            },
+            {
+              "id": "o1",
+              "text": {
+                "en": "Design standard galleries and adapt later",
+                "ar": "تصميم قاعات قياسية والتعديل لاحقًا"
+              }
+            },
+            {
+              "id": "o2",
+              "text": {
+                "en": "Agree the largest, heaviest and most sensitive items as design cases",
+                "ar": "الاتفاق على أكبر القطع وأثقلها وأكثرها حساسية كحالات تصميم"
+              }
+            },
+            {
+              "id": "o3",
+              "text": {
+                "en": "Leave it to the exhibition contractor",
+                "ar": "ترك الأمر لمقاول العرض"
+              }
+            }
+          ],
+          "correctId": "o2",
+          "explanation": {
+            "en": "Extreme cases set doors, floors, lifts and climate.",
+            "ar": "الحالات القصوى تحدد الأبواب والأرضيات والمصاعد والمناخ."
+          },
+          "type": "scenario"
+        },
+        {
+          "id": "sector-culture-q3",
+          "prompt": {
+            "en": "A new building may block a historic view. What is the right next step?",
+            "ar": "قد يحجب مبنى جديد إطلالة تاريخية. ما الخطوة الصحيحة؟"
+          },
+          "options": [
+            {
+              "id": "o0",
+              "text": {
+                "en": "Show the client the most attractive rendering of the new building",
+                "ar": "عرض أجمل صورة للمبنى الجديد على العميل"
+              }
+            },
+            {
+              "id": "o1",
+              "text": {
+                "en": "Wait for the authority to comment",
+                "ar": "انتظار ملاحظة الجهة الرسمية"
+              }
+            },
+            {
+              "id": "o2",
+              "text": {
+                "en": "Reduce the height by one floor to be safe",
+                "ar": "تقليل الارتفاع دورًا للاحتياط"
+              }
+            },
+            {
+              "id": "o3",
+              "text": {
+                "en": "Test it from agreed viewpoints before fixing the height",
+                "ar": "اختباره من نقاط رؤية متفق عليها قبل تثبيت الارتفاع"
+              }
+            }
+          ],
+          "correctId": "o3",
+          "explanation": {
+            "en": "Agreed viewpoints turn an opinion into evidence.",
+            "ar": "نقاط الرؤية المتفق عليها تحول الرأي إلى دليل."
+          },
+          "type": "scenario"
+        }
+      ]
+    },
+    {
       "id": "sports",
       "icon": "trophy",
       "title": {
@@ -1255,7 +1477,8 @@
         "ar": "أماكن للاعبين والأسر والفعاليات، مريحة في الحر وسهلة التشغيل."
       },
       "projects": [
-        "Roland Garros"
+        "Roland Garros",
+        "Club House, MR2"
       ],
       "drivers": [
         {

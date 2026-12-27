@@ -20,7 +20,7 @@ Technical implementation references: OWASP Password Storage and Session Manageme
 
 Release 3.0 additions:
 
-- KADesigns website (about and project pages, read through search results in December 2026): services, sectors and public project names. https://kadesigns-eg.com
+- KADesigns website (about, projects and careers pages, read on 2026-12-27): services, sectors, public project names, and the UIA and AIA basis of its code of conduct. https://kadesigns-eg.com
 - RIBA Plan of Work 2020: names and purpose of design stages 0–7.
 - ISO 19650: information states (work in progress, shared, published, archived).
 - GROW coaching model and BATNA (Fisher and Ury), as widely taught in management practice.

@@ -12,7 +12,7 @@ export function normalizeSearch(text){
  return String(text).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
 }
 // Everyday words for each sector that its guide text may not use.
-const SECTOR_WORDS={communities:"villa apartment compound housing فيلا فلل شقة شقق كمبوند إسكان سكني",hospitality:"hotel resort guest فندق فنادق منتجع سياحة",mixeduse:"mall shop office restaurant مول محل محلات مكاتب مطعم تجاري إداري",education:"school university campus مدرسة مدارس جامعة",healthcare:"hospital clinic medical مستشفى مستشفيات عيادة طبي",mobility:"station airport metro road محطة مطار مترو طرق مواصلات",sports:"club stadium tennis court نادي ملعب ملاعب تنس استاد"};
+const SECTOR_WORDS={communities:"villa apartment compound housing فيلا فلل شقة شقق كمبوند إسكان سكني",hospitality:"hotel resort guest فندق فنادق منتجع سياحة",mixeduse:"mall shop office restaurant مول محل محلات مكاتب مطعم تجاري إداري",education:"school university campus مدرسة مدارس جامعة",healthcare:"hospital clinic medical مستشفى مستشفيات عيادة طبي",mobility:"station airport metro road محطة مطار مترو طرق مواصلات",culture:"museum heritage gallery متحف متاحف تراث آثار ثقافي عام",sports:"club stadium tennis court نادي ملعب ملاعب تنس استاد"};
 const both=value=>`${value.en} ${value.ar}`;
 let index=null;
 function entries(){

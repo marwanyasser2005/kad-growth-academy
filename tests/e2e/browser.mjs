@@ -79,7 +79,7 @@ const checks={
  },
  async "search finds units, sectors and Arabic spelling variants"(){
   const page=await open(STATIC,"ar");
-  for(const [query,href] of [["التفاوض","#/unit/connect-negotiate"],["الذكاء الاصطناعي","#/unit/adapt-responsible-ai"],["الاختلاف","#/unit/lead-conflict"],["ادارة","#/unit/lead-conflict"],["مستشفيات","#/sectors/healthcare"],["فندق","#/unit/craft-coordination"],["RFI","#/unit/craft-site"]]){
+  for(const [query,href] of [["التفاوض","#/unit/connect-negotiate"],["الذكاء الاصطناعي","#/unit/adapt-responsible-ai"],["الاختلاف","#/unit/lead-conflict"],["ادارة","#/unit/lead-conflict"],["مستشفيات","#/sectors/healthcare"],["فندق","#/unit/craft-coordination"],["متاحف","#/sectors/culture"],["RFI","#/unit/craft-site"]]){
    await page.fill("#search-all",query);await page.press("#search-all","Enter");await page.waitForTimeout(120);assert((await page.locator(`main a[href="${href}"]`).count())>0,query);
   }
  },

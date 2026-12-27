@@ -37,7 +37,7 @@ test("videos come only from reviewed library lessons",()=>{
 });
 test("departments and sectors point to real units, and every plan is useful",()=>{
  const ids=new Set(academyUnits.map(u=>u.id)),tracks=academyTracks.map(t=>t.id);
- assert.equal(departments.length,11);assert.equal(sectors.length,7);
+ assert.equal(departments.length,11);assert.equal(sectors.length,8);
  for(const d of departments){assert(d.path.length>=8&&d.path.every(id=>ids.has(id)),d.id);assert.equal(new Set(d.path).size,d.path.length);assert.equal(d.skills.length,5);assert(tracks.every(t=>filled(d.lens[t])),d.id);
   for(const stage of careerStages){const plan=buildPlan(academyUnits,{department:d.id,stage:stage.id});assert.equal(plan.ids.length,new Set(plan.ids).size);assert(plan.ids.length>=10);assert.equal(plan.ids[0],d.path[0]);}}
  for(const s of sectors){assert(s.units.every(id=>ids.has(id)),s.id);assert(s.drivers.length>=5&&s.risks.length>=3&&s.questions.length>=4&&s.check.length===3,s.id);}
