@@ -3,7 +3,7 @@ import {catalog,details,lessonCard,simulationCard,skill} from "../core/content.m
 import {on} from "../core/kit.mjs";
 import {badgeFacts,badgeStatus} from "../core/badges.mjs";
 import {weekPlan} from "../core/recommend.mjs";
-import {T,academyState,count,dateText,isDone,isStarted,myDepartment,myStage,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,testPassed,timeText,tr,weekDays,weekMinutes} from "../core/store.mjs";
+import {T,academyState,count,dateText,isDone,isStarted,myDepartment,myStage,nDays,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,testPassed,timeText,tr,weekDays,weekMinutes} from "../core/store.mjs";
 import {team} from "../core/team.mjs";
 import {notices} from "../core/notices.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -14,7 +14,7 @@ import {itemOf,kindTag,lessonCode,lessonRow,reasonText,recentItems} from "../ui/
 export function nextAction(list=recommendations()){
   const duty=list.find(i=>i.reasons.some(r=>r.code==="overdue"))||list.find(i=>i.kind==="mandatory"&&i.reasons.some(r=>r.code==="assigned"&&r.due&&daysBetween(today(),r.due)<=7));
   if(duty)return {lesson:duty.lesson,why:reasonText(duty.reasons,1)};
-  const due=reviewsDue()[0];if(due)return {review:due,lesson:lessonCard(due.lesson),why:T(`${number(due.days)} days have passed. Three questions keep it in your memory.`,`مرّ ${number(due.days)} يومًا. ثلاثة أسئلة تثبت ما تعلمته.`)};
+  const due=reviewsDue()[0];if(due)return {review:due,lesson:lessonCard(due.lesson),why:T(`${nDays(due.days)} have passed. Three questions keep it in your memory.`,`مضى على الدرس ${nDays(due.days)}. ثلاثة أسئلة تثبت ما تعلمته.`)};
   const open=state.recent.find(r=>r.type==="lesson"&&lessonCard(r.id)&&isStarted(r.id)&&!isDone(r.id));
   if(open)return {lesson:lessonCard(open.id),why:T("You started this lesson. Finish it while it is fresh.","بدأت هذا الدرس. أكمله وهو ما زال حاضرًا."),resume:true};
   const first=list[0];return first?{lesson:first.lesson,why:reasonText(first.reasons,1)}:null;

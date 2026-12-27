@@ -33,6 +33,8 @@ export const nSessions=n=>count(n,["session","sessions"],["جلسة واحدة",
 export const nAccounts=n=>count(n,["account","accounts"],["حساب واحد","حسابان","حسابات","حسابًا"]);
 export const nDrafts=n=>count(n,["draft","drafts"],["مسودة واحدة","مسودتان","مسودات","مسودة"]);
 export const nIdeas=n=>count(n,["idea","ideas"],["فكرة واحدة","فكرتان","أفكار","فكرة"]);
+// Characters that are still missing: "add 5 more characters".
+export const nMoreLetters=n=>count(n,["more character","more characters"],["حرفًا واحدًا","حرفين","أحرف أخرى","حرفًا آخر"]);
 export const nPeople=n=>count(n,["person","people"],["شخص واحد","شخصان","أشخاص","شخصًا"]);
 export function dateText(value,options={day:"numeric",month:"short",year:"numeric"}){
   if(!value)return "—";const d=/^\d{4}-\d{2}-\d{2}$/.test(value)?new Date(`${value}T12:00:00`):new Date(value);

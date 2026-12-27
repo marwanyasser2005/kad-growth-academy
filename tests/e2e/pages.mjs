@@ -4,6 +4,7 @@ import {readFileSync,readdirSync} from "node:fs";
 import {resolve} from "node:path";
 import {accessible,assert,content,go,lessons,root,settle,staticSite} from "./kit.mjs";
 import {PASSWORD,demoTeam} from "./team.mjs";
+import {wrongCounts} from "../helpers/arabic.mjs";
 let site,team;export const start=async()=>{[site,team]=await Promise.all([staticSite(),demoTeam()]);},stop=()=>Promise.all([site.close(),team.close()]);
 const WIDTHS=[320,360,375,390,414,768,1024,1280,1366,1440,1920],sim=content.simulations[0].id,video=content.library.lessons[0].id;
 export const PERSONAL=["/","/learning","/learning?tab=saved","/academies","/academies/soft","/academies/ai","/tracks/lead","/lesson/connect-listen","/lesson/aie-rfi","/test/module/soft.communicate","/test/final/ai","/test/base/ai","/plan","/plan?tab=goals","/plan?tab=list","/career","/onboarding","/mentoring","/skills","/skills?tab=rate","/skills?tab=about","/skills/communication","/practice",`/practice/sim/${sim}`,"/practice/case/case-1","/practice/challenge","/ai","/ai/prompts","/ai/prompts/rfi-draft","/ai/checker","/ai/documents",
@@ -13,6 +14,7 @@ const sprite=readdirSync(resolve(root,"dist/assets")).find(f=>/^icons-.*\.svg$/.
 // Looks at the open page as a whole. Returns the addresses that it links to.
 async function inspect(page,where){
   const p=await page.evaluate(()=>({h1:document.querySelectorAll("#main h1").length,text:document.querySelector("#main").innerText,uses:[...document.querySelectorAll("use")].map(u=>u.getAttribute("href").split("#")[1]),links:[...document.querySelectorAll('a[href^="#/"]')].map(a=>a.getAttribute("href").slice(1)),unnamed:[...document.querySelectorAll("button,a[href]")].filter(e=>e.offsetParent&&!(e.textContent.trim()||e.getAttribute("aria-label")||e.getAttribute("aria-labelledby")||e.title||e.querySelector("img[alt]:not([alt=''])"))).map(e=>e.outerHTML.slice(0,120)),images:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),dir:document.documentElement.dir,lang:document.documentElement.lang}));
+  if(p.lang==="ar")assert.deepEqual(wrongCounts(p.text),[],`${where}: number and noun`);
   assert.equal(p.h1,1,`${where}: one main heading`);assert(!/undefined|\[object |NaN|Infinity|\$\{|null%/.test(p.text),`${where}: broken text ${/.{0,30}(undefined|\[object |NaN|Infinity|\$\{|null%).{0,30}/.exec(p.text)?.[0]}`);assert.deepEqual([...new Set(p.uses)].filter(i=>!icons.has(i)),[],`${where}: icons`);assert.deepEqual(p.unnamed,[],`${where}: controls without a name`);assert.deepEqual(p.images,[],`${where}: images`);assert.equal(p.dir,p.lang==="ar"?"rtl":"ltr");return p.links;
 }
 async function fits(page,where,widths=WIDTHS){

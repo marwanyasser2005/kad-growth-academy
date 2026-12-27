@@ -78,7 +78,7 @@ export default function team({one,all,run,transaction,audit,library,settings,gap
       transaction(()=>{for(const person of people){let n=0;for(const unit of lessons){
         if(one("SELECT completed_at FROM unit_progress WHERE user_id=? AND unit_id=?",person,unit)?.completed_at||one("SELECT id FROM assignments WHERE user_id=? AND unit_id=? AND status='assigned'",person,unit)){skipped++;continue;}
         run("INSERT INTO assignments(id,user_id,unit_id,due_at,assigned_by,status,created_at) VALUES(?,?,?,?,?,'assigned',?)",id("assignment"),person,unit,due,session.userId,now());created++;n++;}
-        if(n)notify(person,"assignment",n===1?"A lesson was assigned to you":`${n} lessons were assigned to you`,n===1?"تم تكليفك بدرس":`تم تكليفك بـ ${n} دروس`,{bodyEn:n===1?library.title(lessons[0]).en:"",bodyAr:n===1?library.title(lessons[0]).ar:"",link:"/learning?tab=assigned"});}
+        if(n)notify(person,"assignment",n===1?"A lesson was assigned to you":`New assignments for you: ${n}`,n===1?"تم تكليفك بدرس":`تكليفات جديدة لك: ${n}`,{bodyEn:n===1?library.title(lessons[0]).en:"",bodyAr:n===1?library.title(lessons[0]).ar:"",link:"/learning?tab=assigned"});}
         audit(session.userId,"assignments_created","assignment",null,{created,skipped});});
       return {status:201,body:{created,skipped}};
     },"team"],

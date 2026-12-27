@@ -1,6 +1,6 @@
 import {esc,today} from "../core/dom.mjs";
 import {catalog,lessonCard} from "../core/content.mjs";
-import {T,academyState,dateText,isDone,isStarted,nLessons,number,passMark,recommendations,reviewsDue,state,teamFacts,tr} from "../core/store.mjs";
+import {T,academyState,dateText,isDone,isStarted,nDays,nLessons,number,passMark,recommendations,reviewsDue,state,teamFacts,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {bar,empty,linkButton,pageHead,row,rows,section,tabs,tag} from "../ui/components.mjs";
 import {itemRow,kindTag,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
@@ -20,7 +20,7 @@ export const page={
     }else{
       const open=catalog.lessons.filter(l=>isStarted(l.id)&&!isDone(l.id)).sort((a,b)=>seen(b.id)-seen(a.id)),due=reviewsDue(),rec=recommendations().filter(i=>!open.some(l=>l.id===i.lesson.id)).slice(0,6);
       body=`${open.length?section(T("Continue","أكمل"),rows(open.slice(0,8).map(l=>{const p=state.unitProgress[l.id]||{};return lessonRow(l.id,{showAcademy:true,reason:[p.readConfirmed?"":T("Reading","القراءة"),(p.bestScore||0)>=passMark(l.id)?"":T("Check","الاختبار"),(p.application||"").trim().length>=80?"":T("Application","التطبيق")].filter(Boolean).length?`${T("Still open","المتبقي")}: ${[p.readConfirmed?"":T("reading","القراءة"),(p.bestScore||0)>=passMark(l.id)?"":T("check","الاختبار"),(p.application||"").trim().length>=80?"":T("application","التطبيق")].filter(Boolean).join(T(", ","، "))}`:""});}))):""}
-      ${due.length?section(T("Review checks that are due","اختبارات مراجعة مستحقة"),rows(due.slice(0,6).map(r=>row({path:`/test/review/${r.lesson}.${r.days}`,title:esc(tr(lessonCard(r.lesson).title)),text:T(`${number(r.days)}-day check, three questions`,`مراجعة بعد ${number(r.days)} يومًا، ثلاثة أسئلة`),mark:icon("history","s"),end:icon("chevron-right","s")}))),{text:T("Remembering after a gap makes knowledge last.","التذكر بعد فترة يثبت المعرفة.")}):""}
+      ${due.length?section(T("Review checks that are due","اختبارات مراجعة مستحقة"),rows(due.slice(0,6).map(r=>row({path:`/test/review/${r.lesson}.${r.days}`,title:esc(tr(lessonCard(r.lesson).title)),text:T(`${number(r.days)}-day check, three questions`,`مراجعة بعد ${nDays(r.days)}، ثلاثة أسئلة`),mark:icon("history","s"),end:icon("chevron-right","s")}))),{text:T("Remembering after a gap makes knowledge last.","التذكر بعد فترة يثبت المعرفة.")}):""}
       ${section(open.length?T("Suggested next","المقترح بعد ذلك"):T("Suggested for you","مقترح لك"),rows(rec.map(i=>lessonRow(i.lesson.id,{showAcademy:true,reason:reasonText(i.reasons)}))),{actions:linkButton("/academies",T("Browse all lessons","تصفح كل الدروس"),{small:true})})}
       ${recentItems().length?section(T("Recently opened","فتحته مؤخرًا"),rows(recentItems(6).map(r=>itemRow(r)))):""}
       ${section(T("All academies","كل الأكاديميات"),rows(catalog.academies.map(a=>{const s=academyState(a);return row({path:`/academies/${a.id}`,title:esc(tr(a.title)),text:s.done?bar(s.percent,tr(a.title)):`<span class="tiny muted">${nLessons(s.lessons)}</span>`,mark:esc(a.code),end:s.done?`<span class="num">${number(s.percent)}%</span>`:icon("chevron-right","s")});})))}`;

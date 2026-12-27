@@ -17,7 +17,7 @@ export async function readBody(req,limit=262144){
 export const clean=(value,max=4000)=>typeof value==="string"?value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,"").replace(/\r\n?/g,"\n").trim().slice(0,max):"";
 export function text(value,{min=0,max=4000,en="This text",ar="هذا النص"}={}){
   const out=clean(value,max);
-  if(out.length<min)reject(400,"INVALID_TEXT",`${en}: write at least ${min} characters`,`${ar}: اكتب ${min} أحرف على الأقل`);
+  if(out.length<min)reject(400,"INVALID_TEXT",`${en}: write at least ${min} characters`,`${ar}: اكتب ${min} ${min>10?"حرفًا":"أحرف"} على الأقل`);
   return out;
 }
 export function oneOf(value,allowed,{en="Choose a valid value",ar="اختر قيمة صحيحة"}={}){if(!allowed.includes(value))reject(400,"INVALID_CHOICE",en,ar);return value;}

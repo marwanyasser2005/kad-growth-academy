@@ -3,7 +3,7 @@ import {esc} from "../core/dom.mjs";
 import {academy,catalog,lessonCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {startTest,submitTest,testQuestions,weakLessons} from "../core/learning.mjs";
-import {T,dateText,isDone,nMinutes,nQuestions,number,passMark,persist,rules,state,testOf,tr} from "../core/store.mjs";
+import {T,dateText,isDone,nDays,nHours,nLessons,nMinutes,nQuestions,number,passMark,persist,rules,state,testOf,tr} from "../core/store.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,button,confirmDialog,helpLink,linkButton,pageHead,rows,section,toast} from "../ui/components.mjs";
 import {lessonRow} from "../ui/learning.mjs";
@@ -14,12 +14,12 @@ const finished=new Map();
 function info(kind,ref){
   if(kind==="module"){const [a,m]=ref.split("."),x=academy(a),mod=x?.modules.find(i=>i.id===m);return mod&&{title:tr(mod.title),label:T("Module test","اختبار الوحدة"),back:`/academies/${a}`,parent:tr(x.title)};}
   if(kind==="final"||kind==="base"){const x=academy(ref);return x&&{title:tr(x.title),label:kind==="final"?T("Final test","الاختبار النهائي"):T("Starting check","اختبار البداية"),back:`/academies/${ref}`,parent:tr(x.title)};}
-  if(kind==="review"){const [id,days]=ref.split("."),x=lessonCard(id);return x&&["7","30"].includes(days)&&{title:tr(x.title),label:T(`${days}-day review`,`مراجعة بعد ${days} يومًا`),back:`/lesson/${id}`,parent:tr(x.title)};}
+  if(kind==="review"){const [id,days]=ref.split("."),x=lessonCard(id);return x&&["7","30"].includes(days)&&{title:tr(x.title),label:T(`${days}-day review`,`مراجعة بعد ${nDays(Number(days))}`),back:`/lesson/${id}`,parent:tr(x.title)};}
   return null;
 }
 const ABOUT={
   module:()=>T(`It covers every lesson of the module. Questions you missed last time come back together with new ones. You need ${number(passMark())}% to pass.`,`يغطي كل دروس الوحدة. تعود الأسئلة التي أخطأت فيها آخر مرة مع أسئلة جديدة. تحتاج ${number(passMark())}% للنجاح.`),
-  final:()=>T(`Twelve questions from the whole academy. You need ${number(passMark())}% to pass.`,`اثنا عشر سؤالًا من الأكاديمية كلها. تحتاج ${number(passMark())}% للنجاح.`)+(rules.wait?` ${T(`If you do not pass, you can try again after ${number(rules.wait)} hours.`,`إذا لم تنجح فيمكنك المحاولة مرة أخرى بعد ${number(rules.wait)} ساعة.`)}`:""),
+  final:()=>T(`Twelve questions from the whole academy. You need ${number(passMark())}% to pass.`,`اثنا عشر سؤالًا من الأكاديمية كلها. تحتاج ${number(passMark())}% للنجاح.`)+(rules.wait?` ${T(`Waiting time before another try, if you do not pass: ${nHours(rules.wait)}.`,`مدة الانتظار قبل محاولة أخرى إذا لم تنجح: ${nHours(rules.wait)}.`)}`:""),
   base:()=>T("It shows what you already know and what to study first. There is no pass mark, and the answers are not shown, so that the final test stays fair.","يوضح ما تعرفه بالفعل وما تدرسه أولًا. لا توجد درجة نجاح ولا تظهر الإجابات حتى يبقى الاختبار النهائي عادلًا."),
   review:()=>T("Three questions from a lesson you passed. Your completed lesson stays complete, whatever the result.","ثلاثة أسئلة من درس اجتزته. يبقى الدرس مكتملًا مهما كانت النتيجة.")
 };
@@ -38,7 +38,7 @@ export const page={
     }
     const pool=testLessons(catalog,kind,ref).reduce((s,x)=>s+(lessonCard(x)?.checks||0),0),size=Math.min(TESTS[kind].count,pool),open=testLessons(catalog,kind,ref).filter(x=>!isDone(x));
     return `<div class="page read">${pageHead(esc(i.title),"",{above:`<span class="block-code" style="padding:0">${i.label}</span>`})}<div class="card stack"><p>${ABOUT[kind]()}</p>${helpLink(kind==="review"?"review-checks":"wrong-answers")}<dl class="facts"><div><dt>${T("Questions","الأسئلة")}</dt><dd>${number(size)}</dd></div><div><dt>${T("Time","الوقت")}</dt><dd>${T("about","نحو")} ${nMinutes(Math.max(3,Math.round(size*.9)))}</dd></div><div><dt>${T("Best score","أفضل نتيجة")}</dt><dd>${past.attempts.length?`${number(past.best)}%`:"—"}</dd></div><div><dt>${T("Attempts","المحاولات")}</dt><dd>${number(past.attempts.length)}</dd></div></dl><div class="actions">${button(past.attempts.length?T("Start again","ابدأ من جديد"):T("Start","ابدأ"),{action:"test-start",variant:"primary",attrs:`data-kind="${kind}" data-ref="${esc(ref)}"`})}${linkButton(i.back,T("Back","رجوع"),{variant:"quiet"})}</div></div>
-    ${kind!=="base"&&kind!=="review"&&open.length?alert("",T("You can take the test now","يمكنك إجراء الاختبار الآن"),T(`${number(open.length)} lessons of this test are not complete yet. The test helps you find what to study.`,`${number(open.length)} من دروس هذا الاختبار لم تكتمل بعد. يساعدك الاختبار على معرفة ما تدرسه.`)):""}
+    ${kind!=="base"&&kind!=="review"&&open.length?alert("",T("You can take the test now","يمكنك إجراء الاختبار الآن"),T(`${nLessons(open.length)} of this test ${open.length===1?"is":"are"} not complete yet. The test helps you find what to study.`,`${number(open.length)} من دروس هذا الاختبار لم تكتمل بعد. يساعدك الاختبار على معرفة ما تدرسه.`)):""}
     ${past.attempts.length?section(T("Earlier attempts","المحاولات السابقة"),`<div class="table-wrap"><table class="table"><thead><tr><th>${T("Date","التاريخ")}</th><th class="num">${T("Score","النتيجة")}</th></tr></thead><tbody>${past.attempts.slice(-8).reverse().map(a=>`<tr><td>${dateText(a.at)}</td><td class="num">${number(a.percent)}%</td></tr>`).join("")}</tbody></table></div>`):""}</div>`;
   },
   after({kind,ref},data){

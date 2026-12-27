@@ -5,6 +5,7 @@ import {readFileSync} from "node:fs";
 import {contentFiles} from "../backend/lib/content-output.mjs";
 import {loadContent} from "../backend/lib/content-source.mjs";
 import {joinLesson,lessonProblems,splitLesson} from "../src/core/lesson-schema.mjs";
+import {wrongCounts} from "./helpers/arabic.mjs";
 const c=loadContent(),files=contentFiles(),lessons=c.lessons.map(l=>l.lesson),keys=Object.assign({},...c.lessons.map(l=>l.keys)),questions=lessons.flatMap(l=>l.check),single=questions.filter(q=>q.type==="single");
 const library=JSON.parse(readFileSync(new URL("../content/library/videos.json",import.meta.url),"utf8")),drafts=JSON.parse(readFileSync(new URL("../content/library/video-candidates.json",import.meta.url),"utf8"));
 const pairs=(value,path="",out=[])=>{if(value&&typeof value==="object"){if("en" in value&&"ar" in value&&Object.keys(value).length===2)out.push([path,value]);else for(const [k,v] of Object.entries(value))pairs(v,`${path}.${k}`,out);}return out;};
@@ -19,6 +20,10 @@ test("every text exists in Arabic and English, in the right language and without
     if(!en&&!ar)continue;assert(en.trim()&&ar.trim(),`${name}${path}`);assert(!/lorem|\bTODO\b|\bTBD\b|xxx|undefined|\[object/i.test(`${en} ${ar}`),`${name}${path}`);
     assert(!/[\u0600-\u06ff]{12,}/.test(en),`${name}${path}: English`);if(ar.length>40&&ar!==en)assert(/[\u0600-\u06ff]/.test(ar),`${name}${path}: Arabic`);
   }
+});
+test("numbers and nouns agree in Arabic",()=>{
+  assert.deepEqual(wrongCounts("7 يومًا، 30 أيام، 2 دروس، 7 أيام، 15 يومًا، 100 شخصًا، من 5 إلى 180"),["7 يومًا","30 أيام","2 دروس"]);
+  for(const [name,data] of Object.entries(files))for(const [path,{ar}] of pairs(data))assert.deepEqual(wrongCounts(String(ar)),[],`${name}${path}`);
 });
 test("Arabic texts are written in standard Arabic, not in dialect",()=>{
   const dialect=/(?<!\p{L})(?:عشان|علشان|دلوقتي|مش|ايه|إيه|عايز|عاوز|ازاي|إزاي|كده|بتاع|بتاعت|اللي|لسه|مفيش|برضه|أوي|ليه)(?!\p{L})/u;for(const [name,data] of Object.entries(files))for(const [path,{ar}] of pairs(data))assert(!dialect.test(ar),`${name}${path}: ${dialect.exec(ar)?.[0]}`);
@@ -40,6 +45,7 @@ test("every use of AI in engineering names inputs, outputs, failures, checks, co
 test("engineering content that needs a specialist says so",()=>{for(const id of ["aie-requirements","aie-boq","craft-coordination","craft-cost","craft-tender","craft-site","craft-sustainability","epp-boq","epp-change","epp-submittals","epp-ncr","epp-handover","epp-procurement"])assert.equal(lessons.find(l=>l.id===id).review,"specialist",id);});
 test("sources are official pages, and each says how its address was checked",()=>{for(const s of c.sources){assert(/^https:\/\//.test(s.url),s.id);assert(["opened","search"].includes(s.checked),s.id);}const used=new Set(lessons.flatMap(l=>l.refs||[]));assert(used.size>=15);for(const id of used)assert(c.sources.some(s=>s.id===id),id);});
 test("departments, stages, sectors and journeys point to real lessons and skills",()=>{
+  for(const path of c.careers)for(const role of path.roles)assert(role.experience.length>=2&&role.experience.every(x=>x.en&&x.ar),`${role.id}: experience`);
   const ids=new Set(lessons.map(l=>l.id)),skills=new Set(c.skills.map(s=>s.id));assert(c.departments.length>=25);assert.equal(c.stages.length,8);assert.equal(c.sectors.length,8);
   for(const d of c.departments){assert(d.technical.length>=4&&d.digital.length>=2&&d.ai.length>=2,d.id);for(const l of [...d.technical,...d.digital,...d.ai])assert(ids.has(l),`${d.id} ${l}`);for(const s of d.skills)assert(skills.has(s),`${d.id} ${s}`);}
   for(const s of c.stages)for(const l of s.lessons)assert(ids.has(l),`${s.id} ${l}`);for(const s of c.sectors){for(const l of s.lessons)assert(ids.has(l),`${s.id} ${l}`);assert.equal(s.check.length,3);}for(const j of c.journeys)for(const t of j.phases.flatMap(p=>p.tasks))if(t.lesson)assert(ids.has(t.lesson),`${j.id} ${t.lesson}`);

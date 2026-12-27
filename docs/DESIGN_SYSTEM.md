@@ -21,7 +21,7 @@ All values are in `src/styles/tokens.css` for light, dark and strong contrast. P
 
 ## Type
 
-English and all numbers use Plus Jakarta Sans. Arabic uses IBM Plex Sans Arabic in two files, regular and semibold. Both are served from the academy itself under the SIL Open Font License.
+English and all numbers use Plus Jakarta Sans. Arabic uses IBM Plex Sans Arabic: 400 for reading, 500 for navigation, 600 for labels and buttons, 700 for headings. The browser loads only the weights that a page uses. Both are served from the academy itself under the SIL Open Font License.
 
 | | Desktop | Phone |
 |---|---|---|

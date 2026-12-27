@@ -38,7 +38,7 @@ on({
     document.getElementById("doc-ok-error").textContent=ok?"":T("Please confirm.","يرجى التأكيد.");if(!ok)return;
     const data=await new Promise((done,fail)=>{const r=new FileReader();r.onload=()=>done(String(r.result).split(",")[1]||"");r.onerror=()=>fail(r.error);r.readAsDataURL(file);});
     const result=await request("POST","/documents",{name:file.name,title:val("doc-title"),category:val("doc-category"),reviewAt:val("doc-review"),audience:val("doc-audience")?[val("doc-audience")]:[],data});
-    closeDialog();toast(T(`Uploaded: ${number(result.passages)} passages can be searched after approval.`,`تم الرفع: يمكن البحث في ${number(result.passages)} مقطعًا بعد الاعتماد.`));return refresh();
+    closeDialog();toast(T(`Uploaded. It can be searched after approval. Passages: ${number(result.passages)}.`,`تم الرفع، ويمكن البحث فيه بعد الاعتماد. عدد المقاطع: ${number(result.passages)}.`));return refresh();
   },
   "click doc-status":async el=>{await request("POST",`/documents/${el.dataset.id}/status`,{status:el.dataset.value});toast(T("Approved.","تم الاعتماد."));return refresh();},
   "click doc-delete":async el=>{if(!await confirmDialog({title:T("Delete this document?","حذف هذا المستند؟"),text:`${esc(el.dataset.title)}. ${T("Its passages can no longer be found.","لن يمكن العثور على مقاطعه بعد ذلك.")}`,confirm:T("Delete","حذف"),danger:true}))return;await request("DELETE",`/documents/${el.dataset.id}`);toast(T("Deleted.","تم الحذف."));return refresh();}
