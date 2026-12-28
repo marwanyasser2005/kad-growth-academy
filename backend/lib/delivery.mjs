@@ -54,8 +54,8 @@ export function createDelivery({one,all,run,settings,dataDir,config=deliveryConf
     // Once a day: assignments that are due in two days or were due yesterday.
     remind(titleOf){
       if(!mailOn())return;const day=n=>later(n*86400000).slice(0,10);
-      for(const a of all("SELECT a.id,a.user_id,a.unit_id,a.due_at FROM assignments a JOIN users u ON u.id=a.user_id WHERE u.active=1 AND a.status='assigned' AND a.due_at IN (?,?)",day(2),day(-1))){
-        const title=titleOf(a.unit_id),late=a.due_at<day(0);if(wants(a.user_id,"assignment"))queue("mail",a.user_id,null,{titleEn:late?"A due date has passed":"A due date is close",titleAr:late?"مر موعد محدد":"اقترب موعد محدد",bodyEn:`${title.en}: ${a.due_at}`,bodyAr:`${title.ar}: ${a.due_at}`,link:`/lesson/${a.unit_id}`},0);
+      for(const a of all("SELECT a.id,a.user_id,a.unit_id,a.due_at FROM assignments a JOIN users u ON u.id=a.user_id WHERE u.active=1 AND a.status='assigned' AND a.released_at IS NOT NULL AND a.due_at IN (?,?)",day(2),day(-1))){
+        const title=titleOf(a.unit_id),late=a.due_at<day(0);if(wants(a.user_id,"assignment"))queue("mail",a.user_id,null,{titleEn:late?"A due date has passed":"A due date is close",titleAr:late?"مر موعد محدد":"اقترب موعد محدد",bodyEn:`${title.en}: ${a.due_at}`,bodyAr:`${title.ar}: ${a.due_at}`,link:a.unit_id.includes(":")?"/learning?tab=assigned":`/lesson/${a.unit_id}`},0);
       }
     },
     async flush(){

@@ -3,7 +3,7 @@ import {TESTS,answered,passFor,pickQuestions,testLessons} from "../../src/core/a
 import {clean,isObject,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 import {userView} from "./auth.mjs";
 
-export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion}){
+export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer}){
   const lessonId=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف");
   const progress=(userId,unit)=>one("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=? AND unit_id=?",userId,unit);
   function testsOf(userId){
@@ -27,12 +27,12 @@ export default function learning({one,all,run,transaction,audit,library,settings
     ["GET","/api/me",({session,arabic})=>{
       if(!session)return {body:{user:null}};
       const user=session.user,locked=Boolean(user.must_change_password),uid=session.userId,extra=locked?{academies:[],lessons:[]}:library.additions();
-      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:session.permissions,features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
+      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:[...session.permissions,...(isReviewer(uid)?["review"]:[])],features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
         preferences:one("SELECT language,mail FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
         ...(locked?{progress:[],assignments:[],notifications:[],skillRecords:[],tests:{},content:[],academies:[]}:{
           skillTargets:settings.targetsFor(user.stage),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
           progress:all("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=?",uid),
-          assignments:all("SELECT a.id,a.unit_id,a.due_at,a.status,a.created_at,shown_name(u.name,u.name_ar,u.name_en) assigned_by FROM assignments a JOIN users u ON u.id=a.assigned_by WHERE a.user_id=? AND a.status<>'cancelled' ORDER BY a.status='completed',a.due_at IS NULL,a.due_at",uid),
+          assignments:(assignments.release(),assignments.ofUser(uid)),approvals:approvals.map(),practice:all("SELECT ref,points,max,path,created_at at FROM practice_runs WHERE user_id=? ORDER BY created_at DESC LIMIT 200",uid).map(r=>({...r,path:parse(r.path,[])})),
           notifications:notices(uid,arabic),highlights:highlights(session),tests:testsOf(uid),content:extra.lessons,academies:extra.academies})}};
     },null,{public:true,maybe:true}],
     ["PUT","/api/preferences",({session,data})=>{

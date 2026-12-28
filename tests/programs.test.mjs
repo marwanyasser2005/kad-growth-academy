@@ -5,7 +5,7 @@ import {contentFiles} from "../backend/lib/content-output.mjs";
 import {loadContent} from "../backend/lib/content-source.mjs";
 import {bestOn,follow} from "../src/core/branch.mjs";
 import {shuffled} from "../src/core/assess.mjs";
-import {rubricResult} from "../src/ui/rubric.mjs";
+import {rubricResult} from "../src/core/rubric.mjs";
 const c=loadContent(),files=contentFiles(),arabic=/[\u0600-\u06ff]/;
 globalThis.fetch=async path=>({ok:true,json:async()=>structuredClone(files[String(path).replace(/^content\//,"")])});
 function pairs(value,where,visit){if(!value||typeof value!=="object")return;if(typeof value.en==="string"&&typeof value.ar==="string")return visit(value,where);for(const [k,v] of Object.entries(value))pairs(v,`${where}.${k}`,visit);}

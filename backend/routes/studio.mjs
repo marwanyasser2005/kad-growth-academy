@@ -5,7 +5,7 @@ import {academyProblems,joinLesson,lessonProblems,problemText} from "../../src/c
 import {clean,httpsLink,integer,isObject,notFound,oneOf,parse,reject,text} from "../lib/http.mjs";
 const STEPS={draft:{review:"content.write"},review:{approved:"content.review",draft:"content.review"},approved:{published:"content.publish",draft:"content.review"},published:{archived:"content.publish"},archived:{draft:"content.publish"}};
 
-export default function studio({one,all,run,transaction,audit,library,settings,delivery,notify,usersWith,nameOf}){
+export default function studio({one,all,run,transaction,audit,library,settings,delivery,notify,usersWith,nameOf,approvals}){
   const base=library.base,known=()=>({lessons:new Set(library.catalog.lessons.map(l=>l.id)),skills:new Set(base.skills.map(s=>s.id)),refs:new Set(base.sources.map(s=>s.id))}),builtInLesson=new Map(base.lessons.map(l=>[l.lesson.id,l])),builtInAcademy=new Map(base.academies.map(a=>[a.id,a]));
   // Only known fields are stored, with limits, so that a file from elsewhere cannot bring anything unexpected.
   const two=(v,max=4000)=>({en:clean(v?.en,max),ar:clean(v?.ar,max)}),many=(v,n,max)=>(Array.isArray(v)?v:[]).slice(0,n).map(x=>two(x,max)).filter(x=>x.en||x.ar),ids=(v,n)=>[...new Set((Array.isArray(v)?v:[]).map(x=>clean(x,80)).filter(Boolean))].slice(0,n);
@@ -69,7 +69,7 @@ export default function studio({one,all,run,transaction,audit,library,settings,d
         run("UPDATE content_items SET status=?,updated_at=? WHERE id=?",to,now(),row.id);if(to==="approved")run("UPDATE content_items SET reviewer_id=? WHERE id=?",session.userId,row.id);
         if(to==="published")run("UPDATE content_items SET published=data,published_version=version WHERE id=?",row.id);if(to==="archived")run("UPDATE content_items SET published=NULL,published_version=NULL WHERE id=?",row.id);
         run("INSERT INTO content_events(item_id,status,note,by_user,created_at) VALUES(?,?,?,?,?)",row.id,to,note,session.userId,now());audit(session.userId,"content_status",kind,row.ref,{status:to,version:row.version});
-      });library.refresh();
+      });library.refresh();if(to==="published"&&kind==="lesson")approvals.published(row.ref,{author:row.author_id,reviewer:one("SELECT reviewer_id FROM content_items WHERE id=?",row.id).reviewer_id});
       const link=`/studio/${kind}/${row.ref}`,body={bodyEn:d.title?.en||"",bodyAr:d.title?.ar||"",link};if(to==="review"||to==="approved")for(const p of usersWith(to==="review"?"content.review":"content.publish").filter(p=>p!==session.userId).slice(0,20))notify(p,"content",to==="review"?"Content waits for review":"Content is ready to publish",to==="review"?"محتوى ينتظر المراجعة":"محتوى جاهز للنشر",body);
       if(row.author_id&&row.author_id!==session.userId&&["draft","published"].includes(to))notify(row.author_id,"content",to==="draft"?"Your content came back with a note":"Your content was published",to==="draft"?"عاد محتواك مع ملاحظة":"نُشر محتواك",body);
       // Learners hear about a new lesson when it was written for their department or career stage.

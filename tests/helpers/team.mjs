@@ -4,6 +4,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {createTeamServer} from "../../backend/server.mjs";
 import {hashPassword,sha256,csrfFor,token} from "../../backend/security.mjs";
+import {splitRef} from "../../backend/lib/items.mjs";
 import {answerAll} from "./answers.mjs";
 export const PASSWORD="Correct-horse-battery-9!";
 let sharedHash=null;
@@ -42,5 +43,10 @@ export async function startTeam(options={}){
     answersTo:(ids,right)=>{const found=ids.map(library.question);return answerAll(found.map(f=>f.question),Object.fromEntries(found.map(f=>[f.question.id,f.key])),right);},
     // A person finishes a lesson the honest way: reading, application, check.
     async finish(client,lesson){await client.put(`/api/progress/${lesson}`,{readConfirmed:true,application:"I tried the idea in the Tuesday coordination meeting and wrote down the decision, the owner and the date."});return client.post(`/api/quizzes/${lesson}/attempts`,{answers:answerAll(library.lesson(lesson).check,library.keys(lesson))});},
+    // The honest way to an approval: three different people.
+    async approve(...units){
+      const items=units.map(u=>{const {kind,ref}=splitRef(u),i=team.api.context.items.get(kind,kind==="lead"?ref.split(".")[0]:ref);return {kind,ref:i.ref,revision:i.revision};}),day=new Date(Date.now()+180*86400000).toISOString().slice(0,10),run=async(who,to,extra)=>{const r=await as[who].post("/api/approvals",{items,to,...extra});if(r.status!==201||r.data.errors.length)throw new Error(`${to}: ${JSON.stringify(r.data)}`);};
+      await run("author","review",{scope:"Whole text in both languages"});await run("reviewer","technical",{});await run("hr","approved",{nextReview:day});
+    },
     async stop(){await team.close(500);rmSync(dataDir,{recursive:true,force:true});}};
 }

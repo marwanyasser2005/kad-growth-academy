@@ -12,14 +12,14 @@ test("managers see direct reports, heads their department, HR everybody",async()
   for(const [method,path,body] of [["POST","/api/team/assign",{people:["outsider"],lessons:["connect-listen"]}],["POST","/api/team/people/outsider/skills",{skill:"listening",level:3,note:"I saw this in two different meetings."}]])assert.equal((await m.call(method,path,body)).status,404,path);
 });
 test("assignments: due dates, duplicates, finished lessons and withdrawal",async()=>{
-  assert.deepEqual((await m.post("/api/team/assign",{people:["employee"],lessons:["connect-listen","lead-trust"],due:day(5)})).data,{created:2,skipped:0});
-  assert.deepEqual((await m.post("/api/team/assign",{people:["employee"],lessons:["connect-listen"]})).data,{created:0,skipped:1});
+  await t.approve("connect-listen","lead-trust","solve-frame");assert.deepEqual((await m.post("/api/team/assign",{people:["employee"],lessons:["connect-listen","lead-trust"],due:day(5)})).data,{created:2,skipped:0,scheduled:false});
+  assert.deepEqual((await m.post("/api/team/assign",{people:["employee"],lessons:["connect-listen"]})).data,{created:0,skipped:1,scheduled:false});
   for(const due of [day(-2),"next week","2026-02-31"])assert.equal((await m.post("/api/team/assign",{people:["employee"],lessons:["solve-frame"],due})).code,"INVALID_DATE",due);
   assert.equal((await m.post("/api/team/assign",{people:["employee"],lessons:["nothing"]})).code,"LESSON_NOT_FOUND");
   t.run("UPDATE assignments SET due_at=? WHERE unit_id='lead-trust'",day(-3));assert.equal((await m.get("/api/team")).data.items[0].late,1);
   const list=(await e.get("/api/me")).data.assignments,open=list.find(a=>a.unit_id==="lead-trust");assert.equal(open.assigned_by,"Manager Person");
   assert.equal((await t.as.mentor.delete(`/api/assignments/${open.id}`)).status,403);assert.equal((await m.delete(`/api/assignments/${open.id}`)).status,200);assert.equal((await e.get("/api/me")).data.assignments.length,1);
-  await t.finish(e,"connect-listen");assert.deepEqual((await m.post("/api/team/assign",{people:["employee"],lessons:["connect-listen"]})).data,{created:0,skipped:1});
+  await t.finish(e,"connect-listen");assert.deepEqual((await m.post("/api/team/assign",{people:["employee"],lessons:["connect-listen"]})).data,{created:0,skipped:1,scheduled:false});
 });
 test("evidence stays private until its owner shares it, and a review can verify a skill",async()=>{
   assert.equal((await e.post("/api/evidence",{...evidence,result:"too short"})).code,"INVALID_TEXT");const {id}=(await e.post("/api/evidence",evidence)).data;
@@ -59,4 +59,35 @@ test("external certificates count only after confirmation",async()=>{
   const {id}=(await e.post("/api/certifications",{name:"Project management basics",issuer:"Example institute",issuedAt:"2026-05-01",link:"https://example.com/c/1",skill:"planning-control"})).data;
   assert.equal((await t.as.outsider.delete(`/api/certifications/${id}`)).status,404);await m.post(`/api/certifications/${id}/decision`,{status:"confirmed",level:2});
   const records=(await e.get("/api/me")).data.skillRecords;assert(records.some(r=>r.skill==="planning-control"&&r.source==="certificate"&&r.level===2),JSON.stringify(records));assert.deepEqual(t.logged,[]);
+});
+
+const DONE={summary:"I handed over the ceiling drawings with all four points in one message.",result:"The colleague started within ten minutes and asked nothing back.",nextStep:"I will use the same form for the shaft drawings next week.",shared:true},send=async(who,unitId,more={})=>(await who.post("/api/evidence",{unitId,...DONE,...more})).data.id,ALL=[true,true,true,true];
+test("technical and acting reviewers see shared work of their people, and nothing else",async()=>{
+  const {mentor,admin,reviewer}=t.as;assert.deepEqual((await mentor.get("/api/team/evidence")).data.items,[]);const own=await send(e,"lead:intermediate.handover");await e.post("/api/evidence",{unitId:"craft-brief",...DONE,shared:false});
+  assert.equal((await mentor.post(`/api/team/evidence/${own}/review`,{decision:"acknowledged",comment:"Looks complete to me."})).status,404,"not named yet");
+  await admin.patch("/api/admin/users/employee",{reviewerId:"mentor",actingId:"reviewer",actingUntil:day(3)});const seen=(await mentor.get("/api/team/evidence")).data.items;assert(seen.some(i=>i.id===own));assert(seen.every(i=>i.shared));assert.equal((await mentor.get("/api/team/people/employee")).status,403,"no access to progress");
+  assert((await reviewer.get("/api/team/evidence")).data.items.some(i=>i.id===own));t.run("UPDATE users SET acting_until=? WHERE id='employee'",day(-1));assert.deepEqual((await reviewer.get("/api/team/evidence")).data.items,[],"the stand-in ends on its day");
+  const next=await send(e,"case:beam-duct");for(const who of ["mentor","manager"])assert(t.one("SELECT 1 ok FROM notifications WHERE user_id=? AND title_en LIKE '%shared evidence%'",who),who);assert(next);
+  await admin.patch("/api/admin/users/employee",{reviewerId:"",actingId:""});assert.deepEqual((await mentor.get("/api/team/evidence")).data.items,[],"taken back at once");
+});
+test("the handover rubric decides: three points, the decision owner, no overreach; a second opinion changes nothing",async()=>{
+  const id=await send(e,"lead:intermediate.delegation"),review=(who,body)=>who.post(`/api/team/evidence/${id}/review`,{comment:"Clear and usable in our project.",...body});
+  assert.equal((await review(m,{decision:"acknowledged",rubric:[true,true,false,true]})).code,"RUBRIC");assert.equal((await review(m,{decision:"acknowledged",rubric:ALL,overreach:true})).code,"RUBRIC");assert.equal((await review(m,{decision:"acknowledged",rubric:[true,false,true,true],updatedAt:"2020-01-01"})).code,"CHANGED");
+  assert.deepEqual((await review(m,{decision:"acknowledged",rubric:[true,false,true,true],nextBehavior:"Name the effect in days."})).data,{ok:true,second:false});assert.deepEqual((await review(h,{decision:"revise",rubric:[false,false,true,true]})).data,{ok:true,second:true});
+  const mine=(await e.get("/api/evidence")).data.items.find(i=>i.id===id);assert.deepEqual(mine.reviews.map(r=>[r.decision,r.second]),[["acknowledged",false],["revise",true]]);assert.equal(mine.reviews[0].nextBehavior,"Name the effect in days.");assert.deepEqual(mine.reviews[0].rubric.points,[true,false,true,true]);
+});
+test("two reviewers at the same moment: one decides, the other is kept as a second opinion",async()=>{
+  const id=await send(e,"case:dd-freeze"),all=await Promise.all([m,h,hr].map((who,i)=>who.post(`/api/team/evidence/${id}/review`,{decision:i%2?"revise":"acknowledged",comment:"Sent in the same second."})));assert.deepEqual(all.map(r=>r.data.second).sort(),[false,true,true]);assert.equal(t.one("SELECT COUNT(*) n FROM reviews WHERE evidence_id=? AND second=0",id).n,1);
+});
+test("accepted work is looked at again after 30, 60 and 90 days; no opportunity is not a failure",async()=>{
+  const id=await send(e,"lead-trust");await m.post(`/api/team/evidence/${id}/review`,{decision:"revise",comment:"Please add who decided."});assert.equal(t.one("SELECT COUNT(*) n FROM followups WHERE evidence_id=?",id).n,0);
+  await e.put(`/api/evidence/${id}`,{result:"The client decided in the same meeting and signed the minutes."});await m.post(`/api/team/evidence/${id}/review`,{decision:"acknowledged",comment:"Complete now, thank you.",skill:"communication",level:3});await m.post(`/api/team/evidence/${id}/review`,{decision:"acknowledged",comment:"A corrected comment."});
+  const list=(await e.get("/api/followups")).data.items.filter(f=>f.unit==="lead-trust");assert.deepEqual(list.map(f=>f.day),[30,60,90],"created once");assert.equal(list[0].due,day(30));assert.equal(list[0].skill,"communication");
+  assert.equal((await e.post(`/api/followups/${list[0].id}`,{status:"used",answer:"I use it in every weekly meeting now."})).code,"TOO_EARLY");t.run("UPDATE followups SET due_on=? WHERE evidence_id=?",day(0),id);
+  assert.equal((await e.post(`/api/followups/${list[0].id}`,{status:"used",answer:"short"})).code,"INVALID_TEXT");assert.equal((await e.post(`/api/followups/${list[0].id}`,{status:"used",answer:"I use it in every weekly meeting now."})).status,200);assert.equal((await e.post(`/api/followups/${list[1].id}`,{status:"no_opportunity"})).status,200);
+  assert.equal((await t.as.outsider.post(`/api/followups/${list[2].id}`,{status:"used",answer:"Somebody else tries to answer this."})).status,404);const shown=(await m.get("/api/team/evidence")).data.followups;assert.deepEqual(shown.filter(f=>f.unit==="lead-trust").map(f=>f.status).sort(),["no_opportunity","used"]);
+  assert.equal((await t.as.outsider.post(`/api/team/followups/${list[0].id}/review`,{comment:"Not my person"})).status,404);assert.equal((await m.post(`/api/team/followups/${list[0].id}/review`,{comment:"Good. Teach it to Lina."})).status,200);assert.equal((await e.post(`/api/followups/${list[0].id}`,{status:"not_used",answer:"I try to change it afterwards."})).code,"CLOSED");
+});
+test("after a change of manager the old one loses the view and the new one gets it",async()=>{
+  const id=await send(e,"case:late-input");t.run("UPDATE users SET manager_id='mentor' WHERE id='employee'");assert.equal((await m.post(`/api/team/evidence/${id}/review`,{decision:"revise",comment:"I am no longer in charge."})).status,404);t.run("INSERT INTO user_roles(user_id,role) VALUES('mentor','manager')");assert((await t.session("mentor").get("/api/team/evidence")).data.items.some(i=>i.id===id));t.run("DELETE FROM user_roles WHERE user_id='mentor' AND role='manager'");t.run("UPDATE users SET manager_id='manager' WHERE id='employee'");
 });

@@ -6,7 +6,7 @@ import {esc} from "../core/dom.mjs";
 import {catalog,department,details,loadFile,studyCard} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {T,addActivity,dateText,nMinutes,number,persist,remember,state,tr} from "../core/store.mjs";
-import {signedIn} from "../core/team.mjs";
+import {enqueue,flushQueue,signedIn} from "../core/team.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,button,linkButton,row,rows,section,tag,ticks,toast} from "../ui/components.mjs";
 import {lessonRow,markButton,skillName} from "../ui/learning.mjs";
@@ -55,7 +55,7 @@ function ending(c,now,runs){
 on({
   "click case-choose":el=>{
     const r=record(open.id);r.draft=[...r.draft,Number(el.dataset.value)];const now=follow(open,r.draft);
-    if(now.done){const first=!r.runs.length;r.runs=[...r.runs,{at:new Date().toISOString(),points:now.points,end:now.at,path:r.draft}].slice(-50);addActivity(first?"simulation":"",first?Math.round(lessonMinutes(open)):5);}
+    if(now.done){const first=!r.runs.length;r.runs=[...r.runs,{at:new Date().toISOString(),points:now.points,end:now.at,path:r.draft}].slice(-50);addActivity(first?"simulation":"",first?Math.round(lessonMinutes(open)):5);if(signedIn()&&enqueue("practice",key(open.id),{path:r.draft}))flushQueue().catch(()=>{});}
     persist();return refresh({focus:now.done?"#case-end":"#turn h2"});
   },
   "click case-restart":()=>{record(open.id).draft=[];persist();return refresh({focus:"#turn h2"});},

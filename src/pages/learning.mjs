@@ -1,10 +1,11 @@
-import {esc,today} from "../core/dom.mjs";
+import {esc} from "../core/dom.mjs";
 import {catalog,lessonCard} from "../core/content.mjs";
-import {T,academyState,dateText,isDone,isStarted,nDays,nLessons,number,passMark,recommendations,reviewsDue,state,teamFacts,tr,gen} from "../core/store.mjs";
+import {T,academyState,isDone,isStarted,nDays,nLessons,number,passMark,recommendations,reviewsDue,state,teamFacts,tr,gen} from "../core/store.mjs";
+import {assignmentRow} from "../ui/assignments.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {icon} from "../ui/icons.mjs";
-import {bar,empty,linkButton,pageHead,row,rows,section,tabs,tag} from "../ui/components.mjs";
-import {itemRow,kindTag,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
+import {bar,empty,linkButton,pageHead,row,rows,section,tabs} from "../ui/components.mjs";
+import {itemRow,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
 
 const TABS=()=>[["/learning",T("Now","الآن")],["/learning?tab=assigned",T("Assigned","المكلف به"),teamFacts.assignments.filter(a=>a.status==="assigned").length],["/learning?tab=saved",T("Saved","المحفوظات"),state.marks.length],["/learning?tab=done",T("Completed","المكتمل"),catalog.lessons.filter(l=>isDone(l.id)).length]];
 export const page={
@@ -13,7 +14,7 @@ export const page={
     const tab=query.get("tab")||"",current=`/learning${tab?`?tab=${tab}`:""}`;let body="";
     if(tab==="assigned"){
       const list=[...teamFacts.assignments].sort((a,b)=>(a.status==="completed")-(b.status==="completed")||(a.due||"9").localeCompare(b.due||"9"));
-      body=list.length?rows(list.map(a=>lessonRow(a.lesson,{reason:`${a.due?`${T("Due","الموعد")} ${dateText(a.due)}`:T("No due date","دون موعد")}${a.by?` · ${T("from","من")} ${esc(a.by)}`:""}`,end:a.status==="completed"?tag(T("Completed","مكتمل"),"ok"):a.due&&a.due<today()?tag(T("Late","متأخر"),"danger"):kindTag("mandatory")}))):empty("clipboard-check",T("Nothing is assigned to you","لا يوجد ما هو مكلف به"),teamFacts.active?T("When your manager assigns a lesson, it appears here with its due date.","عندما يكلفك مديرك بدرس يظهر هنا مع موعده."):T("Assignments come from your manager in Team mode. In Personal mode you choose your own lessons.","تأتي التكليفات من مديرك في وضع الفريق. وفي الوضع الشخصي تختار دروسك بنفسك."),linkButton("/plan",T("Open my plan","افتح خطتي")));
+      body=list.length?rows(list.map(assignmentRow).filter(Boolean)):empty("clipboard-check",T("Nothing is assigned to you","لا يوجد ما هو مكلف به"),teamFacts.active?T("When your manager assigns a lesson, it appears here with its due date.","عندما يكلفك مديرك بدرس يظهر هنا مع موعده."):T("Assignments come from your manager in Team mode. In Personal mode you choose your own lessons.","تأتي التكليفات من مديرك في وضع الفريق. وفي الوضع الشخصي تختار دروسك بنفسك."),linkButton("/plan",T("Open my plan","افتح خطتي")));
     }else if(tab==="saved")body=state.marks.length?rows(state.marks.map(m=>itemRow(m,{mark:true})).filter(Boolean)):empty("bookmark",T("No saved items yet","لا توجد عناصر محفوظة بعد"),T("Use the bookmark on lessons, prompts, templates and guides to keep them here.","استخدم علامة الحفظ في الدروس والأوامر والنماذج والأدلة لتجدها هنا."),linkButton("/academies",T("Browse courses","تصفح الكورسات")));
     else if(tab==="done"){
       const done=catalog.lessons.filter(l=>isDone(l.id));

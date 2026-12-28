@@ -11,6 +11,11 @@ import {createDocuments} from "./lib/documents.mjs";
 import {createCompletion} from "./lib/completion.mjs";
 import {createGaps} from "./lib/gaps.mjs";
 import {bothNames,inLanguage,personName} from "./lib/language.mjs";
+import {createItems} from "./lib/items.mjs";
+import {createApprovals} from "./lib/approvals.mjs";
+import {createAssignments} from "./lib/assignments.mjs";
+import approvalRoutes from "./routes/approvals.mjs";
+import practiceRoutes from "./routes/practice.mjs";
 import calendarRoutes from "./routes/calendar.mjs";
 import authRoutes from "./routes/auth.mjs";
 import learningRoutes from "./routes/learning.mjs";
@@ -73,9 +78,10 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
 
   const ai=createAi({...database,settings,config:aiConfig,log}),documents=createDocuments({...database,settings,ai,log});
   const completion=createCompletion(database,{library,settings}),gaps=createGaps(database,{library,settings});
-  const context={...database,library,settings,completion,gaps,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,leads,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
+  const items=createItems(library),approvals=createApprovals(database,{items,library}),assignments=createAssignments(database,{items,approvals,notify});
+  const context={...database,library,settings,completion,gaps,items,approvals,assignments,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,isReviewer:userId=>Boolean(one(`SELECT 1 ok FROM users u WHERE u.active=1 AND ${REVIEWS}`,userId,userId,now().slice(0,10))),leads,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
-  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
+  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,approvalRoutes,practiceRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 
   const handle=(req,url)=>{const arabic=/^ar\b/i.test(String(req.headers["accept-language"]||""));return inLanguage(arabic?"ar":"en",()=>answer(req,url,arabic));};
@@ -102,7 +108,7 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
     limiter.prune();run("DELETE FROM sessions WHERE expires_at<=? OR last_seen_at<=?",now(),new Date(Date.now()-IDLE_MINUTES*60000).toISOString());run("DELETE FROM password_resets WHERE expires_at<=?",now());
     // Old entries go once a day, by the periods that the company set.
     const day=now().slice(0,10);if(day===cleaned)return;cleaned=day;
-    delivery.remind(library.title);delivery.tidy();
+    assignments.release();delivery.remind(items.title);delivery.tidy();
     const keep=settings.read("retention"),before=days=>new Date(Date.now()-days*86400000).toISOString(),gone={notifications:run("DELETE FROM notifications WHERE read_at IS NOT NULL AND read_at<?",before(keep.notifications)).changes};
     if(keep.audit)gone.audit=run("DELETE FROM audit_events WHERE created_at<?",before(keep.audit)).changes;if(keep.aiUsage)gone.aiUsage=run("DELETE FROM ai_usage WHERE created_at<?",before(keep.aiUsage)).changes;
     if(gone.audit||gone.aiUsage)audit(null,"retention_applied","setting","retention",gone);

@@ -4,10 +4,11 @@ import {T,academyRecordReady,academyState,dateText,isDone,isStarted,myDepartment
 import {notices} from "../core/notices.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,levelBar,linkButton,row,rows,section,textLink} from "../ui/components.mjs";
-import {itemOf,kindTag,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
+import {itemOf,reasonText,recentItems} from "../ui/learning.mjs";
 import {bestSpecialization,courseCard,heightOf,lessonArt,lessonTile,ring,specCard,videoCard} from "../ui/cards.mjs";
 import {buildingSvg,town} from "../ui/iso.mjs";
 import {hueStyle} from "../ui/hues.mjs";
+import {assignmentRow} from "../ui/assignments.mjs";
 import {nextAction,nextPath} from "../ui/next.mjs";
 import {myFirstName,nameForm,namesMissing} from "../ui/names.mjs";
 import {dailyCard,fillDaily} from "../ui/daily.mjs";
@@ -21,7 +22,7 @@ export const page={
   details:true,title:()=>T("Home","الرئيسية"),crumbs:()=>[[T("Home","الرئيسية")]],
   view(){
     const list=recommendations(),act=nextAction(list),dept=myDepartment(),stage=myStage(),days=weekDays(),used=weekMinutes(),goal=state.profile.weeklyGoal,rest=list.filter(i=>i.lesson.id!==act?.lesson?.id||act?.review).slice(0,narrow()?4:8);
-    const duties=teamFacts.assignments.filter(a=>a.status==="assigned"&&a.lesson).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),due=reviewsDue().slice(act?.review?1:0,3);
+    const duties=teamFacts.assignments.filter(a=>a.status==="assigned"&&(a.lesson||a.title)).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),due=reviewsDue().slice(act?.review?1:0,3);
     const gaps=stage||Object.keys(state.selfSkills).length?Object.values(statuses()).filter(s=>s.gap>0).sort((a,b)=>b.gap-a.gap||b.target-a.target).slice(0,3):[],news=notices().filter(n=>!n.read&&n.type!=="review").slice(0,3);
     const recent=recentItems(8).filter(r=>r.id!==act?.lesson?.id).slice(0,4),active=catalog.academies.map(a=>[a,academyState(a)]).filter(([a,s])=>s.done>0&&!academyRecordReady(a)).sort((a,b)=>b[1].percent-a[1].percent),started=Object.keys(state.unitProgress).some(isStarted),spec=bestSpecialization(stage?.id,list.slice(0,20).map(i=>i.lesson.id)),floors=catalog.lessons.filter(l=>isDone(l.id)).length;
     return `<div class="page home">
@@ -29,7 +30,7 @@ export const page={
       ${act?.lesson?`<div class="hero-next hue" style="${hueStyle(act.lesson.academy)}">${lessonArt(act.lesson)}<div><span class="hero-kicker">${act.review?T("Quick review","مراجعة سريعة"):act.resume?T("Continue","أكمل"):started?T("Your next lesson","درسك التالي"):T("Start here","ابدأ من هنا")}</span><h2>${esc(tr(act.lesson.title))}</h2><p>${act.why}</p></div><div class="actions">${linkButton(nextPath(act),act.resume?T("Continue lesson","أكمل الدرس"):act.review?T("Start review","ابدأ المراجعة"):T("Start lesson","ابدأ الدرس"),{variant:"light big",icon:"play"})}<span class="hero-time">${icon("clock","s")}${act.review?nMinutes(3):nMinutes(act.lesson.minutes)}</span></div></div>`:`<div class="hero-next"><div><h2>${T("You have completed every lesson.","أكملت كل الدروس.")}</h2><p>${T("Keep your skills fresh in the practice lab.","حافظ على مهاراتك في معمل التطبيق.")}</p></div><div class="actions">${linkButton("/practice",T("Practice lab","معمل التطبيق"),{variant:"light big",icon:"flask-conical"})}</div></div>`}</div>
       <div class="hero-town">${myTown()}</div></section>
     ${namesMissing().length?nameForm("home-name",T("Your name in Arabic and English","اسمك بالعربية والإنجليزية"),T("The academy greets you and prints your certificates in both languages, each with the right spelling.","ترحب بك الأكاديمية وتطبع شهاداتك باللغتين، والاسم مكتوب صحيحًا في كل منهما.")):""}
-    ${duties.length?section(T("Assigned to you","مكلف به"),rows(duties.slice(0,5).map(a=>lessonRow(a.lesson,{reason:a.due?(a.due<today()?`<b style="color:var(--danger)">${T("Late since","متأخر منذ")} ${dateText(a.due)}</b>`:`${T("Due","الموعد")} ${dateText(a.due)}`):T("No due date","دون موعد"),end:kindTag("mandatory")}))),{actions:duties.length>5?textLink("/learning?tab=assigned",T("See all","عرض الكل")):""}):""}
+    ${duties.length?section(T("Assigned to you","مكلف به"),rows(duties.slice(0,5).map(assignmentRow)),{actions:duties.length>5?textLink("/learning?tab=assigned",T("See all","عرض الكل")):""}):""}
     <div class="today-row">
       <section class="card week"><h2>${T("Your week","أسبوعك")}</h2><div class="week-body">${ring(Math.min(100,used/goal*100),T(`${nMinutes(used)} of ${nMinutes(goal)} this week`,`${nMinutes(used)} من ${gen(nMinutes(goal))} هذا الأسبوع`),{size:104,text:number(used),small:T("min","دقيقة")})}<p>${used?used>=goal?T("Weekly goal reached. Well done.","حققت هدف الأسبوع. أحسنت."):T(`${nMinutes(goal-used)} left to your weekly goal`,`باقي ${nMinutes(goal-used)} على هدف الأسبوع`):T("Your first lesson starts this week’s count.","أول درس يبدأ عدّاد هذا الأسبوع.")}</p></div><div class="today" aria-hidden="true">${days.map(d=>`<div class="day ${d.minutes?"on":""} ${d.key===today()?"now":""}"><span>${d.date.toLocaleDateString(state.language==="ar"?"ar-EG":"en-GB",{weekday:"narrow"})}</span><b>${d.minutes?icon("check","s"):number(d.date.getDate())}</b></div>`).join("")}</div></section>
       ${dailyCard()}

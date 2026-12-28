@@ -7,12 +7,13 @@ import {on,refresh} from "../core/kit.mjs";
 import {followUps,unitKey,unitProgress,unitSteps,unitWork} from "../core/lead.mjs";
 import {gradeCheck} from "../core/learning.mjs";
 import {T,addActivity,dateText,nMinutes,nQuestions,number,outOf,persist,state,tr} from "../core/store.mjs";
-import {signedIn} from "../core/team.mjs";
+import {enqueue,flushQueue,signedIn} from "../core/team.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,button,check,confirmDialog,copyText,field,fieldError,input,linkButton,pageHead,section,tag,textarea,ticks,toast} from "../ui/components.mjs";
 import {approvalTag} from "../ui/approval.mjs";
-import {rubricBox,rubricResult} from "../ui/rubric.mjs";
+import {rubricResult} from "../core/rubric.mjs";
+import {rubricBox} from "../ui/rubric.mjs";
 import {missing} from "./missing.mjs";
 const OWNER=2,APPLY_MIN=80,EXERCISE_MIN=60;let open=null;
 const work=()=>unitWork(open.level.id,open.unit.id),save=(w,soon=false)=>writeDraft(unitKey(open.level.id,open.unit.id),w,{soon});
@@ -62,7 +63,7 @@ export const page={
 };
 function finished(before,w){
   const now=unitSteps(w).every(([,d])=>d),id=unitKey(open.level.id,open.unit.id);
-  if(now&&!before&&!state.activities[id]?.done){state.activities[id]={done:true,at:new Date().toISOString(),right:w.checked?.right||0,total:open.unit.check.length};addActivity("simulation",Math.min(30,open.unit.lesson+open.unit.exercise));persist();}
+  if(now&&!before&&!state.activities[id]?.done){state.activities[id]={done:true,at:new Date().toISOString(),right:w.checked?.right||0,total:open.unit.check.length};addActivity("simulation",Math.min(30,open.unit.lesson+open.unit.exercise));persist();if(signedIn()&&enqueue("practice",id,{answers:w.answers,complete:true}))flushQueue().catch(()=>{});}
 }
 const change=fn=>{const w=work(),before=unitSteps(w).every(([,d])=>d);fn(w);save(w);finished(before,w);};
 on({
