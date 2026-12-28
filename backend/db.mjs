@@ -2,6 +2,7 @@ import {chmodSync,existsSync,mkdirSync,renameSync,rmSync} from "node:fs";
 import {resolve} from "node:path";
 import {DatabaseSync} from "node:sqlite";
 import {BASE_SCHEMA,MIGRATIONS} from "./migrations.mjs";
+import {shown} from "./lib/language.mjs";
 
 export const SCHEMA_VERSION=MIGRATIONS.length;
 export const now=()=>new Date().toISOString();
@@ -12,6 +13,7 @@ export function openDatabase(directory=process.env.KAD_DATA_DIR||"backend/data")
   const dataDir=resolve(directory);mkdirSync(dataDir,{recursive:true,mode:0o700});
   const databasePath=databaseFile(directory),db=new DatabaseSync(databasePath);
   db.exec("PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL;");
+  db.function("shown_name",{directOnly:true},(name,ar,en)=>shown(name,ar,en)||null);
   let depth=0;
   const transaction=fn=>{if(depth)return fn();db.exec("BEGIN IMMEDIATE");depth++;try{const result=fn();db.exec("COMMIT");return result;}catch(error){db.exec("ROLLBACK");throw error;}finally{depth--;}};
   const version=db.prepare("PRAGMA user_version").get().user_version,used=db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE type='table' AND name='users'").get().n>0;

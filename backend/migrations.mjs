@@ -1,6 +1,7 @@
 // Each entry upgrades a database by one version. It runs once, inside a transaction, and only adds things:
 // no table or column of an earlier release is removed or renamed.
 import {rolesFromLegacy} from "./lib/roles.mjs";
+import {namesOf} from "../src/core/names.mjs";
 
 export const BASE_SCHEMA=`
 CREATE TABLE IF NOT EXISTS users(
@@ -136,5 +137,16 @@ export const MIGRATIONS=[
     db.exec(`CREATE TABLE password_resets(token_hash TEXT PRIMARY KEY,user_id ${user},created_at TEXT NOT NULL,expires_at TEXT NOT NULL) WITHOUT ROWID;
     CREATE INDEX idx_resets_user ON password_resets(user_id);
     CREATE TABLE calendar_links(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,token_hash TEXT NOT NULL UNIQUE,created_at TEXT NOT NULL,last_used_at TEXT);`);
+  },
+  // 9 (release 5.1): the name in Arabic and in English. "name" stays the account's main name.
+  db=>{
+    addColumn(db,"users","name_ar","TEXT NOT NULL DEFAULT ''");addColumn(db,"users","name_en","TEXT NOT NULL DEFAULT ''");
+    const put=db.prepare("UPDATE users SET name_ar=?,name_en=? WHERE id=?");
+    for(const u of db.prepare("SELECT id,name FROM users").all()){const {ar,en}=namesOf({name:u.name});put.run(ar,en,u.id);}
+    // The organization: who reviews technical work, who stands in, and which other departments somebody leads.
+    for(const [name,definition] of [["subdiscipline","TEXT NOT NULL DEFAULT ''"],["reviewer_id","TEXT REFERENCES users(id) ON DELETE SET NULL"],["acting_id","TEXT REFERENCES users(id) ON DELETE SET NULL"],["acting_until","TEXT NOT NULL DEFAULT ''"]])addColumn(db,"users",name,definition);
+    db.exec(`CREATE TABLE user_more_roles(user_id ${user},role TEXT NOT NULL,PRIMARY KEY(user_id,role)) WITHOUT ROWID;
+    CREATE TABLE user_departments(user_id ${user},department TEXT NOT NULL,PRIMARY KEY(user_id,department)) WITHOUT ROWID;
+    CREATE INDEX idx_users_reviewer ON users(reviewer_id);CREATE INDEX idx_users_acting ON users(acting_id);`);
   }
 ];

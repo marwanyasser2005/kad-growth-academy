@@ -30,9 +30,9 @@ export default function learning({one,all,run,transaction,audit,library,settings
       return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:session.permissions,features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
         preferences:one("SELECT language,mail FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
         ...(locked?{progress:[],assignments:[],notifications:[],skillRecords:[],tests:{},content:[],academies:[]}:{
-          skillTargets:settings.targetsFor(user.stage),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,u.name by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
+          skillTargets:settings.targetsFor(user.stage),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
           progress:all("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=?",uid),
-          assignments:all("SELECT a.id,a.unit_id,a.due_at,a.status,a.created_at,u.name assigned_by FROM assignments a JOIN users u ON u.id=a.assigned_by WHERE a.user_id=? AND a.status<>'cancelled' ORDER BY a.status='completed',a.due_at IS NULL,a.due_at",uid),
+          assignments:all("SELECT a.id,a.unit_id,a.due_at,a.status,a.created_at,shown_name(u.name,u.name_ar,u.name_en) assigned_by FROM assignments a JOIN users u ON u.id=a.assigned_by WHERE a.user_id=? AND a.status<>'cancelled' ORDER BY a.status='completed',a.due_at IS NULL,a.due_at",uid),
           notifications:notices(uid,arabic),highlights:highlights(session),tests:testsOf(uid),content:extra.lessons,academies:extra.academies})}};
     },null,{public:true,maybe:true}],
     ["PUT","/api/preferences",({session,data})=>{

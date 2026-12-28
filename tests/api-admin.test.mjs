@@ -18,8 +18,41 @@ test("nobody locks everyone out, and managers cannot form a circle",async()=>{
 });
 test("import creates people, links managers and names bad lines",async()=>{
   const r=(await admin.post("/api/admin/users/import",{rows:[{email:"i1@example.com",name:"Import One",department:"mep",manager:"i2@example.com"},{email:"i2@example.com",name:"Import Two",roles:"manager mentor"},{email:"nope",name:"Bad"},null,{email:"i3@example.com",name:"Import Three",manager:"ghost@example.com"}]})).data;
-  assert.equal(r.created.length,3);assert.equal(r.created[0].user.managerId,r.created[1].user.id);assert.deepEqual(r.created[1].user.roles.sort(),["manager","mentor"]);assert.deepEqual(r.errors.map(x=>x.row).sort(),[3,4,5]);
+  assert.equal(r.created.length,3);assert.equal(r.created[0].user.managerId,r.created[1].user.id);assert.deepEqual(r.created[1].user.roles.sort(),["manager","mentor"]);assert.deepEqual([...new Set(r.errors.map(x=>x.row))].sort(),[3,4]);assert(r.warnings.some(w=>w.row===5&&w.code==="MANAGER_NOT_FOUND"));
   assert.equal((await admin.post("/api/admin/users/import",{rows:[]})).code,"INVALID_IMPORT");
+});
+test("a trial import writes nothing and names every problem",async()=>{
+  const before=t.one("SELECT COUNT(*) n FROM users").n,rows=[
+    {email:"a@example.com",name_ar:"مريم أحمد",name_en:"Mariam Ahmed",department:"architecture",stage:"senior",manager:"b@example.com",reviewer:"head@example.com"},
+    {email:"b@example.com",name:"Second",manager:"c@example.com"},{email:"c@example.com",name:"Third",manager:"a@example.com"},{email:"A@example.com",name:"Twice"},
+    {email:"d@example.com",name:"Role",roles:"owner"},{email:"e@example.com",name:"Dep",department:"moon"},{email:"f@example.com",name:"Self",reviewer:"f@example.com"},{email:"employee@example.com",name:"Known"},{email:"g@example.com",name_ar:"Latin letters",name_en:"Fine"},{email:"h@example.com",name:"Fine",manager:"manager@example.com",reviewer:"ghost@example.com"}];
+  const r=(await admin.post("/api/admin/users/import",{rows,dryRun:true})).data,codes=n=>r.errors.filter(x=>x.row===n).map(x=>x.code);
+  assert.equal(t.one("SELECT COUNT(*) n FROM users").n,before);assert.equal(r.total,10);assert.equal(r.ready,1);
+  assert.deepEqual([1,2,3].map(n=>codes(n)[0]),["REPORTING_CYCLE","REPORTING_CYCLE","REPORTING_CYCLE"]);
+  assert.deepEqual([4,5,6,7,8,9,10].map(n=>codes(n)[0]),["DUPLICATE_EMAIL","INVALID_ROLE","INVALID_DEPARTMENT","INVALID_REVIEWER","EMAIL_EXISTS","INVALID_NAME",undefined]);
+  assert(r.warnings.some(w=>w.row===10&&w.code==="REVIEWER_NOT_FOUND")&&r.warnings.some(w=>w.row===2&&w.code==="NO_REVIEWER"));
+});
+test("names in two languages: lists, notices and exports follow the reader",async()=>{
+  const made=(await admin.post("/api/admin/users",{email:"two@example.com",nameAr:"عبد الرحمن سالم",nameEn:"Abd El Rahman Salem",department:"mep",managerId:"manager"})).data.user;assert.deepEqual(made.names,{ar:"عبد الرحمن سالم",en:"Abd El Rahman Salem"});
+  assert.equal((await admin.post("/api/admin/users",{email:"x@example.com",nameAr:"Latin"})).code,"INVALID_NAME");
+  t.run("UPDATE users SET must_change_password=0 WHERE id=?",made.id);const two=t.session(made.id),manager=t.session("manager");await two.post("/api/evidence",{unitId:"craft-brief",summary:"I wrote the brief with the client and listed what is open.",result:"The client confirmed the brief in one meeting instead of three.",nextStep:"I will use the same list for the next project brief in May.",shared:true});
+  const nameIn=async l=>{manager.language=l;return (await manager.get("/api/team")).data.items.find(p=>p.id===made.id).name;};assert.equal(await nameIn("ar"),"عبد الرحمن سالم");assert.equal(await nameIn("en"),"Abd El Rahman Salem");
+  const note=t.one("SELECT title_en,title_ar FROM notifications WHERE user_id='manager' AND kind='feedback' ORDER BY rowid DESC");assert(note.title_en.startsWith("Abd El Rahman Salem"));assert(note.title_ar.endsWith("عبد الرحمن سالم"));
+  // Together at the same moment, each reader keeps the own language.
+  const readers=await Promise.all(Array.from({length:12},async(_,i)=>{const c=t.session("hr");c.language=i%2?"ar":"en";return [i%2,(await c.get("/api/admin/users")).data.items.find(p=>p.id===made.id).name];}));for(const [ar,name] of readers)assert.equal(name,ar?"عبد الرحمن سالم":"Abd El Rahman Salem");
+});
+test("a person adds the missing spelling once; the known one stays with the company",async()=>{
+  assert.deepEqual((await e.get("/api/me")).data.user.names,{ar:"",en:"Employee Person"});
+  assert.equal((await e.put("/api/profile/names",{ar:"Employee"})).code,"INVALID_NAME");
+  assert.deepEqual((await e.put("/api/profile/names",{ar:"  موظف   تجريبي ",en:"Somebody Else"})).data.names,{ar:"موظف تجريبي",en:"Employee Person"});
+  assert.equal((await e.put("/api/profile/names",{ar:"اسم آخر"})).data.names.ar,"موظف تجريبي");e.language="ar";assert.equal((await e.get("/api/me")).data.user.name,"موظف تجريبي");e.language="en";
+});
+test("organization: reviewer, stand-in, executive role and a second department",async()=>{
+  const p=async body=>admin.patch("/api/admin/users/employee",body);
+  assert.equal((await p({reviewerId:"employee"})).code,"INVALID_REVIEWER");assert.equal((await p({reviewerId:"mentor",actingId:"mentor"})).code,"INVALID_REVIEWER");assert.equal((await p({departments:["moon"]})).code,"INVALID_DEPARTMENT");
+  const u=(await p({reviewerId:"mentor",actingId:"head",actingUntil:"2099-01-01",subdiscipline:"Interior details"})).data.user;assert.deepEqual([u.reviewerId,u.actingId,u.actingUntil,u.subdiscipline],["mentor","head","2099-01-01","Interior details"]);
+  const x=(await admin.patch("/api/admin/users/author",{roles:["author","executive"]})).data.user;assert.deepEqual(x.roles,["author","executive"]);assert((await t.session("author").get("/api/me")).data.permissions.includes("insights"));await admin.patch("/api/admin/users/author",{roles:["author"]});
+  const seen=async()=>(await t.session("head").get("/api/team")).data.items.map(i=>i.id);assert(!(await seen()).includes("mentor"));await admin.patch("/api/admin/users/head",{departments:["mep"]});assert((await seen()).includes("mentor"));await admin.patch("/api/admin/users/head",{departments:[]});
 });
 test("reset, sign out, deactivate and erase",async()=>{
   const c=new Client(t.base);await c.login("outsider@example.com");await admin.post("/api/admin/users/outsider/sign-out");assert.equal((await c.get("/api/notifications")).status,401);

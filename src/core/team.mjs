@@ -51,7 +51,8 @@ export async function refreshTeam(){
   if(!me.user){if(team.user)mark("expired",true);throw new TeamError("AUTH_REQUIRED","Sign in first",401);}
   if(!me.user.mustChangePassword&&rememberedAccount()!==me.user.id)await openRecord(me.user.id);
   applyMe(me);if(me.user.mustChangePassword)return;
-  if(!state.profile.name)state.profile.name=me.user.name;
+  // The record on this device keeps both spellings, so that a certificate made without a connection shows them, too.
+  state.profile.name=me.user.name;for(const l of ["ar","en"])if(me.user.names?.[l])state.drafts[`name:${l}`]=me.user.names[l];
   if(me.user.department)state.profile.department=me.user.department;
   if(me.user.stage)state.profile.role=me.user.stage;
   if(me.preferences?.language&&!state.language)state.language=me.preferences.language;

@@ -10,6 +10,7 @@ import {createDelivery} from "./lib/delivery.mjs";
 import {createDocuments} from "./lib/documents.mjs";
 import {createCompletion} from "./lib/completion.mjs";
 import {createGaps} from "./lib/gaps.mjs";
+import {bothNames,inLanguage,personName} from "./lib/language.mjs";
 import calendarRoutes from "./routes/calendar.mjs";
 import authRoutes from "./routes/auth.mjs";
 import learningRoutes from "./routes/learning.mjs";
@@ -35,7 +36,7 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
     return req.socket.remoteAddress||"unknown";
   };
   const originAllowed=req=>{const sent=req.headers.origin;return !sent||sent===(origin||`${secureCookie?"https":"http"}://${req.headers.host}`);};
-  const rolesOf=userId=>all("SELECT role FROM user_roles WHERE user_id=? ORDER BY role",userId).map(r=>r.role);
+  const rolesOf=userId=>all("SELECT role FROM user_roles WHERE user_id=? UNION SELECT role FROM user_more_roles WHERE user_id=? ORDER BY role",userId,userId).map(r=>r.role);
   function currentSession(req){
     const raw=parseCookies(req.headers.cookie).kad_session;if(!raw)return null;
     const hash=sha256(raw),row=one("SELECT s.id_hash,s.last_seen_at,u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.id_hash=? AND s.expires_at>?",hash,now());
@@ -44,30 +45,42 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
     // Writing once a minute is precise enough for the idle limit and keeps reads cheap.
     if(Date.now()-Date.parse(row.last_seen_at)>60000)run("UPDATE sessions SET last_seen_at=? WHERE id_hash=?",now(),hash);
     const roles=rolesOf(row.id),permissions=permissionsOf(roles);
-    return {user:row,userId:row.id,roles,permissions,raw,hash,can:permission=>permissions.includes(permission)};
+    return {user:row,names:bothNames(row),userId:row.id,roles,permissions,raw,hash,can:permission=>permissions.includes(permission)};
   }
   const delivery=createDelivery({...database,settings,config:deliveryConfig,log,...(deliveryDelay===undefined?{}:{delay:deliveryDelay})});
   // A notice inside the academy, in both languages. The delivery queue decides whether an email follows.
   function notify(userId,kind,en,ar,{bodyEn="",bodyAr="",link="/"}={}){
     if(!userId)return;const key=id("notice");run("INSERT INTO notifications(id,user_id,kind,title_en,title_ar,body_en,body_ar,link,created_at) VALUES(?,?,?,?,?,?,?,?,?)",key,userId,kind,en,ar,bodyEn.slice(0,300),bodyAr.slice(0,300),link,now());delivery.notice(userId,kind,key);
   }
-  const usersWith=permission=>{const roles=Object.keys(PERMISSIONS).filter(r=>PERMISSIONS[r].includes(permission));return roles.length?all(`SELECT DISTINCT u.id FROM users u JOIN user_roles r ON r.user_id=u.id WHERE u.active=1 AND r.role IN (${roles.map(()=>"?").join(",")})`,...roles).map(r=>r.id):[];};
+  const usersWith=permission=>{const roles=Object.keys(PERMISSIONS).filter(r=>PERMISSIONS[r].includes(permission));return roles.length?all(`SELECT DISTINCT u.id FROM users u JOIN (SELECT user_id,role FROM user_roles UNION SELECT user_id,role FROM user_more_roles) r ON r.user_id=u.id WHERE u.active=1 AND r.role IN (${roles.map(()=>"?").join(",")})`,...roles).map(r=>r.id):[];};
   // People whose learning someone may see: HR everybody, a head the department, a manager the direct reports.
-  const scopeSql=session=>session.can("people")?["1=1",[]]:session.can("department")&&session.user.department?["(u.manager_id=? OR (u.department=? AND u.id<>?))",[session.userId,session.user.department,session.userId]]:["u.manager_id=?",[session.userId]];
+  // Somebody can lead more than one department, for example a combined one.
+  const leads=session=>session.can("department")?[...new Set([session.user.department,...all("SELECT department FROM user_departments WHERE user_id=?",session.userId).map(d=>d.department)])].filter(Boolean):[];
+  function scopeSql(session){
+    if(session.can("people"))return ["1=1",[]];const departments=leads(session);if(!session.can("team"))return ["0=1",[]];
+    return departments.length?[`(u.manager_id=? OR (u.department IN (${departments.map(()=>"?").join(",")}) AND u.id<>?))`,[session.userId,...departments,session.userId]]:["u.manager_id=?",[session.userId]];
+  }
+  // A technical reviewer, or the person who stands in until a day, sees the work that was shared for review and nothing else.
+  const REVIEWS="(u.reviewer_id=? OR (u.acting_id=? AND (u.acting_until='' OR u.acting_until>=?)))",reviewArgs=session=>[session.userId,session.userId,now().slice(0,10)];
+  const reviewed=session=>{const people=new Map(scoped(session).map(p=>[p.id,p]));for(const p of all(`SELECT u.* FROM users u WHERE u.active=1 AND u.id<>? AND ${REVIEWS} ORDER BY u.name`,session.userId,...reviewArgs(session)))people.set(p.id,p);return [...people.values()];};
+  const requireReviewed=(session,userId)=>one(`SELECT u.* FROM users u WHERE u.active=1 AND u.id=? AND u.id<>? AND ${REVIEWS}`,String(userId||""),session.userId,...reviewArgs(session))||requirePerson(session,userId);
+  // Everybody who should hear that work waits: the reviewer, a stand-in, and the manager.
+  const reviewersOf=user=>[...new Set([user.reviewer_id,user.acting_id&&(!user.acting_until||user.acting_until>=now().slice(0,10))?user.acting_id:null,user.manager_id])].filter(x=>x&&x!==user.id);
   const scoped=session=>{const [where,args]=scopeSql(session);return all(`SELECT u.* FROM users u WHERE u.active=1 AND ${where} ORDER BY u.name`,...args);};
   function requirePerson(session,userId){const [where,args]=scopeSql(session),row=one(`SELECT u.* FROM users u WHERE u.active=1 AND u.id=? AND ${where}`,String(userId||""),...args);if(!row)reject(404,"PERSON_NOT_FOUND","This person is not in your team","هذا الشخص ليس ضمن فريقك");return row;}
-  const personView=row=>({id:row.id,name:row.name,title:row.title||"",department:row.department||"",stage:row.stage||""});
-  const nameOf=userId=>userId?one("SELECT name FROM users WHERE id=?",userId)?.name||"—":"—";
+  const personView=row=>({id:row.id,name:personName(row),title:row.title||"",department:row.department||"",stage:row.stage||""});
+  const nameOf=userId=>userId?one("SELECT shown_name(name,name_ar,name_en) name FROM users WHERE id=?",userId)?.name||"—":"—";
 
   const ai=createAi({...database,settings,config:aiConfig,log}),documents=createDocuments({...database,settings,ai,log});
   const completion=createCompletion(database,{library,settings}),gaps=createGaps(database,{library,settings});
-  const context={...database,library,settings,completion,gaps,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
+  const context={...database,library,settings,completion,gaps,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,leads,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
   const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 
-  async function handle(req,url){
-    const method=req.method||"GET",path=url.pathname,arabic=/^ar\b/i.test(String(req.headers["accept-language"]||""));
+  const handle=(req,url)=>{const arabic=/^ar\b/i.test(String(req.headers["accept-language"]||""));return inLanguage(arabic?"ar":"en",()=>answer(req,url,arabic));};
+  async function answer(req,url,arabic){
+    const method=req.method||"GET",path=url.pathname;
     try{
       if(!["GET","HEAD"].includes(method)&&!originAllowed(req))reject(403,"ORIGIN","This request came from another site","جاء هذا الطلب من موقع آخر");
       const matches=routes.map(route=>({route,match:route.regex.exec(path)})).filter(item=>item.match);

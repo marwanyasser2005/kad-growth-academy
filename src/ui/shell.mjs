@@ -8,6 +8,7 @@ import {unread} from "../core/notices.mjs";
 import {icon} from "./icons.mjs";
 import {iconButton} from "./components.mjs";
 import {logo} from "./brand.mjs";
+import {myName} from "./names.mjs";
 import {hueStyle} from "./hues.mjs";
 import {NAV,allowed,currentNav,reach} from "./nav.mjs";
 
@@ -26,7 +27,7 @@ export function crumbs(items){
 }
 export const initials=name=>{const parts=String(name||"").trim().split(/\s+/).filter(Boolean);return parts.length?parts.slice(0,2).map(p=>[...p][0]).join(state.language==="ar"?"‌":"").toUpperCase():"";};
 export function header(trail){
-  const n=unread(),name=team.user?.name||state.profile.name;
+  const n=unread(),name=myName();
   return `${iconButton("menu",T("Open menu","فتح القائمة"),{action:"open-menu",attrs:'aria-controls="side" aria-expanded="false"'}).replace("icon-btn","icon-btn menu-btn")}${crumbs(trail)}
   <button type="button" class="find" data-action="palette">${icon("search")}<span>${T("What do you want to know?","ماذا تريد أن تعرف؟")}</span><kbd dir="ltr" aria-hidden="true">Ctrl K</kbd></button>
   <a class="points hide-s" href="#/achievements" aria-label="${T(`${number(totalPoints())} learning points`,`${nPoints(totalPoints())} تعلم`)}">${icon("star")}${number(totalPoints())}</a>

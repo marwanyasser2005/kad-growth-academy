@@ -6,6 +6,7 @@ import {T,adoptExternalChange,flushRecord,onSave,openRecord,persist,rememberedAc
 import {connect,feature,flushQueue,onTeamChange,refreshTeam,saveLanguage,signedIn,team} from "./core/team.mjs";
 import {alert,applyAppearance,button,closeDialog,dialogOpen,skeleton,toast} from "./ui/components.mjs";
 import {accountMenu,banner,shell} from "./ui/shell.mjs";
+import {readNames,saveNames} from "./ui/names.mjs";
 import {setDevice,soundOn} from "./core/device.mjs";
 import {play} from "./ui/sound.mjs";
 
@@ -135,7 +136,12 @@ on({
   "click close-menu":(el,event)=>{event.stopPropagation();document.body.classList.remove("nav-open");document.querySelector(".menu-btn")?.focus();},
   "click toggle-sidebar":()=>{state.prefs.sidebar=state.prefs.sidebar==="mini"?"open":"mini";persist();render({keep:true,focus:'[data-action="toggle-sidebar"]'});},
   "click account-menu":el=>{const menu=document.getElementById("account-menu"),open=menu.hidden;menu.innerHTML=accountMenu();menu.hidden=!open;el.setAttribute("aria-expanded",String(open));if(open)menu.querySelector("a,button").focus();},
-  "click language":()=>{state.language=state.language==="ar"?"en":"ar";persist();saveLanguage();return render({keep:true});},
+  "click language":async()=>{
+    state.language=state.language==="ar"?"en":"ar";persist();saveLanguage();await render({keep:true});
+    // Names of colleagues come from the server in the language of the reader.
+    if(signedIn()&&!team.offline)await refreshTeam().then(()=>render({keep:true})).catch(()=>{});
+  },
+  "submit names":async form=>{const names=readNames(form.dataset.prefix);if(!names)return;await saveNames(names);toast(T("Your name is saved.","حُفظ اسمك."));return render({keep:true,focus:"h1"});},
   "click theme":()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";persist();return render({keep:true});},
   "click sound":()=>{setDevice({sound:!soundOn()});play("right");toast(soundOn()?T("Sound is on.","الصوت يعمل."):T("Sound is off.","الصوت متوقف."));return render({keep:true});},
   "click close-dialog":()=>closeDialog(),

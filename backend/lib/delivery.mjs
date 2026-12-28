@@ -1,6 +1,7 @@
 // Optional messages outside the academy: email, and a Microsoft Teams channel for company news. Everything is off
 // until the server has an address for them AND an administrator switches them on. The notice inside the academy
 // stays the original. A message only says that there is one, and private details stay out of it.
+import {bothNames} from "./language.mjs";
 import {mkdirSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {now} from "../db.mjs";
@@ -33,13 +34,13 @@ export function createDelivery({one,all,run,settings,dataDir,config=deliveryConf
   const mailer=async()=>send??=config.mail==="outbox"?outbox(resolve(dataDir,"outbox")):await smtp(config);
   function compose(user,{titleEn,titleAr,bodyEn="",bodyAr="",link="/",always=false}){
     const arabic=(one("SELECT language FROM preferences WHERE user_id=?",user.id)?.language||"ar")==="ar",title=arabic?titleAr:titleEn,body=arabic?bodyAr:bodyEn,url=`${config.origin}/#${link}`;
-    const lines=arabic?[`مرحبًا ${user.name}،`,"",title,...(body?[body]:[]),"",`افتح الأكاديمية: ${url}`,"",`هذه رسالة آلية من KAD ELEVATE Academy.${always?"":" يمكنك إيقاف البريد من صفحة الإشعارات، تبويب الإعدادات."}`]:[`Hello ${user.name},`,"",title,...(body?[body]:[]),"",`Open the academy: ${url}`,"",`This is an automatic message from KAD ELEVATE Academy.${always?"":" You can switch email off on the page Notifications, tab Settings."}`];
+    const lines=arabic?[`مرحبًا ${bothNames(user).ar}،`,"",title,...(body?[body]:[]),"",`افتح الأكاديمية: ${url}`,"",`هذه رسالة آلية من KAD ELEVATE Academy.${always?"":" يمكنك إيقاف البريد من صفحة الإشعارات، تبويب الإعدادات."}`]:[`Hello ${bothNames(user).en},`,"",title,...(body?[body]:[]),"",`Open the academy: ${url}`,"",`This is an automatic message from KAD ELEVATE Academy.${always?"":" You can switch email off on the page Notifications, tab Settings."}`];
     // A line break in a name or title must never start a new header.
     return {from:config.from||"academy@localhost",to:user.email,subject:title.replace(/[\r\n]+/g," ").slice(0,200),text:lines.join("\n")};
   }
   async function deliver(row){
     const data=JSON.parse(row.data);if(row.channel==="teams")return teamsOn()?postToTeams(config,data):"off";
-    const user=one("SELECT id,name,email FROM users WHERE id=? AND active=1",row.user_id);if(!user||!mailOn())return "off";let content=data;
+    const user=one("SELECT id,name,name_ar,name_en,email FROM users WHERE id=? AND active=1",row.user_id);if(!user||!mailOn())return "off";let content=data;
     if(row.notification_id){
       const n=one("SELECT * FROM notifications WHERE id=?",row.notification_id);if(!n||n.read_at)return "read";const details=WITH_DETAILS.includes(n.kind);
       content={titleEn:n.title_en,titleAr:n.title_ar,bodyEn:details?n.body_en:"",bodyAr:details?n.body_ar:"",link:n.link};
@@ -66,8 +67,8 @@ export function createDelivery({one,all,run,settings,dataDir,config=deliveryConf
     },
     ready:()=>mailOn(),
     // For links that must not be stored: goes out at once and never enters the queue.
-    async direct(userId,content){const user=one("SELECT id,name,email FROM users WHERE id=? AND active=1",userId);if(user&&mailOn())await (await mailer())(compose(user,content));},
-    async test(userId){const user=one("SELECT id,name,email FROM users WHERE id=?",userId);await (await mailer())(compose(user,{titleEn:"Test message",titleAr:"رسالة اختبار",bodyEn:"Email from the academy works.",bodyAr:"البريد من الأكاديمية يعمل.",link:"/admin/features"}));},
+    async direct(userId,content){const user=one("SELECT id,name,name_ar,name_en,email FROM users WHERE id=? AND active=1",userId);if(user&&mailOn())await (await mailer())(compose(user,content));},
+    async test(userId){const user=one("SELECT id,name,name_ar,name_en,email FROM users WHERE id=?",userId);await (await mailer())(compose(user,{titleEn:"Test message",titleAr:"رسالة اختبار",bodyEn:"Email from the academy works.",bodyAr:"البريد من الأكاديمية يعمل.",link:"/admin/features"}));},
     tidy(){run("DELETE FROM deliveries WHERE status<>'waiting' AND created_at<?",later(-30*86400000));},
     status(){const count=s=>one("SELECT COUNT(*) n FROM deliveries WHERE status=?",s).n;return {mail:config.mail,teams:Boolean(config.teams),mailOn:mailOn(),teamsOn:teamsOn(),waiting:count("waiting"),failed:count("failed"),lastSent:one("SELECT MAX(sent_at) at FROM deliveries WHERE status='sent' AND error=''").at};}
   };

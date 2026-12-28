@@ -1,7 +1,6 @@
 import {esc,today} from "../core/dom.mjs";
 import {catalog,lessonCard,skill} from "../core/content.mjs";
 import {T,academyRecordReady,academyState,dateText,isDone,isStarted,myDepartment,myStage,nLessons,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,timeText,tr,weekDays,weekMinutes} from "../core/store.mjs";
-import {team} from "../core/team.mjs";
 import {notices} from "../core/notices.mjs";
 import {icon} from "../ui/icons.mjs";
 import {alert,bar,levelBar,linkButton,row,rows,section,textLink} from "../ui/components.mjs";
@@ -10,10 +9,11 @@ import {bestSpecialization,courseCard,heightOf,lessonArt,lessonTile,ring,specCar
 import {buildingSvg,town} from "../ui/iso.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {nextAction,nextPath} from "../ui/next.mjs";
+import {myFirstName,nameForm,namesMissing} from "../ui/names.mjs";
 import {dailyCard,fillDaily} from "../ui/daily.mjs";
 import {videoPicks} from "../ui/videos.mjs";
 
-const greeting=()=>{const h=new Date().getHours(),name=(team.user?.name||state.profile.name||"").trim().split(/\s+/)[0];const text=h<12?T("Good morning","صباح الخير"):h<17?T("Good afternoon","طاب يومك"):T("Good evening","مساء الخير");return name?`${text}${T(", ","، ")}${esc(name)}`:text;};
+const greeting=()=>{const h=new Date().getHours(),name=myFirstName();const text=h<12?T("Good morning","صباح الخير"):h<17?T("Good afternoon","طاب يومك"):T("Good evening","مساء الخير");return name?`${text}${T(", ","، ")}${esc(name)}`:text;};
 // All courses as one town. A phone shows it in three streets.
 const myTown=()=>town(catalog.academies.map(a=>{const s=academyState(a),title=esc(tr(a.title));return {id:a.id,progress:heightOf(a),title,path:`/academies/${a.id}`,note:`${title}: ${T(`${number(s.done)} of ${nLessons(s.lessons)}`,`${number(s.done)} من ${nLessons(s.lessons)}`)}`};}),{columns:narrow()?4:6,label:T("Your town: every course is a building","مدينتك: كل كورس مبنى")});
 const narrow=()=>typeof innerWidth==="number"&&innerWidth<760;
@@ -28,6 +28,7 @@ export const page={
     <section class="hero" aria-label="${T("Your next step","خطوتك التالية")}"><div class="hero-text"><h1 tabindex="-1">${greeting()}</h1>${dept||stage?`<p class="hero-role">${[dept&&esc(tr(dept.title)),stage&&esc(tr(stage.title))].filter(Boolean).join(" · ")}</p>`:""}<p class="hero-sub">${floors?T(`${nLessons(floors)} done. Your town is growing.`,`أنهيت ${nLessons(floors)}، ومدينتك تكبر.`):started?T("Your first floor is on its way. Finish the lesson to see it rise.","أول دور في الطريق. أكمل الدرس لتراه يرتفع."):T("Every lesson is a floor. Every course is a building. Start yours.","كل درس دور، وكل كورس مبنى. ابدأ مدينتك.")}</p>
       ${act?.lesson?`<div class="hero-next hue" style="${hueStyle(act.lesson.academy)}">${lessonArt(act.lesson)}<div><span class="hero-kicker">${act.review?T("Quick review","مراجعة سريعة"):act.resume?T("Continue","أكمل"):started?T("Your next lesson","درسك التالي"):T("Start here","ابدأ من هنا")}</span><h2>${esc(tr(act.lesson.title))}</h2><p>${act.why}</p></div><div class="actions">${linkButton(nextPath(act),act.resume?T("Continue lesson","أكمل الدرس"):act.review?T("Start review","ابدأ المراجعة"):T("Start lesson","ابدأ الدرس"),{variant:"light big",icon:"play"})}<span class="hero-time">${icon("clock","s")}${act.review?nMinutes(3):nMinutes(act.lesson.minutes)}</span></div></div>`:`<div class="hero-next"><div><h2>${T("You have completed every lesson.","أكملت كل الدروس.")}</h2><p>${T("Keep your skills fresh in the practice lab.","حافظ على مهاراتك في معمل التطبيق.")}</p></div><div class="actions">${linkButton("/practice",T("Practice lab","معمل التطبيق"),{variant:"light big",icon:"flask-conical"})}</div></div>`}</div>
       <div class="hero-town">${myTown()}</div></section>
+    ${namesMissing().length?nameForm("home-name",T("Your name in Arabic and English","اسمك بالعربية والإنجليزية"),T("The academy greets you and prints your certificates in both languages, each with the right spelling.","ترحب بك الأكاديمية وتطبع شهاداتك باللغتين، والاسم مكتوب صحيحًا في كل منهما.")):""}
     ${duties.length?section(T("Assigned to you","مكلف به"),rows(duties.slice(0,5).map(a=>lessonRow(a.lesson,{reason:a.due?(a.due<today()?`<b style="color:var(--danger)">${T("Late since","متأخر منذ")} ${dateText(a.due)}</b>`:`${T("Due","الموعد")} ${dateText(a.due)}`):T("No due date","دون موعد"),end:kindTag("mandatory")}))),{actions:duties.length>5?textLink("/learning?tab=assigned",T("See all","عرض الكل")):""}):""}
     <div class="today-row">
       <section class="card week"><h2>${T("Your week","أسبوعك")}</h2><div class="week-body">${ring(Math.min(100,used/goal*100),T(`${nMinutes(used)} of ${nMinutes(goal)} this week`,`${nMinutes(used)} من ${nMinutes(goal)} هذا الأسبوع`),{size:104,text:number(used),small:T("min","دقيقة")})}<p>${used?used>=goal?T("Weekly goal reached. Well done.","حققت هدف الأسبوع. أحسنت."):T(`${nMinutes(goal-used)} left to your weekly goal`,`باقي ${nMinutes(goal-used)} على هدف الأسبوع`):T("Your first lesson starts this week’s count.","أول درس يبدأ عدّاد هذا الأسبوع.")}</p></div><div class="today" aria-hidden="true">${days.map(d=>`<div class="day ${d.minutes?"on":""} ${d.key===today()?"now":""}"><span>${d.date.toLocaleDateString(state.language==="ar"?"ar-EG":"en-GB",{weekday:"narrow"})}</span><b>${d.minutes?icon("check","s"):number(d.date.getDate())}</b></div>`).join("")}</div></section>
