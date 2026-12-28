@@ -4,6 +4,7 @@
 
 - After the start of the very first lesson, Home no longer says "0 lessons done". It says that the first floor is on its way.
 - A ring at zero stays empty instead of showing a dot.
+- Team mode: the limits for requests from one address and for AI requests of one person began again with every new minute of the clock. The minute now begins with the first request.
 
 ## 5.0.0 · 28 December 2026
 

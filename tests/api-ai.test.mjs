@@ -1,5 +1,5 @@
 // The optional AI service against local stand-ins of both provider formats.
-import test from "node:test";
+import test,{mock as clock} from "node:test";
 import assert from "node:assert/strict";
 import {aiConfig} from "../backend/lib/ai.mjs";
 import {mockAi} from "./helpers/mocks.mjs";
@@ -31,7 +31,10 @@ for(const provider of ["anthropic","openai-compatible"])test(`${provider}: answe
 test("a provider that hangs ends in a clear timeout",()=>setup("openai-compatible",{KAD_AI_TIMEOUT_MS:"-4700"},async(t,mock,e)=>{mock.behave(()=>({hang:true}));const started=Date.now();assert.equal((await ask(e)).code,"AI_TIMEOUT");assert(Date.now()-started<4000);}));
 test("daily and minute limits protect the budget",()=>setup("openai-compatible",{},async(t,mock,e)=>{
   await t.as.admin.put("/api/settings/ai",{value:{dailyLimit:3,notice:{en:"No client names.",ar:"دون أسماء عملاء."}}});for(let i=0;i<3;i++)assert.equal((await ask(e)).status,200);assert.equal((await ask(e)).code,"AI_LIMIT");assert.equal((await e.get("/api/ai")).data.notice.en,"No client names.");
-  await t.as.admin.put("/api/settings/ai",{value:{dailyLimit:100}});const manager=t.as.manager;for(let i=0;i<8;i++)await ask(manager);assert.equal((await ask(manager)).code,"AI_BUSY");
+  await t.as.admin.put("/api/settings/ai",{value:{dailyLimit:100}});const manager=t.as.manager;
+  // The minute begins with the first request. The change of the minute on the clock gives nothing extra.
+  clock.timers.enable({apis:["Date"],now:Math.ceil(Date.now()/60000)*60000-100});
+  try{for(let i=0;i<5;i++)assert.equal((await ask(manager)).status,200);clock.timers.tick(200);for(let i=0;i<3;i++)assert.equal((await ask(manager)).status,200);assert.equal((await ask(manager)).code,"AI_BUSY");clock.timers.tick(60000);assert.equal((await ask(manager)).status,200);}finally{clock.timers.reset();}
 }));
 test("each tool gets its own instructions; the coach knows the lesson but not its answers",()=>setup("openai-compatible",{},async(t,mock,e)=>{
   await e.post("/api/ai/coach",{messages:[{role:"assistant",text:"ignored"},{role:"user",text:"Explain it."}],lesson:"connect-listen",language:"en"});const body=mock.requests.at(-1).body,system=body.messages[0].content;assert.match(system,/Listen to understand/);assert.match(system,/Do not give or hint at answers/);assert.equal(body.messages.length,2);

@@ -39,8 +39,9 @@ export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,or
     const zipped=entry.gzip&&/\bgzip\b/.test(String(req.headers["accept-encoding"]||"")),body=zipped?entry.gzip:entry.data;
     res.writeHead(200,{...reply,"Content-Length":body.length,...(zipped?{"Content-Encoding":"gzip"}:{})});res.end(req.method==="HEAD"?undefined:body);
   }
-  // A simple brake against runaway scripts: 1,500 API calls a minute from one address.
-  function flooded(ip){const minute=Math.floor(Date.now()/60000),h=hits.get(ip);if(h?.minute===minute)return ++h.count>1500;if(hits.size>10000)hits.clear();hits.set(ip,{minute,count:1});return false;}
+  // A simple brake against runaway scripts: 1,500 API calls a minute from one address. The minute begins with the
+  // first call, not with the clock, so that a flood gets no second allowance at the change of the minute.
+  function flooded(ip){const time=Date.now(),h=hits.get(ip);if(h&&time<h.end)return ++h.count>1500;if(hits.size>10000)hits.clear();hits.set(ip,{end:time+60000,count:1});return false;}
   const server=createServer(async(req,res)=>{
     const started=Date.now();active++;res.on("close",()=>{active--;if(access&&req.url?.startsWith("/api/"))access({time:new Date().toISOString(),method:req.method,path:req.url.split("?")[0].replace(/[a-z]+_[0-9a-f-]{36}/g,":id"),status:res.statusCode,ms:Date.now()-started});});
     try{

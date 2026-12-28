@@ -52,7 +52,8 @@ export function createAi({one,run,settings,config=aiConfig(),log=()=>{}}){
   const used=userId=>one("SELECT COUNT(*) n FROM ai_usage WHERE user_id=? AND created_at>=? AND status<>'failed'",userId,`${now().slice(0,10)}T00:00:00.000Z`).n;
   async function complete({userId,tool,system,messages,maxTokens=config.maxTokens}){
     if(!enabled())fail.off();if(used(userId)>=limit())fail.limit();
-    const minute=Math.floor(Date.now()/60000),recent=perMinute.get(userId);if(recent?.minute===minute&&recent.count>=8)fail.busy();perMinute.set(userId,{minute,count:recent?.minute===minute?recent.count+1:1});if(perMinute.size>5000)perMinute.clear();
+    // Eight requests in the minute that begins with the first one.
+    const time=Date.now(),last=perMinute.get(userId),open=last&&time<last.end;if(open&&last.count>=8)fail.busy();perMinute.set(userId,open?{end:last.end,count:last.count+1}:{end:time+60000,count:1});if(perMinute.size>5000)perMinute.clear();
     if(running>=6)fail.busy();running++;const started=Date.now(),stop=AbortSignal.timeout(config.timeout+5000);let status="failed",result={input:0,output:0};
     try{
       adapter??=config.adapter||(config.provider==="anthropic"?await anthropicAdapter(config):compatibleAdapter(config));
