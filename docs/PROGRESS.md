@@ -1,7 +1,7 @@
 # Development progress
 
 Working file. It records decisions and the real status, so work can resume from the last finished step.
-Branch: `claude/compassionate-ramanujan-41f6ho`. Release 4.0 was published on 27 December 2026 with the owner's approval (pull request 1). Never merge or publish another release without it.
+Branch: `claude/compassionate-ramanujan-41f6ho`. The owner approved publishing release 4.0 on 27 December 2026 (pull request 1) and release 5.0 on 28 December 2026 (pull request 2). Every further release needs a new approval.
 
 ## Release 5.0
 
@@ -21,7 +21,7 @@ The owner found 4.0 silent and heavy and asked for videos, easier and more enjoy
 | Status | |
 |---|---|
 | Done | Identity, player, voice, quick answers, word of the day, town and levels, certificates, specializations, 116 videos, tests, documentation |
-| Open | Approval to publish. Then what needs people: [COMPANY_CONFIGURATION.md](COMPANY_CONFIGURATION.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
+| Open | What needs people: [COMPANY_CONFIGURATION.md](COMPANY_CONFIGURATION.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
 
 What was found and fixed on the way stands in [QA_REPORT.md](QA_REPORT.md).
 
