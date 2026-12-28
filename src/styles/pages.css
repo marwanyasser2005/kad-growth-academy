@@ -259,6 +259,6 @@
 .logo-box{display:grid;place-items:center;min-height:9rem;border-radius:var(--r3);border:1px solid var(--line-2);print-color-adjust:exact}.pairing{padding:var(--s1) var(--s3);border-radius:var(--r1);print-color-adjust:exact}.type-big{font-size:1.75rem;font-weight:700}.danger-text{color:var(--danger)}
 /* KAD Mentor */
 .ask-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s2)}
-.points{list-style:none;display:grid;gap:var(--s3)}.points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2);align-items:start}.points .icon{margin-block-start:.2em}.points .ok .icon{color:var(--ok)}.points .open .icon{color:var(--text-3)}.points small{color:var(--text-2)}
+.rule-points{list-style:none;display:grid;gap:var(--s3)}.rule-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2);align-items:start}.rule-points .icon{margin-block-start:.2em}.rule-points .ok .icon{color:var(--ok)}.rule-points .open .icon{color:var(--text-3)}.rule-points small{color:var(--text-2)}
 .source-tag{display:inline-flex;gap:var(--s1);align-items:center;padding:.1rem .5rem;border-radius:var(--r-full);border:1px solid var(--line-2);font-size:var(--t-meta);color:var(--text-2);background:var(--surface)}.from-ai{border-style:dashed}.source-list{display:grid;gap:var(--s3);padding-inline-start:1.4em}.ai-offer{border-block-start:1px solid var(--line);padding-block-start:var(--s3);display:grid;gap:var(--s2);justify-items:start}
 .link-list{list-style:none;display:grid;gap:var(--s2)}.link-list a{display:inline-block;min-height:1.5rem}
