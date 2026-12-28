@@ -16,7 +16,9 @@ export default function insights({all,run,transaction,audit,settings,library,lea
   function build(session,url){
     const q=key=>clean(url.searchParams.get(key),60),filter={from:dateOnly(q("from")),to:dateOnly(q("to")),department:q("department"),stage:q("stage"),cohort:q("cohort")},own=everyone(session)?null:new Set(leads(session));
     const cohort=filter.cohort&&session.can("people")?new Set(all("SELECT user_id FROM cohort_members WHERE cohort_id=? AND left_at IS NULL",filter.cohort).map(r=>r.user_id)):null;
-    const people=all("SELECT * FROM users WHERE active=1 ORDER BY name").filter(p=>(!own||own.has(p.department))&&(!filter.department||p.department===filter.department)&&(!filter.stage||p.stage===filter.stage)&&(!cohort||cohort.has(p.id))),ids=new Set(people.map(p=>p.id)),hidden=people.length<SMALL;
+    const tests={department:p=>p.department===filter.department,stage:p=>p.stage===filter.stage,cohort:p=>cohort.has(p.id)},on=Object.keys(tests).filter(k=>k==="cohort"?cohort:filter[k]),all_=all("SELECT * FROM users WHERE active=1 ORDER BY name").filter(p=>!own||own.has(p.department)),people=all_.filter(p=>on.every(k=>tests[k](p))),ids=new Set(people.map(p=>p.id));
+    // Two views must not give away a third one: if a filter leaves out only a few people, subtraction would show them.
+    const rest=on.map(k=>all_.filter(p=>!tests[k](p)&&on.every(o=>o===k||tests[o](p))).length),hidden=people.length<SMALL||rest.some(n=>n>0&&n<SMALL);
     const inside=d=>Boolean(d)&&(!filter.from||d.slice(0,10)>=filter.from)&&(!filter.to||d.slice(0,10)<=filter.to),mine=r=>ids.has(r.user_id);
     const meta={generatedAt:now(),source:"KAD ELEVATE",filter,scope:own?"departments":"company",eligible:people.length,small:SMALL};
     // Fewer than five people: only the fact that the group is too small.
@@ -29,7 +31,10 @@ export default function insights({all,run,transaction,audit,settings,library,lea
     const sizes=new Map();for(const p of people)sizes.set(p.department||"none",(sizes.get(p.department||"none")||0)+1);
     // A core skill of a department that exactly one person holds. The person is not named here.
     const single=[...core].filter(([key,n])=>n===1&&sizes.get(key.split("|")[0])>=SMALL).map(([key])=>({department:key.split("|")[0],skill:key.split("|")[1]})),uncovered=[...core].filter(([key,n])=>n===0&&sizes.get(key.split("|")[0])>=SMALL).map(([key])=>({department:key.split("|")[0],skill:key.split("|")[1]}));
-    const small=[...sizes].filter(([,n])=>n<SMALL).map(([d])=>d),groups=[...[...sizes].filter(([,n])=>n>=SMALL).map(([d])=>[d,people.filter(p=>(p.department||"none")===d)]),...(small.length?[["small",people.filter(p=>small.includes(p.department||"none"))]]:[])];
+    const small=[...sizes].filter(([,n])=>n<SMALL).map(([d])=>d);
+    // The small departments together also need five people. Until then the next larger department joins them.
+    for(const [d] of [...sizes].filter(([,n])=>n>=SMALL).sort((a,b)=>a[1]-b[1])){const n=small.reduce((sum,x)=>sum+sizes.get(x),0);if(!n||n>=SMALL)break;small.push(d);}
+    const groups=[...[...sizes].filter(([d])=>!small.includes(d)).map(([d])=>[d,people.filter(p=>(p.department||"none")===d)]),...(small.length?[["small",people.filter(p=>small.includes(p.department||"none"))]]:[])];
     const departments=groups.map(([key,list])=>{const set=new Set(list.map(p=>p.id)),too=list.length<SMALL;return {id:key,people:list.length,hidden:too,active:too?null:[...active].filter(x=>set.has(x)).length,completed:too?null:done.filter(r=>set.has(r.user_id)).length,accepted:too?null:new Set(evidence.filter(e=>set.has(e.user_id)&&e.decision==="acknowledged").map(e=>e.user_id)).size,verified:too?null:list.filter(p=>[...settings.skillIds].some(s=>latest.has(`${p.id}|${s}`))).length};}).sort((a,b)=>b.people-a.people);
     const months=[];const end=new Date(`${filter.to||today()}T12:00:00Z`);for(let i=5;i>=0;i--)months.push(new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-i,1)).toISOString().slice(0,7));
     const register=items.list().filter(i=>["lesson","case","lead"].includes(i.kind)),status={};for(const i of register){const s=approvals.state(i.kind,i.ref),key=s.expired?"expired":s.status;status[key]=(status[key]||0)+1;}

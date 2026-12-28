@@ -12,7 +12,7 @@ import {alert,button,field,pageHead,pager,searchBox,section,select,table,tag} fr
 import {LANG,publisher} from "../ui/videos.mjs";
 const SIZE=20,view={text:"",need:"",language:"",page:1};let data=null;
 export const CAPTIONS=()=>({yes:T("Captions by the publisher","ترجمة نصية من الناشر"),auto:T("Automatic captions only","ترجمة آلية فقط"),no:T("No captions","دون ترجمة نصية"),unknown:T("Captions not checked","الترجمة النصية لم تُفحص")});
-const stale=v=>v.checked<localDay(addDays(new Date(),-90)),status=v=>v.status==="changed"?[T("changed since the review","تغيّر بعد المراجعة"),"warn"]:STATUS()[v.status];
+const stale=v=>v.checked<localDay(addDays(new Date(),-90)),status=v=>v.status==="changed"?[T("changed since the review","تغيّر بعد المراجعة"),"warn"]:v.status==="draft"?[T("Nobody has watched it yet","لم يشاهده أحد بعد"),"line"]:STATUS()[v.status];
 // Broken first, then videos of lessons that people have to do, then the rest.
 const order=(a,b)=>b.broken-a.broken||Number(a.watched)-Number(b.watched)||b.assigned-a.assigned||Number(stale(b))-Number(stale(a));
 const list=()=>{const q=normalize(view.text);return data.items.filter(v=>(!q||normalize(`${v.title.en} ${v.title.ar} ${v.id} ${tr(v.source)||v.source}`).includes(q))&&(!view.language||v.language===view.language)&&(!view.need||(view.need==="broken"?v.broken:view.need==="watch"?!v.watched:stale(v)))).sort(order);};

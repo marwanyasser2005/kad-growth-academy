@@ -17,6 +17,8 @@
 | 6 | 4.0 | Content studio with versions |
 | 7 | 4.0 | Ideas, AI usage without texts, queue of messages |
 | 8 | 4.0 | Document link of evidence, recording of a workshop, password links, calendar addresses |
+| 9 | next | Names in Arabic and English, reviewer and deputy, second department, further roles |
+| 10 | next | Approvals, practice results, follow-ups, plan versions, pilots, quality figures, workshop notes and actions, feedback on articles and videos, earlier learning |
 
 Release 5.0 has no new step. It writes certificates of tracks and specializations into the existing table: the column `academy` then holds `track:lead` or `spec:team-leadership` instead of the id of a course.
 
@@ -25,6 +27,10 @@ No step removes or renames a table or column. The test `tests/migrations.test.mj
 **Roles.** Administrators of 3.0 become administrator and HR. Managers stay managers. Everybody else is an employee.
 
 ## Going back
+
+**From the next release to 5.0.1:** stop the service, put `kad-elevate.before-v10.sqlite` in place of the database, delete the files that end in `-wal` and `-shm`, and start 5.0.1. Release 5.0.1 refuses to open a database of version 10. Work saved after the upgrade is not in the copy.
+
+**From 4.0 to 3.0:**
 
 The safe way is:
 

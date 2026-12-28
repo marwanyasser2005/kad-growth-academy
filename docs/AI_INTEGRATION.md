@@ -4,6 +4,13 @@ The academy works completely without AI. Lessons, simulations, the prompt librar
 
 No provider is connected or recommended. The company decides after a check of price, contract, storage place and use of data.
 
+## Budget, stop and masking
+
+- Requests per person and day, and a token budget for the whole company and month, stand in *Administration → Features and AI*. A used budget stops requests at once; everything else keeps working.
+- **Stop** ends the request on the server and at the provider. Leaving the page does the same. At most one retry happens when a service is busy.
+- The server replaces email addresses, phone numbers, long numbers and passwords before a request leaves. It does not recognise names of people, clients or projects. The rule not to paste them stays.
+- KAD Mentor searches first, with the rights of the person, and sends a question only when the person asks for it and a source was found. Questions about structural safety, single employees and real contracts are never sent. An answer without a valid source number is not shown.
+
 ## Connect a provider
 
 Set these values on the server and restart it:

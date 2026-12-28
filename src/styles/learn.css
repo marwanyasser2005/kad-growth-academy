@@ -33,7 +33,7 @@
 .hero-town{min-width:0;margin-block:calc(var(--s6)*-1);margin-inline-end:calc(var(--s5)*-1)}
 .today-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:stretch}
 .today-row h2,.daily h2{font-size:var(--t-card)}
-.week{display:grid;gap:var(--s5);align-content:space-between}
+.week{display:grid;gap:var(--s5);align-content:start}
 .week-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:center;font-weight:600;line-height:1.7}
 .ring{position:relative;display:grid;place-items:center;flex:none}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}

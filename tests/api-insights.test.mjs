@@ -13,7 +13,8 @@ test("an executive sees figures and never a name, an address or an id",async()=>
 });
 test("small groups are hidden: as a filter, as a department and in the file",async()=>{
   const small=(await x.get("/api/insights?department=mep")).data;assert.equal(small.hidden,true);assert(!("skills" in small)&&!("participation" in small));assert.equal((await x.get("/api/insights/export?department=mep")).code,"TOO_SMALL");
-  const all=(await x.get("/api/insights")).data,rest=all.departments.find(d=>d.id==="small");assert(!all.departments.some(d=>d.id==="mep"));assert(!rest||rest.people>=5||rest.hidden);const csv=(await x.get("/api/insights/export?lang=en")).raw.toString("utf8");assert(csv.includes("Active learners"));assert(!/Secret Name/.test(csv));
+  const all=(await x.get("/api/insights")).data,rest=all.departments.find(d=>d.id==="small");assert(!all.departments.some(d=>d.id==="mep"));assert(!rest||rest.people>=5||rest.hidden);const near=(await x.get("/api/insights?department=architecture&stage=senior")).data,left=t.one("SELECT COUNT(*) n FROM users WHERE active=1 AND department='architecture' AND stage<>'senior'").n;assert(left>0&&left<5);assert.equal(near.hidden,true,"subtraction would show the few others");const shown=all.departments.filter(d=>!d.hidden).reduce((n,d)=>n+d.people,0);assert(all.eligible-shown===0||all.eligible-shown>=5,"no small rest");
+  const csv=(await x.get("/api/insights/export?lang=en")).raw.toString("utf8");assert(csv.includes("Active learners"));assert(!/Secret Name/.test(csv));
 });
 test("a head sees the own departments only; everybody else is refused",async()=>{
   const d=(await head.get("/api/insights")).data;assert.equal(d.scope,"departments");assert.equal(d.eligible,10);assert.equal((await head.get("/api/insights?department=mep")).data.hidden,true);for(const who of [e,m,t.as.mentor,t.as.admin])assert.equal((await who.get("/api/insights")).status,403);

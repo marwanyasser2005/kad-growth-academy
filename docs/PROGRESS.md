@@ -3,6 +3,20 @@
 Working file. It records decisions and the real status, so work can resume from the last finished step.
 Branch: `claude/compassionate-ramanujan-41f6ho`. The owner approved publishing release 4.0 on 27 December 2026 (pull request 1) and release 5.0 on 28 December 2026 (pull request 2). Every further release needs a new approval.
 
+## Releases 5.1 to 6.0
+
+One branch, no release number yet, one tracker: [MASTER_IMPLEMENTATION_STATUS.md](MASTER_IMPLEMENTATION_STATUS.md).
+
+| Topic | Decision | Reason |
+|---|---|---|
+| New personal data | Lives in fields that 5.0.1 already accepts (`drafts`, `simulations`, `activities`) | A browser can go back without losing work |
+| Approval | Belongs to a fingerprint of the text | A changed text needs a new look |
+| Required assignments | Refused without an approval | The company answers for what it demands |
+| Unknown skill | Shown as unknown, never as zero | No look is not the same as no ability |
+| Small groups | Hidden, also when two views could be subtracted | A figure must not point to a person |
+| Pilot | Prepares a decision | People decide about people and money |
+| Mentor | Fixed rules in the browser | No cost, no data leaves, and it says what it cannot do |
+
 ## Release 5.0
 
 The owner found 4.0 silent and heavy and asked for videos, easier and more enjoyable learning, a better identity, a distinctive certificate for every track and course, and professional specializations with a large certificate.

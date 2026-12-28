@@ -2,6 +2,10 @@
 
 **Proposed text. The company and its legal adviser must review and complete it before use.** It describes how the software works. It is no statement of compliance with Egypt's Personal Data Protection Law, the UAE data protection law, GDPR or any other rule.
 
+## Added after 5.0.1 (proposal, waiting for legal review)
+
+The server also stores: the name in two scripts; who reviews whom; reviews with four points; answers after 30, 60 and 90 days; shared development plans with earlier versions; membership in a pilot, its one question and who left; notes and follow-ups of workshops; ratings of articles and videos; and, only if somebody sends it, a list of lessons learned before Team mode. All of it is part of the export of personal data and of the erasure. Text written in KAD Mentor stays in the browser.
+
 ## What is stored, and where
 
 | Data | Personal mode | Team mode | Who can see it |

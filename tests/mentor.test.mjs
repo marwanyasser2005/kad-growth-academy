@@ -38,6 +38,7 @@ test("the search respects rights and names version and approval; drafts stay out
 test("the AI service: off by default, only on request, never without sources or for a person's decision",async()=>{
   assert.equal((await ask(e,"shaft key",{ai:true})).data.answer,"");assert.equal(mock.requests.length,0,"switched off");await t.as.admin.put("/api/settings/features",{value:{ai:true}});await ask(e,"shaft key");assert.equal(mock.requests.length,0,"not asked for");
   assert.equal((await ask(e,"zzzqqq xxyyzz",{ai:true})).data.reason,"nothing");assert.equal((await ask(e,"Is this beam safe with a shaft key?",{ai:true})).data.reason,"person");assert.equal(mock.requests.length,0);
+  assert.equal((await ask(e,"how to write an RFI",{ai:true})).data.reason,"unapproved","lessons that KAD has not approved are shown, not sent");assert.equal(mock.requests.length,0);
   mock.behave(()=>({text:"Sign the list first [1]."}));const r=(await ask(e,"shaft key, my mail is me@example.com",{ai:true})).data;assert.equal(r.answer,"Sign the list first [1].",JSON.stringify(r).slice(0,600));const sent=JSON.stringify(mock.requests.at(-1).body);assert(!sent.includes("me@example.com")&&sent.includes("[email]"));assert(!sent.includes("not ready"));
   mock.behave(()=>({text:"Trust me."}));const bad=(await ask(e,"shaft key",{ai:true})).data;assert.deepEqual([bad.answer,bad.reason],["","uncited"]);mock.behave(()=>({status:500}));const down=(await ask(e,"shaft key",{ai:true})).data;assert.equal(down.reason,"AI_FAILED");assert(down.sources.length,"the sources stay");
 });

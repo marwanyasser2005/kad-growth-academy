@@ -36,9 +36,9 @@ One durable tracker for the KAD ELEVATE master assignment. Update it at every ch
 | R51-HOME | Home order and states | both | Locally Verified | `src/pages/home.mjs`, browser "first visit", "individual plan", page sweeps |  |
 | R51-STAGE | Building stages from assessment to occupancy | both | Locally Verified | `src/core/building.mjs`, `tests/idp.test.mjs`, `/progress` |  |
 | R51-GOV | Draft → Under Review → Technically Reviewed → KAD Approved, revision-specific, gate for assignments | team | Locally Verified | `tests/api-approvals.test.mjs`, browser "only approved content can be required", `/studio/approvals` | KAD names reviewers and approves real content |
-| R51-VID | Video register, ratings, broken links, watch queue | both | Not Started | | |
-| R51-BRAND | Brand review sheet | docs | Not Started | | |
-| R51-OPS | Windows and Linux setup, environments, backup drill | team | Not Started | | |
+| R51-VID | Video register, ratings, broken links, watch queue | both | Locally Verified | `tests/api-videos.test.mjs`, browser "a broken video", `/studio/videos`; 144 of 144 addresses answered on 28 December 2026 | people of KAD watch the videos; captions are not checked |
+| R51-BRAND | Brand review sheet | docs | Locally Verified | `/about/brand`, measured contrast, page sweeps in both themes | decision of KAD |
+| R51-OPS | Windows and Linux setup, environments, backup drill | team | Locally Verified (Linux) · Requires External Verification (Windows) | `tests/ops.test.mjs`, `docs/OPERATIONS.md`, `systemd-analyze verify` | one trial on a real Windows computer and behind real HTTPS |
 | R52-LEAD | KAD LEAD, ten levels, two units each, facilitator kit, print | both | Locally Verified (Personal) | `content/lead`, browser "KAD LEAD", `/lead/workshop/:unit` | KAD review of titles and levels |
 | R52-EXEC | 30-day delegation experiment | both | Locally Verified | browser "delegation experiment" |  |
 | R52-CASES | Twelve bilingual cases with search, retry, saved results | both | Locally Verified (Personal) | `content/cases`, `tests/programs.test.mjs`, browser "case studies" | KAD specialist review of every case |
@@ -48,10 +48,10 @@ One durable tracker for the KAD ELEVATE master assignment. Update it at every ch
 | R53-FLOW | Evidence → review → revision → verified → 30/60/90 | team | Locally Verified | `tests/api-team.test.mjs` (follow-ups, two reviewers, change of manager), browser "leadership work" |  |
 | R53-DASH | Employee, manager, HR and executive views, suppression, CSV, print | team | Locally Verified | `tests/api-insights.test.mjs`, browser "company view and pilot" |  |
 | R53-PILOT | 90-day pilot template, targets, handover quality, six-month scorecard, external measures | team | Locally Verified | `tests/pilot.test.mjs` (known numerators, edge days), `tests/api-insights.test.mjs`, browser "company view and pilot" | real people and real samples; decision by KAD |
-| R54-HUB | Twelve knowledge sections with samples, filters, expiry, feedback | both | Not Started | | |
-| R54-SHOP | Workshop to approved knowledge | team | Not Started | | |
-| R54-INT | Integrations audited, off by default, documented | team | Not Started | | |
-| R60-MEN | KAD Mentor without AI | both | Not Started | | |
-| R60-AI | Optional AI: disclosure, permission-aware retrieval, budget, cancel, kill switch | team | Not Started | | |
-| R70-QA | Full suites, browsers, widths, zoom, concurrency, performance, independent audit | both | Not Started | | |
-| R70-DOC | Guides, registers, changelog, rollback, PR text | docs | Not Started | | |
+| R54-HUB | Twelve knowledge sections with samples, filters, expiry, feedback | both | Locally Verified | `tests/hub.test.mjs`, browser "from a session to approved knowledge" | KAD review of the 27 samples |
+| R54-SHOP | Workshop to approved knowledge | team | Locally Verified | `tests/hub.test.mjs`, browser "from a session to approved knowledge" |  |
+| R54-INT | Integrations audited, off by default, documented | team | Locally Verified with stand-ins · Requires External Verification | `docs/INTEGRATIONS.md`, `tests/api-delivery.test.mjs`, `tests/api-sso.test.mjs` | real tenant, mail server, Teams channel |
+| R60-MEN | KAD Mentor without AI | both | Locally Verified | `tests/mentor.test.mjs`, browser "KAD Mentor without any service" |  |
+| R60-AI | Optional AI: disclosure, permission-aware retrieval, budget, cancel, kill switch | team | Locally Verified with stand-ins · Requires External Verification | `tests/mentor.test.mjs`, `tests/api-ai.test.mjs`, browser "AI workspace" | approved provider and contract |
+| R70-QA | Full suites, browsers, widths, zoom, concurrency, performance, independent audit | both | Locally Verified (Chromium) | `docs/QA_REPORT.md` | Safari, Firefox, real phones, screen reader, penetration test |
+| R70-DOC | Guides, registers, changelog, rollback, PR text | docs | Locally Verified | `docs/RELEASE_READINESS.md` and the guides |  |
