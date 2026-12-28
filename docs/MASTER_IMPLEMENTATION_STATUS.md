@@ -3,7 +3,7 @@
 One durable tracker for the KAD ELEVATE master assignment. Update it at every checkpoint.
 
 - **Baseline:** `main` at `15ef906`, release 5.0.1, live at kad-growth-academy-main.vercel.app.
-- **Working branch:** `claude/compassionate-ramanujan-41f6ho`. Local commits only. Nothing is pushed, merged or deployed until the owner says so.
+- **Working branch:** `claude/compassionate-ramanujan-41f6ho`. The owner approved publishing Personal mode on 28 December 2026 under the number 5.0.1. Every further release needs a new approval.
 - **Statuses:** Not Started · In Progress · Implemented (code there, not fully tested) · Locally Verified (automated or manual evidence in this repository) · Requires External Verification · Blocked · Completed.
 
 ## Resume here

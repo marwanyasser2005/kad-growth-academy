@@ -1,13 +1,13 @@
-# Next release (steps 5.1 to 6.0): readiness
+# 5.0.1, second edition (steps 5.1 to 6.0): readiness
 
-**State:** prepared on the branch `claude/compassionate-ramanujan-41f6ho`. Not pushed, not merged, not published. The live site still runs 5.0.1, and `package.json` still says 5.0.1: the owner chooses the number (6.0.0 is a proposal).
+**State:** the owner approved the publication of Personal mode on 28 December 2026 and kept the number 5.0.1. Team mode is not installed anywhere yet. "5.0.1" below means the first edition, commit `15ef906`.
 
 ## Is it ready?
 
 | Use | Answer |
 |---|---|
 | Showing it to the management | Yes |
-| Publishing Personal mode in place of 5.0.1 | Technically yes. Records of 5.0.1 open unchanged, and going back loses nothing. The owner decides |
+| Personal mode in place of the first edition | Yes, approved by the owner. Records open unchanged, and going back loses nothing |
 | Pilot in Team mode with 12 to 16 people | Possible after: a server that is always on, HTTPS, a restore drill on that server, named reviewers, approval of the content that will be required, and a privacy notice approved by Legal |
 | Operation for the whole company | **Not yet.** The open gates below come first |
 

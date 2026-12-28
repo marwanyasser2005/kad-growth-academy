@@ -5,7 +5,7 @@ Branch: `claude/compassionate-ramanujan-41f6ho`. The owner approved publishing r
 
 ## Releases 5.1 to 6.0
 
-One branch, no release number yet, one tracker: [MASTER_IMPLEMENTATION_STATUS.md](MASTER_IMPLEMENTATION_STATUS.md).
+One branch, published as the second edition of 5.0.1, one tracker: [MASTER_IMPLEMENTATION_STATUS.md](MASTER_IMPLEMENTATION_STATUS.md).
 
 | Topic | Decision | Reason |
 |---|---|---|

@@ -1,8 +1,8 @@
 # Changelog
 
-## Next release · not published yet, no number chosen
+## 5.0.1, second edition · 28 December 2026
 
-The steps 5.1 to 6.0 of the assignment in one release: names in two scripts, approvals, a leadership program for every level, individual plans, a 90-day pilot, a knowledge hub, and KAD Mentor. It is prepared on a branch and waits for the decision of the owner.
+The steps 5.1 to 6.0 of the assignment in one release: names in two scripts, approvals, a leadership program for every level, individual plans, a 90-day pilot, a knowledge hub, and KAD Mentor. The owner chose to keep the number 5.0.1. Where this text says 5.0.1 below, it means the first edition of the same day.
 
 ### Added
 
