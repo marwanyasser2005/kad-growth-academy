@@ -56,6 +56,12 @@ export const checks={
     for(const q of l.check){await answer(page,"play",[q],0);await next();}assert.match(await text(page,".play-score"),/Almost/);assert.equal(await page.locator(".play-answers details.no").count(),l.check.length);await page.locator(".play-answers summary").first().click();assert((await page.locator(".play-answers details[open] p").innerText()).length>10,"the note says why");
     await page.click('[data-action="play-again"]');await settle(page);assert.equal(await page.locator(".play-card input:checked").count(),0);await go(page,"/lesson/lead-trust");const p=(await saved(page)).unitProgress["lead-trust"];assert.equal(p.attempts.length,1);assert(!p.completedAt);
   },
+  async "on a small phone every new point of the player appears above the bar"({open}){
+    const page=await open(site.url,{viewport:{width:360,height:640},isMobile:true,hasTouch:true}),on=async()=>(await page.getAttribute(".play","class")).match(/on-(\w+)/)[1];let seen=0;await go(page,"/play/dig-bim");
+    const covered=()=>page.evaluate(()=>{const e=document.querySelector(".play-list .now,.play-note:not(.is-empty)")?.getBoundingClientRect(),bar=document.querySelector(".play-foot").getBoundingClientRect();return e?Math.round(e.bottom-bar.top):null;});
+    for(let i=0;i<40&&await on()!=="activity"&&await on()!=="video";i++){const kind=await on();if(kind==="guess")await page.click('[data-action="play-guess"][data-value="strong"]');if(kind==="judge")await page.locator('[data-action="play-judge"]').first().click();if(["guess","judge","ideas","steps"].includes(kind)){await page.waitForTimeout(450);const over=await covered();if(over!==null){assert(over<=0,`${kind}: ${over} px under the bar`);seen++;}}await page.click('[data-action="play-next"]');await settle(page);}
+    assert(seen>=8,String(seen));
+  },
   async "a jump to the questions does not count as reading, going through the screens does"({open}){
     const page=await open(site.url),l=lesson("lead-trust"),next=async()=>{await page.click('[data-action="play-next"]');await settle(page);},on=async()=>(await page.getAttribute(".play","class")).match(/on-(\w+)/)[1],unit=async()=>(await saved(page)).unitProgress["lead-trust"]||{},jump=async n=>{await page.locator('[data-action="play-part"]').nth(n).click();await settle(page);};
     await go(page,"/play/lead-trust");await jump(4);assert.equal(Boolean((await unit()).readConfirmed),false);for(const q of l.check){await answer(page,"play",[q]);await next();}assert.equal(await on(),"result");

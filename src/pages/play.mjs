@@ -135,6 +135,8 @@ function planText(){
   return T(`My plan: I will use “${tr(l.title)}” ${WHEN()[p.when]}, ${WITH()[p.who]}. I start with: ${step}. ${own?`${own}. `:""}I will know that it worked when ${SIGN()[p.sign]}.`,`خطتي: سأطبق «${tr(l.title)}» ${WHEN()[p.when]} ${WITH()[p.who]}. سأبدأ بـ: ${step}. ${own?`${own}. `:""}وسأعرف أنها نجحت عندما ${SIGN()[p.sign]}.`);
 }
 // ---- Moving ----
+// What has just appeared moves into sight.
+const show=spot=>document.querySelector(spot)?.scrollIntoView({block:"nearest",behavior:"smooth"});
 function go(to,{shown=1}={}){
   const at=Math.max(0,Math.min(screens.length-1,to)),old=run.at;run.at=at;run.shown=shown;run.edit=false;const s=screen();
   if(at>old&&["try","check","apply"].includes(s.part)&&!progressOf(l.id).readConfirmed&&!unread())confirmRead(l.id);
@@ -149,7 +151,7 @@ async function forward(){
   const s=screen(),kind=kindOf(s);
   if(kind==="guess"&&!run.guess)return toast(T("Choose one first.","اختر واحدة أولًا."));
   if(kind==="judge"&&run.judged[Math.min(run.shown,s.count)-1]===undefined)return toast(T("Choose first: do it or avoid it?","اختر أولًا: أفعلها أم أتجنبها؟"));
-  if(s.count&&run.shown<s.count){run.shown++;play(kind==="steps"?"build":"step");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>document.querySelector(".play-list .now,.judge-text,#ai-panel")?.scrollIntoView({block:"nearest",behavior:"smooth"}));}
+  if(s.count&&run.shown<s.count){run.shown++;play(kind==="steps"?"build":"step");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>show(".play-list .now,.judge-text,#ai-panel"));}
   if(kind==="question"){
     const q=l.check[s.i],answers=draft().answers??={};if(q.type==="order"&&!answers[q.id]){answers[q.id]=startOrder(q,seed());persist();}
     if(!answered(q,answers[q.id]))return toast(q.type==="match"?T("Answer every line first.","أجب عن كل الأسطر أولًا."):T("Choose an answer first.","اختر إجابة أولًا."));
@@ -199,8 +201,8 @@ on({
   "click play-next":()=>forward(),"click play-back":()=>{const s=screens[run.at-1];if(s)return go(run.at-1,{shown:s.count||1});},"click play-part":el=>{const to=Number(el.dataset.value);return go(to);},
   "click play-listen":()=>listen(true),"click play-show":()=>listen(!run.show),"click play-options":()=>{const was=run.show;stopSpeaking();openDialog({title:T("Voice and speed","الصوت والسرعة"),body:options(),onClose:()=>{if(run&&was){run.spoken="";redraw({fields:false});}}});},
   "change play-rate":el=>setDevice({rate:Number(el.value)}),"change play-voice":el=>{setDevice({voices:{...device().voices,[state.language]:el.value}});speak([T("This is how I sound.","هكذا سيكون صوتي.")],{language:state.language});},"change play-sound":el=>{setDevice({sound:el.checked});play("right");},
-  "click play-guess":el=>{if(run.guess)return;run.guess=el.dataset.value;play(run.guess==="strong"?"right":"wrong");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>document.querySelector(".play-card .play-note")?.scrollIntoView({block:"nearest",behavior:"smooth"}));},
-  "click play-judge":el=>{const at=Math.min(run.shown,screen().count)-1;if(run.judged[at]!==undefined)return;const v=el.dataset.value==="true";run.judged[at]=v;play(v===statements()[at].good?"right":"wrong");stopSpeaking();return redraw({focus:'[data-action="play-next"]',fields:false});},
+  "click play-guess":el=>{if(run.guess)return;run.guess=el.dataset.value;play(run.guess==="strong"?"right":"wrong");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>show(".play-card .play-note"));},
+  "click play-judge":el=>{const at=Math.min(run.shown,screen().count)-1;if(run.judged[at]!==undefined)return;const v=el.dataset.value==="true";run.judged[at]=v;play(v===statements()[at].good?"right":"wrong");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>show(".play-card .play-note"));},
   "click play-reveal":el=>{run.shown=Number(el.dataset.value);return redraw({fields:false});},
   "click play-video":el=>{if(run.show){run.show=false;stopSpeaking();}openVideo(el);},
   "click play-again":()=>{delete state.unitDrafts[l.id]?.answers;run.result=null;persist();return go(where("q0"));},

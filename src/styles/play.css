@@ -29,6 +29,8 @@
 .play-start{display:flex;flex-wrap:wrap;gap:var(--s3);margin-block-start:var(--s2)}
 .play-card .small .icon{color:var(--a-text)}
 .play-list{display:grid;gap:var(--s3)}
+/* The bar at the bottom stays in place on a phone. What has just appeared stops above it. */
+.play-list li,.play-note,.judge-text{scroll-margin-block:1rem 7rem}
 .play-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);align-items:start;padding:var(--s4) var(--s5);border-radius:var(--r3);background:var(--surface-2);font-size:1.0625rem;line-height:1.8;color:var(--text-2);font-family:var(--font-text)}
 .play-list li.now{background:var(--a-soft);color:var(--text);font-size:clamp(1.125rem,1.02rem + .5vw,1.3125rem);box-shadow:inset 0 0 0 2px var(--a-line)}
 .play-list .n{display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:11px;background:var(--a);color:#fff;font-weight:800;font-family:var(--font);font-size:1rem}.play-list .n .icon{width:1.25rem;height:1.25rem}
