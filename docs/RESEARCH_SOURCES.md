@@ -1,6 +1,6 @@
 # Research and sources
 
-Date of all checks: 27 December 2026.
+Date of all checks: 27 December 2026, videos and brand red 28 December 2026.
 
 ## What is known about KADesigns
 
@@ -14,7 +14,7 @@ Read on the company website. Numbers are statements of the company and were not 
 | Vision: "We set the benchmark of quality, efficiency, and creativity in the design and engineering profession." | `/about` |
 | Code of conduct derived from the UIA and AIA codes | `/about` |
 | Public projects and their groups | `/projects` |
-| Colours of the website | Read from its style sheet |
+| Colours of the website | Read from its style sheet. The red `#BE1E2D` is named "Brand Red" there |
 
 **Not public, therefore not stated anywhere:** organisation chart, job titles and grades, internal policies, software and AI tools in use, ISO or BIM certification, training budgets, skill targets.
 
@@ -47,11 +47,19 @@ To look up everything again from a computer with internet access:
 npm run verify:sources
 ```
 
-It asks every address, reads the public title of the 20 videos, and writes `tmp/source-check.json`. It cannot judge content, captions or licences.
+It asks every address, reads the public title of all videos, and writes `tmp/source-check.json`. With `-- video` it looks up the videos only. It cannot judge content, captions or licences.
 
 ## Videos
 
-Twenty public videos from Edraak, Harvard Business Review, Stanford GSB and Simon Sinek come from releases 1 and 2 of this project. Their titles and links were checked by the project owner on 16 September 2026. Length, captions, playback inside the company network and permission for formal training were not checked in 4.0. The video pages say so. Twenty further candidates stay unpublished in `content/library/video-candidates.json`.
+The academy links 136 public videos and copies none: 20 with a quiz in the leadership library (`content/library/videos.json`) and 116 that belong to lessons (`content/videos.txt`). 40 are in Arabic, 96 in English. 110 of the 160 lessons have at least one.
+
+**How they were chosen.** By the topic of a lesson, from the channel of the original publisher: Edraak, TED, TED-Ed and TEDx Talks, Harvard Business Review, IBM Technology, Google Cloud, Autodesk, The B1M, Practical Engineering, 30X40 Design Workshop, the national cyber security agencies of Saudi Arabia, Qatar and the United States, and others. Copies by other channels were left out.
+
+**What was checked on 28 December 2026.** The oEmbed service of YouTube answered for all 136: the video exists, it may be embedded, and title and publisher are the ones that the academy shows. The length was read from the search results of YouTube.
+
+**What was not checked.** Nobody has watched the videos in full for KAD. Captions, playback inside the company network, and permission for formal training are open. Every video page says so. The hints under *What to look for* are our own questions, not a summary by the publisher.
+
+Titles in the other language are our translation. One publisher changed its name since the first check: *Think Fast Talk Smart*, formerly listed as Stanford GSB. Twelve further candidates stay unpublished in `content/library/video-candidates.json`; eight others from that list passed the look-up and are now part of lessons.
 
 ## Repeat
 

@@ -2,6 +2,7 @@
 title: Align client and scope || مواءمة العميل والنطاق
 summary: Healthy scope makes outcomes, exclusions, assumptions and change decisions visible. || يجعل النطاق السليم النتائج والاستبعادات والافتراضات وقرارات التغيير واضحة.
 level: L2
+icon: crop
 skills: risk-change commercial
 keys: scope change request extras نطاق طلب تغيير إضافات
 goal: Write scope with quantities, rounds and exclusions || كتابة النطاق بالكميات والجولات والاستثناءات
@@ -70,6 +71,7 @@ take: Effect first, agreement second, work third. || الأثر أولًا ثم 
 title: Design the handover || تصميم التسليم
 summary: A handover transfers context, current state, decisions, risks, owners and acceptance criteria. || ينقل التسليم السياق والحالة الحالية والقرارات والمخاطر والمسؤولين ومعايير القبول.
 level: L3
+icon: package-check
 skills: coordination planning-control
 keys: handover package status تسليم حزمة حالة
 goal: Prepare files, status, open points and decisions || تجهيز الملفات والحالة والنقاط المفتوحة والقرارات
@@ -140,6 +142,7 @@ take: Confirm the first step. || أكد الخطوة الأولى.
 title: Close the feedback loop || إغلاق دائرة الملاحظات
 summary: Feedback creates value when it is acknowledged, decided, acted on and communicated back. || تخلق الملاحظات قيمة عندما تُستلم ويُتخذ قرار بشأنها ويُنفذ ويُعاد التواصل.
 level: L4
+icon: repeat
 skills: coordination client-service
 keys: comments log response follow-up سجل ملاحظات متابعة إغلاق
 goal: Close comments with evidence || إغلاق الملاحظات بدليل
@@ -206,6 +209,7 @@ take: Repeated comments belong to the process. || الملاحظات المتك�
 title: Start a project well || بداية مشروع سليمة
 summary: Agree purpose, scope, people, dates and risks on one page before anyone draws. || اتفقوا على الهدف والنطاق والأشخاص والمواعيد والمخاطر في صفحة قبل أن يرسم أحد.
 level: L2
+icon: flag
 skills: planning-control client-service
 keys: project lifecycle initiation charter kick-off دورة حياة المشروع بدء المشروع ميثاق اجتماع افتتاحي
 goal: Describe the five phases of a project || وصف المراحل الخمس للمشروع
@@ -261,6 +265,7 @@ take: Write what is not included. || اكتب ما هو غير مشمول.
 title: Break the work down || تقسيم العمل
 summary: A work breakdown structure lists deliverables, not activities, until each one has an owner. || هيكل تقسيم العمل يعرض المخرجات وليس الأنشطة حتى يصبح لكل منها مسؤول.
 level: L2
+icon: blocks
 skills: planning-control
 pre: pm-initiate
 keys: WBS work breakdown deliverables هيكل تقسيم العمل مخرجات حزم العمل
@@ -318,6 +323,7 @@ take: Include the invisible work. || أدخل العمل غير المرئي.
 title: Schedule and critical path || البرنامج الزمني والمسار الحرج
 summary: Link tasks by real dependencies. The longest chain decides the finish date. || اربط المهام بعلاقات حقيقية، وأطول سلسلة تحدد موعد الانتهاء.
 level: L3
+icon: chart-gantt
 skills: planning-control
 pre: pm-wbs
 keys: schedule critical path float dependencies milestone Gantt برنامج زمني مسار حرج فائض علاقات محطات
@@ -377,6 +383,7 @@ refs: p6
 title: Hours, fees and budget || الساعات والأتعاب والميزانية
 summary: Turn the plan into hours, compare spent with finished work, and act early. || حوّل الخطة إلى ساعات وقارن المستهلك بالعمل المنجز وتصرف مبكرًا.
 level: L3
+icon: wallet
 skills: planning-control commercial
 pre: pm-wbs
 keys: budget hours fee cost control resources ميزانية ساعات أتعاب ضبط التكلفة موارد
@@ -433,6 +440,7 @@ take: Find the cause before you cut. || اعرف السبب قبل التقلي�
 title: Risks and issues || المخاطر والمشكلات
 summary: A risk may happen, an issue already has. Both need an owner, an action and a date. || الخطر قد يحدث والمشكلة حدثت بالفعل، وكلاهما يحتاج مسؤولًا وإجراءً وموعدًا.
 level: L2
+icon: shield-alert
 skills: risk-change
 pre: pm-initiate
 keys: risk register issue log mitigation إدارة المخاطر سجل المشكلات استجابة احتمال أثر
@@ -491,6 +499,7 @@ take: Risk may, issue has. || الخطر قد يحدث والمشكلة حدثت
 title: Plan quality into the project || تخطيط الجودة داخل المشروع
 summary: Decide what good means, when it is checked and who may release it, before the work starts. || حدد معنى الجودة ومتى تُراجع ومن يصدر قبل بدء العمل.
 level: L3
+icon: medal
 skills: quality planning-control
 pre: pm-wbs craft-checking
 keys: quality plan acceptance criteria checking release خطة الجودة معايير القبول مراجعة إصدار
@@ -545,6 +554,7 @@ take: Book correction time. || احجز وقت التصحيح.
 title: Report progress that leads to decisions || تقرير تقدم يقود إلى قرار
 summary: Show plan, actual, forecast and one decision. Leave the rest in the appendix. || اعرض المخطط والفعلي والتوقع وقرارًا واحدًا واترك الباقي للملحق.
 level: L3
+icon: chart-column-increasing
 skills: planning-control data-storytelling
 pre: pm-schedule pm-resources
 keys: progress report status forecast dashboard تقرير تقدم حالة المشروع توقع متابعة
@@ -600,6 +610,7 @@ take: Forecast, reason, decision. || التوقع والسبب والقرار.
 title: Handle delays || التعامل مع التأخير
 summary: Find the real cause and effect, notify early, recover the critical work and record everything. || اعرف السبب والأثر الحقيقيين وأبلغ مبكرًا وعوّض العمل الحرج ووثّق كل شيء.
 level: L3
+icon: clock-alert
 skills: risk-change planning-control
 pre: pm-schedule
 keys: delay recovery plan notice extension of time تأخير خطة تعويض إشعار تمديد
@@ -657,6 +668,7 @@ take: Recover with order, not with shortcuts. || عوّض بالترتيب ول�
 title: Planning tools: from list to Primavera || أدوات التخطيط: من القائمة إلى Primavera
 summary: Choose the smallest tool that shows owners, dependencies and progress. || اختر أبسط أداة تعرض المسؤولين والعلاقات والتقدم.
 level: L2
+icon: wrench
 skills: planning-control digital-collaboration
 pre: pm-schedule
 tool: Oracle Primavera P6, Microsoft Project, Excel
@@ -724,6 +736,7 @@ refs: p6
 title: Short cycles and hybrid planning || دورات قصيرة وتخطيط هجين
 summary: Keep the stage plan fixed and plan the daily work in short, visible cycles. || ثبّت خطة المراحل وخطط العمل اليومي في دورات قصيرة وواضحة.
 level: L3
+icon: timer-reset
 skills: planning-control collaboration
 pre: pm-wbs
 keys: agile hybrid sprint kanban board أجايل هجين دورات قصيرة لوحة مهام
@@ -788,6 +801,7 @@ take: Finish before you start. || أنهِ قبل أن تبدأ.
 title: Work with vendors and subconsultants || العمل مع الموردين والاستشاريين الفرعيين
 summary: Outside partners are part of your schedule. Agree one scope, one contact and dates that both sides can see. || الشركاء الخارجيون جزء من جدولك. اتفق على نطاق واحد وجهة اتصال واحدة ومواعيد يراها الطرفان.
 level: L2
+icon: store
 skills: planning-control client-service
 keys: vendor coordination supplier subconsultant laboratory interface external partner موردون استشاري فرعي معمل تنسيق خارجي واجهات العمل
 goal: Agree scope, inputs and dates with an outside partner || الاتفاق مع شريك خارجي على النطاق والمدخلات والمواعيد

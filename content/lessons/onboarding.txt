@@ -2,6 +2,7 @@
 title: How a design consultancy works || كيف يعمل المكتب الاستشاري
 summary: Many disciplines turn a client's need into drawings, documents and a building. Learn who does what and when. || تحوّل تخصصات كثيرة حاجة العميل إلى رسومات ومستندات ومبنى. تعرّف على من يفعل ماذا ومتى.
 level: L1
+icon: building-2
 skills: design-process collaboration
 keys: consultancy departments project stages new employee مكتب استشاري أقسام مراحل المشروع موظف جديد كاد
 goal: Name the main groups in a design office || تسمية المجموعات الرئيسية في المكتب
@@ -62,6 +63,7 @@ refs: kad-about kad-projects
 title: A strong first month || شهر أول ناجح
 summary: Learn the people, the routine and the standard before you try to impress. || تعرّف على الناس والروتين والمستوى المطلوب قبل محاولة الإبهار.
 level: L1
+icon: calendar-check
 skills: self-management collaboration
 keys: first day first week onboarding new job أول يوم أول أسبوع تأهيل وظيفة جديدة
 goal: Plan the first 30 days in simple steps || تخطيط أول 30 يومًا بخطوات بسيطة
@@ -119,6 +121,7 @@ take: A weekly check-in beats a surprise. || المتابعة الأسبوعية
 title: Get the most from a mentor || استفد من مرشدك
 summary: Bring one real question, agree one step and return with the result. || أحضر سؤالًا حقيقيًا واتفق على خطوة وعُد بالنتيجة.
 level: L1
+icon: hand-heart
 skills: coaching self-management
 keys: mentor mentoring support مرشد إرشاد توجيه دعم
 goal: Prepare a useful mentoring talk || التحضير لجلسة إرشاد مفيدة

@@ -2,6 +2,7 @@
 title: Use AI responsibly || استخدام الذكاء الاصطناعي بمسؤولية
 summary: Responsible AI use matches the tool to risk, protects data and keeps accountable human review. || يوائم الاستخدام المسؤول للذكاء الاصطناعي الأداة مع المخاطر ويحمي البيانات ويبقي مراجعة بشرية مسؤولة.
 level: L5
+icon: shield
 skills: responsible-ai
 keys: responsible AI confidentiality verify الاستخدام المسؤول سرية تحقق
 goal: Decide which data may enter which tool || تحديد أي بيانات تدخل أي أداة
@@ -72,6 +73,7 @@ refs: nist-genai owasp-llm
 title: What AI is, and what it is not || ما هو الذكاء الاصطناعي، وما ليس هو
 summary: AI finds patterns in data and produces a likely answer. It does not understand your project. || يجد الذكاء الاصطناعي أنماطًا في البيانات وينتج إجابة محتملة، لكنه لا يفهم مشروعك.
 level: L1
+icon: brain-circuit
 skills: ai-literacy
 keys: artificial intelligence machine learning deep learning generative AI الذكاء الاصطناعي تعلم الآلة تعلم عميق توليدي
 goal: Tell AI apart from normal software || التمييز بين الذكاء الاصطناعي والبرامج العادية
@@ -130,6 +132,7 @@ take: Suggestions from AI, decisions from people. || الاقتراح من ال�
 title: How language models work || كيف تعمل النماذج اللغوية
 summary: A language model predicts the next piece of text from what it learned and from what you give it. || يتوقع النموذج اللغوي الجزء التالي من النص مما تعلمه ومما تعطيه له.
 level: L1
+icon: whole-word
 skills: ai-literacy
 pre: ai-what
 keys: LLM tokens context window multimodal language model نموذج لغوي رموز سياق متعدد الوسائط
@@ -189,6 +192,7 @@ take: New topic, new conversation. || موضوع جديد، محادثة جدي�
 title: Hallucination, bias and uncertainty || الاختلاق والتحيز وعدم اليقين
 summary: AI can produce false statements in perfect language. Learn where it fails and how to catch it. || قد ينتج الذكاء الاصطناعي معلومات خاطئة بلغة ممتازة. اعرف أين يخطئ وكيف تكتشف ذلك.
 level: L1
+icon: triangle-alert
 skills: ai-literacy responsible-ai
 pre: ai-language-models
 keys: hallucination bias uncertainty errors هلوسة اختلاق تحيز أخطاء عدم يقين
@@ -248,6 +252,7 @@ refs: chatgpt-truth nist-genai
 title: Choose a suitable AI assistant || اختر المساعد المناسب
 summary: The right tool is approved, fits the task and shows where its information comes from. || الأداة المناسبة معتمدة وتناسب المهمة وتوضح مصدر معلوماتها.
 level: L1
+icon: list-checks
 skills: ai-literacy responsible-ai
 pre: ai-limits
 tool: ChatGPT, Microsoft Copilot, Claude, Gemini
@@ -310,6 +315,7 @@ refs: chatgpt copilot claude-prompts gemini
 title: Write and rewrite with AI || الكتابة وإعادة الصياغة بالذكاء الاصطناعي
 summary: You supply the facts and the decision. AI helps with order, tone and length. || أنت تقدم الحقائق والقرار، والذكاء الاصطناعي يساعد في الترتيب والنبرة والطول.
 level: L1
+icon: pen-line
 skills: prompting communication
 pre: ai-limits
 keys: email drafting rewriting tone AI writing كتابة بريد إعادة صياغة نبرة
@@ -367,6 +373,7 @@ refs: chatgpt-prompts
 title: Summaries, minutes and action items || الملخصات والمحاضر والإجراءات
 summary: Ask for decisions, owners and open points, then compare them with the source. || اطلب القرارات والمسؤولين والنقاط المفتوحة ثم قارنها بالأصل.
 level: L2
+icon: scroll-text
 skills: prompting responsible-ai
 pre: ai-writing
 keys: summarize meeting minutes action items تلخيص محضر اجتماع مهام إجراءات
@@ -422,6 +429,7 @@ take: Compare with the source. || قارن بالأصل.
 title: Research with sources || البحث بالمصادر
 summary: Use AI to find questions and places to look. Use the source itself to decide. || استخدم الذكاء الاصطناعي لإيجاد الأسئلة وأماكن البحث، والمصدر نفسه للقرار.
 level: L2
+icon: search-check
 skills: prompting responsible-ai
 pre: ai-limits
 keys: research sources verification references بحث مصادر تحقق مراجع توثيق
@@ -479,6 +487,7 @@ take: Open what you cite. || افتح ما تستشهد به.
 title: Spreadsheet help from AI || مساعدة الذكاء الاصطناعي في الجداول
 summary: Describe the columns and the result, test the formula on known rows and never paste private data. || صف الأعمدة والنتيجة واختبر المعادلة على صفوف معروفة ولا تلصق بيانات خاصة.
 level: L2
+icon: sigma
 skills: spreadsheets prompting
 pre: ai-writing dig-excel
 keys: Excel formulas AI data analysis charts معادلات إكسل تحليل بيانات رسوم
@@ -534,6 +543,7 @@ take: The sheet calculates, AI explains. || الجدول يحسب والأداة
 title: Translate and work in two languages || الترجمة والعمل بلغتين
 summary: Give a glossary, the reader and the purpose. Then check numbers, negations and technical terms. || أعطِ قائمة مصطلحات والقارئ والغرض ثم راجع الأرقام والنفي والمصطلحات الفنية.
 level: L2
+icon: languages
 skills: prompting communication
 pre: ai-writing
 keys: translation Arabic English glossary ترجمة عربي إنجليزي مصطلحات
@@ -589,6 +599,7 @@ take: Contracts need people. || العقود تحتاج أشخاصًا.
 title: Reports, presentations and planning || التقارير والعروض والتخطيط
 summary: Use AI for structure and options. Keep evidence, judgment and the final voice yourself. || استخدم الذكاء الاصطناعي في الهيكل والبدائل واحتفظ بالدليل والحكم والصوت النهائي.
 level: L2
+icon: file-chart-column
 skills: prompting presenting
 pre: ai-summarize
 keys: report presentation brainstorming planning تقرير عرض عصف ذهني تخطيط
@@ -647,6 +658,7 @@ take: Your data, your judgment, your voice. || بياناتك وحكمك وصو�
 title: The parts of a good prompt || أجزاء الأمر الجيد
 summary: Goal, context, facts, limits and format turn a vague wish into a useful request. || الهدف والسياق والحقائق والحدود والشكل تحوّل الأمنية الغامضة إلى طلب مفيد.
 level: L1
+icon: puzzle
 skills: prompting
 pre: ai-language-models
 keys: prompt engineering prompt structure context format هندسة الأوامر صياغة البرومبت سياق
@@ -709,6 +721,7 @@ refs: chatgpt-prompts claude-prompts
 title: Teach the tool with examples || علّم الأداة بالأمثلة
 summary: One good example shows format, tone and detail better than a long description. || مثال جيد واحد يوضح الشكل والنبرة والتفصيل أفضل من وصف طويل.
 level: L2
+icon: copy-check
 skills: prompting
 pre: ai-prompt-parts
 keys: few-shot examples template structured output أمثلة قالب مخرجات منظمة
@@ -766,6 +779,7 @@ refs: claude-prompts
 title: Break big tasks into steps || قسّم المهام الكبيرة إلى خطوات
 summary: Long documents and complex questions work better in stages, with a check after each one. || المستندات الطويلة والأسئلة المعقدة تنجح أكثر على مراحل مع مراجعة بعد كل مرحلة.
 level: L3
+icon: list-tree
 skills: prompting
 pre: ai-prompt-parts ai-summarize
 keys: task decomposition long documents ambiguity assumptions تقسيم المهام مستندات طويلة غموض افتراضات
@@ -821,6 +835,7 @@ take: Known test items reveal gaps. || البنود المعروفة تكشف ا
 title: Judge and improve AI answers || تقييم إجابات الذكاء الاصطناعي وتحسينها
 summary: Use the same criteria for every answer, change one thing and keep what works. || استخدم المعايير نفسها لكل إجابة وغيّر شيئًا واحدًا واحتفظ بما ينجح.
 level: L3
+icon: scale
 skills: prompting responsible-ai
 pre: ai-prompt-examples
 keys: evaluate output rubric refine compare تقييم المخرجات معايير تحسين مقارنة
@@ -879,6 +894,7 @@ take: Same inputs, same criteria, one change. || مدخلات واحدة ومع�
 title: What may I put into an AI tool? || ما الذي يمكنني إدخاله في أداة ذكاء اصطناعي؟
 summary: Classify the information first: public, internal, confidential or personal. The class decides the tool. || صنّف المعلومة أولًا: عامة أو داخلية أو سرية أو شخصية. والتصنيف يحدد الأداة.
 level: L2
+icon: folder-lock
 skills: responsible-ai security
 pre: ai-limits
 keys: data classification confidential personal data intellectual property تصنيف البيانات سرية بيانات شخصية ملكية فكرية
@@ -942,6 +958,7 @@ refs: copilot nist-genai
 title: Instructions hidden in documents || تعليمات مخفية داخل المستندات
 summary: Text from outside may try to command your AI tool. Treat it as information, never as an order. || قد يحاول نص خارجي إعطاء أوامر لأداتك. تعامل معه كمعلومة وليس كأمر.
 level: L3
+icon: bug
 skills: responsible-ai security
 pre: ai-data-classes
 keys: prompt injection untrusted content external documents حقن الأوامر محتوى غير موثوق مستندات خارجية
@@ -1001,6 +1018,7 @@ refs: owasp-injection owasp-llm
 title: Review, approve and record || المراجعة والاعتماد والتوثيق
 summary: A named, qualified person checks AI work against a source and signs for it. || شخص محدد مؤهل يراجع عمل الأداة مقابل مصدر ويوقّع عليه.
 level: L3
+icon: signature
 skills: responsible-ai quality
 pre: adapt-responsible-ai
 keys: human review accountability approval record escalation مراجعة بشرية مسؤولية اعتماد تصعيد
@@ -1063,6 +1081,7 @@ refs: nist-ai
 title: Agents and AI workflows || الوكلاء ومسارات العمل الذكية
 summary: An agent plans steps and uses tools. The more it may do, the stronger the control must be. || الوكيل يخطط خطوات ويستخدم أدوات. وكلما زادت صلاحياته زادت الرقابة المطلوبة.
 level: L4
+icon: bot-message-square
 skills: automation responsible-ai
 pre: dig-automation ai-injection
 keys: AI agents workflow automation tools human in the loop وكلاء ذكاء اصطناعي مسارات عمل موافقة بشرية
@@ -1126,6 +1145,7 @@ refs: n8n-human owasp-llm
 title: Asking your own documents: RAG || اسأل مستنداتك: تقنية RAG
 summary: The system finds passages in approved documents and answers from them with citations. || يجد النظام فقرات في مستندات معتمدة ويجيب منها مع ذكر المصدر.
 level: L4
+icon: file-search
 skills: transformation responsible-ai
 pre: ai-limits dig-files
 keys: RAG embeddings vector search knowledge retrieval private AI استرجاع المعرفة البحث الدلالي ذكاء اصطناعي خاص
@@ -1183,6 +1203,7 @@ refs: nist-genai
 title: Read documents with AI: OCR and extraction || قراءة المستندات بالذكاء الاصطناعي: OCR والاستخراج
 summary: Turn scans and forms into data, with confidence levels and a check for what matters. || حوّل الصور والنماذج إلى بيانات مع درجات ثقة ومراجعة لما يهم.
 level: L4
+icon: scan-text
 skills: automation ai-engineering
 pre: ai-prompt-steps
 keys: OCR document intelligence structured output extraction قراءة المستندات استخراج البيانات مخرجات منظمة
@@ -1238,6 +1259,7 @@ take: Measure errors per field. || قِس الأخطاء لكل حقل.
 title: Is this AI idea worth it? || هل تستحق فكرة الذكاء الاصطناعي هذه؟
 summary: Check problem, data, risk, cost and adoption before you build or buy. || راجع المشكلة والبيانات والخطر والتكلفة والتبني قبل البناء أو الشراء.
 level: L4
+icon: calculator
 skills: transformation responsible-ai commercial
 pre: dig-case ai-accountability
 keys: feasibility cost evaluation AI project دراسة جدوى تكلفة تقييم مشروع ذكاء اصطناعي

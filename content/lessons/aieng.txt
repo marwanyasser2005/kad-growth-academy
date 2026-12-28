@@ -2,6 +2,7 @@
 title: Design research with AI || البحث التصميمي بمساعدة الذكاء الاصطناعي
 summary: Use AI to widen questions and precedents. Verify every project, number and image before it enters the design. || استخدم الأداة لتوسيع الأسئلة والأمثلة، وتحقق من كل مشروع ورقم وصورة قبل دخولها التصميم.
 level: L2
+icon: telescope
 skills: ai-engineering design-process
 pre: ai-research
 keys: precedent study concept research climate site analysis دراسة مشروعات مشابهة بحث الفكرة تحليل موقع مناخ
@@ -67,6 +68,7 @@ take: Verified, to check, idea. || متحقق وللمراجعة وفكرة.
 title: Concept images and presentations || صور الأفكار والعروض
 summary: AI images are mood pictures. Label them, respect rights and never show them as the design. || صور الأداة للإلهام. وضّح ذلك واحترم الحقوق ولا تعرضها كتصميم.
 level: L2
+icon: image
 skills: ai-engineering presenting
 pre: ai-data-classes
 keys: concept images visualization rendering mood board صور الفكرة إظهار لوحة إلهام تصور
@@ -131,6 +133,7 @@ take: Realistic does not mean possible. || الواقعية لا تعني إمك
 title: Extract requirements from specifications || استخراج الاشتراطات من المواصفات
 summary: Let AI list clauses with their exact words. Engineers check every item and decide what it means. || دع الأداة تكتب البنود بنصها الحرفي، والمهندسون يراجعون كل بند ويحددون معناه.
 level: L3
+icon: clipboard-list
 skills: ai-engineering quality
 pre: ai-prompt-steps ai-accountability
 review: specialist
@@ -197,6 +200,7 @@ take: Compliance belongs to the engineer. || المطابقة قرار المه�
 title: Compare document revisions || مقارنة إصدارات المستندات
 summary: Use a real comparison tool to find changes. Use AI to group and explain them. || استخدم أداة مقارنة حقيقية لإيجاد التغييرات، والذكاء الاصطناعي لتجميعها وشرحها.
 level: L3
+icon: git-compare
 skills: ai-engineering coordination
 pre: craft-information ai-summarize
 keys: revision comparison changes drawings specification مقارنة إصدارات تغييرات لوحات مواصفات
@@ -259,6 +263,7 @@ take: Report unclouded changes. || أبلغ عن التغييرات دون سح�
 title: Draft RFIs and replies || صياغة الاستفسارات والردود
 summary: AI improves the wording. The technical decision and its references come from the engineer. || الأداة تحسن الصياغة، والقرار الفني ومراجعه من المهندس.
 level: L2
+icon: mail-question
 skills: ai-engineering site-support
 pre: craft-site ai-writing
 keys: RFI reply correspondence draft استفسار رد مراسلات صياغة
@@ -322,6 +327,7 @@ take: The engineer sends it. || المهندس هو من يرسل.
 title: Site reports and coordination minutes || تقارير الموقع ومحاضر التنسيق
 summary: Record facts on site yourself. Let AI order them into a report that shows evidence. || سجّل الحقائق في الموقع بنفسك ودع الأداة ترتبها في تقرير يعرض الدليل.
 level: L2
+icon: notebook-pen
 skills: ai-engineering site-support
 pre: ai-summarize
 keys: site report daily report coordination minutes photos تقرير موقع يومي محضر تنسيق صور
@@ -387,6 +393,7 @@ take: The visitor signs. || من زار الموقع يوقّع.
 title: Find project knowledge again || استرجاع معرفة المشروعات
 summary: Prepare lessons, decisions and references so people and AI tools can find them. || جهّز الدروس والقرارات والمراجع حتى يجدها الناس والأدوات.
 level: L3
+icon: library-big
 skills: ai-engineering innovation
 pre: solve-review
 keys: knowledge retrieval lessons learned project memory معرفة المشروعات دروس مستفادة بحث استرجاع
@@ -448,6 +455,7 @@ take: Always open the source note. || افتح الملاحظة الأصلية �
 title: Quantities and BOQ extraction || استخراج الكميات وجداولها
 summary: AI can sort descriptions and find gaps. Quantities come from measured drawings or models and are checked twice. || تستطيع الأداة فرز الأوصاف واكتشاف النواقص. أما الكميات فمن رسومات أو نماذج مقاسة وتُراجع مرتين.
 level: L3
+icon: tally-5
 skills: ai-engineering cost-tender
 pre: ai-spreadsheets epp-boq
 review: specialist
@@ -515,6 +523,7 @@ take: Prices stay inside. || الأسعار تبقى بالداخل.
 title: AI and scripts for BIM work || الذكاء الاصطناعي والسكربتات في أعمال BIM
 summary: Ask for small, explained scripts, test on a copy and keep model responsibility with people. || اطلب سكربتات صغيرة مشروحة واختبرها على نسخة وتبقى مسؤولية النموذج على الأشخاص.
 level: L4
+icon: cuboid
 skills: ai-engineering digital-engineering
 pre: dig-bim ai-prompt-steps
 tool: Autodesk Revit, Dynamo
@@ -579,6 +588,7 @@ take: Scripts copy decisions. They do not make them. || السكربت ينقل 
 title: Risk and progress support || دعم المخاطر ومتابعة التقدم
 summary: AI can suggest risks and spot unusual entries. The team chooses, ranks and acts. || تستطيع الأداة اقتراح مخاطر وملاحظة قيود غير معتادة، والفريق يختار ويرتب ويتصرف.
 level: L3
+icon: radar
 skills: ai-engineering risk-change
 pre: pm-risk ai-reports
 keys: risk identification progress report delay AI مخاطر تقدم تأخير توقع

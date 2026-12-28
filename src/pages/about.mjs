@@ -6,7 +6,7 @@ import {linkButton,pageHead,section,ticks} from "../ui/components.mjs";
 export const page={
   details:true,title:()=>T("About","عن المنصة"),
   view(){
-    const hours=Math.round(catalog.lessons.reduce((s,l)=>s+l.minutes,0)/60),facts=[[T("Academies","الأكاديميات"),catalog.academies.length],[T("Lessons","الدروس"),catalog.lessons.length],[T("Questions","الأسئلة"),catalog.lessons.reduce((s,l)=>s+l.checks,0)],[T("Simulations","المحاكاة"),catalog.simulations.length],[T("Prompts","الأوامر"),details.prompts.length],[T("Templates","النماذج"),details.templates.length]];
+    const hours=Math.round(catalog.lessons.reduce((s,l)=>s+l.minutes,0)/60),facts=[[T("Courses","الكورسات"),catalog.academies.length],[T("Lessons","الدروس"),catalog.lessons.length],[T("Questions","الأسئلة"),catalog.lessons.reduce((s,l)=>s+l.checks,0)],[T("Simulations","المحاكاة"),catalog.simulations.length],[T("Prompts","الأوامر"),details.prompts.length],[T("Templates","النماذج"),details.templates.length]];
     return `<div class="page read">${pageHead(T("About KAD ELEVATE","عن KAD ELEVATE"),T("Learn. Apply. Elevate.","تعلّم. طبّق. ارتقِ."))}
     <p class="prose">${T("KAD ELEVATE helps the people of an architecture and engineering consultancy to grow in soft skills, digital work, artificial intelligence, engineering practice and leadership. Every lesson ends with something to try at work.","تساعد KAD ELEVATE العاملين في مكتب استشارات معمارية وهندسية على التطور في المهارات الشخصية والعمل الرقمي والذكاء الاصطناعي والممارسة الهندسية والقيادة. وينتهي كل درس بشيء تجربه في عملك.")}</p>
     <dl class="card facts">${facts.map(([l,n])=>`<div><dt>${l}</dt><dd class="big">${number(n)}</dd></div>`).join("")}</dl>

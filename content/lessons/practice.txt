@@ -2,6 +2,7 @@
 title: Turn a brief into design criteria || تحويل موجز المشروع إلى معايير تصميم
 summary: A strong brief turns wishes into testable criteria for users, area, budget, quality, time and approvals. || يحول الموجز القوي الرغبات إلى معايير قابلة للاختبار: المستخدمون والمساحة والميزانية والجودة والوقت والاعتمادات.
 level: L1
+icon: clipboard-pen
 skills: design-process client-service
 keys: brief requirements criteria client موجز متطلبات معايير
 goal: Turn an adjective into a measurable criterion || تحويل وصف إلى معيار قابل للقياس
@@ -72,6 +73,7 @@ refs: riba
 title: Know the design stages || معرفة مراحل التصميم
 summary: Each stage answers a different question; the right level of detail protects time and decisions. || تجيب كل مرحلة عن سؤال مختلف، ومستوى التفصيل المناسب يحمي الوقت والقرارات.
 level: L1
+icon: layers
 skills: design-process planning-control
 keys: stages concept schematic RIBA deliverables مراحل فكرة مخرجات
 goal: Name the question that each stage answers || تحديد السؤال الذي تجيب عنه كل مرحلة
@@ -141,6 +143,7 @@ refs: riba
 title: Coordinate across disciplines || التنسيق بين التخصصات
 summary: Coordination is planned work: shared references, agreed zones, regular checks and an owner for every clash. || التنسيق عمل مخطط: مراجع مشتركة ومناطق متفق عليها وفحوص منتظمة ومسؤول لكل تعارض.
 level: L2
+icon: combine
 skills: coordination digital-engineering
 review: specialist
 keys: coordination clash ceiling section تنسيق تعارض سقف قطاع
@@ -213,6 +216,7 @@ refs: bcf iso-19650
 title: Control revisions and files || ضبط الإصدارات والملفات
 summary: Everyone must be able to tell, in seconds, which file is current and what it may be used for. || يجب أن يعرف الجميع في ثوانٍ أي ملف هو الحالي ولأي غرض يُستخدم.
 level: L1
+icon: files
 skills: coordination digital-collaboration
 keys: revision CDE file naming transmittal إصدار ملفات تسمية بيئة بيانات مشتركة
 goal: Name the four information states || تسمية حالات المعلومات الأربع
@@ -280,6 +284,7 @@ refs: iso-19650
 title: Check before you issue || راجع قبل الإصدار
 summary: Quality is built in layers: self-check, peer check, cross-discipline check, then authorized release. || تُبنى الجودة على طبقات: مراجعة ذاتية ثم زميل ثم بين التخصصات ثم إصدار معتمد.
 level: L2
+icon: check-check
 skills: quality
 keys: QA check review checklist مراجعة جودة قائمة فحص
 goal: Check risk items first || مراجعة البنود الخطرة أولًا
@@ -348,6 +353,7 @@ take: Booked time is protected time. || الوقت المحجوز وقت محم�
 title: Design to cost and buildability || التصميم وفق التكلفة وقابلية التنفيذ
 summary: Cost is a design input: early choices of form, grid and systems shape most of it. || التكلفة مدخل للتصميم، والاختيارات المبكرة للشكل والشبكة والأنظمة تحدد معظمها.
 level: L3
+icon: coins
 skills: cost-tender design-process
 review: specialist
 keys: cost value engineering buildability تكلفة هندسة القيمة قابلية التنفيذ
@@ -418,6 +424,7 @@ take: Keep the function, simplify the way. || حافظ على الوظيفة و�
 title: Prepare consistent tender documents || إعداد مستندات طرح متسقة
 summary: Drawings, specifications and bills of quantities must tell the bidder the same story. || يجب أن تحكي الرسومات والمواصفات وجداول الكميات للمتقدم القصة نفسها.
 level: L3
+icon: file-stack
 skills: cost-tender quality
 review: specialist
 pre: craft-checking
@@ -488,6 +495,7 @@ take: Same answer, same time, to all. || نفس الإجابة في نفس ال�
 title: Support the site professionally || دعم الموقع باحتراف
 summary: Site supervision protects design intent through clear answers, timely reviews and written records. || يحمي الإشراف الهندسي هدف التصميم بإجابات واضحة ومراجعات في وقتها وسجلات مكتوبة.
 level: L2
+icon: hard-hat
 skills: site-support coordination
 review: specialist
 keys: RFI submittal site instruction NCR استفسار اعتماد موقع تعليمات
@@ -556,6 +564,7 @@ take: If it is not written, confirm it today. || إذا لم يُكتب فأكد
 title: Make sustainability a design choice || جعل الاستدامة قرارًا تصميميًا
 summary: In hot climates, orientation, shade, envelope and water choices come before equipment. || في المناخ الحار تسبق قرارات التوجيه والتظليل والغلاف والمياه اختيار المعدات.
 level: L2
+icon: leaf
 skills: ethics-sustainability design-process
 review: specialist
 keys: sustainability passive shade water energy استدامة ظل مياه طاقة
@@ -623,6 +632,7 @@ take: Measure before you claim. || قِس قبل أن تدّعي.
 title: Practice with integrity and safety || الممارسة بنزاهة وسلامة
 summary: Public safety, honest advice and confidentiality come before speed or convenience. || السلامة العامة والمشورة الصادقة والسرية تأتي قبل السرعة أو الراحة.
 level: L1
+icon: badge-check
 skills: ethics-sustainability
 keys: ethics integrity gift confidentiality safety أخلاقيات نزاهة هدية سرية سلامة
 goal: Recognize a conflict of interest || التعرف على تضارب المصالح
@@ -693,6 +703,7 @@ refs: kad-about
 title: Run a design review || إدارة مراجعة التصميم
 summary: A review tests the design against the brief at a planned moment, and ends with decisions. || تختبر المراجعة التصميم مقابل الموجز في وقت مخطط وتنتهي بقرارات.
 level: L3
+icon: eye
 skills: quality design-process coordination
 pre: craft-stages
 keys: design review gate comments decision مراجعة التصميم بوابة ملاحظات قرار
@@ -752,6 +763,7 @@ refs: riba
 title: Control design changes || ضبط تغييرات التصميم
 summary: Every change after a freeze is recorded, priced in time and cost, approved and issued to all. || كل تغيير بعد التثبيت يُسجل ويُحسب وقته وتكلفته ويُعتمد ويصدر للجميع.
 level: L3
+icon: file-diff
 skills: risk-change coordination
 pre: craft-stages deliver-scope
 review: specialist
@@ -811,6 +823,7 @@ take: No approval, no work. || لا اعتماد، لا عمل.
 title: Read and check a BOQ || قراءة جدول الكميات ومراجعته
 summary: A bill of quantities lists what is priced. Description, unit and quantity must match drawings and specification. || يعرض جدول الكميات ما يتم تسعيره. ويجب أن يتطابق الوصف والوحدة والكمية مع الرسومات والمواصفات.
 level: L2
+icon: table-2
 skills: cost-tender quality
 pre: craft-information
 review: specialist
@@ -868,6 +881,7 @@ take: Different work, different item. || عمل مختلف، بند مختلف.
 title: Submittals, shop drawings, transmittals || الاعتمادات ورسومات الورشة وخطابات الإرسال
 summary: Know what each document is for, compare it with the contract and answer with a clear status. || اعرف غرض كل مستند وقارنه بالعقد ورد بحالة واضحة.
 level: L2
+icon: file-check
 skills: site-support quality
 pre: craft-site
 review: specialist
@@ -924,6 +938,7 @@ take: Requirement, not preference. || اشتراط وليس تفضيلًا.
 title: Site observations and non-conformance || ملاحظات الموقع وعدم المطابقة
 summary: Record the fact, the requirement and the location. Follow it until the correction is proved. || سجّل الحقيقة والاشتراط والمكان وتابع حتى إثبات التصحيح.
 level: L3
+icon: octagon-alert
 skills: site-support quality
 pre: craft-site
 review: specialist
@@ -983,6 +998,7 @@ take: Close with proof. || أغلق بدليل.
 title: Handover and close-out || التسليم والإغلاق
 summary: A building is finished when the operator can use, maintain and understand it. || ينتهي المبنى عندما يستطيع المشغل استخدامه وصيانته وفهمه.
 level: L3
+icon: key
 skills: site-support quality client-service
 pre: deliver-handover
 review: specialist
@@ -1041,6 +1057,7 @@ take: Collect from day one. || اجمع من أول يوم.
 title: Procurement: from specification to delivery || المشتريات: من المواصفة إلى التوريد
 summary: A good specification can still fail when an item arrives late or is replaced. Know what the designer contributes. || قد تفشل المواصفة الجيدة إذا تأخر البند أو استُبدل. اعرف ما الذي يقدمه المصمم.
 level: L2
+icon: truck
 skills: cost-tender planning-control
 pre: craft-tender
 review: specialist

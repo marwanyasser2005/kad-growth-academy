@@ -1,15 +1,15 @@
 === start
 group: start
 title: How do I start? || كيف أبدأ؟
-answer: Choose your department, career stage and weekly time once. Home then shows one lesson to do next. Each lesson takes about 15 to 20 minutes. || اختر قسمك ومرحلتك المهنية ووقتك الأسبوعي مرة واحدة. بعدها تعرض الرئيسية درسًا واحدًا تبدأ به. يستغرق الدرس من 15 إلى 20 دقيقة تقريبًا.
+answer: Choose your department, career stage and weekly time once. Home then shows one lesson to do next. Press Play: the lesson runs in short screens, about 15 minutes in total, and you can stop at any time. || اختر قسمك ومرحلتك المهنية ووقتك الأسبوعي مرة واحدة. بعدها تعرض الرئيسية درسًا واحدًا تبدأ به. اضغط «ابدأ الدرس»: يعمل الدرس في شاشات قصيرة، نحو 15 دقيقة في المجموع، ويمكنك التوقف في أي وقت.
 === all-academies
 group: start
-title: Do I have to finish every academy? || هل يجب أن أنهي كل الأكاديميات؟
+title: Do I have to finish every course? || هل يجب أن أنهي كل الكورسات؟
 answer: No. Your plan mixes what your role needs, what your manager assigned and what you choose. The rest is optional. || لا. تجمع خطتك بين ما يحتاجه دورك وما كلفك به مديرك وما تختاره. والباقي اختياري.
 === complete
 group: learning
 title: When is a lesson complete? || متى يكتمل الدرس؟
-answer: When you confirm the reading, score 80% or more in the check, and save a real application. You can do them in any order. || عند تأكيد القراءة والحصول على 80% أو أكثر في الاختبار وحفظ تطبيق حقيقي، وبأي ترتيب.
+answer: When you have gone through it, scored 80% or more in the check, and saved a plan or a result from your work. In the player the plan takes four taps. || عندما تمر على الدرس كله، وتحصل على 80% أو أكثر في الاختبار، وتحفظ خطة أو نتيجة من عملك. وفي مشغّل الدرس تكفي أربع لمسات للخطة.
 === wrong-answers
 group: learning
 title: Why are the correct answers hidden after a wrong attempt? || لماذا تُخفى الإجابات الصحيحة بعد محاولة خاطئة؟
@@ -34,6 +34,14 @@ answer: In Personal mode, only in this browser. Export a backup in Settings befo
 group: ai
 title: Does the academy send my text to an AI service? || هل ترسل الأكاديمية نصوصي إلى خدمة ذكاء اصطناعي؟
 answer: No, unless your company connects an approved provider in Team mode and you press Send in the AI workspace. The prompt checker and simulations work without any AI service. || لا، إلا إذا ربطت شركتك مزودًا معتمدًا في وضع الفريق وضغطت أنت «إرسال» في مساحة الذكاء الاصطناعي. مدقق الأوامر والمحاكاة يعملان دون أي خدمة ذكاء اصطناعي.
+=== voice
+group: learning
+title: How do I listen to a lesson? || كيف أسمع الدرس؟
+answer: Open a lesson and press "Start with the voice". It reads every screen and moves on by itself, and stops where you have something to do. The gear changes voice and speed. Edge and most phones have the most natural voices. || افتح الدرس واضغط «ابدأ مع الشرح الصوتي». يقرأ كل شاشة وينتقل وحده، ويتوقف عندما يحين دورك. ومن الترس تغيّر الصوت والسرعة. متصفح Edge ومعظم الهواتف بها أكثر الأصوات طبيعية.
+=== certificates-kinds
+group: learning
+title: Which certificates can I earn? || ما الشهادات التي يمكنني الحصول عليها؟
+answer: Three kinds. A track certificate after all its lessons, a course certificate after the required lessons and the final test, and a large specialization certificate after a group of courses. You find them under Achievements as PDF or picture. || ثلاثة أنواع: شهادة المسار بعد كل دروسه، وشهادة الكورس بعد الدروس المطلوبة والاختبار النهائي، وشهادة التخصص المهني الكبيرة بعد مجموعة كورسات. تجدها في «إنجازاتي وشهاداتي» كملف PDF أو صورة.
 === certificate
 group: learning
 title: Is the certificate accredited? || هل الشهادة معتمدة؟

@@ -51,7 +51,7 @@ test("departments and targets can be changed without code",async()=>{
   await hr.put("/api/settings/skillTargets",{value:{intermediate:{coordination:4,listening:0,flying:5,quality:9}}});assert.deepEqual((await t.session("employee").get("/api/me")).data.skillTargets,{coordination:4,listening:0});
 });
 test("overview and audit log",async()=>{
-  const o=(await admin.get("/api/admin/overview")).data;assert.equal(o.release,"4.0");assert.equal(o.ai.configured,false);assert(o.databaseSize>0&&o.people>=9);
+  const o=(await admin.get("/api/admin/overview")).data;assert.equal(o.release,"5.0");assert.equal(o.ai.configured,false);assert(o.databaseSize>0&&o.people>=9);
   const first=(await admin.get("/api/admin/audit")).data;assert(first.items.length>10&&first.types.includes("setting_changed"));const older=(await admin.get(`/api/admin/audit?before=${first.items[3].id}`)).data.items;assert(older[0].id<first.items[3].id);
   const csv=(await admin.get("/api/admin/audit/export"));assert.match(csv.headers.get("content-type"),/text\/csv/);assert(csv.raw.toString("utf8").split("\r\n").length>10);assert.deepEqual(t.logged,[]);
 });

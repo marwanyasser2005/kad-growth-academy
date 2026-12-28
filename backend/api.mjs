@@ -25,7 +25,7 @@ import adminRoutes from "./routes/admin.mjs";
 import aiRoutes from "./routes/ai.mjs";
 
 export {ApiError};
-export const RELEASE="4.0",SESSION_HOURS=8,IDLE_MINUTES=30;
+export const RELEASE="5.0",SESSION_HOURS=8,IDLE_MINUTES=30;
 
 export function createApi(database,{secureCookie=false,origin="",trustProxy=false,ai:aiConfig,oidc=null,delivery:deliveryConfig,deliveryDelay,log=()=>{}}={}){
   const {one,all,run,transaction,audit}=database,limiter=createLimiter(),library=createLibrary(database),settings=createSettings(database,library);

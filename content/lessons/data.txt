@@ -2,6 +2,7 @@
 title: What a number really tells you || ماذا يخبرك الرقم فعلًا
 summary: Ask what was counted, by whom, when and in which unit before you use a number. || اسأل ما الذي عُدّ ومن عدّه ومتى وبأي وحدة قبل استخدام أي رقم.
 level: L1
+icon: hash
 skills: data-literacy
 keys: data types collection units percentage أنواع البيانات جمع البيانات نسب وحدات
 goal: Recognize common types of data || التعرف على أنواع البيانات الشائعة
@@ -62,6 +63,7 @@ take: Missing is not zero. || الناقص ليس صفرًا.
 title: Collect clean data || اجمع بيانات نظيفة
 summary: Good data is planned at the form, not repaired in the report. || البيانات الجيدة تُخطط في النموذج ولا تُصلح في التقرير.
 level: L2
+icon: eraser
 skills: data-literacy spreadsheets
 pre: dat-basics dig-excel
 keys: data quality cleaning validation duplicates جودة البيانات تنظيف تحقق تكرار
@@ -118,6 +120,7 @@ take: Keep the original. || احتفظ بالأصل.
 title: Averages, spread and trends || المتوسطات والتشتت والاتجاهات
 summary: One average hides a lot. Look at the middle, the range and the number of cases. || المتوسط الواحد يخفي الكثير. انظر إلى الوسيط والمدى وعدد الحالات.
 level: L2
+icon: chart-spline
 skills: data-literacy
 pre: dat-basics
 keys: average median range trend statistics متوسط وسيط مدى اتجاه إحصاء
@@ -174,6 +177,7 @@ take: Two points are not a trend. || نقطتان ليستا اتجاهًا.
 title: Correlation is not cause || الارتباط ليس سببًا
 summary: Two things that move together may share a third reason. Look for it before you act. || قد يتحرك شيئان معًا لسبب ثالث. ابحث عنه قبل التصرف.
 level: L3
+icon: unlink
 skills: data-literacy problem-solving
 pre: dat-statistics
 keys: correlation causation confounder ارتباط سببية متغير خفي
@@ -228,6 +232,7 @@ take: Compare like with like. || قارن المتشابه.
 title: Choose measures that matter || اختر مقاييس مهمة
 summary: A good KPI answers a question, has a definition and leads to an action. || المؤشر الجيد يجيب عن سؤال وله تعريف ويقود إلى إجراء.
 level: L3
+icon: goal
 skills: data-literacy strategy-change
 pre: dat-basics
 keys: KPI indicator target measurement مؤشر أداء هدف قياس
@@ -282,6 +287,7 @@ take: Every speed needs a guard. || كل سرعة تحتاج حارسًا.
 title: Choose and draw honest charts || اختر رسومًا بيانية صادقة
 summary: Pick the chart that matches the question and never let the axis tell a lie. || اختر الرسم المناسب للسؤال ولا تدع المحور يكذب.
 level: L2
+icon: chart-pie
 skills: data-storytelling
 pre: dat-basics
 keys: chart graph axis visualization misleading رسم بياني محور تصور البيانات رسوم مضللة
@@ -337,6 +343,7 @@ take: The title is the message. || العنوان هو الرسالة.
 title: Dashboards and Power BI basics || لوحات المتابعة وأساسيات Power BI
 summary: A dashboard answers a few questions for one group of people, from data that updates. || لوحة المتابعة تجيب عن أسئلة قليلة لمجموعة واحدة من بيانات تتحدث.
 level: L3
+icon: layout-dashboard
 skills: data-storytelling spreadsheets
 pre: dat-kpi dat-charts
 tool: Microsoft Power BI
@@ -395,6 +402,7 @@ take: Definitions before design. || التعريفات قبل التصميم.
 title: Tell the story in the numbers || اروِ قصة الأرقام
 summary: Say what happened, why it matters and what to do, with one chart as evidence. || قل ما حدث ولماذا يهم وما العمل، مع رسم واحد كدليل.
 level: L3
+icon: message-square-quote
 skills: data-storytelling presenting
 pre: dat-charts dat-cause
 keys: data storytelling presentation decision insight قصة البيانات عرض قرار استنتاج
@@ -449,6 +457,7 @@ take: Show the limits yourself. || اعرض الحدود بنفسك.
 title: Decide with data and know its limits || قرّر بالبيانات واعرف حدودها
 summary: Begin with the decision, agree what would change your mind, then look at the numbers. || ابدأ بالقرار، واتفق على ما قد يغيّر رأيك، ثم انظر إلى الأرقام.
 level: L3
+icon: git-branch
 skills: data-literacy problem-solving
 pre: dat-cause
 keys: data-driven decision making evidence data culture responsible sharing اتخاذ القرار بالبيانات مؤسسة تعتمد على البيانات دليل مشاركة البيانات

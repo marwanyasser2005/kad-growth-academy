@@ -34,7 +34,7 @@ export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,or
     // Answer keys never leave a team server: tests are graded here. Source maps are not served either.
     if(name.includes("\0")||/(^|\/)keys\//.test(name)||name.endsWith(".map"))return sendError(res,404,"NOT_FOUND","Not found");
     const entry=await loadFile(name);if(!entry)return sendError(res,404,"NOT_FOUND","Not found");
-    const cache=/^(js|css|fonts|content)\//.test(name)?"public, max-age=31536000, immutable":name.startsWith("assets/")?"public, max-age=86400":"no-cache",reply={...headers,"Content-Type":entry.type,"Cache-Control":cache,ETag:entry.etag,Vary:"Accept-Encoding"};
+    const cache=/^(?:(?:js|css|fonts|content)\/|assets\/icons-)/.test(name)?"public, max-age=31536000, immutable":name.startsWith("assets/")?"public, max-age=86400":"no-cache",reply={...headers,"Content-Type":entry.type,"Cache-Control":cache,ETag:entry.etag,Vary:"Accept-Encoding"};
     if(req.headers["if-none-match"]===entry.etag){res.writeHead(304,reply);res.end();return;}
     const zipped=entry.gzip&&/\bgzip\b/.test(String(req.headers["accept-encoding"]||"")),body=zipped?entry.gzip:entry.data;
     res.writeHead(200,{...reply,"Content-Length":body.length,...(zipped?{"Content-Encoding":"gzip"}:{})});res.end(req.method==="HEAD"?undefined:body);

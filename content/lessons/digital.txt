@@ -2,6 +2,7 @@
 title: Lead adoption || قيادة التبني
 summary: Adoption is behavior change supported by usefulness, ability, prompts and reinforcement. || التبني تغيير سلوكي تدعمه الفائدة والقدرة والمحفزات والتعزيز.
 level: L3
+icon: user-plus
 skills: transformation strategy-change
 keys: adoption training tool rollout تبني تدريب أداة
 goal: Describe adoption as a behavior you can see || وصف التبني كسلوك يمكن رؤيته
@@ -72,6 +73,7 @@ take: Close the old route when the new one works. || أغلق الطريق ال�
 title: What digital transformation really means || المعنى الحقيقي للتحول الرقمي
 summary: It is a better way of working, supported by technology. Buying software is not transformation. || هو طريقة عمل أفضل تدعمها التقنية، وشراء البرامج ليس تحولًا.
 level: L1
+icon: rocket
 skills: transformation
 keys: digital transformation digitization digitalization التحول الرقمي رقمنة
 goal: Tell digitization, digitalization and transformation apart || التمييز بين الرقمنة ورقمنة العمليات والتحول الرقمي
@@ -129,6 +131,7 @@ take: Something old must stop. || يجب أن يتوقف شيء قديم.
 title: How digital are we today? || ما مستوى نضجنا الرقمي اليوم؟
 summary: A simple maturity check shows where to improve first, department by department. || فحص نضج بسيط يوضح أين نبدأ التحسين، قسمًا بعد قسم.
 level: L2
+icon: gauge
 skills: transformation process-improvement
 pre: dig-meaning
 keys: digital maturity assessment readiness نضج رقمي تقييم جاهزية
@@ -184,6 +187,7 @@ take: Raise by one level at a time. || ارفع مستوى واحدًا في ك�
 title: Cloud, sync and access || السحابة والمزامنة والصلاحيات
 summary: Know where a file lives, who can open it and what happens when two people edit it. || اعرف أين يوجد الملف ومن يستطيع فتحه وماذا يحدث عندما يعدله شخصان.
 level: L1
+icon: cloud
 skills: digital-collaboration security
 tool: Microsoft OneDrive, SharePoint
 keys: cloud OneDrive SharePoint sync permission سحابة مزامنة صلاحيات وان درايف شيربوينت
@@ -244,6 +248,7 @@ take: Check sync before you trust a copy. || راجع المزامنة قبل ا
 title: Name and organize files || تسمية الملفات وتنظيمها
 summary: A good name tells what the file is, where it belongs and whether it is current. || الاسم الجيد يخبر ما هو الملف وأين ينتمي وهل هو الحالي.
 level: L1
+icon: folder-tree
 skills: digital-collaboration coordination
 keys: file naming folders archive version تسمية الملفات مجلدات أرشفة إصدارات
 goal: Build a clear file name || بناء اسم ملف واضح
@@ -299,6 +304,7 @@ refs: iso-19650
 title: Edit together without chaos || العمل المشترك دون فوضى
 summary: Work in one document, comment instead of copying and close every comment. || اعملوا في مستند واحد واكتبوا تعليقات بدل النسخ وأغلقوا كل تعليق.
 level: L1
+icon: file-pen-line
 skills: digital-collaboration collaboration
 pre: dig-cloud
 tool: Microsoft Teams, Word, SharePoint
@@ -358,6 +364,7 @@ take: Comment on others, edit your own. || علّق على نص غيرك وعد�
 title: Control your inbox and calendar || تحكّم في بريدك وتقويمك
 summary: Decide once per message, plan work in the calendar and let rules do the sorting. || خذ قرارًا واحدًا لكل رسالة وخطط العمل في التقويم واترك الفرز للقواعد.
 level: L1
+icon: inbox
 skills: digital-collaboration self-management
 pre: soft-focus
 tool: Microsoft Outlook
@@ -418,6 +425,7 @@ take: Calendar for work, folder for records. || التقويم للعمل وال
 title: Spreadsheets you can trust || جداول يمكن الوثوق بها
 summary: Keep data in a clean table, separate inputs from results and check totals. || احفظ البيانات في جدول نظيف وافصل المدخلات عن النتائج وراجع الإجماليات.
 level: L2
+icon: sheet
 skills: spreadsheets data-literacy
 tool: Microsoft Excel
 keys: Excel table formula pivot spreadsheet إكسل جدول معادلات جدول محوري
@@ -476,6 +484,7 @@ take: Never hide a number in a formula. || لا تخفِ رقمًا داخل م�
 title: Clean data once, refresh forever || نظّف البيانات مرة وحدّثها دائمًا
 summary: Record cleaning steps in a query so next month's report takes one click. || سجّل خطوات التنظيف في استعلام ليصبح تقرير الشهر القادم بضغطة واحدة.
 level: L3
+icon: funnel
 skills: spreadsheets automation
 pre: dig-excel
 tool: Microsoft Excel (Power Query), Power BI
@@ -534,6 +543,7 @@ refs: power-query
 title: Map how work really happens || ارسم كيف يحدث العمل فعلًا
 summary: Follow one real case from start to end and draw steps, waits and returns. || تتبع حالة حقيقية من البداية للنهاية وارسم الخطوات والانتظار والإعادة.
 level: L2
+icon: workflow
 skills: process-improvement
 keys: process mapping workflow SOP bottleneck رسم العمليات خريطة العملية عنق الزجاجة إجراء
 goal: Draw a process with five simple symbols || رسم عملية بخمسة رموز بسيطة
@@ -593,6 +603,7 @@ take: Draw it with the people who do it. || ارسمها مع من ينفذون�
 title: Remove waste before adding tools || أزل الهدر قبل إضافة الأدوات
 summary: Waiting, rework, extra steps and searching are waste. Remove them, then write the new standard. || الانتظار وإعادة العمل والخطوات الزائدة والبحث هدر. أزلها ثم اكتب المعيار الجديد.
 level: L3
+icon: recycle
 skills: process-improvement
 pre: dig-process-map
 keys: Lean waste SOP standard هدر لين معيار إجراءات تشغيل تحسين
@@ -648,6 +659,7 @@ take: Protective checks stay. || المراجعات الحامية تبقى.
 title: Measure an improvement honestly || قِس التحسين بأمانة
 summary: Record the starting point, choose one measure and compare like with like. || سجّل نقطة البداية واختر مقياسًا واحدًا وقارن المتشابه.
 level: L3
+icon: ruler
 skills: process-improvement data-literacy
 pre: dig-process-map
 keys: measurement KPI baseline time saving قياس مؤشر خط أساس توفير الوقت
@@ -706,6 +718,7 @@ take: Say estimated until it is measured. || قل تقديري حتى يُقاس
 title: Decide what to automate || حدّد ما يستحق الأتمتة
 summary: Automate work that is frequent, rule-based, stable and easy to check. || أتمت العمل المتكرر المبني على قواعد والمستقر وسهل المراجعة.
 level: L2
+icon: cog
 skills: automation process-improvement
 pre: dig-waste
 keys: automation no-code low-code readiness أتمتة بدون كود جاهزية قواعد عمل
@@ -767,6 +780,7 @@ take: Judgment stays with people. || الحكم يبقى للأشخاص.
 title: Forms and approval flows || النماذج ومسارات الاعتماد
 summary: Collect complete information once and send it to the right person with a clear choice. || اجمع المعلومات كاملة مرة واحدة وأرسلها للشخص المناسب باختيار واضح.
 level: L3
+icon: stamp
 skills: automation process-improvement
 pre: dig-automation
 tool: Microsoft Forms, Power Automate or n8n
@@ -826,6 +840,7 @@ refs: power-automate n8n-human
 title: How systems talk: APIs || كيف تتحدث الأنظمة: الواجهات البرمجية
 summary: An API is an agreed way for one program to ask another for data or an action. || الواجهة البرمجية API طريقة متفق عليها يطلب بها برنامج بيانات أو إجراءً من برنامج آخر.
 level: L3
+icon: plug
 skills: automation transformation
 pre: dig-automation
 keys: API integration webhook واجهة برمجية ربط الأنظمة تكامل
@@ -882,6 +897,7 @@ take: Keys are passwords. || المفاتيح كلمات مرور.
 title: Keep an automation healthy || حافظ على سلامة الأتمتة
 summary: Every automation needs an owner, a log, an alarm and a way to continue by hand. || كل أتمتة تحتاج مسؤولًا وسجلًا وتنبيهًا وطريقة للاستمرار يدويًا.
 level: L3
+icon: activity
 skills: automation quality
 pre: dig-approval
 keys: monitoring automation errors owner متابعة الأتمتة أخطاء سجل تنبيه
@@ -939,6 +955,7 @@ take: Silence can be a failure. || الصمت قد يكون عطلًا.
 title: BIM for everyone || نمذجة معلومات البناء للجميع
 summary: BIM is a way to create and share reliable project information. The 3D model is only one part of it. || الـBIM طريقة لإنشاء معلومات مشروع موثوقة ومشاركتها، والنموذج ثلاثي الأبعاد جزء واحد منها.
 level: L2
+icon: boxes
 skills: digital-engineering coordination
 keys: BIM model information common data environment CDE نمذجة معلومات البناء بيئة بيانات مشتركة ريفيت
 goal: Explain BIM to a client in simple words || شرح الـBIM لعميل بكلمات بسيطة
@@ -995,6 +1012,7 @@ refs: iso-19650 openbim
 title: Exchange models and map data || تبادل النماذج والبيانات المكانية
 summary: Different programs can work together when you agree on format, purpose and check. || تستطيع البرامج المختلفة العمل معًا عند الاتفاق على الصيغة والغرض والمراجعة.
 level: L3
+icon: arrow-left-right
 skills: digital-engineering
 pre: dig-bim
 keys: interoperability IFC GIS digital twin exchange تبادل بيانات نظم معلومات جغرافية توأم رقمي
@@ -1056,6 +1074,7 @@ refs: ifc gis openbim
 title: Review designs digitally || مراجعة التصميم رقميًا
 summary: Put each comment in one place, with a location, an owner and a status. || ضع كل ملاحظة في مكان واحد مع موقعها ومسؤولها وحالتها.
 level: L3
+icon: scan-eye
 skills: digital-engineering quality
 pre: craft-checking
 keys: digital design review BCF markup issues مراجعة رقمية ملاحظات تتبع
@@ -1113,6 +1132,7 @@ refs: bcf
 title: Build a digital roadmap || إعداد خارطة طريق رقمية
 summary: Choose a few steps that solve real problems, put them in order and say what will not be done. || اختر خطوات قليلة تحل مشكلات حقيقية ورتبها ووضّح ما لن يُنفذ.
 level: L4
+icon: milestone
 skills: transformation strategy-change
 pre: dig-maturity
 keys: roadmap digital strategy priorities champions خارطة طريق استراتيجية رقمية أولويات سفراء
@@ -1174,6 +1194,7 @@ take: Write what will not be done now. || اكتب ما لن يُنفذ الآن
 title: Write a digital business case || كتابة مبرر عمل لمبادرة رقمية
 summary: Show the problem, the full cost, a careful benefit and a small test. || اعرض المشكلة والتكلفة الكاملة وفائدة محسوبة بحذر واختبارًا صغيرًا.
 level: L4
+icon: briefcase-business
 skills: transformation commercial
 pre: dig-measure
 keys: business case ROI cost benefit مبرر عمل تكلفة عائد استثمار ميزانية
@@ -1232,6 +1253,7 @@ take: Benefit needs use. || الفائدة تحتاج استخدامًا.
 title: Which system holds what || أي نظام يحفظ أي معلومة
 summary: An office works with several business systems. Know the job of each one and where the one true entry lives. || يعمل المكتب بعدة أنظمة. اعرف وظيفة كل نظام وأين توجد المعلومة الأصلية.
 level: L1
+icon: database
 skills: transformation digital-collaboration
 pre: dig-cloud
 keys: enterprise software ERP CRM CDE document system HR system source of truth digital workplace أنظمة المؤسسة برامج الشركة إدارة الوثائق مصدر واحد للمعلومة نظام مالي

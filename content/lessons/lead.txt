@@ -2,6 +2,7 @@
 title: Lead with purpose || القيادة بهدف
 summary: A useful purpose connects a real need, the value created and the people affected. || يربط الهدف المفيد بين حاجة حقيقية والقيمة المتحققة والأشخاص المتأثرين.
 level: L1
+icon: compass
 skills: leading-people strategy-change
 keys: purpose goal direction هدف اتجاه معنى
 video: ieYl_Uht-_k Edraak
@@ -69,6 +70,7 @@ take: A purpose that excludes nothing guides nothing. || الهدف الذي ل�
 title: Delegate outcomes || تفويض النتائج
 summary: Delegation transfers a clear result and decision space while keeping proportionate support. || ينقل التفويض نتيجة واضحة ومساحة قرار مع دعم متناسب.
 level: L3
+icon: hand-helping
 skills: leading-people
 pre: lead-purpose
 keys: delegation authority decision space تفويض صلاحية متابعة
@@ -141,6 +143,7 @@ take: You remain accountable. || تبقى أنت المسؤول.
 title: Coach for ownership || التوجيه مع الحفاظ على المسؤولية
 summary: Coaching uses questions and experiments so the other person keeps ownership of the work. || يستخدم التوجيه الأسئلة والتجارب ليحتفظ الشخص الآخر بمسؤولية العمل.
 level: L3
+icon: message-circle-question
 skills: coaching
 pre: lead-feedback
 keys: coaching GROW questions mentoring توجيه أسئلة إرشاد
@@ -208,6 +211,7 @@ take: The learner chooses the step. || المتعلم هو من يختار ال�
 title: Lead through change || القيادة خلال التغيير
 summary: People adopt change when the reason, impact, support and feedback loop are concrete. || يتبنى الناس التغيير عندما يكون السبب والأثر والدعم ودائرة الملاحظات محددة.
 level: L4
+icon: refresh-cw
 skills: strategy-change
 keys: change communication resistance تغيير مقاومة تواصل
 goal: Write a change message that answers three questions || كتابة رسالة تغيير تجيب عن ثلاثة أسئلة
@@ -275,6 +279,7 @@ take: Pilot, adjust, then expand. || جرّب ثم عدّل ثم وسّع.
 title: Translate strategy || ترجمة الاستراتيجية
 summary: Strategy becomes useful when priorities, exclusions and resource choices shape the next decision. || تصبح الاستراتيجية مفيدة عندما تشكل الأولويات والاستبعادات واختيارات الموارد القرار التالي.
 level: L4
+icon: map
 skills: strategy-change
 keys: strategy focus priorities استراتيجية تركيز أولويات
 goal: Tell a strategic choice from an ambition || التمييز بين الاختيار الاستراتيجي والطموح
@@ -343,6 +348,7 @@ take: Resources show the real priority. || الموارد تكشف الأولو�
 title: Build leadership capacity || بناء القدرة القيادية
 summary: A resilient team distributes knowledge, decision practice and critical relationships. || يوزع الفريق المرن المعرفة والتدرب على القرار والعلاقات الحرجة.
 level: L4
+icon: sprout
 skills: coaching strategy-change
 keys: succession knowledge transfer backup بديل نقل المعرفة تعاقب
 goal: Find work that depends on one person || اكتشاف العمل الذي يعتمد على شخص واحد
@@ -409,6 +415,7 @@ take: Test the backup while the expert is away. || اختبر البديل في 
 title: Lead systems that scale || قيادة أنظمة قابلة للتوسع
 summary: Scale requires clear principles, decision rights and feedback closer to the work. || يتطلب التوسع مبادئ واضحة وصلاحيات قرار وتغذية راجعة أقرب إلى العمل.
 level: L5
+icon: network
 skills: strategy-change leading-people
 pre: lead-delegate
 keys: scale approvals guardrails نمو اعتمادات ضوابط
@@ -478,6 +485,7 @@ take: Guardrails, then samples. || الضوابط أولًا ثم العينات
 title: Your first team || فريقك الأول
 summary: Move from doing the work yourself to getting good work done by others. || انتقل من تنفيذ العمل بنفسك إلى تحقيق عمل جيد من خلال الآخرين.
 level: L3
+icon: users
 skills: leading-people
 keys: first time manager new leader قائد جديد مدير لأول مرة فريق
 goal: See what changes when you lead || معرفة ما يتغير عندما تقود
@@ -536,6 +544,7 @@ take: Give away complete tasks, not pieces. || سلّم مهام كاملة لا
 title: Choose the right leadership style || اختر أسلوب القيادة المناسب
 summary: Give direction, coach, support or step back depending on the person's skill and the risk of the task. || وجّه أو درّب أو ساند أو ابتعد حسب مهارة الشخص وخطورة المهمة.
 level: L3
+icon: sliders-horizontal
 skills: leading-people coaching
 pre: ldr-first-lead
 keys: leadership styles situational directive أساليب القيادة قيادة موقفية توجيه
@@ -592,6 +601,7 @@ take: In danger, direct. || في الخطر وجّه.
 title: Motivate and recognize people || تحفيز الأفراد وتقديرهم
 summary: People stay motivated by progress, trust, fair treatment and specific thanks. || يستمر الحماس بالتقدم والثقة والعدل والشكر المحدد.
 level: L3
+icon: trophy
 skills: leading-people
 pre: lead-feedback
 keys: motivation recognition appreciation team spirit تحفيز تقدير شكر روح الفريق
@@ -649,6 +659,7 @@ take: Remove obstacles before you give speeches. || أزل العوائق قبل
 title: Make it safe to speak up || اجعل الحديث آمنًا
 summary: Teams that report errors early learn faster. The leader's reaction decides whether they report. || الفرق التي تبلغ عن الأخطاء مبكرًا تتعلم أسرع، ورد فعل القائد هو ما يحدد ذلك.
 level: L4
+icon: mic
 skills: leading-people quality
 pre: lead-trust
 keys: psychological safety speak up errors أمان نفسي إبلاغ أخطاء صراحة
@@ -709,6 +720,7 @@ refs: edmondson
 title: Handle a performance problem || التعامل مع مشكلة أداء
 summary: Prepare facts, listen for causes, agree support and expectations, and follow up fairly. || جهّز الحقائق واستمع للأسباب واتفق على الدعم والتوقعات وتابع بعدل.
 level: L4
+icon: trending-up
 skills: leading-people coaching
 pre: lead-feedback ldr-safety
 keys: performance conversation underperformance difficult conversation أداء محادثة صعبة ضعف الأداء توقعات
@@ -768,6 +780,7 @@ take: Formal steps belong to company policy and HR. || الخطوات الرسم
 title: Plan people and priorities || تخطيط القدرات والأولويات
 summary: Compare the work you promised with the hours you really have, and decide before the week decides for you. || قارن العمل الذي وعدت به بالساعات المتاحة فعلًا وقرر قبل أن يقرر الأسبوع نيابة عنك.
 level: L4
+icon: calendar-range
 skills: planning-control leading-people
 pre: deliver-priorities
 keys: resource allocation capacity workload priorities توزيع الموارد القدرات عبء العمل أولويات
@@ -828,6 +841,7 @@ take: Move, stop, simplify or get help. || أجّل أو أوقف أو بسّط 
 title: Lead through uncertainty and crisis || القيادة وقت الغموض والأزمات
 summary: Say what you know, what you do not know and when you will speak again. || قل ما تعرفه وما لا تعرفه ومتى ستتحدث مرة أخرى.
 level: L4
+icon: cloud-lightning
 skills: strategy-change risk-change
 pre: lead-change
 keys: crisis communication uncertainty أزمة غموض تواصل الأزمات قرار سريع
@@ -889,6 +903,7 @@ take: Keep the promised time. || التزم بالموعد.
 title: Lead your team into AI || قُد فريقك نحو الذكاء الاصطناعي
 summary: Choose one useful task, agree data rules, try it with volunteers and measure honestly. || اختر مهمة مفيدة واتفق على قواعد البيانات وجرّب مع متطوعين وقِس بأمانة.
 level: L4
+icon: bot
 skills: transformation responsible-ai leading-people
 pre: adapt-responsible-ai lead-change
 keys: AI adoption team leader pilot تبني الذكاء الاصطناعي فريق تجربة قيادة التحول

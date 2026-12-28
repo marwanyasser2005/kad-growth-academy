@@ -12,3 +12,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /content/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/icons-*
+  Cache-Control: public, max-age=31536000, immutable

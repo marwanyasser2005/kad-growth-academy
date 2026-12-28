@@ -1,9 +1,31 @@
-# Development progress · release 4.0
+# Development progress
 
 Working file. It records decisions and the real status, so work can resume from the last finished step.
-Branch: `claude/compassionate-ramanujan-41f6ho` (pull request 1). Never merge or publish without the owner's approval.
+Branch: `claude/compassionate-ramanujan-41f6ho`. The owner approved publishing release 4.0 on 27 December 2026 (pull request 1) and release 5.0 on 28 December 2026 (pull request 2). Every further release needs a new approval.
 
-## Decisions
+## Release 5.0
+
+The owner found 4.0 silent and heavy and asked for videos, easier and more enjoyable learning, a better identity, a distinctive certificate for every track and course, and professional specializations with a large certificate.
+
+| Topic | Decision | Reason |
+|---|---|---|
+| Heavy lessons | The same text as short screens (`src/pages/play.mjs`), and the page stays | 160 lessons get better at once, and nothing has to be written twice |
+| Voice | Voices of the device through the Web Speech API, captions as the fallback | No provider, no key, no cost, no data to a server of ours |
+| Learning record | Unchanged. New data uses fields that 4.0 already accepts | A device can go back to 4.0 without losing work. 4.0 rejects unknown fields |
+| Certificates | One SVG for screen, print, PNG and PDF, drawn from the record | One design to maintain, and no upload |
+| Specializations | Groups of existing courses in `content/specializations.txt` | The company can change them without code |
+| Videos | Links in `content/videos.txt`, each with a lesson. Own covers | No random videos, and no contact with YouTube before a click |
+| Word "academy" | Only for the platform. The twelve units are courses | The owner speaks of courses. Addresses and ids stay |
+| Brand | Only the red `#BE1E2D` and the logo are of KAD. All other colours are proposals | No brand manual was supplied |
+
+| Status | |
+|---|---|
+| Done | Identity, player, voice, quick answers, word of the day, town and levels, certificates, specializations, 116 videos, tests, documentation |
+| Open | What needs people: [COMPANY_CONFIGURATION.md](COMPANY_CONFIGURATION.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) |
+
+What was found and fixed on the way stands in [QA_REPORT.md](QA_REPORT.md).
+
+## Release 4.0: decisions
 
 | Topic | Decision | Reason |
 |---|---|---|
@@ -80,7 +102,3 @@ Branch: `claude/compassionate-ramanujan-41f6ho` (pull request 1). Never merge or
 | `265a8da` | Browser tests and their findings |
 | `9d6e377` | Faster loading, own data export |
 | later | Documentation, second review, see `git log` |
-
-## Next
-
-What remains needs people, credentials or a decision of the company: [COMPANY_CONFIGURATION.md](COMPANY_CONFIGURATION.md) and [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).

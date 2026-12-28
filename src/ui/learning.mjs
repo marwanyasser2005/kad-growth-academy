@@ -3,6 +3,7 @@ import {esc} from "../core/dom.mjs";
 import {catalog,details,lessonCard,moduleOf,simulationCard,skill} from "../core/content.mjs";
 import {T,dateText,isDone,isMarked,isStarted,nMinutes,number,state,tr} from "../core/store.mjs";
 import {INTERESTS} from "../core/skills.mjs";
+import {hueStyle} from "./hues.mjs";
 import {icon} from "./icons.mjs";
 import {iconButton,levelName,row,tag} from "./components.mjs";
 
@@ -12,8 +13,8 @@ export const markButton=(type,id,small=true)=>{const on=isMarked(type,id);return
 export function lessonRow(id,{number:n="",reason="",end="",showAcademy=false}={}){
   const lesson=lessonCard(id);if(!lesson)return "";const done=isDone(id),m=moduleOf(lesson);
   const bits=[showAcademy&&m?esc(tr(m.academy.title)):"",levelName(lesson.level),nMinutes(lesson.minutes)].filter(Boolean).join(" · ");
-  return row({path:`/lesson/${id}`,title:esc(tr(lesson.title)),text:reason?`${reason}<br><span class="muted tiny">${bits}</span>`:`<span class="tiny muted">${bits}</span>`,mark:n!==""?number(n):icon("book-open","s"),done,
-    end:end||(done?tag(T("Completed","مكتمل"),"ok"):isStarted(id)?tag(T("In progress","قيد التقدم"),"info"):icon("chevron-right","s"))});
+  return row({path:`/lesson/${id}`,title:esc(tr(lesson.title)),text:reason?`${reason}<br><span class="muted tiny">${bits}</span>`:`<span class="tiny muted">${bits}</span>`,mark:n!==""?number(n):icon(lesson.icon||"book-open","s"),done,hue:showAcademy||reason?hueStyle(lesson.academy):"",
+    end:end||(done?tag(T("Completed","مكتمل"),"ok"):isStarted(id)?tag(T("In progress","قيد التقدم"),"a"):icon("chevron-right","s"))});
 }
 // Anything that can be saved or that was opened: {type, id, title for articles}. Returns null for something that is gone.
 export function itemOf({type,id,title}){

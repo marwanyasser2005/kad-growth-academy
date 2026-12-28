@@ -20,6 +20,7 @@ test("answer keys, source maps and files outside dist are never served",async()=
 });
 test("files are compressed, cached and revalidated",async()=>{
   const file=await get(`/${built.entry}`,{"accept-encoding":"gzip"});assert.equal(file.headers["content-encoding"],"gzip");assert.match(file.headers["cache-control"],/immutable/);const again=await get(`/${built.entry}`,{"if-none-match":file.headers.etag});assert.equal(again.status,304);assert.equal(again.body.length,0);
+  const icons=readdirSync(join(dist,"assets")).find(f=>/^icons-\w+\.svg$/.test(f));assert.match((await get(`/assets/${icons}`)).headers["cache-control"],/immutable/,"the name of the icon file changes with its content");assert.doesNotMatch((await get("/assets/kad-logo.png")).headers["cache-control"],/immutable/);
   const head=await get("/","{}","HEAD");assert.equal(head.status,200);assert.equal(head.body.length,0);assert.match((await get("/api/health")).headers["cache-control"],/no-store/);
 });
 test("a flood from one address is slowed down",async()=>{

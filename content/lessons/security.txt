@@ -2,6 +2,7 @@
 title: Recognize suspicious messages || تعرّف على الرسائل المشبوهة
 summary: Pause when a message creates pressure, asks for access or money, or looks slightly wrong. || توقف عندما تضغط عليك الرسالة أو تطلب دخولًا أو مالًا أو تبدو غريبة قليلًا.
 level: L1
+icon: fish
 skills: security
 keys: phishing email link attachment scam تصيد رسائل مشبوهة روابط مرفقات احتيال
 goal: Find five warning signs || اكتشاف خمس علامات تحذير
@@ -59,6 +60,7 @@ refs: cisa
 title: Passwords and sign-in codes || كلمات المرور ورموز الدخول
 summary: Use long, unique passwords from a password manager and turn on a second factor. || استخدم كلمات مرور طويلة ومختلفة من مدير كلمات المرور وفعّل عاملًا ثانيًا.
 level: L1
+icon: key-round
 skills: security
 keys: password manager MFA two factor passkey كلمة مرور مدير كلمات المرور تحقق بخطوتين
 goal: Create passwords that are hard to guess || إنشاء كلمات مرور يصعب تخمينها
@@ -116,6 +118,7 @@ refs: cisa cisa-mfa
 title: Verify unusual requests || تحقق من الطلبات غير المعتادة
 summary: Money, bank details and access are changed only after a check through a known channel. || المال وبيانات البنك والصلاحيات تتغير فقط بعد تحقق عبر قناة معروفة.
 level: L2
+icon: phone-call
 skills: security client-service
 pre: sec-phishing
 keys: social engineering fraud bank details verification هندسة اجتماعية احتيال بيانات بنكية تحقق
@@ -171,6 +174,7 @@ take: Same check for everyone. || التحقق نفسه للجميع.
 title: Share client files safely || شارك ملفات العميل بأمان
 summary: Know the class of the file, share a link with named people and take access back. || اعرف تصنيف الملف وشارك رابطًا مع أشخاص محددين واسترجع الصلاحية.
 level: L2
+icon: share-2
 skills: security digital-collaboration
 pre: dig-cloud
 keys: file sharing client information confidentiality physical documents مشاركة ملفات سرية معلومات العميل مستندات ورقية
@@ -228,6 +232,7 @@ take: Paper is data, too. || الورق بيانات أيضًا.
 title: Devices, updates and remote work || الأجهزة والتحديثات والعمل عن بُعد
 summary: Update, lock, back up and use safe connections, wherever you work. || حدّث وأغلق واحفظ نسخة واستخدم اتصالًا آمنًا أينما عملت.
 level: L1
+icon: monitor-smartphone
 skills: security
 keys: updates devices remote work backup wifi USB تحديثات أجهزة عمل عن بعد نسخ احتياطي واي فاي
 goal: Keep laptop and phone in a safe state || الحفاظ على أمان الحاسوب والهاتف
@@ -285,6 +290,7 @@ refs: cisa
 title: When something goes wrong || عندما يحدث خطأ
 summary: Report early, keep the evidence, follow instructions and help the team learn. || أبلغ مبكرًا واحتفظ بالدليل واتبع التعليمات وساعد الفريق على التعلم.
 level: L2
+icon: siren
 skills: security risk-change
 pre: sec-phishing
 keys: incident report ransomware data leak response بلاغ حادث أمني فدية تسرب بيانات استجابة

@@ -1,9 +1,9 @@
 // One search index over everything a person may open. It is built once, when it is first needed.
-import {catalog,details,loadDetails,loadFile} from "../core/content.mjs";
+import {catalog,details,lessonCard,loadDetails,loadFile} from "../core/content.mjs";
 import {prepare,search} from "../core/search.mjs";
 import {T,tr} from "../core/store.mjs";
 import {request,team} from "../core/team.mjs";
-import {NAV,allowed} from "./shell.mjs";
+import {NAV,allowed} from "./nav.mjs";
 
 let lessonIndex=null,lessonCount=0,fullIndex=null;
 const both=pair=>pair?`${pair.en} ${pair.ar}`:"";
@@ -16,7 +16,7 @@ export function findLessons(text){
   if(!lessonIndex||lessonCount!==catalog.lessons.length){lessonIndex=prepare(lessonDocs());lessonCount=catalog.lessons.length;}
   return search(lessonIndex,text,{limit:200}).map(d=>catalog.lessons.find(l=>l.id===d.id));
 }
-const TYPES={page:["Pages","الصفحات","arrow-right"],academy:["Academies","الأكاديميات","library"],lesson:["Lessons","الدروس","book-open"],sim:["Simulations","المحاكاة","flask-conical"],prompt:["Prompts","الأوامر","brain-circuit"],template:["Templates","النماذج","clipboard-list"],guide:["Guides","الأدلة","file-text"],article:["Company knowledge","معرفة الشركة","folder"],term:["Glossary","المصطلحات","type"],skill:["Skills","المهارات","target"],sector:["Sectors","القطاعات","building-2"],department:["Departments","الأقسام","users"],video:["Video lessons","دروس الفيديو","video"],faq:["Help","المساعدة","life-buoy"]};
+const TYPES={page:["Pages","الصفحات","arrow-right"],academy:["Courses","الكورسات","building-2"],spec:["Specializations","التخصصات المهنية","medal"],lesson:["Lessons","الدروس","book-open"],sim:["Simulations","المحاكاة","flask-conical"],prompt:["Prompts","الأوامر","brain-circuit"],template:["Templates","النماذج","clipboard-list"],guide:["Guides","الأدلة","file-text"],article:["Company knowledge","معرفة الشركة","folder"],term:["Glossary","المصطلحات","type"],skill:["Skills","المهارات","target"],sector:["Sectors","القطاعات","building-2"],department:["Departments","الأقسام","users"],video:["Videos","الفيديوهات","clapperboard"],faq:["Help","المساعدة","life-buoy"]};
 export const typeInfo=type=>({label:T(TYPES[type][0],TYPES[type][1]),icon:TYPES[type][2]});
 export async function buildIndex(){
   if(fullIndex&&lessonCount===catalog.lessons.length)return fullIndex;
@@ -34,6 +34,8 @@ export async function buildIndex(){
     ...catalog.sectors.map(s=>({type:"sector",id:s.id,path:`/knowledge/sectors/${s.id}`,title:s.title,note:s.intro,text:`${both(s.intro)} ${s.words||""}`})),
     ...catalog.departments.map(d=>({type:"department",id:d.id,path:`/knowledge/departments/${d.id}`,title:d.title,note:d.focus,text:both(d.focus)})),
     ...details.videos.lessons.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:{en:v.source,ar:v.source},weight:-12,text:""})),
+    ...details.clips.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:v.source,weight:-8,text:both(lessonCard(v.lessons[0])?.title)})),
+    ...catalog.specializations.map(x=>({type:"spec",id:x.id,path:`/specializations/${x.id}`,title:x.title,note:x.short,weight:3,text:`${both(x.short)} شهادة certificate تخصص specialization`})),
     ...knowledge.faq.map(f=>({type:"faq",id:f.id,path:`/help?q=${f.id}`,title:f.title,note:f.answer,weight:-1,text:both(f.answer)}))
   ];
   return fullIndex=prepare(docs);

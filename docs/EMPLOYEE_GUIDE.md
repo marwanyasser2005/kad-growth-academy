@@ -6,36 +6,71 @@
 
 1. افتح المنصة واختر لغتك. يمكنك تغييرها في أي وقت من الزر أعلى الصفحة دون أن تفقد إجاباتك أو مسوداتك.
 2. اختر قسمك ومرحلتك المهنية والوقت المتاح أسبوعيًا. هذه الإجابات تحدد الدروس المقترحة فقط.
-3. اضغط على الدرس الأول في الصفحة الرئيسية. ستجد تحته سبب اقتراحه.
+3. اضغط على الدرس الأول في الصفحة الرئيسية. ستجد تحته سبب اقتراحه، ويبدأ الدرس كعرض تفاعلي مباشرة.
 
 إذا كانت شركتك تستخدم وضع الفريق فسجّل الدخول من قائمة الحساب. كلمة المرور الأولى مؤقتة، وستُطلب منك كلمة جديدة من 12 حرفًا على الأقل. أربع كلمات عشوائية خيار جيد.
 
+## الدرس كعرض تفاعلي
+
+اضغط **شغّل الدرس**. يسير الدرس في شاشات قصيرة: الموقف، الفكرة، الخطوات، جرّب، اختبر، طبّق. معظم الشاشات تطلب منك اختيارًا أو تجربة، وآخرها خطة تركّبها بأربع لمسات.
+
+- **بالصوت:** اختر «ابدأ مع الشرح الصوتي». يقرأ جهازك كل شاشة وينتقل وحده، ويتوقف عندما يحين دورك. من الترس تغيّر الصوت والسرعة. إذا لم يوجد صوت عربي على الجهاز يظهر الشرح مكتوبًا بإيقاع القراءة. متصفح Edge ومعظم الهواتف بها أكثر الأصوات طبيعية.
+- **بلوحة المفاتيح:** السهمان للتنقل، و`Esc` للخروج.
+- **أكمل لاحقًا:** اخرج في أي وقت، وستعود إلى الشاشة نفسها.
+- **كصفحة واحدة:** افتح الدرس دون تشغيله لتقرأه كاملًا، ويبدأ بملخص «في 30 ثانية».
+
 ## متى يكتمل الدرس؟
 
-الدرس نحو 15 دقيقة، ويكتمل بثلاث خطوات بأي ترتيب:
+الدرس نحو 15 دقيقة، ويكتمل بثلاث خطوات بأي ترتيب، سواء في العرض أو في صفحة الدرس:
 
-1. تؤكد أنك قرأته.
+1. تؤكد أنك قرأته. في العرض يحدث ذلك وحده بعد المرور على كل شاشات الشرح. القفز مباشرة إلى الأسئلة مسموح، لكنه لا يُحسب قراءة.
 2. تحصل على 80% أو أكثر في الاختبار. المحاولات غير محدودة، وتظهر الإجابات الصحيحة بعد النجاح أو بعد المحاولة الثالثة. قد تضبط شركتك درجة أخرى، وستجدها مكتوبة قبل كل اختبار.
-3. تكتب ما جربته في عملك في 80 حرفًا على الأقل. اكتب ما حدث فعلًا دون أسماء عملاء أو بيانات سرية.
+3. تكتب في 80 حرفًا على الأقل ما جربته في عملك أو خطتك لتجربته. في العرض تركّب الخطة بأربع لمسات، ويمكنك إضافة النتيجة لاحقًا في صفحة الدرس. لا تكتب أسماء عملاء أو بيانات سرية.
 
 بعد 7 أيام و30 يومًا تظهر ثلاثة أسئلة قصيرة للمراجعة. لا تغيّر نتيجتها اكتمال الدرس.
+
+## الشهادات والتخصصات
+
+| الشهادة | متى تحصل عليها |
+|---|---|
+| شهادة إتمام مسار | بعد كل دروس المسار |
+| شهادة إتمام كورس | بعد الدروس المطلوبة واجتياز الاختبار النهائي |
+| شهادة تخصص مهني | بعد إتمام كل كورسات التخصص. تعرض كل كورس بدروسه وساعاته ونتيجته وتاريخه |
+| شهادة القيادة بالفيديو | بعد 20 درس فيديو و9 حالات والتحدي |
+
+تجدها كلها في **إنجازاتي وشهاداتي**. اختر لغة الشهادة، وأضف مكانًا للتوقيع إن أردت، ثم نزّلها PDF أو صورة أو اطبعها. اسمك يأتي من ملفك الشخصي. وقبل أن تكمل المتطلبات يظهر لك نموذج وما المتبقي.
+
+الشهادات داخلية وليست اعتمادًا مهنيًا أو جهة خارجية. في الوضع الشخصي هي سجل على جهازك لم يتحقق منه أحد. في وضع الفريق يصدرها خادم الشركة برقم ورمز تحقق.
+
+## مدينتك
+
+كل كورس مبنى يرتفع مع كل درس تكمله، وكل تخصص حي كامل. والنقاط تنقلك بين تسعة مستويات من «حجر الأساس» إلى «المدينة». كل هذا خاص بك، ولا يقارنك بأحد.
+
+## الفيديوهات
+
+136 فيديو قصيرًا من ناشرين معروفين، منها 40 بالعربية. صفِّها حسب الموضوع أو اللغة، أو شاهدها داخل الدرس نفسه. المشاهدة اختيارية ولا تدخل في الشهادات، ما عدا دروس «القيادة بالفيديو». تُفتح من يوتيوب بعد الضغط على «تشغيل» فقط.
 
 ## ماذا يوجد في كل صفحة؟
 
 | الصفحة | لماذا تفتحها |
 |---|---|
-| الرئيسية | الخطوة التالية، وما كُلفت به، وخطة هذا الأسبوع |
+| الرئيسية | الخطوة التالية، وأسبوعك، وكلمة اليوم، وشهادتك القادمة، وما كُلفت به |
 | تعلمي | كل ما بدأته أو حفظته أو أكملته |
-| الأكاديميات | 12 أكاديمية يمكن البحث والتصفية داخلها |
-| خطة التطوير | خطة من أسبوع حتى سنة، وأهدافك، والمسارات المهنية، والتأهيل، والإرشاد |
-| المهارات | مستواك وهدفك والدليل عليه |
+| الكورسات | 12 كورسًا و6 مسارات يمكن البحث والتصفية داخلها |
+| التخصصات المهنية | 7 تخصصات، كل منها مجموعة كورسات بشهادة كبيرة |
+| الفيديوهات | كل الفيديوهات في مكان واحد |
 | معمل التطبيق | مواقف حقيقية تتخذ فيها القرار وترى نتيجته |
-| مساحة الذكاء الاصطناعي | مكتبة أوامر، ومدقق يكتشف البيانات التي يجب ألا تخرج من الشركة |
+| الذكاء الاصطناعي | مكتبة أوامر، ومدقق يكتشف البيانات التي يجب ألا تخرج من الشركة |
 | مركز المعرفة | أدلة قصيرة ومصطلحات وقطاعات ومقالات الزملاء |
-| النماذج | محاضر واستفسارات وسجلات تملؤها وتنزلها |
-| مركز الابتكار | اقترح تحسينًا وتابع مرحلته |
+| إنجازاتي وشهاداتي | مستواك وشهاداتك وشاراتك |
+| المزيد ← خطة التطوير | خطة من أسبوع حتى سنة، وأهدافك، والمسارات المهنية، والتأهيل، والإرشاد |
+| المزيد ← المهارات | مستواك وهدفك والدليل عليه |
+| المزيد ← النماذج | محاضر واستفسارات وسجلات تملؤها وتنزلها |
+| المزيد ← مركز الابتكار | اقترح تحسينًا وتابع مرحلته |
 
-للوصول السريع اضغط `Ctrl` + `K` (أو `⌘` + `K`) واكتب أي كلمة بالعربية أو الإنجليزية.
+للوصول السريع اضغط `Ctrl` + `K` (أو `⌘` + `K`) واكتب أي كلمة أو سؤال بالعربية أو الإنجليزية، مثل «ما معنى RFI». إذا وُجدت إجابة قصيرة ظهرت أعلى النتائج.
+
+على الهاتف يوجد شريط أسفل الشاشة، والزر الأحمر فيه يكمل من حيث توقفت. ومن أعلى الصفحة توقف الأصوات القصيرة أو تشغلها.
 
 ## المهارات: رأيك ليس حكمًا
 
@@ -81,7 +116,15 @@
 
 **Start.** Choose a language, your department, your career stage and the time you have. Home shows one next step and says why it was chosen. In Team mode, sign in from the account menu and replace the temporary password.
 
-**A lesson is complete** after three steps in any order: confirm the reading, score 80% or more, and write at least 80 characters about what you tried at work. Attempts are unlimited. Right answers appear after a pass or after the third attempt. Your company can set another pass mark; every test shows it before you start. Three short review questions return after 7 and 30 days.
+**Play a lesson.** *Play the lesson* shows it as short screens: situation, idea, steps, try, check, apply. With *Start with the voice* the device reads each screen and moves on by itself until it is your turn. The gear changes voice and speed. A device without a voice for the language shows timed captions. The arrow keys turn the screens, `Esc` leaves, and the lesson continues later on the same screen. You can also open it as one page that begins with a summary of 30 seconds.
+
+**A lesson is complete** after three steps in any order, in the player or on the page: confirm the reading, score 80% or more, and write at least 80 characters about what you tried at work or plan to try. The player confirms the reading after all explaining screens; a jump to the questions is allowed but does not count as reading. Attempts are unlimited. Right answers appear after a pass or after the third attempt. Your company can set another pass mark; every test shows it before you start. Three short review questions return after 7 and 30 days.
+
+**Certificates.** A track certificate after all its lessons, a course certificate after the required lessons and the final test, and a large specialization certificate after all courses of the specialization. It lists every course with its lessons, hours, result and date. Choose the language, download PDF or picture, or print. They are internal: no accreditation and no professional licence. In personal mode nobody has verified them. In Team mode the company server issues them with a number and a verification code.
+
+**Your town.** Every course is a building that rises with your lessons. Points lead through nine levels. Only you see this.
+
+**Videos.** 136 short videos from known publishers, 40 of them in Arabic, by topic and language and inside the lessons. Watching is optional. Nothing loads from YouTube before you press Play.
 
 **Skills.** Your own rating, test results and practice are shown next to each other. Only a manager who saw your work, reviewed evidence or a confirmed certificate creates a verified level.
 
@@ -93,4 +136,4 @@
 
 **Shared computer.** Sign out and tick "This is a shared computer".
 
-**Shortcuts.** `Ctrl` + `K` (or `⌘` + `K`) finds lessons, prompts, templates and pages in both languages.
+**Shortcuts.** `Ctrl` + `K` (or `⌘` + `K`) finds lessons, videos, prompts, templates and pages in both languages, and answers short questions such as "what is an RFI".

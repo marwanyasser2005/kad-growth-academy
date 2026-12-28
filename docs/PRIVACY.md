@@ -9,9 +9,12 @@
 | Completed lessons, scores, dates | Browser | Also server | You, your manager, the head of your department, HR |
 | Text of an application inside a lesson | Browser | Also server | You. Others only if you share it as evidence |
 | Notes, reflections, drafts, self-ratings, filled templates, own prompts | Browser | Browser only | You |
+| Points, level, badges, word of the day, watched videos | Browser | Browser only | You |
+| Sound, speed and chosen voice | Browser | Browser only | You |
 | Goals and development plan | Browser | Server only while you share them | You and your manager |
 | Evidence that you share | – | Server | You, your manager, the head, HR |
-| Verified skills, reviews, certificates | – | Server | You, your manager, the head, HR |
+| Verified skills, reviews, external certificates | – | Server | You, your manager, the head, HR |
+| Certificates of the academy | Drawn on the device, not stored | Number, date and result on the server | You. Whoever has the number can check on the verification page that it is valid, and sees no name |
 | Mentoring notes | – | Server | The two people of the pair |
 | Articles, ideas | – | Server | The audience that the page names |
 | Name, work email, department, stage, manager | Browser (name and department only) | Server | Administrators, HR, your manager. Colleagues only if you appear in the directory by your own choice |
@@ -22,10 +25,15 @@
 
 - No advertising, tracking or external analytics.
 - No automatic decision about pay, promotion, discipline or dismissal, and no ranking of employees.
-- No contact with YouTube before somebody presses Play.
+- No contact with YouTube before somebody presses Play. The covers of videos are our own drawings for this reason.
+- No upload of a certificate. PNG and PDF are made on the device.
 - No calendar address unless the company allows it and the person creates one. It shows titles and dates to everybody who has it.
 - No email unless the company switches it on. An email names the notice, not its private content, and everybody can turn it off.
 - No message to an AI service unless the company has connected one and the person presses Send.
+
+## Reading a lesson aloud
+
+The voice belongs to the device or the browser. Some browsers create it on the servers of their maker; those receive the text of the lesson and nothing about the person from the academy. Lessons that the company wrote are read only by voices that work on the device. The academy never uses the microphone.
 
 ## Small groups
 

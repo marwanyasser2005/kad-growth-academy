@@ -2,6 +2,7 @@
 title: Build dependable trust || بناء ثقة يمكن الاعتماد عليها
 summary: Trust grows when expectations, ownership and recovery after a miss are visible. || تنمو الثقة عندما تكون التوقعات والمسؤولية وإصلاح التعثر واضحة.
 level: L1
+icon: heart-handshake
 skills: listening leading-people
 keys: reliability promise recovery ثقة التزام وعد
 video: P8ojeO9za84 Simon Sinek
@@ -74,6 +75,7 @@ refs: edmondson
 title: Give useful feedback || تقديم تغذية راجعة مفيدة
 summary: Describe the situation and behavior, explain its impact, then agree a next action. || صف الموقف والسلوك، واشرح الأثر، ثم اتفق على إجراء تالٍ.
 level: L2
+icon: message-square-heart
 skills: coaching
 keys: SBI feedback review comments ملاحظات تغذية راجعة مراجعة
 video: MmkTKE5B7Q4 Harvard Business Review
@@ -143,6 +145,7 @@ take: End with one step and a question. || اختم بخطوة واحدة وسؤ
 title: Work with disagreement || إدارة الاختلاف
 summary: Healthy conflict separates interests, evidence and constraints from personal judgment. || يفصل الخلاف الصحي بين المصالح والأدلة والقيود وبين الحكم الشخصي.
 level: L3
+icon: messages-square
 skills: collaboration
 pre: connect-listen
 keys: conflict disagreement architecture structure MEP خلاف تعارض
@@ -212,6 +215,7 @@ take: Safety and code are not negotiable. || السلامة والكود ليس�
 title: Listen to understand || الاستماع للفهم
 summary: Useful listening tests meaning, emotion and missing context before offering a response. || يختبر الاستماع المفيد المعنى والشعور والسياق الناقص قبل تقديم الرد.
 level: L1
+icon: ear
 skills: listening
 keys: active listening paraphrase client الاستماع الفعال الإنصات
 video: aDMtx5ivKK0 Harvard Business Review
@@ -285,6 +289,7 @@ take: Confirm in writing the same day. || أكد كتابةً في اليوم ن
 title: Write decision-ready updates || كتابة تحديثات تساعد على القرار
 summary: A strong update states status, evidence, risk, decision needed and next owner. || يذكر التحديث القوي الحالة والدليل والمخاطر والقرار المطلوب والمسؤول التالي.
 level: L1
+icon: send
 skills: communication
 keys: status update email report تحديث حالة تقرير رسالة
 goal: Put the status or decision in the first line || وضع الحالة أو القرار في السطر الأول
@@ -354,6 +359,7 @@ take: Say what happens if there is no answer. || وضّح ما يحدث إذا �
 title: Design useful meetings || تصميم اجتماعات مفيدة
 summary: A meeting needs a purpose, prepared inputs, decision method and recorded ownership. || يحتاج الاجتماع هدفًا ومدخلات معدة وطريقة قرار ومسؤولية مسجلة.
 level: L2
+icon: users-round
 skills: communication collaboration
 keys: agenda minutes coordination meeting اجتماع محضر جدول أعمال
 goal: Decide whether a meeting is needed || تحديد ما إذا كان الاجتماع ضروريًا
@@ -423,6 +429,7 @@ take: A meeting ends when the actions are read. || ينتهي الاجتماع �
 title: Present a recommendation || عرض توصية
 summary: A credible recommendation links the problem, options, criteria, evidence and explicit ask. || تربط التوصية الموثوقة المشكلة والبدائل والمعايير والدليل والطلب الواضح.
 level: L2
+icon: signpost
 skills: presenting
 keys: recommendation options presentation توصية بدائل عرض
 goal: Open with the recommendation and the decision || البدء بالتوصية والقرار المطلوب
@@ -490,6 +497,7 @@ take: Finish with one clear ask. || اختم بطلب واحد واضح.
 title: Negotiate interests || التفاوض حول المصالح
 summary: Good negotiation explores interests, constraints and alternatives before trading positions. || يستكشف التفاوض الجيد المصالح والقيود والبدائل قبل تبادل المواقف.
 level: L3
+icon: handshake
 skills: negotiation
 pre: connect-listen
 keys: negotiation BATNA fee deadline concession تفاوض تنازل أتعاب موعد
@@ -562,6 +570,7 @@ take: Know your alternative before you sit down. || اعرف بديلك قبل �
 title: Frame the problem || تعريف المشكلة
 summary: A useful problem statement names the gap, affected user, evidence and boundary. || تسمي صياغة المشكلة المفيدة الفجوة والمستفيد المتأثر والدليل والحدود.
 level: L1
+icon: frame
 skills: problem-solving
 keys: problem statement gap scope صياغة المشكلة فجوة
 goal: State a gap with a number and a target || صياغة فجوة برقم وهدف
@@ -632,6 +641,7 @@ refs: asq-rca
 title: Create real alternatives || ابتكار بدائل حقيقية
 summary: Decision quality improves when options differ meaningfully and include doing less or sequencing. || تتحسن جودة القرار عندما تختلف البدائل بوضوح وتشمل التقليل أو الترتيب المرحلي.
 level: L2
+icon: git-fork
 skills: problem-solving innovation
 pre: solve-frame
 keys: alternatives brainstorm creative بدائل عصف ذهني إبداع
@@ -703,6 +713,7 @@ take: "Do nothing" has a cost too. || «عدم التدخل» له تكلفة أ
 title: Use professional judgment || استخدام الحكم المهني
 summary: Judgment combines evidence, expertise, ethics and uncertainty without pretending certainty. || يجمع الحكم المهني بين الدليل والخبرة والأخلاق وعدم اليقين دون ادعاء اليقين.
 level: L4
+icon: gavel
 skills: problem-solving ethics-sustainability
 keys: judgment decision assumption risk قرار افتراض خبرة
 goal: Separate facts, assumptions and unknowns || الفصل بين الحقائق والافتراضات والمجهول
@@ -775,6 +786,7 @@ take: Ask before the edge of your competence. || اسأل قبل حدود كفا
 title: Choose priorities || اختيار الأولويات
 summary: Prioritization is an explicit choice about what receives attention now and what waits. || ترتيب الأولويات اختيار واضح لما ينال الانتباه الآن وما ينتظر.
 level: L1
+icon: list-ordered
 skills: self-management planning-control
 keys: priorities urgent important workload أولويات عاجل ضغط العمل
 goal: Choose work by effect, not by noise || اختيار العمل حسب أثره وليس حسب الضجيج
@@ -847,6 +859,7 @@ take: Finish before you start. || أنهِ قبل أن تبدأ.
 title: Learn deliberately || التعلم بصورة مقصودة
 summary: Development improves when a specific behavior is practiced, observed and reviewed in context. || يتحسن التطور عندما يُمارس سلوك محدد ويُلاحظ ويُراجع داخل سياقه.
 level: L1
+icon: graduation-cap
 skills: self-management
 keys: learning practice growth تعلم ممارسة تطوير
 goal: Link one skill to a real task and date || ربط مهارة واحدة بمهمة وموعد حقيقيين
@@ -915,6 +928,7 @@ take: Small and regular wins. || القليل المنتظم يفوز.
 title: Work under sustainable pressure || العمل تحت ضغط مستدام
 summary: Sustainable performance makes demand, capacity, recovery and escalation discussable. || يجعل الأداء المستدام الطلب والقدرة والتعافي والتصعيد قابلة للنقاش.
 level: L2
+icon: battery-charging
 skills: self-management
 keys: stress resilience deadline overtime ضغط مرونة إرهاق
 video: yN3FLEuMU10 Edraak
@@ -987,6 +1001,7 @@ take: Never drop the critical check. || لا تتخلَّ أبدًا عن الم
 title: Speak so people act || تحدّث بحيث يتصرف الناس
 summary: Lead with the point, use short sentences and finish with what you need. || ابدأ بالنقطة الأساسية واستخدم جملًا قصيرة واختم بما تحتاجه.
 level: L1
+icon: speech
 skills: communication
 keys: speaking verbal nonverbal voice body language confidence التحدث الصوت لغة الجسد الثقة التواصل اللفظي
 goal: Say the main point in the first two sentences || قول النقطة الأساسية في أول جملتين
@@ -1043,6 +1058,7 @@ take: A nod is not an agreement. || هز الرأس ليس اتفاقًا.
 title: Write emails that get answers || اكتب بريدًا يحصل على رد
 summary: One subject, one request and one date make an email easy to answer. || موضوع واحد وطلب واحد وموعد واحد تجعل الرد سهلًا.
 level: L1
+icon: mail-check
 skills: communication client-service
 keys: email writing professional subject line بريد إلكتروني كتابة رسمية عنوان الرسالة إيميل
 goal: Write a subject line that says what is needed || كتابة عنوان يوضح المطلوب
@@ -1101,6 +1117,7 @@ take: One email, one request. || بريد واحد لطلب واحد.
 title: Work well at a distance || العمل الجيد عن بُعد
 summary: Remote and hybrid work needs written decisions, agreed hours and fewer assumptions. || العمل عن بُعد والهجين يحتاج قرارات مكتوبة وساعات متفقًا عليها وافتراضات أقل.
 level: L2
+icon: laptop
 skills: digital-collaboration self-management
 keys: remote hybrid online meeting عمل عن بعد هجين اجتماع أونلاين زوم تيمز
 goal: Agree how the team reaches each other || الاتفاق على طريقة تواصل الفريق
@@ -1160,6 +1177,7 @@ take: Agree response times instead of guessing. || اتفقوا على أزمن�
 title: Present an idea with confidence || قدّم فكرتك بثقة
 summary: A good presentation answers one question for one audience, with one message per slide. || العرض الجيد يجيب عن سؤال واحد لجمهور واحد، برسالة واحدة في كل شريحة.
 level: L2
+icon: presentation
 skills: presenting communication
 pre: soft-speaking
 keys: presentation public speaking slides confidence عرض تقديمي إلقاء شرائح ثقة خطابة
@@ -1218,6 +1236,7 @@ take: Know the first and last minute. || احفظ أول وآخر دقيقة.
 title: Use stories to make ideas stay || استخدم القصة لتثبيت الفكرة
 summary: A short true story with a person, a problem and a change makes a technical point easy to remember. || قصة قصيرة حقيقية فيها شخص ومشكلة وتغيير تجعل النقطة الفنية سهلة التذكر.
 level: L3
+icon: book-open-text
 skills: presenting communication
 pre: soft-present
 keys: storytelling story example قصة سرد مثال تأثير
@@ -1274,6 +1293,7 @@ take: Say when an example is invented. || وضّح عندما يكون المث�
 title: Influence without authority || التأثير دون سلطة
 summary: You can move people you do not manage by linking your request to what they need. || يمكنك تحريك من لا تديرهم بربط طلبك بما يحتاجونه.
 level: L3
+icon: magnet
 skills: communication negotiation
 pre: connect-recommend
 keys: influence persuasion stakeholders cross functional تأثير إقناع أصحاب المصلحة تخصصات
@@ -1331,6 +1351,7 @@ take: Show the cost yourself. || اعرض التكلفة بنفسك.
 title: See the other side || انظر من الطرف الآخر
 summary: Empathy means understanding someone's situation well enough to respond usefully. || التعاطف يعني فهم موقف الشخص بما يكفي للرد بشكل مفيد.
 level: L2
+icon: heart
 skills: listening collaboration
 keys: empathy cultural awareness respect تعاطف ثقافة احترام اختلاف
 goal: Separate empathy from agreement || التمييز بين التعاطف والموافقة
@@ -1386,6 +1407,7 @@ take: Ask about culture instead of guessing. || اسأل عن الثقافة ب�
 title: Receive feedback and use it || استقبل الملاحظات واستفد منها
 summary: Listen, ask for an example, choose one change and show the result. || استمع واطلب مثالًا واختر تغييرًا واحدًا ثم أظهر النتيجة.
 level: L1
+icon: message-square-reply
 skills: self-management collaboration
 keys: receive feedback criticism learning استقبال الملاحظات نقد تعلم تطوير
 goal: Stay open when feedback feels hard || البقاء منفتحًا عندما تكون الملاحظة صعبة
@@ -1443,6 +1465,7 @@ take: Early feedback is cheap feedback. || الملاحظة المبكرة رخ�
 title: Say no and still help || قل «لا» وابقَ متعاونًا
 summary: Assertive people state facts, limits and options calmly, without attack or apology. || الشخص الحازم يذكر الحقائق والحدود والبدائل بهدوء دون هجوم أو اعتذار زائد.
 level: L2
+icon: hand
 skills: communication negotiation
 keys: assertiveness boundaries say no حزم حدود الرفض قول لا
 goal: Recognize passive, aggressive and assertive replies || التعرف على الرد السلبي والعدواني والحازم
@@ -1501,6 +1524,7 @@ take: One reason is enough. || سبب واحد يكفي.
 title: Professional conduct every day || السلوك المهني كل يوم
 summary: Punctuality, respect, discretion and honesty decide how people describe you when you are not there. || الالتزام بالمواعيد والاحترام والتكتم والأمانة تحدد كيف يصفك الناس في غيابك.
 level: L1
+icon: id-card
 skills: collaboration client-service
 keys: etiquette conduct respect punctuality إتيكيت سلوك مهني احترام مواعيد التزام
 goal: Behave professionally in meetings, on site and online || التصرف المهني في الاجتماعات والموقع والإنترنت
@@ -1559,6 +1583,7 @@ refs: kad-about
 title: Notice and manage your emotions || لاحظ مشاعرك وأدرها
 summary: Name what you feel, find the trigger and choose the reaction that helps your goal. || سمِّ ما تشعر به واعرف المحفز واختر رد الفعل الذي يخدم هدفك.
 level: L2
+icon: heart-pulse
 skills: self-management
 keys: emotional intelligence self awareness regulation ذكاء عاطفي وعي ذاتي ضبط النفس مشاعر
 goal: Name an emotion and its trigger || تسمية الشعور ومحفزه
@@ -1615,6 +1640,7 @@ take: Known triggers can be prepared. || المحفزات المعروفة يم�
 title: Protect your focus || احمِ تركيزك
 summary: Group small tasks, plan deep work and remove the interruptions you control. || اجمع المهام الصغيرة وخطط للعمل العميق وأزل المقاطعات التي تتحكم فيها.
 level: L1
+icon: focus
 skills: self-management
 pre: deliver-priorities
 keys: focus concentration time management distraction تركيز إدارة الوقت مقاطعات تنظيم اليوم
@@ -1673,6 +1699,7 @@ take: Write where you stopped. || اكتب أين توقفت.
 title: Own the result || تحمّل مسؤولية النتيجة
 summary: Ownership means you finish, tell people early and act before someone reminds you. || تحمل المسؤولية يعني أن تنهي وتبلغ مبكرًا وتتصرف قبل أن يذكرك أحد.
 level: L2
+icon: user-check
 skills: self-management collaboration
 keys: ownership accountability initiative مسؤولية مبادرة التزام مساءلة
 goal: Tell the difference between a task and a result || التمييز بين المهمة والنتيجة
@@ -1731,6 +1758,7 @@ take: Close the loop. || أغلق الدائرة.
 title: Think critically before you conclude || فكّر بشكل نقدي قبل الاستنتاج
 summary: Ask what is known, how it is known and what else could explain it. || اسأل عما هو معروف وكيف عُرف وما الذي قد يفسره غير ذلك.
 level: L3
+icon: brain
 skills: problem-solving
 pre: solve-frame
 keys: critical thinking creative thinking assumptions bias تفكير نقدي تفكير إبداعي افتراضات تحيز
@@ -1791,6 +1819,7 @@ take: Start with the cheapest check. || ابدأ بأرخص اختبار.
 title: What your voice, face and body say || ماذا يقول صوتك ووجهك وجسدك
 summary: People notice pauses, posture and tone before they judge your words. Use them on purpose and read them with care. || يلاحظ الناس الوقفات والوضعية ونبرة الصوت قبل الحكم على الكلام. استخدمها بقصد واقرأها بحذر.
 level: L1
+icon: smile
 skills: presenting communication
 keys: nonverbal communication body language voice tone eye contact gesture التواصل غير اللفظي لغة الجسد نبرة الصوت التواصل البصري إيماءة
 goal: Support your message with voice, pauses and posture || دعم رسالتك بالصوت والوقفات والوضعية

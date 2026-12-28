@@ -1,60 +1,61 @@
-import {daysBetween,esc,today} from "../core/dom.mjs";
-import {catalog,details,lessonCard,simulationCard,skill} from "../core/content.mjs";
-import {on} from "../core/kit.mjs";
-import {badgeFacts,badgeStatus} from "../core/badges.mjs";
-import {weekPlan} from "../core/recommend.mjs";
-import {T,academyState,count,dateText,isDone,isStarted,myDepartment,myStage,nDays,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,testPassed,timeText,tr,weekDays,weekMinutes} from "../core/store.mjs";
+import {esc,today} from "../core/dom.mjs";
+import {catalog,lessonCard,skill} from "../core/content.mjs";
+import {T,academyRecordReady,academyState,dateText,isDone,isStarted,myDepartment,myStage,nLessons,nMinutes,number,recommendations,reviewsDue,state,statuses,teamFacts,timeText,tr,weekDays,weekMinutes} from "../core/store.mjs";
 import {team} from "../core/team.mjs";
 import {notices} from "../core/notices.mjs";
 import {icon} from "../ui/icons.mjs";
-import {alert,bar,levelBar,linkButton,meta,row,rows,section,textLink} from "../ui/components.mjs";
-import {itemOf,kindTag,lessonCode,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
+import {alert,bar,levelBar,linkButton,row,rows,section,textLink} from "../ui/components.mjs";
+import {itemOf,kindTag,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
+import {bestSpecialization,courseCard,heightOf,lessonArt,lessonTile,ring,specCard,videoCard} from "../ui/cards.mjs";
+import {buildingSvg,town} from "../ui/iso.mjs";
+import {hueStyle} from "../ui/hues.mjs";
+import {nextAction,nextPath} from "../ui/next.mjs";
+import {dailyCard,fillDaily} from "../ui/daily.mjs";
+import {videoPicks} from "../ui/videos.mjs";
 
-// The one thing to do now: a late duty, a due review, the lesson in progress, then the best recommendation.
-export function nextAction(list=recommendations()){
-  const duty=list.find(i=>i.reasons.some(r=>r.code==="overdue"))||list.find(i=>i.kind==="mandatory"&&i.reasons.some(r=>r.code==="assigned"&&r.due&&daysBetween(today(),r.due)<=7));
-  if(duty)return {lesson:duty.lesson,why:reasonText(duty.reasons,1)};
-  const due=reviewsDue()[0];if(due)return {review:due,lesson:lessonCard(due.lesson),why:T(`${nDays(due.days)} have passed. Three questions keep it in your memory.`,`مضى على الدرس ${nDays(due.days)}. ثلاثة أسئلة تثبت ما تعلمته.`)};
-  const open=state.recent.find(r=>r.type==="lesson"&&lessonCard(r.id)&&isStarted(r.id)&&!isDone(r.id));
-  if(open)return {lesson:lessonCard(open.id),why:T("You started this lesson. Finish it while it is fresh.","بدأت هذا الدرس. أكمله وهو ما زال حاضرًا."),resume:true};
-  const first=list[0];return first?{lesson:first.lesson,why:reasonText(first.reasons,1)}:null;
-}
 const greeting=()=>{const h=new Date().getHours(),name=(team.user?.name||state.profile.name||"").trim().split(/\s+/)[0];const text=h<12?T("Good morning","صباح الخير"):h<17?T("Good afternoon","طاب يومك"):T("Good evening","مساء الخير");return name?`${text}${T(", ","، ")}${esc(name)}`:text;};
+// All courses as one town. A phone shows it in three streets.
+const myTown=()=>town(catalog.academies.map(a=>{const s=academyState(a),title=esc(tr(a.title));return {id:a.id,progress:heightOf(a),title,path:`/academies/${a.id}`,note:`${title}: ${T(`${number(s.done)} of ${nLessons(s.lessons)}`,`${number(s.done)} من ${nLessons(s.lessons)}`)}`};}),{columns:narrow()?4:6,label:T("Your town: every course is a building","مدينتك: كل كورس مبنى")});
+const narrow=()=>typeof innerWidth==="number"&&innerWidth<760;
 export const page={
   details:true,title:()=>T("Home","الرئيسية"),crumbs:()=>[[T("Home","الرئيسية")]],
   view(){
-    const list=recommendations(),act=nextAction(list),plan=weekPlan(list.filter(i=>i.lesson.id!==act?.lesson?.id||act?.review),Math.max(15,state.profile.weeklyGoal-(act?.lesson&&!act.review?act.lesson.minutes:0))),dept=myDepartment(),stage=myStage(),days=weekDays(),used=weekMinutes(),goal=state.profile.weeklyGoal;
-    const duties=teamFacts.assignments.filter(a=>a.status==="assigned"&&a.lesson).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),due=reviewsDue();
-    const gaps=stage||Object.keys(state.selfSkills).length?Object.values(statuses()).filter(s=>s.gap>0).sort((a,b)=>b.gap-a.gap||b.target-a.target).slice(0,3):[];
-    const started=Object.keys(state.unitProgress).some(isStarted),news=notices().filter(n=>!n.read&&n.type!=="review").slice(0,3);
-    const sim=pickSim(),active=catalog.academies.map(a=>[a,academyState(a)]).filter(([,s])=>s.done>0&&s.percent<100).sort((a,b)=>b[1].percent-a[1].percent).slice(0,3);
-    const recent=recentItems(8).filter(r=>r.id!==act?.lesson?.id).slice(0,3),badge=badgeStatus(badgeFacts({catalog,isDone,simulations:state.simulations,activity:state.activity,finals:id=>testPassed("final",id)})).filter(b=>!b.earned&&b.done>0).sort((a,b)=>b.percent-a.percent)[0];
-    return `<div class="page"><header class="page-head"><h1 tabindex="-1">${greeting()}</h1><p>${[dept&&esc(tr(dept.title)),stage&&esc(tr(stage.title)),dateText(today(),{weekday:"long",day:"numeric",month:"long"})].filter(Boolean).join(" · ")}</p></header>
-    ${act?.lesson?`<section class="next" aria-label="${T("Your next step","خطوتك التالية")}"><div><span class="kicker">${act.review?T("Review check","اختبار مراجعة"):act.resume?T("Continue","أكمل"):started?T("Your next step","خطوتك التالية"):T("Start here","ابدأ من هنا")}</span><h2>${esc(tr(act.lesson.title))}</h2><p>${act.why}</p>${meta(["clock",act.review?nMinutes(3):nMinutes(act.lesson.minutes)],["library",lessonCode(act.lesson)])}</div>${linkButton(act.review?`/test/review/${act.review.lesson}.${act.review.days}`:`/lesson/${act.lesson.id}`,act.resume?T("Continue lesson","أكمل الدرس"):act.review?T("Start review","ابدأ المراجعة"):T("Start lesson","ابدأ الدرس"),{after:"arrow-right"})}</section>`:alert("ok",T("You have completed every lesson.","أكملت كل الدروس."),T("Use the practice lab and the review checks to keep your skills fresh.","استخدم معمل التطبيق واختبارات المراجعة للحفاظ على مهاراتك."))}
+    const list=recommendations(),act=nextAction(list),dept=myDepartment(),stage=myStage(),days=weekDays(),used=weekMinutes(),goal=state.profile.weeklyGoal,rest=list.filter(i=>i.lesson.id!==act?.lesson?.id||act?.review).slice(0,narrow()?4:8);
+    const duties=teamFacts.assignments.filter(a=>a.status==="assigned"&&a.lesson).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),due=reviewsDue().slice(act?.review?1:0,3);
+    const gaps=stage||Object.keys(state.selfSkills).length?Object.values(statuses()).filter(s=>s.gap>0).sort((a,b)=>b.gap-a.gap||b.target-a.target).slice(0,3):[],news=notices().filter(n=>!n.read&&n.type!=="review").slice(0,3);
+    const recent=recentItems(8).filter(r=>r.id!==act?.lesson?.id).slice(0,4),active=catalog.academies.map(a=>[a,academyState(a)]).filter(([a,s])=>s.done>0&&!academyRecordReady(a)).sort((a,b)=>b[1].percent-a[1].percent),started=Object.keys(state.unitProgress).some(isStarted),spec=bestSpecialization(stage?.id,list.slice(0,20).map(i=>i.lesson.id)),floors=catalog.lessons.filter(l=>isDone(l.id)).length;
+    return `<div class="page home">
+    <section class="hero" aria-label="${T("Your next step","خطوتك التالية")}"><div class="hero-text"><h1 tabindex="-1">${greeting()}</h1>${dept||stage?`<p class="hero-role">${[dept&&esc(tr(dept.title)),stage&&esc(tr(stage.title))].filter(Boolean).join(" · ")}</p>`:""}<p class="hero-sub">${started?T(`${nLessons(floors)} done. Your town is growing.`,`أنهيت ${nLessons(floors)}، ومدينتك تكبر.`):T("Every lesson is a floor. Every course is a building. Start yours.","كل درس دور، وكل كورس مبنى. ابدأ مدينتك.")}</p>
+      ${act?.lesson?`<div class="hero-next hue" style="${hueStyle(act.lesson.academy)}">${lessonArt(act.lesson)}<div><span class="hero-kicker">${act.review?T("Quick review","مراجعة سريعة"):act.resume?T("Continue","أكمل"):started?T("Your next lesson","درسك التالي"):T("Start here","ابدأ من هنا")}</span><h2>${esc(tr(act.lesson.title))}</h2><p>${act.why}</p></div><div class="actions">${linkButton(nextPath(act),act.resume?T("Continue lesson","أكمل الدرس"):act.review?T("Start review","ابدأ المراجعة"):T("Start lesson","ابدأ الدرس"),{variant:"light big",icon:"play"})}<span class="hero-time">${icon("clock","s")}${act.review?nMinutes(3):nMinutes(act.lesson.minutes)}</span></div></div>`:`<div class="hero-next"><div><h2>${T("You have completed every lesson.","أكملت كل الدروس.")}</h2><p>${T("Keep your skills fresh in the practice lab.","حافظ على مهاراتك في معمل التطبيق.")}</p></div><div class="actions">${linkButton("/practice",T("Practice lab","معمل التطبيق"),{variant:"light big",icon:"flask-conical"})}</div></div>`}</div>
+      <div class="hero-town">${myTown()}</div></section>
+    ${duties.length?section(T("Assigned to you","مكلف به"),rows(duties.slice(0,5).map(a=>lessonRow(a.lesson,{reason:a.due?(a.due<today()?`<b style="color:var(--danger)">${T("Late since","متأخر منذ")} ${dateText(a.due)}</b>`:`${T("Due","الموعد")} ${dateText(a.due)}`):T("No due date","دون موعد"),end:kindTag("mandatory")}))),{actions:duties.length>5?textLink("/learning?tab=assigned",T("See all","عرض الكل")):""}):""}
+    <div class="today-row">
+      <section class="card week"><h2>${T("Your week","أسبوعك")}</h2><div class="week-body">${ring(Math.min(100,used/goal*100),T(`${nMinutes(used)} of ${nMinutes(goal)} this week`,`${nMinutes(used)} من ${nMinutes(goal)} هذا الأسبوع`),{size:104,text:number(used),small:T("min","دقيقة")})}<p>${used?used>=goal?T("Weekly goal reached. Well done.","حققت هدف الأسبوع. أحسنت."):T(`${nMinutes(goal-used)} left to your weekly goal`,`باقي ${nMinutes(goal-used)} على هدف الأسبوع`):T("Your first lesson starts this week’s count.","أول درس يبدأ عدّاد هذا الأسبوع.")}</p></div><div class="today" aria-hidden="true">${days.map(d=>`<div class="day ${d.minutes?"on":""} ${d.key===today()?"now":""}"><span>${d.date.toLocaleDateString(state.language==="ar"?"ar-EG":"en-GB",{weekday:"narrow"})}</span><b>${d.minutes?icon("check","s"):number(d.date.getDate())}</b></div>`).join("")}</div></section>
+      ${dailyCard()}
+      ${certificateCard(active)}
+    </div>
     ${!dept||!stage?alert("",T("Get suggestions that fit your role","احصل على اقتراحات تناسب دورك"),T("Tell us your department and career stage. It takes ten seconds.","حدد قسمك ومرحلتك المهنية. يستغرق الأمر عشر ثوانٍ."),{actions:linkButton("/profile",T("Complete my profile","أكمل ملفي"),{small:true})}):""}
-    <div class="split"><div class="stack l">
-    ${duties.length?section(T("Assigned to you","مكلف به"),rows(duties.slice(0,5).map(a=>lessonRow(a.lesson,{reason:a.due?(a.due<today()?`<b style="color:var(--danger)">${T("Late since","متأخر منذ")} ${dateText(a.due)}</b>`:`${T("Due","الموعد")} ${dateText(a.due)}`):T("No due date","دون موعد"),end:kindTag("mandatory")}))),{actions:duties.length>5?textLink("/learning",T("See all","عرض الكل")):""}):""}
-    ${section(T("This week","هذا الأسبوع"),rows([...(act?.lesson&&!act.review?[lessonRow(act.lesson.id,{number:1,reason:act.why})]:[]),...due.slice(act?.review?1:0,2).map(r=>row({path:`/test/review/${r.lesson}.${r.days}`,title:`${T("Review","مراجعة")}: ${esc(tr(lessonCard(r.lesson).title))}`,text:T("Three questions to remember it longer","ثلاثة أسئلة لتتذكره مدة أطول"),mark:icon("history","s"),end:nMinutes(3)})),...plan.items.map((i,n)=>lessonRow(i.lesson.id,{number:n+(act?.lesson&&!act.review?2:1),reason:reasonText(i.reasons,1)}))]),{text:T(`Chosen to fit your ${nMinutes(goal)} a week. Change it in your plan.`,`مختار ليناسب ${nMinutes(goal)} أسبوعيًا. يمكنك تعديله من خطتك.`),actions:textLink("/plan",T("My plan","خطتي"))})}
-    ${sim?section(T("Practice a real situation","تدرّب على موقف حقيقي"),rows([row({path:`/practice/sim/${sim.id}`,title:esc(tr(sim.title)),text:esc(tr(simulationCard(sim.id).summary)),mark:icon("flask-conical","s"),end:icon("chevron-right","s")})]),{actions:textLink("/practice",T("Practice lab","معمل التطبيق"))}):""}
-    ${active.length?section(T("Academies in progress","أكاديميات قيد التقدم"),rows(active.map(([a,s])=>row({path:`/academies/${a.id}`,title:esc(tr(a.title)),text:bar(s.percent,tr(a.title)),mark:esc(a.code),end:`<span class="num">${number(s.done)} / ${number(s.lessons)}</span>`})))):""}
-    </div><aside class="stack l">
-    <section class="card"><h2 style="font-size:var(--t-card)">${T("Your week","أسبوعك")}</h2><div class="today" aria-hidden="true">${days.map(d=>`<div class="day ${d.minutes?"on":""} ${d.key===today()?"now":""}"><span>${d.date.toLocaleDateString(state.language==="ar"?"ar-EG":"en-GB",{weekday:"narrow"})}</span><b>${d.minutes?icon("check","s"):number(d.date.getDate())}</b></div>`).join("")}</div><p class="small soft" style="margin-block:var(--s4) var(--s2)">${used?T(`${nMinutes(used)} of ${nMinutes(goal)}`,`${nMinutes(used)} من ${nMinutes(goal)}`):T("Your first lesson starts this week’s count.","أول درس يبدأ عدّاد هذا الأسبوع.")}</p>${bar(Math.min(100,used/goal*100),T("Weekly goal","الهدف الأسبوعي"))}</section>
+    ${due.length?section(T("Keep it in your memory","ثبّت ما تعلمته"),rows(due.map(r=>row({path:`/test/review/${r.lesson}.${r.days}`,title:esc(tr(lessonCard(r.lesson).title)),text:T("Three questions to remember it longer","ثلاثة أسئلة لتتذكره مدة أطول"),mark:icon("history","s"),end:nMinutes(3)})))):""}
+    ${section(T("Chosen for you","مختار لك"),`<div class="shelf">${rest.map(i=>lessonTile(i.lesson.id,{note:reasonText(i.reasons,1)})).join("")}</div>`,{actions:textLink("/plan",T("My plan","خطتي"))})}
+    ${section(T("Watch and learn","شاهد وتعلّم"),`<div class="shelf videos">${videoPicks(list,narrow()?4:8).map(videoCard).join("")}</div>`,{actions:textLink("/knowledge/videos",T("All videos","كل الفيديوهات"))})}
+    ${active.length?section(T("Buildings under construction","مبانٍ تحت الإنشاء"),`<div class="cgrid">${active.slice(0,3).map(([a,s])=>courseCard(a,{note:T(`${nLessons(s.lessons-s.done)} to go`,`باقي ${nLessons(s.lessons-s.done)}`)})).join("")}</div>`,{actions:textLink("/academies",T("All courses","كل الكورسات"))}):""}
+    ${spec?section(T("A specialization that fits you","تخصص مهني يناسبك"),specCard(spec,{big:true,badge:T("Large certificate","شهادة كبيرة")}),{actions:textLink("/specializations",T("All specializations","كل التخصصات"))}):""}
+    <div class="grid two">
+    ${gaps.length?`<section class="card"><div class="card-head"><h2 style="font-size:var(--t-card)">${T("Skills to strengthen","مهارات لتقويتها")}</h2>${textLink("/skills",T("All","الكل"))}</div><ul class="stack">${gaps.map(g=>`<li class="stack s"><a class="row-title" href="#/skills/${g.skill}">${esc(tr(skill(g.skill).title))}</a>${levelBar(g.working,g.target,tr(skill(g.skill).title))}</li>`).join("")}</ul></section>`:`<section class="card"><h2 style="font-size:var(--t-card)">${T("Skills to strengthen","مهارات لتقويتها")}</h2><p class="small soft">${T("Rate your skills once to see where to focus. Only you can see your own ratings.","قيّم مهاراتك مرة لتعرف أين تركز. لا يرى تقييمك الذاتي سواك.")}</p><p style="margin-block-start:var(--s3)">${linkButton("/skills",T("Rate my skills","قيّم مهاراتي"),{small:true})}</p></section>`}
     ${news.length?`<section class="card"><div class="card-head"><h2 style="font-size:var(--t-card)">${T("New for you","جديد لك")}</h2>${textLink("/notifications",T("All","الكل"))}</div><ul class="stack s">${news.map(n=>`<li><a href="#${esc(n.path)}" class="row-title">${esc(n.title)}</a><span class="row-text">${esc(n.text||"")}</span></li>`).join("")}</ul></section>`:""}
-    <section class="card"><div class="card-head"><h2 style="font-size:var(--t-card)">${T("Skills to strengthen","مهارات لتقويتها")}</h2>${textLink("/skills",T("All","الكل"))}</div>${gaps.length?`<ul class="stack">${gaps.map(g=>`<li class="stack s"><a class="row-title" href="#/skills/${g.skill}">${esc(tr(skill(g.skill).title))}</a>${levelBar(g.working,g.target,tr(skill(g.skill).title))}</li>`).join("")}</ul><p class="hint" style="margin-block-start:var(--s4)">${T("Black shows where you are, the red frame your target.","الأسود يوضح موقعك والإطار الأحمر هدفك.")}</p>`:`<p class="small soft">${T("Rate your skills once to see where to focus. Only you can see your own ratings.","قيّم مهاراتك مرة لتعرف أين تركز. لا يرى تقييمك الذاتي سواك.")}</p><p style="margin-block-start:var(--s3)">${linkButton("/skills",T("Rate my skills","قيّم مهاراتي"),{small:true})}</p>`}</section>
-    ${upcoming()}
-    ${recent.length?`<section class="card"><h2 style="font-size:var(--t-card);margin-block-end:var(--s3)">${T("Recently opened","فتحته مؤخرًا")}</h2><ul class="stack s">${recent.map(r=>{const x=itemOf(r);return `<li><a class="row-title" href="#${esc(x.path)}">${esc(x.title)}</a><span class="row-text tiny">${x.label}</span></li>`;}).join("")}</ul></section>`:""}
-    ${badge?`<section class="card"><div class="card-head"><h2 style="font-size:var(--t-card)">${T("Closest badge","أقرب شارة")}</h2>${textLink("/achievements",T("All","الكل"))}</div><p class="row-title">${esc(tr(badge.title))}</p><p class="small soft" style="margin-block-end:var(--s3)">${esc(tr(badge.rule))}</p><div class="progress-line">${bar(badge.percent,tr(badge.title))}<span>${number(badge.done)} / ${number(badge.total)}</span></div></section>`:""}
-    <section class="card"><h2 style="font-size:var(--t-card)">${T("Work faster with AI","اعمل أسرع مع الذكاء الاصطناعي")}</h2><p class="small soft">${T(`${number(details.prompts.length)} ready prompts for emails, minutes, RFIs and reports, each with checks and a data warning.`,`${number(details.prompts.length)} أمرًا جاهزًا للبريد والمحاضر والاستفسارات والتقارير، مع نقاط مراجعة وتنبيه للبيانات.`)}</p><div class="actions" style="margin-block-start:var(--s4)">${linkButton("/ai/prompts",T("Open the library","افتح المكتبة"),{small:true})}${linkButton("/ai/checker",T("Check a prompt","افحص أمرًا"),{small:true,variant:"quiet"})}</div></section>
-    </aside></div></div>`;
-  }
+    ${recent.length?`<section class="card"><h2 style="font-size:var(--t-card);margin-block-end:var(--s3)">${T("Recently opened","فتحته مؤخرًا")}</h2><ul class="stack s">${recent.map(r=>{const x=itemOf(r);return `<li class="recent"><span class="row-mark">${icon(x.icon,"s")}</span><span><a class="row-title" href="#${esc(x.path)}">${esc(x.title)}</a><span class="row-text">${x.label}</span></span></li>`;}).join("")}</ul></section>`:""}
+    ${upcoming()}</div></div>`;
+  },
+  after(){fillDaily();}
 };
+// The certificate that is closest, or the way to the first one.
+function certificateCard(active){
+  const [a,s]=active[0]||[];if(!a){const first=catalog.tracks.find(t=>t.lessons.length<=5)||catalog.tracks[0];return `<a class="card cert-card" href="#/tracks/${first.id}"><span class="cert-mini">${icon("award")}</span><div><h2>${T("Your first certificate","شهادتك الأولى")}</h2><p class="small soft">${T(`Five lessons away: ${esc(tr(first.title))}`,`على بُعد خمسة دروس: ${esc(tr(first.title))}`)}</p></div></a>`;}
+  return `<a class="card cert-card hue" style="${hueStyle(a.id)}" href="#/academies/${a.id}">${buildingSvg(a.id,{progress:heightOf(a),trees:false})}<div><h2>${T("Your next certificate","شهادتك القادمة")}</h2><p class="small soft">${esc(tr(a.title))}</p><div class="progress-line">${bar(s.percent,tr(a.title))}<span>${number(s.percent)}%</span></div></div></a>`;
+}
 // Workshops and company articles, in Team mode only.
 function upcoming(){
   const {workshops,articles}=teamFacts.highlights;if(!workshops.length&&!articles.length)return "";
   return `<section class="card stack">${workshops.length?`<div class="card-head" style="margin:0"><h2 style="font-size:var(--t-card)">${T("Coming up","قريبًا")}</h2>${textLink("/knowledge/workshops",T("All","الكل"))}</div><ul class="stack s">${workshops.slice(0,2).map(w=>`<li><a class="row-title" href="#/knowledge/workshops">${esc(w.title)}</a><span class="row-text tiny">${dateText(w.at,{weekday:"short",day:"numeric",month:"short"})} · ${timeText(w.at)}${w.registered?` · ${T("you are registered","أنت مسجل")}`:""}</span></li>`).join("")}</ul>`:""}
   ${articles.length?`<div class="card-head" style="margin:0"><h2 style="font-size:var(--t-card)">${T("New in the knowledge hub","جديد في مركز المعرفة")}</h2>${textLink("/knowledge",T("All","الكل"))}</div><ul class="stack s">${articles.slice(0,2).map(a=>`<li><a class="row-title" href="#/knowledge/article/${esc(a.id)}">${esc(a.title)}</a><span class="row-text tiny">${dateText(a.at)}</span></li>`).join("")}</ul>`:""}</section>`;
-}
-function pickSim(){
-  const open=catalog.simulations.filter(s=>!state.simulations[s.id]?.runs?.length);if(!open.length)return null;
-  const wanted=new Set([...(myDepartment()?.skills||[]),...state.plan.goals.map(g=>g.skill)]);return open.find(s=>s.skills.some(x=>wanted.has(x)))||open[0];
 }

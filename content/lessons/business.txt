@@ -2,6 +2,7 @@
 title: Improve internal service || تحسين الخدمة الداخلية
 summary: Internal service quality depends on clear demand, response standards and feedback across teams. || تعتمد جودة الخدمة الداخلية على طلب واضح ومعايير استجابة وتغذية راجعة بين الفرق.
 level: L3
+icon: concierge-bell
 skills: client-service process-improvement
 keys: internal service request HR finance IT خدمة داخلية طلبات دعم
 goal: Define "ready to use" with your internal customer || تعريف «جاهز للاستخدام» مع عميلك الداخلي
@@ -69,6 +70,7 @@ take: Right the first time beats fast twice. || الصحيح من أول مرة 
 title: Understand what the client needs || افهم ما يحتاجه العميل
 summary: Behind a request there is a decision, a fear and a user. Ask about all three. || خلف كل طلب قرار ومخاوف ومستخدم. اسأل عن الثلاثة.
 level: L2
+icon: user-search
 skills: client-service listening
 pre: connect-listen
 keys: client needs expectations consultative questions احتياجات العميل توقعات أسئلة استشارية
@@ -126,6 +128,7 @@ take: Agree how you will work together. || اتفقا على طريقة العم
 title: Turn a complaint into trust || حوّل الشكوى إلى ثقة
 summary: Listen, name the effect, solve what you can today and report back when it is done. || استمع واذكر الأثر وحل ما يمكن اليوم وعُد بالنتيجة.
 level: L2
+icon: message-circle-warning
 skills: client-service negotiation
 pre: soft-empathy
 keys: complaint difficult client service recovery شكوى عميل غاضب استعادة الثقة
@@ -181,6 +184,7 @@ take: Call back, even without being asked. || عاود الاتصال حتى د�
 title: Write proposals that win || اكتب عروضًا ناجحة
 summary: Answer the client's decision first, prove it with relevant evidence and state limits clearly. || أجب عن قرار العميل أولًا وأثبته بدليل مناسب ووضّح الحدود.
 level: L3
+icon: file-badge
 skills: commercial communication
 pre: biz-needs soft-email
 keys: proposal tender offer scope fee عرض فني مالي مناقصة نطاق أتعاب
@@ -236,6 +240,7 @@ take: Clear limits. || حدود واضحة.
 title: Commercial awareness || الوعي التجاري
 summary: Understand how the office earns money, what a decision costs and why cash matters. || افهم كيف يكسب المكتب وما تكلفة القرار ولماذا يهم التدفق النقدي.
 level: L3
+icon: hand-coins
 skills: commercial
 pre: deliver-scope
 keys: commercial awareness cost fee cash flow profit وعي تجاري تكلفة أرباح تدفق نقدي أتعاب
@@ -292,6 +297,7 @@ take: Rework is unpaid work. || إعادة العمل عمل غير مدفوع.
 title: Build professional relationships || بناء علاقات مهنية
 summary: Give first, stay in touch with a reason and keep every small promise. || قدّم أولًا وتواصل بسبب والتزم بكل وعد صغير.
 level: L2
+icon: contact-round
 skills: commercial communication
 keys: networking relationships business development events علاقات مهنية تواصل تطوير أعمال فعاليات
 goal: Start and continue a professional contact || بدء علاقة مهنية واستمرارها

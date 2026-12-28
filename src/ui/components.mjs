@@ -1,8 +1,10 @@
 // Building blocks. They return HTML strings; every value from a person or from content goes through esc().
 import {cls,esc} from "../core/dom.mjs";
-import {T,number,percent,state,tr} from "../core/store.mjs";
+import {T,number,percent,route,state,tr} from "../core/store.mjs";
 import {SCALE} from "../core/skills.mjs";
-import {icon} from "./icons.mjs";
+import {SPRITE,icon} from "./icons.mjs";
+import {plates} from "./iso.mjs";
+import {currentNav} from "./nav.mjs";
 
 export const LEVEL_NAMES={L1:["Foundation","تأسيسي"],L2:["Basic practice","تطبيق أساسي"],L3:["Working practice","ممارسة مستقلة"],L4:["Advanced","متقدم"],L5:["Strategic","استراتيجي"]};
 export const levelName=level=>T(...(LEVEL_NAMES[level]||["",""]));
@@ -24,13 +26,15 @@ export const empty=(name,title,text,actions="")=>`<div class="empty">${icon(name
 export const skeleton=(boxes=2)=>`<div class="skeleton" role="status"><i></i><i></i>${'<i class="box"></i>'.repeat(boxes)}<span class="sr">${T("Loading","جارٍ التحميل")}</span></div>`;
 // A link to the answer in Help that belongs to a page.
 export const helpLink=(id,label=T("How does this work?","كيف يعمل هذا؟"))=>`<a class="help-link" href="#/help?q=${id}">${icon("circle-help","s")}<span>${label}</span></a>`;
-export const pageHead=(title,text="",{actions="",above="",help=""}={})=>`<header class="${cls("page-head",actions&&"row-head")}"><div${actions?"":' class="stack s"'}>${above}<h1 tabindex="-1">${title}</h1>${text?`<p>${text}</p>`:""}${help?helpLink(help):""}</div>${actions?`<div class="actions">${actions}</div>`:""}</header>`;
+// The main page of a section shows its symbol as a small drawing in the colour of the section.
+const headArt=()=>{const item=currentNav();return item&&item[0]!=="/"&&route.path===item[0]?`<div class="page-art" aria-hidden="true">${plates(item[6],item[1],SPRITE)}</div>`:"";};
+export const pageHead=(title,text="",{actions="",above="",help=""}={})=>`<header class="${cls("page-head",actions&&"row-head",headArt()&&"has-art")}"><div${actions?"":' class="stack s"'}>${above}<h1 tabindex="-1">${title}</h1>${text?`<p>${text}</p>`:""}${help?helpLink(help):""}</div>${actions?`<div class="actions">${actions}</div>`:""}${headArt()}</header>`;
 export const section=(title,body,{text="",actions="",id="",level=2}={})=>`<section class="section"${id?` id="${id}"`:""}><header><h${level}>${title}</h${level}>${actions}${text?`<p>${text}</p>`:""}</header>${body}</section>`;
 export const tabs=(items,current,label)=>`<nav class="tabs" aria-label="${esc(label)}">${items.map(([path,text,n])=>`<a href="#${path}"${path===current?' aria-current="page"':""}>${text}${n===undefined?"":` <span class="n">${number(n)}</span>`}</a>`).join("")}</nav>`;
 export const chips=(items,current,name)=>`<div class="chips" role="group">${items.map(([value,text])=>`<button type="button" class="chip" data-action="${name}" data-value="${esc(value)}" aria-pressed="${value===current}">${text}</button>`).join("")}</div>`;
-export function row({path="",title,text="",end="",mark="",done=false,lead="",above="",attrs=""}){
+export function row({path="",title,text="",end="",mark="",done=false,lead="",above="",attrs="",hue=""}){
   const body=`${mark||lead?`${lead||`<span class="row-mark${done?" done":""}">${done?icon("check","s"):mark}</span>`}`:""}<div class="row-main">${path?`<a class="row-title cover" href="#${path}" ${attrs}>${title}</a>`:`<span class="row-title">${title}</span>`}${text?`<div class="row-text">${text}</div>`:""}${above?`<div class="above">${above}</div>`:""}</div>${end?`<div class="end">${end}</div>`:"<span></span>"}`;
-  return `<div class="row${mark||lead?" lead":""}">${body}</div>`;
+  return `<div class="row${mark||lead?" lead":""}${hue?" hue":""}"${hue?` style="${hue}"`:""}>${body}</div>`;
 }
 export const rows=list=>`<div class="rows">${list.join("")}</div>`;
 export const field=({id,label,hint="",error="",control,optional=false})=>`<div class="field"><label for="${id}">${label}${optional?` <span class="muted">(${T("optional","اختياري")})</span>`:""}</label>${hint?`<p class="hint" id="${id}-hint">${hint}</p>`:""}${control}<p class="field-error" id="${id}-error" role="alert">${error}</p></div>`;

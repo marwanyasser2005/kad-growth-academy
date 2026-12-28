@@ -4,9 +4,11 @@
 
 **Content.** Lessons, questions, simulations, prompts, templates and translations were written for this academy in its own words, with the help of AI tools, and checked by automated rules. No specialist of KAD has approved them yet. Sources are named in the lessons and in `content/sources.txt`. No text of a standard or of another course is copied.
 
-**Videos.** Twenty public YouTube videos are linked, not copied. They belong to their publishers. A link is no partnership or endorsement, and public viewing is not a licence for company training. Ask the publisher before formal use.
+**Videos.** 136 public YouTube videos are linked, not copied. Their covers are our own drawings, not pictures of the publishers. They belong to their publishers. A link is no partnership or endorsement, and public viewing is not a licence for company training. Ask the publisher before formal use.
 
-**Fonts.** Plus Jakarta Sans and IBM Plex Sans Arabic, both under the SIL Open Font License 1.1. The licence texts are in `src/styles/fonts` and in every build under `fonts/LICENSES.txt`.
+**Fonts.** Plus Jakarta Sans, Alexandria and IBM Plex Sans Arabic, all under the SIL Open Font License 1.1. The licence texts are in `src/styles/fonts` and in every build under `fonts/LICENSES.txt`.
+
+**Drawings and sounds.** The buildings, covers and certificates are drawn by the code of this project, and the short sounds are calculated in the browser. No picture or recording of others is used. The QR code follows the public standard ISO/IEC 18004.
 
 **Icons.** Lucide, ISC License, https://lucide.dev/license. Only the icons that the site uses are in `public/assets/icons.svg`.
 

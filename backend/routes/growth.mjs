@@ -23,6 +23,17 @@ export default function growth({one,all,run,transaction,audit,library,settings,d
     const required=academy.modules.filter(m=>m.id!=="advanced").flatMap(m=>m.lessons),done=new Set(all("SELECT unit_id FROM unit_progress WHERE user_id=? AND completed_at IS NOT NULL",userId).map(r=>r.unit_id)),final=one("SELECT MAX(percent) best,MAX(passed) passed FROM test_sessions WHERE user_id=? AND kind='final' AND ref=? AND submitted_at IS NOT NULL",userId,academy.id);
     return {missing:required.filter(l=>!done.has(l)).length,final:final?.best||0,passed:Boolean(final?.passed)};
   }
+  // What a certificate may stand for: a course ("soft"), a track ("track:lead") or a specialization ("spec:career-launch").
+  const tracks=new Map(library.base.tracks.map(t=>[t.id,t])),specs=new Map(library.base.specializations.map(s=>[s.id,s])),mean=list=>list.length?Math.round(list.reduce((a,b)=>a+b,0)/list.length):0;
+  function subject(ref){
+    const [kind,key]=ref.includes(":")?ref.split(":"):["course",ref],item=kind==="course"?library.academy(key):kind==="track"?tracks.get(key):kind==="spec"?specs.get(key):null;return item?{ref,kind,item,title:item.title}:null;
+  }
+  // The score, or null while something is still missing on the server.
+  function earned(userId,{kind,item}){
+    if(kind==="course"){const state=academyDone(userId,item);return state.missing||!state.passed?null:state.final;}
+    if(kind==="spec"){const list=item.courses.map(c=>library.academy(c)).map(a=>a&&academyDone(userId,a));return list.every(x=>x&&!x.missing&&x.passed)?mean(list.map(x=>x.final)):null;}
+    const done=new Map(all("SELECT unit_id,best_score FROM unit_progress WHERE user_id=? AND completed_at IS NOT NULL",userId).map(r=>[r.unit_id,r.best_score]));return item.lessons.every(l=>done.has(l))?mean(item.lessons.map(l=>done.get(l))):null;
+  }
   return [
     // ---- Onboarding ----
     ["GET","/api/onboarding",({session})=>{
@@ -79,12 +90,12 @@ export default function growth({one,all,run,transaction,audit,library,settings,d
     // ---- Records and external certificates ----
     ["GET","/api/achievements",({session})=>({body:{articles:one("SELECT COUNT(*) n FROM articles WHERE author_id=? AND status='published'",session.userId).n,evidence:one("SELECT COUNT(DISTINCT e.id) n FROM evidence e JOIN reviews r ON r.evidence_id=e.id WHERE e.user_id=? AND r.decision='acknowledged'",session.userId).n,mentoring:one("SELECT COUNT(*) n FROM mentor_sessions s JOIN mentorships m ON m.id=s.mentorship_id WHERE m.mentor_id=? AND s.at<? AND s.notes<>''",session.userId,now()).n,certificates:all("SELECT academy,code,issued_at issuedAt FROM certificates WHERE user_id=? AND revoked_at IS NULL",session.userId),certifications:all("SELECT id,name,issuer,issued_on issuedAt,expires_on expiresAt,link,skill,status FROM certifications WHERE user_id=? ORDER BY created_at DESC",session.userId)}})],
     ["POST","/api/certificates",({session,data})=>{
-      const academy=library.academy(String(data.academy||""));if(!academy)notFound();const own=one("SELECT code,issued_at issuedAt FROM certificates WHERE user_id=? AND academy=? AND revoked_at IS NULL",session.userId,academy.id);if(own)return {body:own};
-      const state=academyDone(session.userId,academy);if(state.missing||!state.passed)reject(409,"NOT_READY","The server has not recorded every lesson and the final test yet","لم يسجل الخادم كل الدروس والاختبار النهائي بعد");
-      const made={code:code(),issuedAt:now()};run("INSERT INTO certificates(id,user_id,academy,code,score,issued_at) VALUES(?,?,?,?,?,?)",id("certificate"),session.userId,academy.id,made.code,state.final,made.issuedAt);audit(session.userId,"certificate_issued","certificate",made.code,{academy:academy.id});return {status:201,body:made};
+      const what=subject(String(data.academy||""));if(!what)notFound();const own=one("SELECT code,issued_at issuedAt FROM certificates WHERE user_id=? AND academy=? AND revoked_at IS NULL",session.userId,what.ref);if(own)return {body:own};
+      const score=earned(session.userId,what);if(score===null)reject(409,"NOT_READY",what.kind==="track"?"The server has not recorded every lesson yet":"The server has not recorded every lesson and the final test yet",what.kind==="track"?"لم يسجل الخادم كل الدروس بعد":"لم يسجل الخادم كل الدروس والاختبار النهائي بعد");
+      const made={code:code(),issuedAt:now()};run("INSERT INTO certificates(id,user_id,academy,code,score,issued_at) VALUES(?,?,?,?,?,?)",id("certificate"),session.userId,what.ref,made.code,score,made.issuedAt);audit(session.userId,"certificate_issued","certificate",made.code,{academy:what.ref});return {status:201,body:made};
     }],
     // Open to everybody who holds the code. It never tells whose record it is.
-    ["GET","/api/verify/:code",({params})=>{const c=one("SELECT academy,issued_at,revoked_at FROM certificates WHERE code=?",clean(params.code,40).toUpperCase());return {body:c&&!c.revoked_at?{valid:true,academy:c.academy,title:library.academy(c.academy)?.title||null,issuedAt:c.issued_at}:{valid:false,revoked:Boolean(c?.revoked_at)}};},null,{public:true}],
+    ["GET","/api/verify/:code",({params})=>{const c=one("SELECT academy,issued_at,revoked_at FROM certificates WHERE code=?",clean(params.code,40).toUpperCase());return {body:c&&!c.revoked_at?{valid:true,academy:c.academy,kind:subject(c.academy)?.kind||"course",title:subject(c.academy)?.title||null,issuedAt:c.issued_at}:{valid:false,revoked:Boolean(c?.revoked_at)}};},null,{public:true}],
     ["POST","/api/certifications",({session,data})=>{const key=id("certification");run("INSERT INTO certifications(id,user_id,name,issuer,issued_on,expires_on,link,skill,created_at) VALUES(?,?,?,?,?,?,?,?,?)",key,session.userId,text(data.name,{min:3,max:160,en:"The name",ar:"الاسم"}),text(data.issuer,{min:2,max:160,en:"The issuer",ar:"الجهة"}),dateOnly(data.issuedAt,{required:true}),dateOnly(data.expiresAt),httpsLink(data.link),settings.skillIds.has(data.skill)?data.skill:"",now());if(session.user.manager_id)notify(session.user.manager_id,"certificate",`${session.user.name} added a certificate`,`أضاف ${session.user.name} شهادة`,{link:`/team/person/${session.userId}`});return {status:201,body:{id:key}};}],
     ["DELETE","/api/certifications/:id",({session,params})=>{if(!run("DELETE FROM certifications WHERE id=? AND user_id=?",params.id,session.userId).changes)notFound();return {body:{ok:true}};}]
   ];
