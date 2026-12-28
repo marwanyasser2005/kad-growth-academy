@@ -11,8 +11,8 @@
 | الفحص | 5.0.1 | الآن | ماذا يغطي |
 |---|---|---|---|
 | `npm run check` | ناجح | ناجح | الكود والاستيراد وكل المحتوى |
-| `npm test` | 220 | @UNIT@ من @UNIT@ | الصلاحيات لكل مسار ولكل دور، والأرقام المعروفة للتجربة، والاعتمادات، والترقية، والاستعادة |
-| `npm run test:e2e` | 62 | @E2E@ من @E2E@ | @PERSONAL@ للوضع الشخصي، و@TEAM@ لوضع الفريق، و@PAGES@ فحصًا شاملًا للصفحات |
+| `npm test` | 220 | 298 من 298 | الصلاحيات لكل مسار ولكل دور، والأرقام المعروفة للتجربة، والاعتمادات، والترقية، والاستعادة |
+| `npm run test:e2e` | 62 | 74 من 74 | 42 للوضع الشخصي، و17 لوضع الفريق، و15 فحصًا شاملًا للصفحات |
 | قواعد الوصولية الآلية (WCAG 2.2 AA) | لا مخالفات | لا مخالفات | اللغتان والمظهران والمقاسان، وصفحات أربعة أدوار |
 | التمرير الأفقي | لا يوجد | لا يوجد | 11 عرضًا من 320 إلى 1920 بكسل باللغتين |
 | تكبير 200% | لم يُقس | 36 صفحة تتسع | 18 صفحة باللغتين |
@@ -57,6 +57,7 @@
 | نص أبيض على الأحمر الداكن بتباين 4.25 | قراءة أصعب | 4.69، وفحص الوصولية |
 | خدمة الذكاء الاصطناعي كان يمكن أن تستخدم دروسًا لم تعتمدها كاد | إجابة من مصدر غير معتمد | اختبار في `mentor` |
 | اختبار متصفح للأسماء كان مكتوبًا بخطوة ناقصة ويفشل | تغطية غير حقيقية | أُصلح ويعمل |
+| اختبار التأهيل كان يفشل أحيانًا تحت الضغط لأنه يضغط ثم يعيد البحث عن الخانة | نتيجة غير ثابتة | يقارن العدد قبل الضغطة وبعدها، ونجح مع المجموعة كاملة |
 | اسم درس من الشركة كان يظهر دون تنظيف في صفحة الإعدادات | أمان | مراجعة الكود |
 | الخيار الصحيح في الحالات كان الأطول دائمًا | تخمين دون تفكير | أُعيدت كتابة 49 قرارًا، واختبار للطول |
 
@@ -81,4 +82,4 @@
 
 ---
 
-**In English.** All @UNIT@ unit and API tests and all @E2E@ browser scenarios pass, none is skipped. Speed equals 5.0.1. A database written by 5.0.1 upgrades without a lost row, and a restore drill passes. Open: approval of content, watching videos, real devices and browsers other than Chromium, a real Windows server, and every real external connection.
+**In English.** All 298 unit and API tests and all 74 browser scenarios pass, none is skipped. Speed equals 5.0.1. A database written by 5.0.1 upgrades without a lost row, and a restore drill passes. Open: approval of content, watching videos, real devices and browsers other than Chromium, a real Windows server, and every real external connection.
