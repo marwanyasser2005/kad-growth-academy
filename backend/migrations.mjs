@@ -173,6 +173,7 @@ export const MIGRATIONS=[
     CREATE TABLE workshop_actions(id TEXT PRIMARY KEY,workshop_id TEXT NOT NULL REFERENCES workshops(id) ON DELETE CASCADE,text TEXT NOT NULL,owner_id TEXT REFERENCES users(id) ON DELETE SET NULL,due_on TEXT NOT NULL DEFAULT '',done_at TEXT,created_at TEXT NOT NULL);
     CREATE TABLE workshop_feedback(workshop_id TEXT NOT NULL REFERENCES workshops(id) ON DELETE CASCADE,user_id ${user},score INTEGER NOT NULL CHECK(score BETWEEN 1 AND 5),text TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,PRIMARY KEY(workshop_id,user_id)) WITHOUT ROWID;
     CREATE TABLE article_feedback(article_id TEXT NOT NULL REFERENCES articles(id) ON DELETE CASCADE,user_id ${user},useful INTEGER NOT NULL,text TEXT NOT NULL DEFAULT '',created_at TEXT NOT NULL,PRIMARY KEY(article_id,user_id)) WITHOUT ROWID;
+    CREATE TABLE earlier_learning(user_id ${user},lesson TEXT NOT NULL,day TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(user_id,lesson)) WITHOUT ROWID;
     CREATE TABLE video_feedback(video_id TEXT NOT NULL,user_id ${user},rating INTEGER CHECK(rating BETWEEN 1 AND 5),broken INTEGER NOT NULL DEFAULT 0,text TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'open',created_at TEXT NOT NULL,PRIMARY KEY(video_id,user_id)) WITHOUT ROWID;`);
   }
 ];

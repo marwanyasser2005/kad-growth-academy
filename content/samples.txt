@@ -389,3 +389,21 @@ line: # Question || # السؤال
 line: How did you see it? What stood in the way? || كيف رأيت الأمر؟ وما الذي أعاقك؟
 line: # Agreement || # الاتفاق
 line: From [date] the list is signed before every issue. We look at it together on [date]. || من [التاريخ] تُوقّع القائمة قبل كل إصدار، ونراجع الأمر معًا في [التاريخ].
+=== technical-expert-video
+section: templates
+title: Plan for a short video by a colleague || خطة فيديو قصير من زميل
+use: Somebody in the company explains one thing better than any public video. || شخص في الشركة يشرح أمرًا أفضل من أي فيديو عام.
+stages: senior team-leader section-head support
+lesson: connect-meetings
+line: # One question || # سؤال واحد
+line: After [five] minutes people can [one action, for example check a door schedule]. || بعد [خمس] دقائق يستطيع المشاهد [فعل واحد، مثل مراجعة جدول أبواب].
+line: # Plan || # الخطة
+line: 20 seconds: the problem. 3 minutes: show it on an invented example. 1 minute: the usual mistake. 30 seconds: try it today. || 20 ثانية: المشكلة. 3 دقائق: عرض على مثال مؤلف. دقيقة: الخطأ الشائع. 30 ثانية: جرّبه اليوم.
+line: # On the screen || # على الشاشة
+line: Demo files only. No client names, prices, faces, emails or other open windows. || ملفات تجريبية فقط. دون أسماء عملاء أو أسعار أو وجوه أو بريد أو نوافذ أخرى مفتوحة.
+line: # Consent || # الموافقة
+line: [Speaker] agrees in writing to recording, place of storage and date of deletion: [date]. || يوافق [المتحدث] كتابيًا على التسجيل ومكان الحفظ وتاريخ الحذف: [التاريخ].
+line: # For everybody || # للجميع
+line: Captions in [Arabic or English], a text with the same content, clear sound, no important text smaller than [24 pt]. || ترجمة نصية [بالعربية أو الإنجليزية]، ونص بالمحتوى نفسه، وصوت واضح، ولا نص مهم أصغر من [24 نقطة].
+line: # Before publication || # قبل النشر
+line: Checked by a specialist: [name, date]. Approved for KAD: [name, date]. Next check: [date]. || راجعه متخصص: [الاسم، التاريخ]. اعتمده باسم كاد: [الاسم، التاريخ]. المراجعة القادمة: [التاريخ].
