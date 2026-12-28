@@ -1,5 +1,5 @@
 // The web server of Team mode: files, headers, limits and a clean stop.
-import test,{after,before} from "node:test";
+import test,{after,before,mock} from "node:test";
 import assert from "node:assert/strict";
 import {mkdtempSync,readdirSync,rmSync} from "node:fs";
 import {request} from "node:http";
@@ -24,7 +24,9 @@ test("files are compressed, cached and revalidated",async()=>{
   const head=await get("/","{}","HEAD");assert.equal(head.status,200);assert.equal(head.body.length,0);assert.match((await get("/api/health")).headers["cache-control"],/no-store/);
 });
 test("a flood from one address is slowed down",async()=>{
-  const s=await startTeam({dist});try{const guest=s.guest();let last=0;for(let i=0;i<16;i++)last=(await Promise.all(Array.from({length:100},()=>guest.get("/api/me")))).at(-1).status;assert.equal(last,429);}finally{await s.stop();}
+  // The clock stands just before a full minute, so that the flood runs over the change of the minute.
+  const s=await startTeam({dist}),guest=s.guest(),burst=async rounds=>{let last=0;for(let i=0;i<rounds;i++)last=(await Promise.all(Array.from({length:100},()=>guest.get("/api/me")))).at(-1).status;return last;};mock.timers.enable({apis:["Date"],now:Date.parse("2026-12-28T10:00:59.900Z")});
+  try{assert.equal(await burst(8),200);mock.timers.tick(200);assert.equal(await burst(8),429,"the change of the minute gives no second allowance");mock.timers.tick(60000);assert.equal(await burst(1),200,"a minute later the address may go on");}finally{mock.timers.reset();await s.stop();}
 });
 test("stopping waits for running work and then closes the database",async()=>{
   const s=await startTeam({dist}),route=s.team.api.routes.find(r=>r.pattern==="/api/health");let release,entered;const inside=new Promise(r=>{entered=r;});
