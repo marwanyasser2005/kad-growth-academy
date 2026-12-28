@@ -27,7 +27,7 @@ const PAGES={
   "/notifications":()=>import("./pages/notifications.mjs"),"/profile":()=>import("./pages/profile.mjs"),"/settings":()=>import("./pages/settings.mjs"),"/help":()=>import("./pages/help.mjs"),
   "/about":()=>import("./pages/about.mjs"),"/company":()=>import("./pages/company.mjs"),"/sources":()=>import("./pages/sources.mjs"),"/privacy":()=>import("./pages/privacy.mjs"),"/terms":()=>import("./pages/terms.mjs"),
   "/team":()=>import("./pages/team.mjs"),"/team/evidence":()=>import("./pages/evidence.mjs"),"/team/assign":()=>import("./pages/assign.mjs"),"/team/person/:id":()=>import("./pages/person.mjs"),
-  "/analytics":()=>import("./pages/analytics.mjs"),"/studio":()=>import("./pages/studio.mjs"),"/studio/approvals":()=>import("./pages/approvals.mjs"),"/studio/:kind/:id":()=>import("./pages/editor.mjs"),"/admin":()=>import("./pages/admin.mjs"),"/admin/:tab":()=>import("./pages/admin.mjs")
+  "/analytics":()=>import("./pages/analytics.mjs"),"/insights":()=>import("./pages/insights.mjs"),"/pilot":()=>import("./pages/pilot.mjs"),"/pilot/:id":()=>import("./pages/pilot.mjs"),"/studio":()=>import("./pages/studio.mjs"),"/studio/approvals":()=>import("./pages/approvals.mjs"),"/studio/:kind/:id":()=>import("./pages/editor.mjs"),"/admin":()=>import("./pages/admin.mjs"),"/admin/:tab":()=>import("./pages/admin.mjs")
 };
 const TABLE=Object.entries(PAGES).map(([pattern,load])=>({pattern,load,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 // Addresses from releases 1 to 3.

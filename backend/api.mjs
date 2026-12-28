@@ -15,6 +15,8 @@ import {createItems} from "./lib/items.mjs";
 import {createApprovals} from "./lib/approvals.mjs";
 import {createAssignments} from "./lib/assignments.mjs";
 import approvalRoutes from "./routes/approvals.mjs";
+import insightRoutes from "./routes/insights.mjs";
+import pilotRoutes from "./routes/pilots.mjs";
 import practiceRoutes from "./routes/practice.mjs";
 import calendarRoutes from "./routes/calendar.mjs";
 import authRoutes from "./routes/auth.mjs";
@@ -81,7 +83,7 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
   const items=createItems(library),approvals=createApprovals(database,{items,library}),assignments=createAssignments(database,{items,approvals,notify});
   const context={...database,library,settings,completion,gaps,items,approvals,assignments,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,isReviewer:userId=>Boolean(one(`SELECT 1 ok FROM users u WHERE u.active=1 AND ${REVIEWS}`,userId,userId,now().slice(0,10))),leads,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
-  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,approvalRoutes,practiceRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
+  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,approvalRoutes,practiceRoutes,insightRoutes,pilotRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 
   const handle=(req,url)=>{const arabic=/^ar\b/i.test(String(req.headers["accept-language"]||""));return inLanguage(arabic?"ar":"en",()=>answer(req,url,arabic));};

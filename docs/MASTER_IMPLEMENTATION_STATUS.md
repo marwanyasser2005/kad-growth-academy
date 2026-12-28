@@ -33,8 +33,8 @@ One durable tracker for the KAD ELEVATE master assignment. Update it at every ch
 | R51-FIRST | Keep "أول دور في الطريق…" and the Team request limit fix | both | Locally Verified | browser "first visit", `tests/server.test.mjs` | |
 | R51-ORG | Reviewer, acting reviewer, subdiscipline, second department, executive role, titles apart from permissions | team | Locally Verified | `tests/api-admin.test.mjs` | department names need KAD confirmation |
 | R51-IMP | Import with template, trial run and error report | team | Locally Verified | `tests/api-admin.test.mjs`, browser "administration" | |
-| R51-HOME | Home order and states | both | Not Started | | |
-| R51-STAGE | Building stages from assessment to occupancy | both | Not Started | | |
+| R51-HOME | Home order and states | both | Locally Verified | `src/pages/home.mjs`, browser "first visit", "individual plan", page sweeps |  |
+| R51-STAGE | Building stages from assessment to occupancy | both | Locally Verified | `src/core/building.mjs`, `tests/idp.test.mjs`, `/progress` |  |
 | R51-GOV | Draft → Under Review → Technically Reviewed → KAD Approved, revision-specific, gate for assignments | team | Locally Verified | `tests/api-approvals.test.mjs`, browser "only approved content can be required", `/studio/approvals` | KAD names reviewers and approves real content |
 | R51-VID | Video register, ratings, broken links, watch queue | both | Not Started | | |
 | R51-BRAND | Brand review sheet | docs | Not Started | | |
@@ -44,10 +44,10 @@ One durable tracker for the KAD ELEVATE master assignment. Update it at every ch
 | R52-CASES | Twelve bilingual cases with search, retry, saved results | both | Locally Verified (Personal) | `content/cases`, `tests/programs.test.mjs`, browser "case studies" | KAD specialist review of every case |
 | R52-FLAG | Case 12 across roles, two outcomes, decision log, team exercise | both | Locally Verified (Personal) | browser "flagship", `/lead/workshop/flagship` | review of the invented authority limits |
 | R52-RUB | Four-point handover rubric, second reviewer, no opportunity | team | Locally Verified | `tests/api-team.test.mjs`, browser "leadership work" |  |
-| R53-IDP | Individual development plan, adjustments with reason, history | both | Not Started | | |
+| R53-IDP | Individual development plan, adjustments with reason, history | both | Locally Verified | `tests/idp.test.mjs`, `tests/api-team.test.mjs`, browser "individual plan" |  |
 | R53-FLOW | Evidence → review → revision → verified → 30/60/90 | team | Locally Verified | `tests/api-team.test.mjs` (follow-ups, two reviewers, change of manager), browser "leadership work" |  |
-| R53-DASH | Employee, manager, HR and executive views, suppression, CSV, print | team | Not Started | | |
-| R53-PILOT | 90-day pilot template, targets, handover quality, six-month scorecard, external measures | team | Not Started | | |
+| R53-DASH | Employee, manager, HR and executive views, suppression, CSV, print | team | Locally Verified | `tests/api-insights.test.mjs`, browser "company view and pilot" |  |
+| R53-PILOT | 90-day pilot template, targets, handover quality, six-month scorecard, external measures | team | Locally Verified | `tests/pilot.test.mjs` (known numerators, edge days), `tests/api-insights.test.mjs`, browser "company view and pilot" | real people and real samples; decision by KAD |
 | R54-HUB | Twelve knowledge sections with samples, filters, expiry, feedback | both | Not Started | | |
 | R54-SHOP | Workshop to approved knowledge | team | Not Started | | |
 | R54-INT | Integrations audited, off by default, documented | team | Not Started | | |
