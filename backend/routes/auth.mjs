@@ -9,7 +9,7 @@ const WINDOW=15*60000,ACCOUNT_FAILURES=8,ADDRESS_FAILURES=100,RECOVERY_REQUESTS=
 // Both spellings, and which of them the person still has to write.
 export const accountNames=row=>{const {ar,en}=namesOf({name:row.name,ar:row.name_ar,en:row.name_en});return {ar,en};};
 export const userView=(row,roles)=>({id:row.id,email:row.email,name:personName(row),names:accountNames(row),title:row.title||"",roles:["employee",...roles.filter(r=>r!=="employee")],department:row.department||"",stage:row.stage||"",mustChangePassword:Boolean(row.must_change_password)});
-export default function auth({one,run,transaction,audit,limiter,cookie,address,rolesOf,csrfFor,oidc,delivery,log,release}){
+export default function auth({one,run,transaction,audit,limiter,cookie,address,rolesOf,csrfFor,oidc,delivery,log,release,environment}){
   // Compared against when the email is unknown, so the response time does not reveal which accounts exist.
   const decoy=hashPassword(token(24));
   const tooMany=()=>reject(429,"RATE_LIMIT","Too many attempts. Try again in 15 minutes","محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة");
@@ -20,7 +20,7 @@ export default function auth({one,run,transaction,audit,limiter,cookie,address,r
   }
   const signedIn=(raw,user)=>({body:{user:userView(user,rolesOf(user.id)),csrfToken:csrfFor(raw)},headers:{"Set-Cookie":cookie(raw,SESSION_HOURS*3600)}});
   return [
-    ["GET","/api/health",()=>{one("SELECT 1");return {body:{status:"ok",release,mode:"team",time:now(),sso:oidc?{label:oidc.label}:null,recovery:delivery.ready()}};},null,{public:true}],
+    ["GET","/api/health",()=>{one("SELECT 1");return {body:{status:"ok",release,mode:"team",...(environment&&environment!=="production"?{environment}:{}),time:now(),sso:oidc?{label:oidc.label}:null,recovery:delivery.ready()}};},null,{public:true}],
     ["POST","/api/auth/login",async({req,data})=>{
       const ip=address(req),email=clean(data.email,254).toLowerCase(),password=typeof data.password==="string"?data.password.slice(0,256):"",accountKey=`login:${ip}:${email}`,addressKey=`login:${ip}`;
       if(limiter.blocked(accountKey,ACCOUNT_FAILURES)||limiter.blocked(addressKey,ADDRESS_FAILURES))tooMany();

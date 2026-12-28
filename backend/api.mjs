@@ -37,7 +37,7 @@ import aiRoutes from "./routes/ai.mjs";
 export {ApiError};
 export const RELEASE="5.0",SESSION_HOURS=8,IDLE_MINUTES=30;
 
-export function createApi(database,{secureCookie=false,origin="",trustProxy=false,ai:aiConfig,oidc=null,delivery:deliveryConfig,deliveryDelay,log=()=>{}}={}){
+export function createApi(database,{secureCookie=false,origin="",trustProxy=false,ai:aiConfig,oidc=null,delivery:deliveryConfig,deliveryDelay,environment="",log=()=>{}}={}){
   const {one,all,run,transaction,audit}=database,limiter=createLimiter(),library=createLibrary(database),settings=createSettings(database,library);
   const cookie=(value,maxAge,name="kad_session")=>`${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=${name==="kad_session"?"Strict":"Lax"}; Max-Age=${maxAge}${secureCookie?"; Secure":""}`;
   const address=req=>{
@@ -83,7 +83,7 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
   const ai=createAi({...database,settings,config:aiConfig,log}),documents=createDocuments({...database,settings,ai,log});
   const completion=createCompletion(database,{library,settings}),gaps=createGaps(database,{library,settings});
   const items=createItems(library),approvals=createApprovals(database,{items,library}),assignments=createAssignments(database,{items,approvals,notify});
-  const context={...database,library,settings,completion,gaps,items,approvals,assignments,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,isReviewer:userId=>Boolean(one(`SELECT 1 ok FROM users u WHERE u.active=1 AND ${REVIEWS}`,userId,userId,now().slice(0,10))),leads,personView,nameOf,ai,documents,oidc,origin,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
+  const context={...database,library,settings,completion,gaps,items,approvals,assignments,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,isReviewer:userId=>Boolean(one(`SELECT 1 ok FROM users u WHERE u.active=1 AND ${REVIEWS}`,userId,userId,now().slice(0,10))),leads,personView,nameOf,ai,documents,oidc,origin,environment,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
   const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,workshopRoutes,videoRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,approvalRoutes,practiceRoutes,insightRoutes,pilotRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));

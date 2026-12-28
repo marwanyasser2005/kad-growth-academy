@@ -40,7 +40,7 @@ function mergeServerProgress(rows){
 }
 function applyMe(me){
   team.user=me.user;team.csrf=me.csrfToken;team.permissions=me.permissions||[];team.features=me.features||{};team.company=me.company||null;team.expired=false;team.offline=false;team.data={...team.data,...me};
-  teamFacts.active=true;teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];teamFacts.highlights=me.highlights||{workshops:[],articles:[]};teamFacts.mail=me.preferences?.mail||"important";
+  teamFacts.active=true;teamFacts.environment=me.environment||"";teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];teamFacts.highlights=me.highlights||{workshops:[],articles:[]};teamFacts.mail=me.preferences?.mail||"important";
   teamFacts.assignments=(me.assignments||[]).map(a=>({id:a.id,lesson:lessonCard(a.unit_id)?a.unit_id:"",due:a.due_at||"",by:a.assigned_by,status:a.status,at:a.created_at,kind:a.kind||"mandatory",hold:Boolean(a.hold),reason:a.reason||"",...(a.title?{title:a.title,path:a.path}:{})}));teamFacts.approvals=me.approvals||{};teamFacts.agreed=me.agreedTargets||[];
   serverNotices.items=(me.notifications||[]).map(n=>({id:n.id,type:n.kind,title:n.title,text:n.body,path:n.link||"/",at:n.created_at,read:Boolean(n.read_at)}));
   applyDepartments(me.departments);setRules(me.testRules);
@@ -75,7 +75,7 @@ export async function connect(){
 }
 function clearTeam(){
   Object.assign(team,{user:null,permissions:[],data:null,csrf:"",expired:false,features:{},company:null});serverNotices.items=[];setRules();
-  Object.assign(teamFacts,{active:false,assignments:[],approvals:{},agreed:[],records:[],companyTargets:null,company:null,highlights:{workshops:[],articles:[]}});
+  Object.assign(teamFacts,{active:false,environment:"",assignments:[],approvals:{},agreed:[],records:[],companyTargets:null,company:null,highlights:{workshops:[],articles:[]}});
 }
 export async function signIn(email,password){
   const result=await request("POST","/auth/login",{email,password});team.csrf=result.csrfToken;team.user=result.user;await refreshTeam();await flushQueue();

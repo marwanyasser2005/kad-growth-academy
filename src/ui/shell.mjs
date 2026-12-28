@@ -1,6 +1,6 @@
 // The frame around every page: side navigation, header, mobile navigation and footer.
 import {cls,esc} from "../core/dom.mjs";
-import {T,nPoints,number,state,totalPoints,tr} from "../core/store.mjs";
+import {T,nPoints,number,state,teamFacts,totalPoints,tr} from "../core/store.mjs";
 import {levelOf} from "../core/levels.mjs";
 import {soundOn} from "../core/device.mjs";
 import {can,team} from "../core/team.mjs";
@@ -48,8 +48,11 @@ export const footer=()=>`<span>© 2026 KADesigns · ${T("Internal learning platf
 export function banner(){
   if(team.offline)return `<div class="banner" role="status">${icon("cloud-off")}<span>${T("The team service cannot be reached. You can keep learning; your work is sent when the connection returns.","تعذر الوصول إلى خدمة الفريق. يمكنك متابعة التعلم وسيُرسل عملك عند عودة الاتصال.")}</span><button type="button" class="link" data-action="team-retry">${T("Try again","إعادة المحاولة")}</button></div>`;
   if(team.expired)return `<div class="banner" role="status">${icon("clock-alert")}<span>${T("Your session has ended. Sign in to send your latest work.","انتهت جلستك. سجّل الدخول لإرسال آخر أعمالك.")}</span><a class="link" href="#/signin">${T("Sign in","تسجيل الدخول")}</a></div>`;
+  if(teamFacts.environment)return `<div class="banner" role="status">${icon("flask-conical")}<span>${testText()}</span></div>`;
   return "";
 }
+// A test installation says so on every page.
+export const testText=()=>T("Test installation. Do not enter real people or projects here.","نسخة تجربة. لا تُدخل هنا أشخاصًا أو مشروعات حقيقية.");
 export function shell(content,trail){
   return `<a class="skip" href="#main" data-action="skip">${T("Skip to content","انتقل إلى المحتوى")}</a>
   <div class="${cls("app",state.prefs.sidebar==="mini"&&"mini")}"><div class="side" id="side">${sidebar()}</div><div class="scrim" data-action="close-menu"></div>

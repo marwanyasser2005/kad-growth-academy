@@ -3,7 +3,7 @@ import {TESTS,answered,passFor,pickQuestions,testLessons} from "../../src/core/a
 import {clean,isObject,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 import {userView} from "./auth.mjs";
 
-export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer,reviewed}){
+export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer,reviewed,environment}){
   const lessonId=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف");
   const progress=(userId,unit)=>one("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=? AND unit_id=?",userId,unit);
   function testsOf(userId){
@@ -32,7 +32,7 @@ export default function learning({one,all,run,transaction,audit,library,settings
     ["GET","/api/me",({session,arabic})=>{
       if(!session)return {body:{user:null}};
       const user=session.user,locked=Boolean(user.must_change_password),uid=session.userId,extra=locked?{academies:[],lessons:[]}:library.additions();
-      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:[...session.permissions,...(isReviewer(uid)?["review"]:[])],features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
+      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),environment:environment==="production"?"":environment||"",permissions:locked?[]:[...session.permissions,...(isReviewer(uid)?["review"]:[])],features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
         preferences:one("SELECT language,mail FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
         ...(locked?{progress:[],assignments:[],notifications:[],skillRecords:[],tests:{},content:[],academies:[]}:{
           skillTargets:settings.targetsFor(user.stage),agreedTargets:all("SELECT p.skill,p.level,p.reason,p.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM plan_targets p JOIN users u ON u.id=p.by_user WHERE p.user_id=? ORDER BY p.created_at,p.rowid",uid),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),

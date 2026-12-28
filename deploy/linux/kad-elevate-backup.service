@@ -1,0 +1,20 @@
+# /etc/systemd/system/kad-elevate-backup.service   Started once a day by kad-elevate-backup.timer
+[Unit]
+Description=Backup of KAD ELEVATE Academy
+
+[Service]
+Type=oneshot
+User=kad-elevate
+Group=kad-elevate
+WorkingDirectory=/opt/kad-elevate
+EnvironmentFile=/etc/kad-elevate/production.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning backend/backup.mjs --keep 30
+# Fails, and shows in "systemctl --failed", if the service or the backup needs a look.
+ExecStartPost=/usr/bin/node backend/status.mjs
+StateDirectory=kad-elevate
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

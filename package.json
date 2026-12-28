@@ -19,6 +19,8 @@
     "team:bootstrap": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/bootstrap.mjs",
     "team:backup": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/backup.mjs",
     "team:restore": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/restore.mjs",
+    "team:drill": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/drill.mjs",
+    "team:status": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/status.mjs",
     "team:demo": "node --disable-warning=ExperimentalWarning backend/demo.mjs",
     "verify:sources": "node scripts/verify-resources.mjs"
   },

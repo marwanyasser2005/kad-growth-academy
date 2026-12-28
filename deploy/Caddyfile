@@ -1,0 +1,14 @@
+# HTTPS in front of the academy. Keep one of the two blocks.
+
+# 1. A name that is public in DNS. Caddy gets the certificate by itself.
+academy.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+# 2. Only inside the office or the VPN. Caddy makes its own certificate. Install its root certificate on the
+#    computers once ("caddy trust", or through the group policies of the company).
+# academy.kad.internal {
+# 	tls internal
+# 	reverse_proxy 127.0.0.1:3000
+# }
