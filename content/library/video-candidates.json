@@ -1,66 +1,10 @@
 {
  "ar": [
   {
-   "youtubeId": "GjCI5zIHaUE",
-   "topic": {
-    "en": "Time management or life management?",
-    "ar": "إدارة الوقت أم إدارة الحياة؟"
-   },
-   "status": "draft"
-  },
-  {
-   "youtubeId": "A7jnSmlL9ow",
-   "topic": {
-    "en": "Where does our time go?",
-    "ar": "على ماذا نقضي وقتنا؟"
-   },
-   "status": "draft"
-  },
-  {
-   "youtubeId": "g4n6kWaA6_s",
-   "topic": {
-    "en": "What is a project?",
-    "ar": "ما هو المشروع؟"
-   },
-   "status": "draft"
-  },
-  {
    "youtubeId": "lG8u3MQhi3Y",
    "topic": {
     "en": "What is project management?",
     "ar": "ما هي إدارة المشاريع؟"
-   },
-   "status": "draft"
-  },
-  {
-   "youtubeId": "7ZAP4UggsjE",
-   "topic": {
-    "en": "Team concept and work-team types",
-    "ar": "مفهوم الفريق وأنواع فرق العمل"
-   },
-   "status": "draft"
-  },
-  {
-   "youtubeId": "byUbSHzgxB8",
-   "topic": {
-    "en": "Difficult personalities in teams",
-    "ar": "الشخصيات الصعبة داخل الفريق"
-   },
-   "status": "draft"
-  },
-  {
-   "youtubeId": "dEh1tW9VLGc",
-   "topic": {
-    "en": "High-performing team examples",
-    "ar": "أمثلة على فرق عمل عالية الكفاءة"
-   },
-   "status": "draft"
-  },
-  {
-   "youtubeId": "ltMIpsV6Fao",
-   "topic": {
-    "en": "Team problems and meeting management",
-    "ar": "مشاكل فرق العمل وإدارة الاجتماعات"
    },
    "status": "draft"
   },
@@ -74,14 +18,6 @@
   }
  ],
  "en": [
-  {
-   "youtubeId": "FbtHJm8vFpE",
-   "topic": {
-    "en": "How to disagree with someone more powerful",
-    "ar": "كيف تعترض على من هو أعلى سلطة؟"
-   },
-   "status": "draft"
-  },
   {
    "youtubeId": "jhtwqK3iOV8",
    "topic": {

@@ -10,7 +10,7 @@ import {activityMarkup} from "../ui/activity.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {SPRITE,icon} from "../ui/icons.mjs";
 import {plates} from "../ui/iso.mjs";
-import {LANG,clipsOf} from "../ui/videos.mjs";
+import {lessonVideos,openVideo,videoButtons} from "../ui/videos.mjs";
 import {alert,button,closeDialog,external,field,fieldError,helpLink,input,levelName,linkButton,openDialog,row,rows,tag,textarea,textLink,ticks,toast} from "../ui/components.mjs";
 import {lessonCode,lessonRow,markButton,skillName} from "../ui/learning.mjs";
 import {questionMarkup,setAnswers,startOrder} from "../ui/questions.mjs";
@@ -29,7 +29,7 @@ export const page={
   load:({id})=>loadLesson(id),
   view({id},l){
     if(!l)return missing();lesson=l;const p=progressOf(id),m=moduleOf(l),order=m.academy.modules.flatMap(x=>x.lessons),at=order.indexOf(id),next=order[at+1],previous=order[at-1],dept=myDepartment(),lens=lensFor(l,dept),refs=(l.refs||[]).map(r=>details.sources.find(s=>s.id===r)).filter(Boolean),pre=(l.pre||[]).filter(x=>!isDone(x));
-    const clips=[...(l.video?[{id:l.video.youtubeId,title:l.title,source:l.video.source,language:""}]:[]),...clipsOf(l.id).map(c=>({id:c.youtubeId,title:c.title,source:c.source,language:c.language}))];
+    const clips=lessonVideos(l);
     return `<div class="page hue" style="${hueStyle(l.academy)}"><header class="lesson-hero"><div class="lesson-hero-text"><span class="hero-kicker">${esc(tr(m.academy.title))} · <bdi>${esc(lessonCode(l))}</bdi>${l.team?` · ${T("Company content","محتوى الشركة")}`:""}</span><h1 tabindex="-1">${esc(tr(l.title))}</h1><p>${esc(tr(l.summary))}</p>
       <div class="meta"><span>${icon("clock")}${nMinutes(l.minutes)}</span><span>${icon("gauge")}${levelName(l.level)}</span><span>${icon("target")}<a href="#/skills/${l.skills[0]}">${skillName(l.skills[0])}</a></span>${isDone(id)?`<span>${icon("circle-check")}${T("Completed","مكتمل")}</span>`:p.bestScore||p.readConfirmed?`<span>${icon("circle-dot")}${T("In progress","قيد التقدم")}</span>`:""}</div>
       <div class="actions">${linkButton(`/play/${id}`,isDone(id)?T("Play again","شغّل الدرس من جديد"):T("Play the lesson","شغّل الدرس"),{variant:"light big",icon:"play"})}${markButton("lesson",id,false)}</div></div><div class="lesson-hero-art">${plates(l.academy,l.icon||"book-open",SPRITE)}</div></header>
@@ -39,7 +39,7 @@ export const page={
     ${l.review==="specialist"?alert("warn",T("General guidance, waiting for specialist review","إرشاد عام بانتظار مراجعة متخصص"),T("A KAD specialist should confirm this lesson against company practice, contracts and local codes before it is used as a standard.","يجب أن يؤكد متخصص من كاد هذا الدرس مقابل ممارسات الشركة والعقود والأكواد المحلية قبل اعتماده كمعيار.")):""}
     ${l.tool?alert("",T("About the tools in this lesson","عن الأدوات في هذا الدرس"),T(`Examples mention ${esc(l.tool)}. Ask IT which tools your company provides. The method works with similar tools, too.`,`تذكر الأمثلة ${esc(l.tool)}. اسأل تقنية المعلومات عن الأدوات المتاحة في شركتك. والطريقة تنطبق على أدوات مشابهة أيضًا.`)):""}
     <section id="read"><h2>${T("What you will be able to do","ما ستستطيع فعله")}</h2>${ticks(l.goals)}</section>
-    ${clips.length?`<section id="watch"><h2>${clips.length>1?T("Watch","شاهد"):T("Watch: optional video","شاهد: فيديو اختياري")}</h2><div class="play-videos" id="video-slot">${clips.map((v,i)=>`<div class="play-video" id="clip-${i}"><button type="button" data-action="play-video" data-value="${esc(v.id)}" data-i="${i}" data-title="${esc(tr(v.title))}"><span class="vcard-play">${icon("play")}</span><span><b>${esc(tr(v.title))}</b><small><bdi>${esc(v.source)}</bdi>${v.language?` · ${LANG()[v.language]}`:""}</small></span></button></div>`).join("")}</div><p class="small soft" style="margin-block-start:var(--s2)">${T("Loads from YouTube only after you press Play. It does not affect your progress.","يُحمّل من يوتيوب بعد الضغط على «تشغيل» فقط، ولا يؤثر في تقدمك.")}</p></section>`:""}
+    ${clips.length?`<section id="watch"><h2>${clips.length>1?T("Watch","شاهد"):T("Watch: optional video","شاهد: فيديو اختياري")}</h2>${videoButtons(clips,"lesson-video")}<p class="small soft" style="margin-block-start:var(--s2)">${T("Loads from YouTube only after you press Play. It does not affect your progress.","يُحمّل من يوتيوب بعد الضغط على «تشغيل» فقط، ولا يؤثر في تقدمك.")}</p></section>`:""}
     <section><h2>${T("Why it matters","لماذا هو مهم")}</h2><p class="prose">${esc(tr(l.why))}</p>${lens?`<div class="why-line"><b>${T("In your department","في قسمك")}:</b> ${esc(tr(lens))}</div>`:""}</section>
     <section class="case"><h2>${T("A situation you may know","موقف قد تعرفه")}</h2><p class="prose">${esc(tr(l.case))}</p></section>
     <section><h2>${T("The idea","الفكرة")}</h2>${l.learn?.length?`<div class="prose" style="margin-block-end:var(--s5)">${l.learn.map(x=>`<p>${esc(tr(x))}</p>`).join("")}</div>`:""}${l.ideas?.length?`<ul class="ideas">${l.ideas.map(x=>`<li>${icon("arrow-right","s")}<span>${esc(tr(x))}</span></li>`).join("")}</ul>`:""}</section>
@@ -89,7 +89,7 @@ const saveDraft=persistSoon;
 on({
   "click jump":el=>{const t=document.getElementById(el.dataset.value);t?.scrollIntoView({behavior:state.reducedMotion?"auto":"smooth",block:"start"});const h=t?.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true});}},
   "click confirm-read":()=>{confirmRead(lesson.id);toast(T("Reading confirmed.","تم تأكيد القراءة."));return refresh({focus:"#activity h2"});},
-  "click play-video":el=>{document.getElementById(`clip-${el.dataset.i}`).innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(el.dataset.value)}?autoplay=1&rel=0" title="${esc(el.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="small">${external(`https://www.youtube.com/watch?v=${encodeURIComponent(el.dataset.value)}`,T("Open on YouTube","افتح على يوتيوب"))}</p>`;},
+  "click lesson-video":openVideo,
   "submit lesson-check":async form=>{
     const l=lesson,answers=draft(l.id).answers??={};
     for(const q of l.check)if(q.type==="order"&&!answers[q.id])answers[q.id]=startOrder(q,`${seed(l.id)}`);

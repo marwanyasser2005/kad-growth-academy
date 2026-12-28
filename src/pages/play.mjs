@@ -11,7 +11,7 @@ import {T,isDone,myDepartment,nMinutes,nPoints,number,outOf,passMark,persist,pro
 import {activityMarkup} from "../ui/activity.mjs";
 import {heightOf,ring} from "../ui/cards.mjs";
 import {celebrateAwards,confetti} from "../ui/celebrate.mjs";
-import {button,external,iconButton,linkButton,openDialog,skeleton,toast} from "../ui/components.mjs";
+import {button,iconButton,linkButton,openDialog,skeleton,toast} from "../ui/components.mjs";
 import {hue,hueStyle} from "../ui/hues.mjs";
 import {SPRITE,icon} from "../ui/icons.mjs";
 import {buildingSvg,built,layers,plates,stairsSvg} from "../ui/iso.mjs";
@@ -19,7 +19,7 @@ import {nextAction,nextPath} from "../ui/next.mjs";
 import {questionMarkup,setAnswers,startOrder} from "../ui/questions.mjs";
 import {play} from "../ui/sound.mjs";
 import {sentences,speak,stopSpeaking,voiceFor,voicesFor,voicesReady} from "../ui/speech.mjs";
-import {LANG,clipsOf} from "../ui/videos.mjs";
+import {lessonVideos,openVideo,videoButtons} from "../ui/videos.mjs";
 import {missing} from "./missing.mjs";
 
 const PARTS=()=>[["start",T("Situation","الموقف")],["idea",T("Idea","الفكرة")],["steps",T("Steps","الخطوات")],["try",T("Try it","جرّب")],["check",T("Check","اختبر")],["apply",T("Apply","طبّق")]];
@@ -31,7 +31,7 @@ const SIGN=()=>[T("I get a clear answer or decision faster","أحصل على ر�
 let l=null,screens=[],run=null;
 const key=()=>`play:${l.id}`,draft=()=>state.unitDrafts[l.id]??={},seed=()=>`${l.id}:${progressOf(l.id).attempts?.length||0}`,course=()=>academy(l.academy);
 const statements=()=>shuffled([...l.tips.map(x=>({x,good:true})),...l.mistakes.map(x=>({x,good:false}))],`${l.id}:judge`);
-const videos=()=>[...(l.video?[{id:l.video.youtubeId,title:l.title,source:l.video.source,language:""}]:[]),...clipsOf(l.id).map(c=>({id:c.youtubeId,title:c.title,source:c.source,language:c.language}))].slice(0,3);
+const videos=()=>lessonVideos(l).slice(0,3);
 function build(){
   return [{id:"cover",part:"start"},{id:"case",part:"start"},{id:"guess",part:"start",wait:true},{id:"why",part:"idea"},...(l.learn||[]).map((_,i)=>({id:`learn${i}`,kind:"learn",i,part:"idea"})),...(l.ideas?.length?[{id:"ideas",part:"idea",count:l.ideas.length}]:[]),
     {id:"steps",part:"steps",count:l.steps.length},{id:"judge",part:"steps",count:statements().length,wait:true},...(l.ai?[{id:"ai",part:"steps",count:7}]:[]),...(videos().length?[{id:"video",part:"try",wait:true}]:[]),{id:"activity",part:"try",wait:true},
@@ -103,7 +103,7 @@ const SCREENS={
     const rows=AI(),at=Math.min(run.shown,7)-1,[k,,label]=rows[at];
     return `${head({en:"Before you use AI for this",ar:"قبل استخدام الذكاء الاصطناعي هنا"},T("Rules of use","قواعد الاستخدام"),at===0)}<div class="ai-tiles" role="tablist">${rows.map(([,i,t],n)=>`<button type="button" role="tab" id="ai-tab-${n}" aria-selected="${n===at}" aria-controls="ai-panel" data-action="play-reveal" data-value="${n+1}">${icon(i)}<span>${t}</span></button>`).join("")}</div><div class="play-note" id="ai-panel" role="tabpanel" aria-labelledby="ai-tab-${at}"><b data-say>${label}.</b> ${said(l.ai[k])}</div>`;
   },
-  video:()=>`${head({en:"Watch it if you like",ar:"شاهد إن أحببت"},T("Optional video","فيديو اختياري"),false)}<div class="play-videos">${videos().map((v,i)=>`<div class="play-video" id="play-video-${i}"><button type="button" data-action="play-video" data-value="${i}"><span class="vcard-play">${icon("play")}</span><span><b>${esc(tr(v.title))}</b><small><bdi>${esc(v.source)}</bdi>${v.language?` · ${LANG()[v.language]}`:""}</small></span></button></div>`).join("")}</div><p class="small soft">${T("It loads from YouTube only after you press Play, and does not affect your progress.","يُحمّل من يوتيوب بعد الضغط على «تشغيل» فقط، ولا يؤثر في تقدمك.")}</p>`,
+  video:()=>`${head({en:"Watch it if you like",ar:"شاهد إن أحببت"},T("Optional video","فيديو اختياري"),false)}${videoButtons(videos(),"play-video")}<p class="small soft">${T("It loads from YouTube only after you press Play, and does not affect your progress.","يُحمّل من يوتيوب بعد الضغط على «تشغيل» فقط، ولا يؤثر في تقدمك.")}</p>`,
   activity:()=>`${head({en:"Your turn",ar:"دورك الآن"},T("Try it yourself","جرّب بنفسك"),false)}${activityMarkup(l)}`,
   question:s=>`<h2 id="play-h" class="sr" tabindex="-1">${T("Question","سؤال")} ${outOf(s.i+1,l.check.length)}</h2>${questionMarkup(l.check[s.i],s.i,{answer:draft().answers?.[l.check[s.i].id],seed:seed(),scope:"play"})}`,
   result(){
@@ -197,7 +197,7 @@ on({
   "click play-guess":el=>{if(run.guess)return;run.guess=el.dataset.value;play(run.guess==="strong"?"right":"wrong");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>document.querySelector(".play-card .play-note")?.scrollIntoView({block:"nearest",behavior:"smooth"}));},
   "click play-judge":el=>{const at=Math.min(run.shown,screen().count)-1;if(run.judged[at]!==undefined)return;const v=el.dataset.value==="true";run.judged[at]=v;play(v===statements()[at].good?"right":"wrong");stopSpeaking();return redraw({focus:'[data-action="play-next"]',fields:false});},
   "click play-reveal":el=>{run.shown=Number(el.dataset.value);return redraw({fields:false});},
-  "click play-video":el=>{const v=videos()[Number(el.dataset.value)];if(run.show){run.show=false;stopSpeaking();}document.getElementById(`play-video-${el.dataset.value}`).innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(tr(v.title))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="small">${external(`https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`,T("Open on YouTube","افتح على يوتيوب"))}</p>`;},
+  "click play-video":el=>{if(run.show){run.show=false;stopSpeaking();}openVideo(el);},
   "click play-again":()=>{delete state.unitDrafts[l.id]?.answers;run.result=null;persist();return go(where("q0"));},
   "click play-plan":el=>{const {name,value}=el.dataset,v=Number(value);run.plan[name]=run.plan[name]===v?-1:v;play("step");return redraw({fields:false});},"click play-edit":()=>{run.edit=true;return redraw({focus:"#play-h",fields:false});},
   "input play-own":el=>{run.plan.own=el.value.slice(0,600);const note=document.getElementById("plan-text"),text=planText();if(note){note.textContent=text;note.classList.toggle("is-empty",!text);}}

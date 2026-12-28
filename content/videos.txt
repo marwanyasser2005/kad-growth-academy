@@ -1,0 +1,1068 @@
+// Videos that belong to lessons. They are links to YouTube: nothing is copied, and nothing loads before somebody presses Play.
+// Title, publisher and length of every one were looked up on YouTube on the day in "checked". "watch" is our own hint for the viewer.
+// lessons: the first one gives the course and the symbol. A new video needs a known publisher and a lesson that it really helps.
+=== ten-ways-conversation
+youtube: R1vskiVDwl4
+source: TED || TED
+language: en
+length: 11:45
+checked: 2026-12-28
+lessons: connect-listen soft-empathy
+title: 10 ways to have a better conversation || 10 طرق لمحادثة أفضل
+watch: Which two of the ten rules do you break most often? || أي قاعدتين من العشر تكسرهما أكثر من غيرهما؟
+watch: Pick one rule for your next site or client call. || اختر قاعدة واحدة لمكالمتك القادمة مع الموقع أو العميل.
+=== speak-so-people-listen
+youtube: eIho2S0ZahI
+source: TED || TED
+language: en
+length: 9:59
+checked: 2026-12-28
+lessons: soft-speaking soft-nonverbal
+title: How to speak so that people want to listen || كيف تتحدث بحيث يريد الناس الاستماع
+watch: Notice how pace, pitch and silence change the same sentence. || لاحظ كيف تغيّر السرعة والنبرة والصمت الجملة نفسها.
+watch: Record one minute of yourself and listen for one of these habits. || سجّل دقيقة من كلامك وابحث فيها عن إحدى هذه العادات.
+=== better-emails
+youtube: 1XctnF7C74s
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 7:01
+checked: 2026-12-28
+lessons: soft-email connect-updates
+title: 8 email etiquette tips for work || 8 نصائح لكتابة بريد عمل أفضل
+watch: Compare the tips with the last three emails you sent. || قارن النصائح بآخر ثلاث رسائل أرسلتها.
+watch: What would a busy manager read first in your email? || ماذا سيقرأ مدير مشغول أولًا في رسالتك؟
+=== bad-meetings
+youtube: F6Qo8IDsVNg
+source: TED || TED
+language: en
+length: 6:45
+checked: 2026-12-28
+lessons: connect-meetings
+title: How to save the world from bad meetings || كيف تنقذ العالم من الاجتماعات السيئة
+watch: Which question belongs before you accept an invitation? || ما السؤال الذي يسبق قبول دعوة الاجتماع؟
+watch: Try it once with a meeting that has no agenda. || جرّبها مرة مع اجتماع بلا جدول أعمال.
+=== hybrid-work
+youtube: 40TumEHQk8A
+source: TED || TED
+language: en
+length: 4:12
+checked: 2026-12-28
+lessons: soft-remote
+title: 4 ways to make hybrid work better for everyone || 4 طرق تجعل العمل الهجين أفضل للجميع
+watch: Which of the four ways helps colleagues who are not in the room? || أي الطرق الأربع تساعد زملاءك الذين ليسوا في الغرفة؟
+=== fear-of-speaking
+youtube: l4phk22YaNU
+source: Edraak || إدراك
+language: ar
+length: 2:40
+checked: 2026-12-28
+lessons: soft-present
+title: Dealing with nerves before you speak in public || كيف تتعامل مع القلق والتوتر من التحدث أمام الناس؟
+watch: Write down one technique to use before your next presentation. || اكتب أسلوبًا واحدًا تستخدمه قبل عرضك القادم.
+=== secret-public-speaking
+youtube: -FOCpMAww28
+source: TED || TED
+language: en
+length: 7:57
+checked: 2026-12-28
+lessons: soft-present
+title: TED's secret to great public speaking || سر العروض الناجحة في TED
+watch: Can you say the one idea of your next presentation in one sentence? || هل تستطيع قول فكرة عرضك القادم في جملة واحدة؟
+watch: Which words of your field does the audience not know? || ما كلمات تخصصك التي لا يعرفها الجمهور؟
+=== great-communicators
+youtube: 1nYFpuc2Umk
+source: TEDx Talks || TEDx Talks
+language: en
+length: 18:12
+checked: 2026-12-28
+lessons: soft-story
+title: The common structure of great presentations || البنية المشتركة للعروض العظيمة
+watch: Watch how the talk moves between what is and what could be. || راقب الانتقال بين ما هو قائم وما يمكن أن يكون.
+watch: Draw this line for your last project presentation. || ارسم هذا الخط لآخر عرض مشروع قدمته.
+=== get-people-to-listen
+youtube: 7AS94R-7YCs
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 10:12
+checked: 2026-12-28
+lessons: soft-influence
+title: How to get people to listen to you || كيف تجعل الناس يستمعون إليك
+watch: Which advice works when you have no authority over the other person? || أي نصيحة تنفع عندما لا تملك سلطة على الطرف الآخر؟
+=== from-no-to-yes
+youtube: Hc6yi_FtoNo
+source: TED || TED
+language: en
+length: 19:16
+checked: 2026-12-28
+lessons: connect-negotiate
+title: The walk from "no" to "yes" || الطريق من «لا» إلى «نعم»
+watch: What is the third side in a conflict between a client and a contractor? || من هو الطرف الثالث في خلاف بين عميل ومقاول؟
+watch: Name the interest behind one demand you heard this week. || اذكر المصلحة وراء طلب سمعته هذا الأسبوع.
+=== empathy
+youtube: 1Evwgu369Jw
+source: Royal Society of Arts || Royal Society of Arts
+language: en
+length: 2:53
+checked: 2026-12-28
+lessons: soft-empathy
+title: Brené Brown on empathy || برينيه براون عن التعاطف
+watch: What is the difference between empathy and sympathy here? || ما الفرق هنا بين التعاطف والشفقة؟
+watch: Which sentence would you stop using after this? || ما الجملة التي ستتوقف عن قولها بعد هذا الفيديو؟
+=== great-feedback
+youtube: wtl5UrrgU8c
+source: TED || TED
+language: en
+length: 5:02
+checked: 2026-12-28
+lessons: lead-feedback
+title: The secret to giving great feedback || سر تقديم ملاحظات رائعة
+watch: Write down the four steps and prepare one real message with them. || اكتب الخطوات الأربع وجهّز بها رسالة حقيقية.
+=== learn-from-feedback
+youtube: FQNbaKkYk_Q
+source: TEDx Talks || TEDx Talks
+language: en
+length: 19:29
+checked: 2026-12-28
+lessons: soft-receive-feedback
+title: How to use others' feedback to learn and grow || كيف تستفيد من ملاحظات الآخرين لتتعلم
+watch: Which kind of feedback do you find hardest to hear, and why? || أي نوع من الملاحظات يصعب عليك سماعه، ولماذا؟
+=== speak-up-for-yourself
+youtube: MEDgtjpycYg
+source: TED || TED
+language: en
+length: 15:09
+checked: 2026-12-28
+lessons: soft-assertive
+title: How to speak up for yourself || كيف تتحدث عن حقك
+watch: What widens the range of what you may say? || ما الذي يوسّع مساحة ما تستطيع قوله؟
+watch: Think of one request you have been putting off. || فكّر في طلب واحد تؤجله منذ فترة.
+=== disagree-with-power
+youtube: FbtHJm8vFpE
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 7:16
+checked: 2026-12-28
+lessons: soft-assertive lead-conflict
+title: How to disagree with someone more powerful || كيف تعترض على من هو أعلى سلطة منك
+watch: Listen for the sentence that asks for permission to disagree. || انتبه للجملة التي تستأذن قبل الاعتراض.
+watch: How would you use it with a project director? || كيف تستخدمها مع مدير مشروع؟
+=== difficult-people-team
+youtube: byUbSHzgxB8
+source: Edraak || إدراك
+language: ar
+length: 5:31
+checked: 2026-12-28
+lessons: lead-conflict
+title: Difficult personalities in a team || التعامل مع الشخصيات الصعبة في الفريق
+watch: Describe the behavior, not the person. Try it with an example from the video. || صف السلوك وليس الشخص. جرّب ذلك مع مثال من الفيديو.
+=== understand-feelings
+youtube: hL1MjPhdGVc
+source: Edraak || إدراك
+language: ar
+length: 5:44
+checked: 2026-12-28
+lessons: soft-emotions
+title: Understanding feelings || فهم المشاعر
+watch: Name what you felt in your last tense meeting with one exact word. || سمِّ ما شعرت به في آخر اجتماع متوتر بكلمة دقيقة واحدة.
+=== emotional-courage
+youtube: NDQ1Mi5I4rg
+source: TED || TED
+language: en
+length: 16:49
+checked: 2026-12-28
+lessons: soft-emotions
+title: The gift and power of emotional courage || قوة الشجاعة العاطفية
+watch: What does it mean that feelings are data and not orders? || ماذا يعني أن المشاعر معلومات وليست أوامر؟
+=== where-time-goes
+youtube: A7jnSmlL9ow
+source: Edraak || إدراك
+language: ar
+length: 2:52
+checked: 2026-12-28
+lessons: deliver-priorities soft-focus
+title: Where does our time go? || على ماذا نقضي وقتنا؟
+watch: Write down how you spent yesterday before you watch. || اكتب كيف قضيت أمس قبل أن تشاهد.
+=== time-like-machines
+youtube: iDbdXTMnOmE
+source: TED-Ed || TED-Ed
+language: en
+length: 5:10
+checked: 2026-12-28
+lessons: deliver-priorities
+title: How to manage your time more effectively, according to machines || كيف تدير وقتك بفاعلية كما تفعل الآلات
+watch: What do computers do when tasks pile up faster than they can sort them? || ماذا تفعل الحواسيب عندما تتراكم المهام أسرع من ترتيبها؟
+watch: Which small tasks could you answer in one batch? || ما المهام الصغيرة التي يمكنك إنجازها دفعة واحدة؟
+=== work-at-work
+youtube: 5XD2kNopsUs
+source: TED || TED
+language: en
+length: 17:21
+checked: 2026-12-28
+lessons: soft-focus
+title: Why work doesn't happen at work || لماذا لا ننجز العمل في مكان العمل
+watch: Count the interruptions of one morning. || عدّ المقاطعات في صباح واحد.
+watch: Which of the three suggestions could your team try for a week? || أي الاقتراحات الثلاثة يستطيع فريقك تجربتها أسبوعًا؟
+=== manage-time-or-life
+youtube: GjCI5zIHaUE
+source: Edraak || إدراك
+language: ar
+length: 3:15
+checked: 2026-12-28
+lessons: adapt-pressure deliver-priorities
+title: Managing time or managing life? || إدارة وقت أم إدارة حياة؟
+watch: What do you want more time for? Answer before you watch. || لماذا تريد وقتًا أكثر؟ أجب قبل المشاهدة.
+=== stress-your-friend
+youtube: RcGyVTAoXEU
+source: TED || TED
+language: en
+length: 14:29
+checked: 2026-12-28
+lessons: adapt-pressure
+title: How to make stress your friend || كيف تجعل الضغط صديقك
+watch: How does the way you think about pressure change its effect? || كيف تغيّر نظرتك إلى الضغط أثره؟
+watch: Pressure that lasts for weeks still needs a change in the workload. || الضغط الذي يستمر أسابيع يحتاج مع ذلك إلى تعديل حجم العمل.
+=== practice-effectively
+youtube: f2O6mQkFiiw
+source: TED-Ed || TED-Ed
+language: en
+length: 4:49
+checked: 2026-12-28
+lessons: adapt-learning
+title: How to practice effectively, for just about anything || كيف تتدرب بفاعلية على أي شيء تقريبًا
+watch: What makes practice good, apart from the number of hours? || ما الذي يجعل التدريب جيدًا غير عدد الساعات؟
+=== can-improve
+youtube: _X0mgOOSpLU
+source: TED || TED
+language: en
+length: 10:25
+checked: 2026-12-28
+lessons: adapt-learning
+title: The power of believing that you can improve || قوة الإيمان بأنك تستطيع التحسن
+watch: Where could you say "not yet" instead of "I cannot"? || أين تستطيع أن تقول «ليس بعد» بدل «لا أستطيع»؟
+=== critical-thinking
+youtube: NH-i_SFGXY4
+source: Edraak || إدراك
+language: ar
+length: 4:27
+checked: 2026-12-28
+lessons: soft-critical
+title: Critical thinking || التفكير الناقد
+watch: Write down one claim that you heard at work this week. Question it again after the video. || اكتب ادعاءً سمعته في العمل هذا الأسبوع، ثم اختبره من جديد بعد الفيديو.
+=== critical-thinking-tips
+youtube: dItUGF8GdTw
+source: TED-Ed || TED-Ed
+language: en
+length: 4:30
+checked: 2026-12-28
+lessons: soft-critical
+title: 5 tips to improve your critical thinking || 5 نصائح لتحسين تفكيرك الناقد
+watch: Apply the five steps to a decision on your current project. || طبّق الخطوات الخمس على قرار في مشروعك الحالي.
+=== soldier-scout
+youtube: w4RLfVxTGH4
+source: TED || TED
+language: en
+length: 11:38
+checked: 2026-12-28
+lessons: solve-judgment soft-critical
+title: Why you think you're right, even if you're wrong || لماذا تظن أنك على حق حتى لو كنت مخطئًا
+watch: When did you last look for proof that you were wrong? || متى بحثت آخر مرة عن دليل على أنك مخطئ؟
+=== hard-choices
+youtube: 8GQZuzIdeQQ
+source: TED || TED
+language: en
+length: 14:42
+checked: 2026-12-28
+lessons: solve-judgment solve-options
+title: How to make hard choices || كيف تتخذ القرارات الصعبة
+watch: What makes a choice hard when no option is better in every way? || ما الذي يجعل الاختيار صعبًا عندما لا يتفوق بديل في كل شيء؟
+=== brainstorming
+youtube: jDie3DVxY-0
+source: Edraak || إدراك
+language: ar
+length: 4:58
+checked: 2026-12-28
+lessons: solve-options
+title: Brainstorming || العصف الذهني
+watch: Collect first, judge later. Note what helps a group to do that. || اجمع أولًا واحكم لاحقًا. دوّن ما يساعد المجموعة على ذلك.
+=== dare-to-disagree
+youtube: PY_kd46RfVE
+source: TED || TED
+language: en
+length: 12:56
+checked: 2026-12-28
+lessons: ldr-safety lead-conflict
+title: Dare to disagree || تجرأ على الاختلاف
+watch: Who in your team would tell you that your drawing is wrong? || من في فريقك سيخبرك أن لوحتك خاطئة؟
+=== start-with-why
+youtube: qp0HIF3SfI4
+source: TED || TED
+language: en
+length: 18:35
+checked: 2026-12-28
+lessons: lead-purpose
+title: How great leaders inspire action || كيف يلهم القادة العظماء الناس
+watch: Say why your current project matters in one sentence, without a deadline or a fee in it. || قل لماذا يهم مشروعك الحالي في جملة واحدة دون موعد أو أتعاب.
+=== what-is-a-team
+youtube: 7ZAP4UggsjE
+source: Edraak || إدراك
+language: ar
+length: 3:57
+checked: 2026-12-28
+lessons: ldr-first-lead
+title: What a team is, and the types of teams || مفهوم الفريق وأنواع فرق العمل
+watch: Is your project group a team or a list of names? || هل مجموعة مشروعك فريق أم قائمة أسماء؟
+=== strong-teams
+youtube: dEh1tW9VLGc
+source: Edraak || إدراك
+language: ar
+length: 5:39
+checked: 2026-12-28
+lessons: lead-scale ldr-capacity
+title: Examples of high-performing teams || أمثلة على فرق عمل عالية الكفاءة
+watch: Which habit of these teams is missing in yours? || أي عادة لدى هذه الفرق تنقص فريقك؟
+=== team-problems
+youtube: ltMIpsV6Fao
+source: Edraak || إدراك
+language: ar
+length: 5:04
+checked: 2026-12-28
+lessons: ldr-styles ldr-performance
+title: Common problems of teams || مشاكل فرق العمل
+watch: Which of these problems did you see on your last project? || أي هذه المشاكل رأيتها في مشروعك الأخير؟
+=== advice-monster
+youtube: Kl0rmx7aa0w
+source: TEDx Talks || TEDx Talks
+language: en
+length: 14:30
+checked: 2026-12-28
+lessons: lead-coach
+title: How to tame your advice monster || كيف تروّض رغبتك في إعطاء النصائح
+watch: Count how often you give advice before you understand the problem. || عدّ كم مرة تقدم نصيحة قبل أن تفهم المشكلة.
+watch: Ask "And what else?" once today. || اسأل مرة واحدة اليوم: «وماذا أيضًا؟»
+=== get-a-coach
+youtube: oHDq1PcYkT4
+source: TED || TED
+language: en
+length: 16:47
+checked: 2026-12-28
+lessons: lead-coach lead-succession
+title: Want to get great at something? Get a coach || تريد أن تتقن شيئًا؟ ابحث عن مدرب
+watch: What could another person see in your work that you cannot see? || ماذا يستطيع شخص آخر أن يرى في عملك ولا تراه أنت؟
+=== puzzle-of-motivation
+youtube: rrkrvAUbU9Y
+source: TED || TED
+language: en
+length: 18:37
+checked: 2026-12-28
+lessons: ldr-motivation
+title: The puzzle of motivation || لغز التحفيز
+watch: Which of the three drivers can you give your team without a budget? || أي الدوافع الثلاثة تستطيع منحها لفريقك دون ميزانية؟
+=== safe-workplace
+youtube: LhoLuui9gX8
+source: TEDx Talks || TEDx Talks
+language: en
+length: 11:27
+checked: 2026-12-28
+lessons: ldr-safety
+title: Building a psychologically safe workplace || بناء بيئة عمل آمنة نفسيًا
+watch: Which of the three suggestions could you start with tomorrow? || بأي الاقتراحات الثلاثة تستطيع أن تبدأ غدًا؟
+=== strangers-into-team
+youtube: 3boKz0Exros
+source: TED || TED
+language: en
+length: 13:08
+checked: 2026-12-28
+lessons: lead-scale craft-coordination
+title: How to turn a group of strangers into a team || كيف تحوّل مجموعة غرباء إلى فريق
+watch: A project team is often a group of strangers. What helps them in the first week? || فريق المشروع غالبًا مجموعة غرباء. ما الذي يساعدهم في الأسبوع الأول؟
+=== plan-is-not-strategy
+youtube: iuYlGRnC7J8
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 9:32
+checked: 2026-12-28
+lessons: lead-strategy
+title: A plan is not a strategy || الخطة ليست استراتيجية
+watch: What does a strategy decide that a list of activities does not? || ماذا تحسم الاستراتيجية ولا تحسمه قائمة أنشطة؟
+=== constant-change
+youtube: urntcMUJR9M
+source: TED || TED
+language: en
+length: 13:22
+checked: 2026-12-28
+lessons: lead-change ldr-uncertainty
+title: 5 ways to lead in an era of constant change || 5 طرق للقيادة في عصر التغيير المستمر
+watch: The five ways share one idea: people first. Which one is missing on your project? || تشترك الطرق الخمس في فكرة واحدة: الناس أولًا. أيها ينقص مشروعك؟
+=== performance-conversation
+youtube: fKuPf4H34pU
+source: Harvard Human Resources || Harvard Human Resources
+language: en
+length: 4:46
+checked: 2026-12-28
+lessons: ldr-performance
+title: A performance and feedback conversation || محادثة عن الأداء والملاحظات
+watch: Which sentence would you use in your next conversation, and which would you change? || أي جملة ستستخدمها في محادثتك القادمة؟ وأي جملة ستغيّرها؟
+=== draw-toast
+youtube: _vS_b7cJn2A
+source: TED || TED
+language: en
+length: 9:06
+checked: 2026-12-28
+lessons: dig-process-map solve-frame
+title: Got a wicked problem? First, tell me how you make toast || عندك مشكلة معقدة؟ أخبرني أولًا كيف تحمّص الخبز
+watch: Draw how you make toast before the talk explains it. || ارسم كيف تحمّص الخبز قبل أن تشاهد الشرح.
+watch: Why does it help when a team draws the same process on cards? || لماذا يفيد أن يرسم الفريق العملية نفسها على بطاقات؟
+=== what-is-cloud
+youtube: mxT233EdY5c
+source: Amazon Web Services || Amazon Web Services
+language: en
+length: 3:12
+checked: 2026-12-28
+lessons: dig-cloud
+title: What is cloud computing? || ما هي الحوسبة السحابية؟
+watch: A provider made this video. Keep the idea, not the advertisement. || أنتج هذا الفيديو مزود خدمة. خذ الفكرة واترك الدعاية.
+=== excel-beginners
+youtube: LgXzzu68j7M
+source: Kevin Stratvert || Kevin Stratvert
+language: en
+length: 16:17
+checked: 2026-12-28
+lessons: dig-excel
+title: Excel tutorial for beginners || شرح Excel للمبتدئين
+watch: Open a copy of a real sheet and follow along without client data. || افتح نسخة من جدول حقيقي دون بيانات عملاء واتبع الشرح.
+=== power-query
+youtube: 0aeZX1l4JT4
+source: Kevin Stratvert || Kevin Stratvert
+language: en
+length: 16:35
+checked: 2026-12-28
+lessons: dig-query
+title: How to use Microsoft Power Query || كيف تستخدم Microsoft Power Query
+watch: Which report do you clean by hand every month? || أي تقرير تنظفه يدويًا كل شهر؟
+=== power-automate
+youtube: dDO4Y4aDYXw
+source: Kevin Stratvert || Kevin Stratvert
+language: en
+length: 17:23
+checked: 2026-12-28
+lessons: dig-automation dig-approval
+title: Power Automate tutorial for beginners || شرح Power Automate للمبتدئين
+watch: Ask IT whether the tool is allowed before you connect company accounts. || اسأل تقنية المعلومات هل الأداة مسموحة قبل ربط حسابات الشركة.
+watch: Which step of your work repeats without a decision? || أي خطوة في عملك تتكرر دون قرار؟
+=== what-is-api
+youtube: s7wmiS2mSXY
+source: MuleSoft Videos || MuleSoft Videos
+language: en
+length: 3:25
+checked: 2026-12-28
+lessons: dig-api
+title: What is an API? || ما هي واجهة البرمجة API؟
+watch: Who is the waiter between two programs that your office uses? || من هو «النادل» بين برنامجين يستخدمهما مكتبك؟
+=== api-in-arabic
+youtube: rq7DvjN1Gco
+source: Tarmeez Academy || أكاديمية ترميز
+language: ar
+length: 5:27
+checked: 2026-12-28
+lessons: dig-api
+title: What an API is, and what it is good for || ما هو الـ API وما فائدته وكيف يعمل؟
+watch: You need no programming to follow the idea. Look for the request and the answer. || لا تحتاج إلى البرمجة لفهم الفكرة. ابحث عن الطلب والرد.
+=== what-is-bim
+youtube: suNadRnHy-U
+source: Autodesk Building Solutions || Autodesk Building Solutions
+language: en
+length: 3:01
+checked: 2026-12-28
+lessons: dig-bim
+title: What is BIM? || ما هي نمذجة معلومات البناء BIM؟
+watch: What does a BIM object know that a line in a drawing does not? || ماذا يعرف عنصر BIM ولا يعرفه خط في لوحة؟
+=== bim-in-arabic
+youtube: 0EeqETLJFWc
+source: Otrujjah || أترجة
+language: ar
+length: 5:09
+checked: 2026-12-28
+lessons: dig-bim
+title: BIM technology explained || ما هي تكنولوجيا البيم؟
+watch: Which use shown here would help your current project first? || أي استخدام في الفيديو يفيد مشروعك الحالي أولًا؟
+=== common-data-environment
+youtube: EJbn16ww8Yw
+source: The B1M || The B1M
+language: en
+length: 2:55
+checked: 2026-12-28
+lessons: dig-exchange craft-information
+title: What is a common data environment? || ما هي بيئة البيانات المشتركة؟
+watch: Where is the single current version of your project files today? || أين توجد اليوم النسخة الحالية الوحيدة من ملفات مشروعك؟
+=== clash-detection
+youtube: 1lelUqQN5a8
+source: Autodesk Building Solutions || Autodesk Building Solutions
+language: en
+length: 4:12
+checked: 2026-12-28
+lessons: dig-review craft-coordination
+title: Model coordination and clash detection || تنسيق النماذج واكتشاف التعارضات
+watch: The tool finds a clash. Who decides how to solve it? || الأداة تكتشف التعارض. من يقرر حله؟
+=== lean-your-own-work
+youtube: FYlgxY0fPrU
+source: Lean Enterprise Institute || Lean Enterprise Institute
+language: en
+length: 5:26
+checked: 2026-12-28
+lessons: dig-waste
+title: Lean ideas that remove waste from your own work || أفكار Lean لإزالة الهدر من عملك اليومي
+watch: Find one kind of waste in the way a drawing is approved. || ابحث عن نوع واحد من الهدر في طريقة اعتماد اللوحات.
+=== ai-intro-arabic
+youtube: pICy1YVypTc
+source: Edraak || إدراك
+language: ar
+length: 2:12
+checked: 2026-12-28
+lessons: ai-what
+title: Artificial intelligence in two minutes || الذكاء الاصطناعي في دقيقتين
+watch: Which definition would you give to a colleague afterwards? || أي تعريف ستقدمه لزميل بعد المشاهدة؟
+=== how-ai-learns
+youtube: 0yCJMt9Mx9c
+source: TED-Ed || TED-Ed
+language: en
+length: 4:57
+checked: 2026-12-28
+lessons: ai-what
+title: How does artificial intelligence learn? || كيف يتعلم الذكاء الاصطناعي؟
+watch: Which of the three ways of learning needs examples with answers? || أي طرق التعلم الثلاث تحتاج أمثلة معها إجاباتها؟
+=== llm-briefly
+youtube: LPZh9BOjkQs
+source: 3Blue1Brown || 3Blue1Brown
+language: en
+length: 7:58
+checked: 2026-12-28
+lessons: ai-language-models
+title: Large language models explained briefly || شرح موجز لنماذج اللغة الكبيرة
+watch: What exactly does the model predict, again and again? || ما الذي يتوقعه النموذج بالضبط مرة بعد مرة؟
+watch: Why does that make a confident mistake possible? || ولماذا يجعل ذلك الخطأ الواثق ممكنًا؟
+=== why-llm-hallucinate
+youtube: cfqtFvWOfg0
+source: IBM Technology || IBM Technology
+language: en
+length: 9:38
+checked: 2026-12-28
+lessons: ai-limits
+title: Why large language models hallucinate || لماذا تختلق نماذج اللغة الإجابات
+watch: What can you do in your prompt to reduce invented answers? || ماذا تفعل في أمرك لتقليل الإجابات المختلقة؟
+=== prompt-methods
+youtube: 1c9iyoVIwDs
+source: IBM Technology || IBM Technology
+language: en
+length: 12:42
+checked: 2026-12-28
+lessons: ai-prompt-parts ai-prompt-steps
+title: 4 methods of prompt engineering || 4 طرق لصياغة الأوامر
+watch: Which method could you use without any technical help? || أي طريقة تستطيع استخدامها دون مساعدة تقنية؟
+=== prompt-injection
+youtube: jrHRe9lSqqA
+source: IBM Technology || IBM Technology
+language: en
+length: 10:57
+checked: 2026-12-28
+lessons: ai-injection
+title: What is a prompt injection attack? || ما هو هجوم حقن الأوامر؟
+watch: Where could a text from outside enter an AI tool in your office? || من أين يمكن أن يدخل نص خارجي إلى أداة ذكاء اصطناعي في مكتبك؟
+=== ai-agents
+youtube: F8NKVhkZZWI
+source: IBM Technology || IBM Technology
+language: en
+length: 12:29
+checked: 2026-12-28
+lessons: ai-agents
+title: What are AI agents? || ما هم وكلاء الذكاء الاصطناعي؟
+watch: Which actions should an agent never take without a person? || أي أفعال يجب ألا ينفذها الوكيل دون إنسان؟
+=== what-is-rag
+youtube: T-D1OfcDW1M
+source: IBM Technology || IBM Technology
+language: en
+length: 6:36
+checked: 2026-12-28
+lessons: ai-rag
+title: What is retrieval-augmented generation (RAG)? || ما هو التوليد المعزز بالاسترجاع RAG؟
+watch: What does the tool look at before it answers, and what does it show you? || إلى ماذا تنظر الأداة قبل الإجابة؟ وماذا تعرض لك؟
+=== responsible-ai
+youtube: w_3L1Bf2P_g
+source: Google Cloud || Google Cloud
+language: en
+length: 7:56
+checked: 2026-12-28
+lessons: adapt-responsible-ai ai-accountability
+title: Introduction to responsible AI || مقدمة في الذكاء الاصطناعي المسؤول
+watch: Which principle touches your daily work most? || أي مبدأ يمس عملك اليومي أكثر؟
+=== ai-architecture
+youtube: FLY75Gn0gyU
+source: TEDx Talks || TEDx Talks
+language: en
+length: 5:01
+checked: 2026-12-28
+lessons: aie-visuals aie-research
+title: How AI is advancing architecture || كيف يطوّر الذكاء الاصطناعي العمارة
+watch: Which part of the design still needs a person to answer for it? || أي جزء من التصميم ما زال يحتاج إنسانًا يتحمل مسؤوليته؟
+=== design-concept
+youtube: k4dVgbuxBAw
+source: 30X40 Design Workshop || 30X40 Design Workshop
+language: en
+length: 19:24
+checked: 2026-12-28
+lessons: craft-brief
+title: How to develop a design concept || كيف تطوّر فكرة تصميمية
+watch: How does one idea grow out of the brief and the site? || كيف تنشأ فكرة واحدة من الموجز والموقع؟
+=== set-of-documents
+youtube: p4SvkO8G3K8
+source: 30X40 Design Workshop || 30X40 Design Workshop
+language: en
+length: 19:16
+checked: 2026-12-28
+lessons: craft-information craft-tender
+title: What is in a set of architectural documents? || ماذا تحتوي مجموعة المستندات المعمارية؟
+watch: The practice and the codes are American. Compare the list with your office. || الممارسة والأكواد أمريكية. قارن القائمة بمكتبك.
+=== building-cost
+youtube: oZbd-S7WcwU
+source: 30X40 Design Workshop || 30X40 Design Workshop
+language: en
+length: 14:34
+checked: 2026-12-28
+lessons: craft-cost
+title: Building cost and how it shapes design || تكلفة البناء وكيف تشكّل التصميم
+watch: Which early decisions move the cost most? || أي قرارات مبكرة تحرك التكلفة أكثر؟
+=== hyatt-regency
+youtube: VnvGwFegbC8
+source: Tom Scott || Tom Scott
+language: en
+length: 4:21
+checked: 2026-12-28
+lessons: epp-change craft-checking epp-submittals
+title: The disaster that changed engineering: the Hyatt Regency collapse || الكارثة التي غيّرت الهندسة: انهيار ممرات فندق حياة ريجنسي
+watch: A small change of a detail was approved without a new calculation. Where could that happen today? || اعتُمد تغيير صغير في تفصيلة دون حساب جديد. أين يمكن أن يتكرر ذلك اليوم؟
+watch: Who should have asked, and when? || من كان عليه أن يسأل، ومتى؟
+=== skyscraper-flaw
+youtube: x0tcRqf7ciY
+source: TED-Ed || TED-Ed
+language: en
+length: 5:16
+checked: 2026-12-28
+lessons: craft-ethics
+title: How one design flaw almost toppled a skyscraper || كيف كاد عيب تصميمي واحد يسقط ناطحة سحاب
+watch: What would you have done on the day you found the mistake? || ماذا كنت ستفعل يوم اكتشاف الخطأ؟
+=== embodied-carbon
+youtube: h1piVin01vQ
+source: Builders for Climate Action || Builders for Climate Action
+language: en
+length: 5:56
+checked: 2026-12-28
+lessons: craft-sustainability
+title: What is embodied carbon in buildings? || ما هو الكربون المتضمن في المباني؟
+watch: Which material in your project carries most of it? || أي مادة في مشروعك تحمل أكبر جزء منه؟
+=== wooden-skyscrapers
+youtube: Xi_PD5aZT7Q
+source: TED || TED
+language: en
+length: 12:23
+checked: 2026-12-28
+lessons: craft-sustainability
+title: Why we should build wooden skyscrapers || لماذا يجب أن نبني ناطحات سحاب خشبية
+watch: Which argument depends on the country and its codes? || أي حجة تعتمد على البلد وأكواده؟
+=== first-mistake
+youtube: n05Yu3UAI_o
+source: Practical Engineering || Practical Engineering
+language: en
+length: 7:49
+checked: 2026-12-28
+lessons: craft-checking
+title: My first mistake as an engineer || أول خطأ لي كمهندس
+watch: Which check would have caught the mistake earlier? || أي مراجعة كانت ستكشف الخطأ مبكرًا؟
+=== boq-arabic
+youtube: oVxo6spitp4
+source: Hablas || حبلص
+language: ar
+length: 3:18
+checked: 2026-12-28
+lessons: epp-boq
+title: Project documents: the bill of quantities || مستندات المشروع: مقايسة الكميات BOQ
+watch: Compare the columns with a bill of quantities from your office. || قارن الأعمدة بجدول كميات من مكتبك.
+=== over-budget
+youtube: dOe_6vuaR_s
+source: Practical Engineering || Practical Engineering
+language: en
+length: 18:41
+checked: 2026-12-28
+lessons: pm-resources pm-delay
+title: Why construction projects always go over budget || لماذا تتجاوز مشروعات البناء ميزانياتها دائمًا
+watch: Which cause could a design office reduce? || أي سبب يستطيع مكتب التصميم تقليله؟
+watch: What was unknown when the first number was published? || ما الذي كان مجهولًا عند إعلان أول رقم؟
+=== what-is-a-project
+youtube: g4n6kWaA6_s
+source: Edraak || إدراك
+language: ar
+length: 5:54
+checked: 2026-12-28
+lessons: pm-initiate
+title: What is a project? || ما هو المشروع؟
+watch: Which work in your department is a project, and which is routine? || أي عمل في قسمك مشروع، وأيه عمل متكرر؟
+=== planning-processes
+youtube: i_-6P2WxTjM
+source: Edraak || إدراك
+language: ar
+length: 8:55
+checked: 2026-12-28
+lessons: pm-wbs pm-schedule
+title: Planning a project || عمليات التخطيط
+watch: Which plan is missing on your current project? || أي خطة تنقص مشروعك الحالي؟
+=== project-risk
+youtube: KKLm6hRtjjM
+source: Edraak || إدراك
+language: ar
+length: 5:20
+checked: 2026-12-28
+lessons: pm-risk
+title: Managing project risk || إدارة المخاطر
+watch: Name one risk of your project with cause, event and effect. || اذكر خطرًا في مشروعك بسببه وحدثه وأثره.
+=== project-quality
+youtube: aamgGZLnjCY
+source: Edraak || إدراك
+language: ar
+length: 3:24
+checked: 2026-12-28
+lessons: pm-quality
+title: Managing project quality || إدارة الجودة
+watch: Who defines quality on your project, and where is it written? || من يحدد الجودة في مشروعك، وأين كُتبت؟
+=== project-change
+youtube: en1rUe7OPMI
+source: Edraak || إدراك
+language: ar
+length: 4:18
+checked: 2026-12-28
+lessons: deliver-scope
+title: Managing change in a project || إدارة التغيير
+watch: What happens on your project between a request and its approval? || ماذا يحدث في مشروعك بين الطلب واعتماده؟
+=== project-procurement
+youtube: Lngun0aL6NE
+source: Edraak || إدراك
+language: ar
+length: 2:15
+checked: 2026-12-28
+lessons: pm-vendors
+title: Procurement in a project || إدارة المشتريات
+watch: Which service does your project buy from outside, and who follows it up? || أي خدمة يشتريها مشروعك من الخارج، ومن يتابعها؟
+=== critical-path
+youtube: 4oDLMs11Exs
+source: Engineer4Free || Engineer4Free
+language: en
+length: 7:26
+checked: 2026-12-28
+lessons: pm-schedule
+title: Project duration and critical path, step by step || مدة المشروع والمسار الحرج خطوة بخطوة
+watch: Pause and calculate the next box yourself before the answer appears. || أوقف الفيديو واحسب المربع التالي بنفسك قبل ظهور الإجابة.
+=== intro-scrum
+youtube: XU0llRltyFM
+source: Axosoft || Axosoft
+language: en
+length: 8:53
+checked: 2026-12-28
+lessons: pm-agile
+title: Introduction to Scrum in under 10 minutes || مقدمة في Scrum في أقل من 10 دقائق
+watch: Which part fits a design team, and which was made for software? || أي جزء يناسب فريق تصميم، وأي جزء صُنع للبرمجيات؟
+=== right-goals
+youtube: L4N1q4RNi9I
+source: TED || TED
+language: en
+length: 11:52
+checked: 2026-12-28
+lessons: dat-kpi ldr-performance
+title: Why the secret to success is setting the right goals || لماذا سر النجاح هو اختيار الأهداف الصحيحة
+watch: Turn one wish of your team into an objective with two measurable results. || حوّل أمنية واحدة لفريقك إلى هدف له نتيجتان قابلتان للقياس.
+=== what-is-data
+youtube: 0j9eJCSnoKg
+source: Edraak || إدراك
+language: ar
+length: 4:00
+checked: 2026-12-28
+lessons: dat-basics
+title: What are data, and what is data science? || ما هي البيانات؟ وما هو علم البيانات؟
+watch: Name three kinds of data that your project produces every week. || اذكر ثلاثة أنواع من البيانات ينتجها مشروعك كل أسبوع.
+=== data-quality
+youtube: 5HcDJ8e9NwY
+source: IBM Technology || IBM Technology
+language: en
+length: 3:53
+checked: 2026-12-28
+lessons: dat-quality
+title: Data quality explained || شرح جودة البيانات
+watch: Which of these qualities fails first in your spreadsheets? || أي صفة من هذه الصفات تسقط أولًا في جداولك؟
+=== misleading-statistics
+youtube: sxYrzzy3cq8
+source: TED-Ed || TED-Ed
+language: en
+length: 4:19
+checked: 2026-12-28
+lessons: dat-statistics
+title: How statistics can be misleading || كيف يمكن أن تضللنا الإحصاءات
+watch: What was hidden inside the average? || ما الذي كان مختبئًا داخل المتوسط؟
+=== correlation-arabic
+youtube: dB8P0Qna5d8
+source: iEN || عين iEN
+language: ar
+length: 4:24
+checked: 2026-12-28
+lessons: dat-cause
+title: Telling correlation from cause || التمييز بين الارتباط والسببية
+watch: Find a third cause for one of the examples. || ابحث عن سبب ثالث لأحد الأمثلة.
+=== causality-danger
+youtube: 8B271L3NtAw
+source: TEDx Talks || TEDx Talks
+language: en
+length: 5:57
+checked: 2026-12-28
+lessons: dat-cause
+title: The danger of mixing up causality and correlation || خطر الخلط بين السببية والارتباط
+watch: Which headline would you no longer believe? || أي عنوان صحفي لن تصدقه بعد الآن؟
+=== misleading-graph
+youtube: E91bGT9BjYk
+source: TED-Ed || TED-Ed
+language: en
+length: 4:10
+checked: 2026-12-28
+lessons: dat-charts
+title: How to spot a misleading graph || كيف تكتشف رسمًا بيانيًا مضللًا
+watch: Check the axes of the last chart you presented. || راجع محاور آخر رسم بياني عرضته.
+=== what-is-power-bi
+youtube: yKTSLffVGbk
+source: Microsoft Power BI || Microsoft Power BI
+language: en
+length: 1:34
+checked: 2026-12-28
+lessons: dat-dashboards
+title: What is Power BI? || ما هو Power BI؟
+watch: The maker shows the best case. Which decision would your dashboard support? || تعرض الشركة المنتجة أفضل حالة. أي قرار ستدعمه لوحتك؟
+=== best-stats
+youtube: hVimVzgtD6w
+source: TED || TED
+language: en
+length: 20:36
+checked: 2026-12-28
+lessons: dat-story
+title: The best stats you've ever seen || أفضل إحصاءات رأيتها
+watch: What turns the numbers into a story that moves? || ما الذي يحوّل الأرقام إلى قصة تتحرك؟
+=== beauty-of-data
+youtube: 5Zg-C8AAIGg
+source: TED-Ed || TED-Ed
+language: en
+length: 18:18
+checked: 2026-12-28
+lessons: dat-charts dat-story
+title: The beauty of data visualization || جمال عرض البيانات
+watch: Which picture would you understand without the explanation? || أي صورة كنت ستفهمها دون شرح؟
+=== phishing-arabic
+youtube: L-Jh0OqM9wI
+source: National Cyber Security Agency (Qatar) || الوكالة الوطنية للأمن السيبراني (قطر)
+language: ar
+length: 5:22
+checked: 2026-12-28
+lessons: sec-phishing
+title: Phishing: how to stay out of the trap || التصيد الاحتيالي: أسرار الحماية من فخ الرسائل المشبوهة
+watch: List the signs you hear and look for them in your own inbox. || اكتب العلامات التي تسمعها وابحث عنها في بريدك.
+=== avoid-phishing
+youtube: sg0kQYvTlnc
+source: CISA || CISA
+language: en
+length: 1:01
+checked: 2026-12-28
+lessons: sec-phishing
+title: How to avoid phishing || كيف تتجنب التصيد
+watch: What do you do in the first minute after a suspicious message? || ماذا تفعل في الدقيقة الأولى بعد رسالة مشبوهة؟
+=== reply-to-spam
+youtube: _QdPW8JrYzQ
+source: TED || TED
+language: en
+length: 9:49
+checked: 2026-12-28
+lessons: sec-requests
+title: This is what happens when you reply to spam email || ماذا يحدث عندما ترد على رسائل الاحتيال
+watch: A funny talk. At work, never answer: report it. || عرض فكاهي. أما في العمل فلا ترد أبدًا، بل أبلغ.
+watch: Which tricks does the sender use to create trust? || أي حيل يستخدمها المرسل ليكسب الثقة؟
+=== strong-password-arabic
+youtube: WaGBWkSunlc
+source: National Cybersecurity Authority (Saudi Arabia) || الهيئة الوطنية للأمن السيبراني (السعودية)
+language: ar
+length: 0:55
+checked: 2026-12-28
+lessons: sec-passwords
+title: A strong password protects your accounts || كلمة المرور القوية حاجز متين لحماية حساباتك
+watch: Which of your accounts still share one password? || أي حساباتك ما زالت تشترك في كلمة مرور واحدة؟
+=== turn-on-mfa
+youtube: QWwaidg3AtY
+source: CISA || CISA
+language: en
+length: 1:01
+checked: 2026-12-28
+lessons: sec-passwords
+title: How to turn on multi-factor sign-in || كيف تفعّل التحقق بخطوتين
+watch: Switch it on for your work email today. || فعّله اليوم لبريد عملك.
+=== choose-a-password
+youtube: 3NjQ9b3pgIg
+source: Computerphile || Computerphile
+language: en
+length: 11:33
+checked: 2026-12-28
+lessons: sec-passwords
+title: How to choose a password || كيف تختار كلمة مرور
+watch: Why are a few random words better than one word with symbols? || لماذا تتفوق كلمات عشوائية قليلة على كلمة واحدة بها رموز؟
+=== security-updates-arabic
+youtube: 12BmcuWU37U
+source: National Cybersecurity Authority (Saudi Arabia) || الهيئة الوطنية للأمن السيبراني (السعودية)
+language: ar
+length: 0:47
+checked: 2026-12-28
+lessons: sec-devices
+title: Security updates || التحديثات الأمنية
+watch: When did your laptop and phone last install one? || متى ثُبّت آخر تحديث على حاسوبك وهاتفك؟
+=== jobs-to-be-done
+youtube: Stc0beAxavY
+source: HubSpot Marketing || HubSpot Marketing
+language: en
+length: 7:10
+checked: 2026-12-28
+lessons: biz-needs
+title: The jobs-to-be-done theory || نظرية «المهمة المطلوب إنجازها»
+watch: What job does a client hire a building for? || ما المهمة التي «يوظّف» العميل المبنى من أجلها؟
+=== kinds-of-customers
+youtube: iwwot8zc6Lg
+source: Edraak || إدراك
+language: ar
+length: 5:43
+checked: 2026-12-28
+lessons: biz-needs
+title: Kinds of customers || تصنيفات الزبون
+watch: Who uses, who pays and who decides in your project? || من يستخدم ومن يدفع ومن يقرر في مشروعك؟
+=== customer-satisfaction
+youtube: KmhZM6enGtQ
+source: Edraak || إدراك
+language: ar
+length: 4:51
+checked: 2026-12-28
+lessons: biz-complaints
+title: Tools that improve customer satisfaction || أدوات تحسين رضا الزبون
+watch: Which tool fits a client who complains by email? || أي أداة تناسب عميلًا يشتكي بالبريد؟
+=== quality-and-satisfaction
+youtube: HpTxCtAZ_l8
+source: Edraak || إدراك
+language: ar
+length: 4:48
+checked: 2026-12-28
+lessons: deliver-internal-service
+title: Quality and satisfaction || الجودة والرضا
+watch: Think of your colleagues in other departments as customers. || فكّر في زملائك في الأقسام الأخرى كأنهم زبائن.
+=== business-proposal
+youtube: 2j3cKR28r5Q
+source: HubSpot Marketing || HubSpot Marketing
+language: en
+length: 8:14
+checked: 2026-12-28
+lessons: biz-proposals
+title: How to write a business proposal step by step || كيف تكتب عرض أعمال خطوة بخطوة
+watch: Which part answers the question that the client really asked? || أي جزء يجيب عن السؤال الذي طرحه العميل فعلًا؟
+=== small-talk
+youtube: IRG-YubP1rw
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 10:25
+checked: 2026-12-28
+lessons: biz-network
+title: How to get good at small talk, and even enjoy it || كيف تتقن الأحاديث القصيرة وتستمتع بها
+watch: Prepare two opening questions for your next event. || جهّز سؤالين افتتاحيين لفعاليتك القادمة.
+=== five-whys
+youtube: SrlYkx41wEE
+source: Lean Enterprise Institute || Lean Enterprise Institute
+language: en
+length: 3:20
+checked: 2026-12-28
+lessons: solve-root-cause
+title: Clarifying the 5 whys || توضيح أسلوب الأسئلة الخمسة «لماذا»
+watch: Where does the chain end: at a person or at a process? || أين تنتهي السلسلة: عند شخص أم عند طريقة عمل؟
+=== design-thinking-arabic
+youtube: oPJkvvlxIDk
+source: Edraak || إدراك
+language: ar
+length: 14:06
+checked: 2026-12-28
+lessons: inv-design-thinking
+title: Design thinking: meaning and importance || مفهوم وأهمية التفكير التصميمي
+watch: At which step do you usually start, and which one do you skip? || بأي خطوة تبدأ عادة؟ وأي خطوة تتخطاها؟
+=== design-thinking
+youtube: _WI3B54m6SU
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 2:18
+checked: 2026-12-28
+lessons: inv-design-thinking
+title: What is design thinking? || ما هو التفكير التصميمي؟
+watch: Two minutes only. Which step does your team skip most often? || دقيقتان فقط. أي خطوة يتخطاها فريقك غالبًا؟
+=== build-a-tower
+youtube: H0_yKBitO8M
+source: TED || TED
+language: en
+length: 7:23
+checked: 2026-12-28
+lessons: inv-prototype
+title: Build a tower, build a team || ابنِ برجًا، ابنِ فريقًا
+watch: Who builds the tallest tower, and why? || من يبني أعلى برج، ولماذا؟
+watch: Where could your team test earlier? || أين يستطيع فريقك أن يختبر مبكرًا؟
+=== trial-and-error
+youtube: K5wCfYujRdE
+source: TED || TED
+language: en
+length: 18:07
+checked: 2026-12-28
+lessons: adapt-experiments
+title: Trial, error and the God complex || التجربة والخطأ ووهم المعرفة الكاملة
+watch: Which problem in your office deserves a small test instead of a debate? || أي مشكلة في مكتبك تستحق تجربة صغيرة بدل نقاش؟
+=== good-ideas
+youtube: 0af00UcTO-c
+source: TED || TED
+language: en
+length: 18:17
+checked: 2026-12-28
+lessons: inv-opportunity
+title: Where good ideas come from || من أين تأتي الأفكار الجيدة
+watch: Which two half-ideas in your office have never met? || أي نصفي فكرة في مكتبك لم يلتقيا بعد؟
+=== ideas-spread
+youtube: xBIVlM435Zg
+source: TED || TED
+language: en
+length: 18:59
+checked: 2026-12-28
+lessons: inv-pitch
+title: How to get your ideas to spread || كيف تجعل أفكارك تنتشر
+watch: What would make a colleague repeat your idea to someone else? || ما الذي يجعل زميلًا ينقل فكرتك إلى غيره؟
+=== celebrate-failure
+youtube: 2t13Rq4oc7A
+source: TED || TED
+language: en
+length: 15:33
+checked: 2026-12-28
+lessons: solve-review
+title: The unexpected benefit of celebrating failure || الفائدة غير المتوقعة للاحتفال بالفشل
+watch: Why do they test the hardest part first? || لماذا يختبرون أصعب جزء أولًا؟
+=== first-job
+youtube: OqGEGJw5Nx0
+source: Harvard Business Review || Harvard Business Review
+language: en
+length: 3:39
+checked: 2026-12-28
+lessons: onb-first-weeks
+title: How to succeed in your first job out of college || كيف تنجح في أول وظيفة بعد الجامعة
+watch: Choose one piece of advice for this week. || اختر نصيحة واحدة لهذا الأسبوع.
+=== help-you-get-ahead
+youtube: gpE_W50OTUc
+source: TED || TED
+language: en
+length: 13:24
+checked: 2026-12-28
+lessons: onb-mentor
+title: How to find the person who can help you get ahead at work || كيف تجد الشخص الذي يساعدك على التقدم في العمل
+watch: What is the difference between a mentor and a sponsor? || ما الفرق بين المرشد والداعم؟

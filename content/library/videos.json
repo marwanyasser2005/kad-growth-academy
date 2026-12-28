@@ -147,6 +147,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "5:30",
    "difficulty": "foundation",
    "brief": [
     {
@@ -177,7 +178,7 @@
     "ar": "حدّد مشكلة تنسيق يمكنك المساعدة في توضيحها دون تجاوز قائد المشروع."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "great-leader",
@@ -189,6 +190,7 @@
    },
    "source": "Harvard Business Review",
    "language": "en",
+   "length": "2:24",
    "difficulty": "foundation",
    "brief": [
     {
@@ -219,7 +221,7 @@
     "ar": "في مراجعة التصميم التالية، اذكر مساهمة زميل وافتراضًا أنت مستعد لمراجعته."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "management-and-leadership",
@@ -231,6 +233,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "5:22",
    "difficulty": "foundation",
    "brief": [
     {
@@ -261,7 +264,7 @@
     "ar": "حوّل خلاصة اجتماع إلى قرار ومسؤول وموعد واعتمادية."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "leader-traits",
@@ -273,6 +276,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "5:59",
    "difficulty": "foundation",
    "brief": [
     {
@@ -303,7 +307,7 @@
     "ar": "اسأل زميلًا: متى ساعدك تواصلي، ومتى جعل مهمتك أصعب؟"
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "big-five",
@@ -315,6 +319,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "4:27",
    "difficulty": "foundation",
    "brief": [
     {
@@ -345,7 +350,7 @@
     "ar": "اكتب عادة تساعد التنسيق وتعديلًا يجعلك أسهل في التعاون."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "human-needs",
@@ -357,6 +362,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "4:43",
    "difficulty": "foundation",
    "brief": [
     {
@@ -387,7 +393,7 @@
     "ar": "في متابعة قصيرة، اسأل عن العائق والدعم الأكثر تأثيرًا على عمل هذا الأسبوع."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "emotional-intelligence",
@@ -399,6 +405,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "8:09",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -429,7 +436,7 @@
     "ar": "أعد صياغة رسالة انفعالية إلى واقعة وسؤال وخطوة واضحة، دون تخزين رسائل سرية هنا."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "emotionally-intelligent-leader",
@@ -441,6 +448,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "8:17",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -471,7 +479,7 @@
     "ar": "حضّر متابعة مدتها دقيقتان لزميل يواجه صعوبة قبل التسليم."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "communication-intro",
@@ -483,6 +491,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "2:26",
    "difficulty": "foundation",
    "brief": [
     {
@@ -513,7 +522,7 @@
     "ar": "أعد كتابة طلب تسليم غامض بمخرج وإصدار ومسؤول وموعد واضح."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "communication-value",
@@ -525,6 +534,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "2:14",
    "difficulty": "foundation",
    "brief": [
     {
@@ -555,7 +565,7 @@
     "ar": "اكتب تحديثًا للعميل في ثلاثة أسطر: الحالة والأثر والقرار المطلوب."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "active-listening",
@@ -567,6 +577,7 @@
    },
    "source": "Harvard Business Review",
    "language": "en",
+   "length": "7:39",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -597,7 +608,7 @@
     "ar": "في اجتماع تنسيق، لخّص قيد التخصص الآخر قبل عرض حلك."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "psychological-safety",
@@ -609,6 +620,7 @@
    },
    "source": "Harvard Business Review",
    "language": "en",
+   "length": "7:30",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -639,7 +651,7 @@
     "ar": "اكتب أول رد على موظف مبتدئ اكتشف مشكلة محتملة قبل التسليم."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "trust-and-performance",
@@ -651,6 +663,7 @@
    },
    "source": "Simon Sinek",
    "language": "en",
+   "length": "9:17",
    "difficulty": "foundation",
    "brief": [
     {
@@ -681,7 +694,7 @@
     "ar": "اختر التزامًا ووضّح المسؤول والموعد ونقطة التصعيد."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "delegation",
@@ -693,6 +706,7 @@
    },
    "source": "Simon Sinek",
    "language": "en",
+   "length": "1:56",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -723,7 +737,7 @@
     "ar": "أكمل نموذج التفويض لحزمة رسومات أو تسليم تعاوني متفق عليه."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "useful-feedback",
@@ -735,6 +749,7 @@
    },
    "source": "Harvard Business Review",
    "language": "en",
+   "length": "1:01",
    "difficulty": "foundation",
    "brief": [
     {
@@ -765,7 +780,7 @@
     "ar": "أعد صياغة «عملك مهمل» إلى حوار تنسيق محترم ومحدد."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "constructive-feedback",
@@ -775,8 +790,9 @@
     "en": "Honest, constructive feedback",
     "ar": "الملاحظات الصريحة والبنّاءة"
    },
-   "source": "Stanford GSB",
+   "source": "Think Fast Talk Smart",
    "language": "en",
+   "length": "22:15",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -807,7 +823,7 @@
     "ar": "اطلب من زميلين تحسينًا ملحوظًا واحدًا وخطّط لتجربته لأسبوعين."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "resolve-conflict",
@@ -819,6 +835,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "5:07",
    "difficulty": "foundation",
    "brief": [
     {
@@ -849,7 +866,7 @@
     "ar": "أدر نقاشًا قصيرًا بين العمارة والأعمال الكهروميكانيكية حول قيد في المساحة."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "difficult-conversations",
@@ -861,6 +878,7 @@
    },
    "source": "Harvard Business Review",
    "language": "en",
+   "length": "6:40",
    "difficulty": "intermediate",
    "brief": [
     {
@@ -891,7 +909,7 @@
     "ar": "اكتب افتتاحية لحوار عن تسليم متأخر تتجنب اللوم وتوضح الأثر."
    },
    "questionCount": 7,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "team-development",
@@ -903,6 +921,7 @@
    },
    "source": "Edraak",
    "language": "ar",
+   "length": "5:00",
    "difficulty": "foundation",
    "brief": [
     {
@@ -933,7 +952,7 @@
     "ar": "أنشئ اتفاق عمل للفريق يشمل القرارات والتسليمات والأسئلة والتصعيد."
    },
    "questionCount": 5,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   },
   {
    "id": "trust-teamwork",
@@ -945,6 +964,7 @@
    },
    "source": "Simon Sinek",
    "language": "en",
+   "length": "31:47",
    "difficulty": "advanced",
    "brief": [
     {
@@ -975,7 +995,7 @@
     "ar": "اختر عائق تنسيق لتحسينه خلال أسبوعين مع نقطة بداية ومقياس عملي."
    },
    "questionCount": 10,
-   "checkedAt": "2026-09-16"
+   "checkedAt": "2026-12-28"
   }
  ]
 }

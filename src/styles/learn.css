@@ -94,7 +94,7 @@
 .vcard-play .icon{width:1.625rem;height:1.625rem;fill:currentColor;transform:none}.vcard:hover .vcard-play{transform:scale(1.12)}
 .vcard-lang{position:absolute;inset-block-start:.75rem;inset-inline-start:.75rem;background:rgb(12 14 40/.72);color:#fff;font-size:.8125rem;font-weight:700;border-radius:var(--r-full);padding:.125rem .75rem;line-height:1.7}
 .vcard-body{padding:var(--s4) var(--s5);display:grid;gap:var(--s1);align-content:start;flex:1}
-.vcard h3{font-size:1rem;line-height:1.6}.vcard p{display:flex;align-items:center;gap:.4em;font-size:var(--t-meta);color:var(--text-3)}
+.vcard h3{font-size:1rem;line-height:1.6}.vcard p{display:flex;flex-wrap:wrap;gap:.125rem .875rem;font-size:var(--t-meta);color:var(--text-3)}.vcard p span{display:inline-flex;align-items:center;gap:.4em}
 .scard-art{background:var(--hero);padding:var(--s4) var(--s5) 0;display:grid;place-items:end center}
 .scard-art .town{max-height:12.5rem}
 .scard-body{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5) var(--s6) var(--s6);flex:1}
@@ -182,6 +182,7 @@
   .hero-town{margin-inline:calc(var(--s3)*-1)}
   .today-row{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .shelf{grid-auto-columns:minmax(13.5rem,72%);margin-inline:calc(var(--s4)*-1);padding-inline:var(--s4);scroll-padding-inline:var(--s4);scrollbar-width:none}.shelf.videos{grid-auto-columns:minmax(14.5rem,78%)}
+  .topics{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--s4)*-1);padding:4px var(--s4);margin-block:-4px;scrollbar-width:none}.topics .chip{flex:none}
   .cgrid{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .cgrid .ccard{display:grid;grid-template-columns:7.5rem minmax(0,1fr)}.cgrid .ccard-art{height:auto;min-height:9rem}.cgrid .ccard-art .iso{height:9.5rem;margin-block-end:-.75rem}.cgrid .ccard-art[data-code]::before{font-size:1.0625rem;inset-block-start:.375rem;inset-inline-start:.75rem}.cgrid .ccard-body{padding:var(--s4)}.cgrid .ccard-seal{width:2.25rem;height:2.25rem;inset-block-start:.5rem;inset-inline-end:.5rem}
   .course-hero,.spec-hero{grid-template-columns:minmax(0,1fr);padding:var(--s6) var(--s5);gap:var(--s4)}.course-hero-art{order:-1;margin-block:-.75rem -1rem}.course-hero-art .iso{width:min(13.5rem,64%)}.course-hero .btn,.spec-hero .btn{width:100%}

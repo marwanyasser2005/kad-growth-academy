@@ -4,7 +4,7 @@ import {academy,details,lessonCard,loadFile} from "../core/content.mjs";
 import {REFLECTION_MIN,validYoutubeId} from "../core/engine.mjs";
 import {on,refresh} from "../core/kit.mjs";
 import {gradeCheck} from "../core/learning.mjs";
-import {T,addActivity,dateText,number,persist,persistSoon,remember,state,tr} from "../core/store.mjs";
+import {T,addActivity,dateText,nMinutes,number,persist,persistSoon,remember,state,tr} from "../core/store.mjs";
 import {lessonTile,videoCard} from "../ui/cards.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -13,7 +13,7 @@ import {alert,button,external,field,fieldError,rows,row,section,textarea,ticks,t
 import {markButton} from "../ui/learning.mjs";
 import {questionMarkup,setAnswers} from "../ui/questions.mjs";
 import {missing} from "./missing.mjs";
-import {LANG,allVideos,clipSeen,videoDone} from "../ui/videos.mjs";
+import {LANG,allVideos,clipSeen,publisher,videoDone} from "../ui/videos.mjs";
 
 let open=null,result=null;
 const progress=id=>state.progress[id]??={attempts:[],bestScore:0,reflection:""};
@@ -40,8 +40,8 @@ export const page={
 // The player area with its drawn cover. YouTube loads after a press on Play, never before.
 function watchHead(v,symbol,kicker,extra,checked){
   return `<header class="watch"><div id="video-slot" class="watch-cover"><svg class="vcard-lines" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1"><path d="M160 210L320 118M160 176L320 84M160 142L320 50M160 108L320 16M160 210L0 118M160 176L0 84M160 142L0 50M160 108L0 16"/></g></svg><span class="vcard-symbol">${icon(symbol)}</span><button type="button" class="watch-play" data-action="video-play"><span class="vcard-play">${icon("play")}</span><b>${T("Play video","تشغيل الفيديو")}</b></button></div>
-  <div class="watch-text"><span class="lcard-kicker">${kicker}</span><h1 tabindex="-1">${esc(tr(v.title))}</h1><div class="meta"><span>${icon("circle-play")}<bdi>${esc(v.source)}</bdi></span><span>${icon("languages")}${LANG()[v.language]}</span>${extra}<span class="mark-cell">${markButton("video",v.id,false)}</span></div>
-  <p class="tiny muted">${T(`YouTube receives technical data such as your IP address only after you press Play. Title and publisher were looked up on ${dateText(checked)}. Length, captions and playback in your country were not checked. Ask the publisher before you use it in formal company training.`,`يستقبل يوتيوب بيانات تقنية مثل عنوان IP بعد الضغط على «تشغيل» فقط. تم التحقق من العنوان والناشر في ${dateText(checked)}. لم يتم التحقق من المدة أو الترجمة أو التشغيل في بلدك. ارجع إلى الناشر قبل استخدامه في تدريب رسمي للشركة.`)} ${external(`https://www.youtube.com/watch?v=${videoId(v)}`,T("Open on YouTube","افتح على يوتيوب"))}</p></div></header>`;
+  <div class="watch-text"><span class="lcard-kicker">${kicker}</span><h1 tabindex="-1">${esc(tr(v.title))}</h1><div class="meta"><span>${icon("circle-play")}<bdi>${esc(publisher(v.source))}</bdi></span><span>${icon("languages")}${LANG()[v.language]}</span>${v.minutes?`<span>${icon("clock")}${nMinutes(v.minutes)}</span>`:""}${extra}<span class="mark-cell">${markButton("video",v.id,false)}</span></div>
+  <p class="tiny muted">${T(`YouTube receives technical data such as your IP address only after you press Play. Title, publisher and length were looked up on ${dateText(checked)}. ${v.clip?"The whole video has not been reviewed for KAD yet. ":""}Captions and playback in your country were not checked. Ask the publisher before you use it in formal company training.`,`يستقبل يوتيوب بيانات تقنية مثل عنوان IP بعد الضغط على «تشغيل» فقط. تم التحقق من العنوان والناشر والمدة في ${dateText(checked)}. ${v.clip?"لم يُراجَع الفيديو كاملًا داخل الشركة بعد. ":""}لم يتم التحقق من الترجمة أو التشغيل في بلدك. ارجع إلى الناشر قبل استخدامه في تدريب رسمي للشركة.`)} ${external(`https://www.youtube.com/watch?v=${videoId(v)}`,T("Open on YouTube","افتح على يوتيوب"))}</p></div></header>`;
 }
 // A clip belongs to one or more lessons: what to look for, then on to the lesson.
 function clipView(v){

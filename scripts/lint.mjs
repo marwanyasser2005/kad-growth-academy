@@ -18,6 +18,8 @@ export function lint({fix=false}={}){
   const names=[...new Set([...exported.values()].flatMap(set=>[...set]))].filter(n=>n.length>2&&n!=="default"&&!(n in globalThis)&&!["alert","input","select","stop","textarea","url"].includes(n)),free=new RegExp(`(?:(?<![\\w$.<"'/ -])|(?<=\\b(?:return|await|typeof|in|of|case|new|throw|else) ))(${names.join("|")})(?=\\(|\\.[a-zA-Z]|\\?\\.)`,"g");
   const isMethod=(code,at)=>{let depth=0;for(let i=at;i<code.length;i++){if(code[i]==="(")depth++;else if(code[i]===")"&&!--depth)return code[i+1]==="{";}return false;};
   for(const [file,source] of text)try{const {code}=transformSync(source,{format:"esm",target:"es2022",minify:true,charset:"utf8",logLevel:"silent"});for(const name of new Set([...code.matchAll(free)].filter(m=>code[m.index+m[1].length]!=="("||!isMethod(code,m.index+m[1].length)).map(m=>m[1])))problems.push(`${file}: ${name} is used but not imported`);}catch{}
+  // All pages share one list of actions. A second file with the same name would silently take over the button of the first.
+  const owners=new Map();for(const [file,source] of text)if(file.startsWith("src/"))for(const m of source.matchAll(/"((?:click|input|change|submit) [\w-]+)":/g)){if(owners.has(m[1]))problems.push(`${file}: "${m[1]}" is already registered in ${owners.get(m[1])}`);else owners.set(m[1],file);}
   const path=(from,rel)=>{const p=from.split("/").slice(0,-1);for(const part of rel.split("/")){if(part==="..")p.pop();else if(part!==".")p.push(part);}return p.join("/");};
   for(const [file,source] of text){
     const body=source.replace(/^import .*$/gm,"");let next=source;
