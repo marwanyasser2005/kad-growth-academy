@@ -1,3 +1,4 @@
+import {follow} from "../core/branch.mjs";
 import {shuffled} from "../core/assess.mjs";
 import {esc} from "../core/dom.mjs";
 import {lessonCard,loadFile,simulationCard} from "../core/content.mjs";
@@ -13,12 +14,6 @@ import {missing} from "./missing.mjs";
 const record=id=>state.simulations[id]??={runs:[],draft:[],reflection:""};
 const LABEL=()=>[T("This costs you","هذا يكلفك"),T("Partly helpful","مفيد جزئيًا"),T("Strong move","خطوة قوية")];
 const KEYS=["A","B","C","D"];
-// Follows the saved choices from the first step. Returns the steps passed and the step that is open now.
-export function follow(sim,path){
-  const turns=[];let at=sim.first,points=0;
-  for(const index of path){const step=sim.steps[at],choice=step?.choices?.[index];if(!choice)break;points+=choice.points;turns.push({step,choice,id:at});at=choice.next;}
-  return {turns,at,step:sim.steps[at],points,done:Boolean(sim.steps[at]?.end)};
-}
 let sim=null;
 export const page={
   details:true,title:(p,s)=>tr(s?.title)||T("Not found","غير موجود"),crumbs:(p,s)=>[[T("Practice lab","معمل التطبيق"),"/practice"],[tr(s?.title)||"—"]],

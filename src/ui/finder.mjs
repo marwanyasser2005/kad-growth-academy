@@ -16,7 +16,7 @@ export function findLessons(text){
   if(!lessonIndex||lessonCount!==catalog.lessons.length){lessonIndex=prepare(lessonDocs());lessonCount=catalog.lessons.length;}
   return search(lessonIndex,text,{limit:200}).map(d=>catalog.lessons.find(l=>l.id===d.id));
 }
-const TYPES={page:["Pages","الصفحات","arrow-right"],academy:["Courses","الكورسات","building-2"],spec:["Specializations","التخصصات المهنية","medal"],lesson:["Lessons","الدروس","book-open"],sim:["Simulations","المحاكاة","flask-conical"],prompt:["Prompts","الأوامر","brain-circuit"],template:["Templates","النماذج","clipboard-list"],guide:["Guides","الأدلة","file-text"],article:["Company knowledge","معرفة الشركة","folder"],term:["Glossary","المصطلحات","type"],skill:["Skills","المهارات","target"],sector:["Sectors","القطاعات","building-2"],department:["Departments","الأقسام","users"],video:["Videos","الفيديوهات","clapperboard"],faq:["Help","المساعدة","life-buoy"]};
+const TYPES={page:["Pages","الصفحات","arrow-right"],academy:["Courses","الكورسات","building-2"],spec:["Specializations","التخصصات المهنية","medal"],lesson:["Lessons","الدروس","book-open"],sim:["Simulations","المحاكاة","flask-conical"],study:["Case studies","حالات هندسية","folder-open"],lead:["KAD LEAD","KAD LEAD","compass"],prompt:["Prompts","الأوامر","brain-circuit"],template:["Templates","النماذج","clipboard-list"],guide:["Guides","الأدلة","file-text"],article:["Company knowledge","معرفة الشركة","folder"],term:["Glossary","المصطلحات","type"],skill:["Skills","المهارات","target"],sector:["Sectors","القطاعات","building-2"],department:["Departments","الأقسام","users"],video:["Videos","الفيديوهات","clapperboard"],faq:["Help","المساعدة","life-buoy"]};
 export const typeInfo=type=>({label:T(TYPES[type][0],TYPES[type][1]),icon:TYPES[type][2]});
 export async function buildIndex(){
   if(fullIndex&&lessonCount===catalog.lessons.length)return fullIndex;
@@ -25,6 +25,7 @@ export async function buildIndex(){
     ...catalog.academies.map(a=>({type:"academy",id:a.id,path:`/academies/${a.id}`,title:a.title,note:a.summary,weight:6,tags:a.modules.map(m=>both(m.title)).join(" "),text:both(a.summary)})),
     ...details.journeys.map(j=>({type:"page",id:`journey-${j.id}`,path:"/onboarding",title:j.title,note:j.summary,text:both(j.summary)})),
     ...lessonDocs(),
+    ...catalog.studies.map(s=>({type:"study",id:s.id,path:`/cases/${s.id}`,title:s.title,note:s.summary,text:both(s.summary)})),...catalog.lead.map(l=>({type:"lead",id:l.id,path:`/lead/${l.id}`,title:{en:`KAD LEAD: ${l.title.en}`,ar:`KAD LEAD: ${l.title.ar}`},note:l.focus,text:both(l.focus)})),
     ...catalog.simulations.map(s=>({type:"sim",id:s.id,path:`/practice/sim/${s.id}`,title:s.title,note:s.summary,text:both(s.summary)})),
     ...details.prompts.map(p=>({type:"prompt",id:p.id,path:`/ai/prompts/${p.id}`,title:p.title,note:p.purpose,weight:-2,text:`${both(p.purpose)} prompt أمر`})),
     ...details.templates.map(t=>({type:"template",id:t.id,path:`/resources/${t.id}`,title:t.title,note:t.purpose,text:both(t.purpose)})),

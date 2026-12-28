@@ -39,10 +39,10 @@ One durable tracker for the KAD ELEVATE master assignment. Update it at every ch
 | R51-VID | Video register, ratings, broken links, watch queue | both | Not Started | | |
 | R51-BRAND | Brand review sheet | docs | Not Started | | |
 | R51-OPS | Windows and Linux setup, environments, backup drill | team | Not Started | | |
-| R52-LEAD | KAD LEAD, ten levels, two units each, facilitator kit, print | both | Not Started | | |
-| R52-EXEC | 30-day delegation experiment | both | Not Started | | |
-| R52-CASES | Twelve bilingual cases with search, retry, saved results | both | Not Started | | |
-| R52-FLAG | Case 12 across roles, two outcomes, decision log, team exercise | both | Not Started | | |
+| R52-LEAD | KAD LEAD, ten levels, two units each, facilitator kit, print | both | Locally Verified (Personal) | `content/lead`, browser "KAD LEAD", `/lead/workshop/:unit` | KAD review of titles and levels |
+| R52-EXEC | 30-day delegation experiment | both | Locally Verified | browser "delegation experiment" |  |
+| R52-CASES | Twelve bilingual cases with search, retry, saved results | both | Locally Verified (Personal) | `content/cases`, `tests/programs.test.mjs`, browser "case studies" | KAD specialist review of every case |
+| R52-FLAG | Case 12 across roles, two outcomes, decision log, team exercise | both | Locally Verified (Personal) | browser "flagship", `/lead/workshop/flagship` | review of the invented authority limits |
 | R52-RUB | Four-point handover rubric, second reviewer, no opportunity | team | Not Started | | |
 | R53-IDP | Individual development plan, adjustments with reason, history | both | Not Started | | |
 | R53-FLOW | Evidence → review → revision → verified → 30/60/90 | team | Not Started | | |

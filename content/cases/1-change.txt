@@ -1,0 +1,281 @@
+// KAD Case Studies. All projects, people and figures are invented for learning. Status: proposed, waiting for KAD review.
+// "@ id: question" opens a decision. "+" is the recommended option, "~" a workable one, "-" a weak one. Under an option:
+// why, time, quality, scope, people. "-> id" jumps to another decision. Files are read in the order of "number".
+=== dd-freeze
+number: 1
+discipline: architecture structure mep pm
+stage: senior team-leader section-head pm
+minutes: 15
+skills: risk-change coordination client-service
+next: epp-change
+template: change-request
+title: A late change after complete design development || تعديل متأخر بعد اكتمال تطوير التصميم
+summary: The same request arrives in two projects: one at 100% DD, one at 50%. The answer is not the same. || يصل الطلب نفسه في مشروعين: أحدهما اكتمل فيه تطوير التصميم والآخر عند 50%. الإجابة ليست واحدة.
+role: You lead the design team of both projects. || أنت تقود فريق التصميم في المشروعين.
+objective: Tell the effect of a change in a complete package from the effect in one that is still developing. || التمييز بين أثر التعديل على حزمة مكتملة وأثره على حزمة ما زالت تتطور.
+objective: Answer the client with facts, and without a promise that nobody has approved. || الرد على العميل بحقائق ودون وعد لم يعتمده أحد.
+background: The client asks to move the main staircase by one bay "to open the lobby". Project North has a complete DD package, issued to all disciplines last week. Project South has the same stair, but its package is at 50% and the core is still being studied. The client expects one answer for both by tomorrow. || يطلب العميل تحريك السلم الرئيسي باكية واحدة «لفتح البهو». في مشروع الشمال حزمة تطوير تصميم مكتملة صدرت لكل التخصصات الأسبوع الماضي. وفي مشروع الجنوب السلم نفسه لكن الحزمة عند 50% وما زال قلب المبنى قيد الدراسة. ينتظر العميل إجابة واحدة للمشروعين غدًا.
+fact: In North, structure, MEP shafts and the fire strategy are built around the stair. || في الشمال بُني الإنشائي ومناور الكهروميكانيكا وخطة الحريق حول السلم.
+fact: In South, structure has compared two core options and has not chosen yet. || في الجنوب قارن الإنشائي بديلين للقلب ولم يختر بعد.
+limit: Only the project manager can confirm extra fees or a new date. || مدير المشروع وحده يؤكد أتعابًا إضافية أو موعدًا جديدًا.
+@ answer: What do you send the client tomorrow? || ماذا ترسل للعميل غدًا؟
++ North: an impact note with time and cost. South: a choice in this week’s study || الشمال: مذكرة أثر بالوقت والتكلفة. الجنوب: اختيار ضمن دراسة هذا الأسبوع
+why: The request is the same, the stage is not. In North the change undoes coordinated work, so its effect must be known before anybody agrees. In South it is still a normal decision of the stage. || الطلب واحد لكن المرحلة مختلفة. في الشمال يهدم التعديل عملًا منسقًا، فيجب معرفة أثره قبل أي موافقة. وفي الجنوب هو قرار طبيعي ضمن المرحلة.
+time: North stays on its date until the change is approved. || يبقى الشمال على موعده حتى يُعتمد التعديل.
+quality: Checked drawings remain the reference. || تظل الرسومات المراجعة هي المرجع.
+scope: The extra work in North is visible. || العمل الإضافي في الشمال ظاهر.
+people: The client understands why the answers differ. || يفهم العميل سبب اختلاف الإجابتين.
+~ Ask the client to wait one week while both teams study the change and compare their results || اطلب من العميل الانتظار أسبوعًا حتى يدرس الفريقان التعديل ويقارنا النتائج
+why: A study is right for North. For South the delay buys nothing, and the client hears "wait" without a reason. || الدراسة مناسبة للشمال، أما الجنوب فلا يكسب شيئًا من التأخير، والعميل يسمع «انتظر» دون سبب.
+time: South loses a week that it did not need to lose. || يخسر الجنوب أسبوعًا دون داعٍ.
+quality: No harm to the drawings. || لا ضرر على الرسومات.
+scope: Still open in both projects. || ما زال مفتوحًا في المشروعين.
+people: The client may ask somebody else for a faster answer. || قد يطلب العميل إجابة أسرع من شخص آخر.
+- Accept in both projects, because one bay looks small on the plan and the client is important to us || اقبل في المشروعين لأن الباكية تبدو صغيرة على المسقط والعميل مهم لنا
+why: On the plan it is one line. In North it moves columns, shafts and escape routes that four disciplines have already closed. || هي خط واحد على المسقط، لكنها في الشمال تحرّك أعمدة ومناور ومسارات هروب أغلقتها أربعة تخصصات.
+time: North loses weeks that nobody has planned. || يخسر الشمال أسابيع لم يخطط لها أحد.
+quality: Old and new layouts mix in the package. || يختلط التوزيع القديم بالجديد في الحزمة.
+scope: Extra work without approval or fee. || عمل إضافي دون اعتماد أو أتعاب.
+people: Colleagues redo finished work at night. || يعيد الزملاء عملًا منتهيًا في المساء.
+- Refuse in both projects and explain that a design freeze is there to be respected || ارفض في المشروعين ووضّح أن تجميد التصميم وُضع ليُحترم
+why: South is not frozen. And in North a freeze does not forbid a change. It means that a change needs an assessment and a decision. || الجنوب غير مجمّد. والتجميد في الشمال لا يمنع التعديل، بل يعني أنه يحتاج تقييمًا وقرارًا.
+time: The dates are safe on paper. || المواعيد آمنة على الورق.
+quality: The better lobby is never tested. || البهو الأفضل لا يُختبر أبدًا.
+scope: Protected, but by a wrong argument. || محمي، لكن بحجة خاطئة.
+people: The client hears a closed door. || يسمع العميل بابًا مغلقًا.
+@ meanwhile: The client reads your note on North and says: "Go ahead, we will settle the fees later." What now? || قرأ العميل مذكرتك عن الشمال وقال: «ابدأوا وسنتفق على الأتعاب لاحقًا». ماذا الآن؟
++ Ask the project manager for a written approval, and continue only what the stair does not touch || اطلب من مدير المشروع اعتمادًا مكتوبًا، واستمر فقط فيما لا يمسه السلم
+why: You keep the team productive and leave the commercial decision with the person who owns it. || تبقي الفريق منتجًا وتترك القرار التجاري لصاحبه.
+time: Unaffected floors keep moving. || تستمر الأدوار غير المتأثرة.
+quality: One clear reference until the decision. || مرجع واحد واضح حتى القرار.
+scope: Starts only with an approval. || يبدأ فقط باعتماد.
+people: Everybody knows who decides and when. || يعرف الجميع من يقرر ومتى.
+~ Stop the whole North project until the fee for the change has been agreed and signed || أوقف مشروع الشمال كله حتى الاتفاق على أتعاب التعديل وتوقيعها
+why: It protects the scope, but most of the work does not depend on the stair. || يحمي النطاق، لكن أغلب العمل لا يعتمد على السلم.
+time: Every discipline waits. || كل التخصصات تنتظر.
+quality: No confusion between versions. || لا خلط بين الإصدارات.
+scope: Protected. || محمي.
+people: The team loses its rhythm, and the client feels punished. || يفقد الفريق إيقاعه ويشعر العميل بالعقاب.
+- Start the redesign now, since the client has clearly said yes and time is short on this project || ابدأ إعادة التصميم الآن، فالعميل وافق بوضوح والوقت ضيق في هذا المشروع
+why: "Later" is not an approval. The work would be done before price, time and responsibility are agreed. || «لاحقًا» ليست اعتمادًا. سيُنفذ العمل قبل الاتفاق على السعر والوقت والمسؤولية.
+time: A new date exists only in your head. || الموعد الجديد موجود في رأسك فقط.
+quality: The team works on two stairs at once. || يعمل الفريق على سلّمين في وقت واحد.
+scope: Grows without a record. || يكبر دون سجل.
+people: The project manager hears it from the client. || يعرف مدير المشروع من العميل.
+action: Answer by stage, not by request. Show the client what is already coordinated, give the effect in days and in affected packages, name who approves, and say what continues in the meantime. || أجب حسب المرحلة لا حسب الطلب. وضّح للعميل ما اكتمل تنسيقه، واذكر الأثر بالأيام والحزم المتأثرة، وحدد من يعتمد، وقل ما الذي يستمر في هذه الأثناء.
+tech: The stair carries the escape route, the shafts and two columns. Ask each owner for the effect before you estimate. || يحمل السلم مسار الهروب والمناور وعمودين. اسأل كل مسؤول عن الأثر قبل أن تقدّر.
+money: Rework of a complete package is normally a change. Whether it is payable depends on the agreement, so the project manager checks it. || إعادة العمل على حزمة مكتملة تُعد عادةً تغييرًا. وكونها مدفوعة يعتمد على الاتفاق، لذلك يراجعه مدير المشروع.
+talk: "In South we can decide this on Thursday. In North it touches four finished packages. Here is the effect, and here is what we need from you." || «في الجنوب نقرر هذا يوم الخميس. وفي الشمال يمس أربع حزم منتهية. هذا هو الأثر، وهذا ما نحتاجه منكم.»
+sample: Subject | Stair relocation: North and South || الموضوع | نقل السلم: الشمال والجنوب
+sample: Request | Move the main stair by one bay, received 4 May || الطلب | نقل السلم الرئيسي باكية واحدة، ورد في 4 مايو
+sample: North, 100% DD | Four packages affected. First estimate: 15 working days. No work starts before approval || الشمال، تطوير مكتمل | أربع حزم متأثرة. التقدير الأول: 15 يوم عمل. لا يبدأ عمل قبل الاعتماد
+sample: South, 50% DD | Included in Thursday’s core study. No effect on the date || الجنوب، تطوير 50% | ضمن دراسة القلب يوم الخميس. لا أثر على الموعد
+sample: Decision needed | Approval or withdrawal for North by 11 May, through the project manager || القرار المطلوب | اعتماد أو سحب الطلب للشمال قبل 11 مايو عبر مدير المشروع
+check: Gives different answers for the complete and the developing package, with the reason || يعطي إجابتين مختلفتين للحزمة المكتملة والمتطورة مع السبب
+check: States the effect in time and affected packages, not only "big impact" || يذكر الأثر بالوقت والحزم المتأثرة وليس «أثر كبير» فقط
+check: Names who approves, and starts no unapproved work || يحدد من يعتمد ولا يبدأ عملًا غير معتمد
+check: Says what continues while the decision is open || يذكر ما يستمر أثناء انتظار القرار
+=== beam-duct
+number: 2
+discipline: structure mechanical mep architecture bim
+stage: intermediate senior team-leader
+minutes: 12
+skills: coordination communication quality
+next: craft-coordination
+template: rfi
+title: A beam meets a duct || كمرة تعترض مجرى هواء
+summary: Two disciplines are both right in their own drawing. The corridor ceiling decides who moves. || تخصصان كل منهما على حق في رسمه. سقف الممر هو ما يحدد من يتحرك.
+role: You coordinate the corridor of a clinic floor. || أنت تنسق ممر دور في عيادة.
+objective: Bring a clash to a decision with options, an owner and a date. || الوصول بالتعارض إلى قرار ببدائل ومسؤول وموعد.
+objective: Respect the limits that no discipline may cross alone. || احترام الحدود التي لا يحق لتخصص تجاوزها وحده.
+background: A 600 mm deep beam crosses the corridor. The supply duct needs 350 mm under it. With lights and sprinklers the ceiling would fall to 2.25 m. The brief asks for 2.40 m. The mechanical engineer writes "lower the ceiling", the structural engineer writes "move the duct". The message chain is nine days old. || كمرة بعمق 600 مم تعبر الممر. يحتاج مجرى التغذية 350 مم أسفلها. ومع الإضاءة والرشاشات سينزل السقف إلى 2.25 م، بينما يطلب البرنامج 2.40 م. يكتب الميكانيكي «انزلوا بالسقف»، ويكتب الإنشائي «حرّكوا المجرى». وعمر سلسلة الرسائل تسعة أيام.
+fact: The duct can become wider and flatter, but the fan pressure must be checked. || يمكن أن يصبح المجرى أعرض وأقل ارتفاعًا، لكن يجب فحص ضغط المروحة.
+fact: An opening in the beam is possible only in a certain zone, and only if structure confirms it. || الفتحة في الكمرة ممكنة في منطقة محددة فقط وبتأكيد الإنشائي.
+limit: Nobody changes the beam or the clear height without the owner of that requirement. || لا أحد يغيّر الكمرة أو الارتفاع الصافي دون المسؤول عن هذا المتطلب.
+@ start: How do you move the clash forward? || كيف تحرّك التعارض إلى الأمام؟
++ Show a section with real levels, ask each discipline for one option, and decide together || اعرض قطاعًا بالمناسيب الفعلية، واطلب من كل تخصص بديلًا، واحسموا معًا
+why: The section shows the problem that both of them share. Each one brings an option inside the own responsibility, so the decision rests on facts. || يوضح القطاع المشكلة المشتركة بينهما. ويأتي كل منهما ببديل ضمن مسؤوليته، فيقوم القرار على حقائق.
+time: Closed in two days instead of a tenth message. || يُغلق في يومين بدل الرسالة العاشرة.
+quality: Height, air flow and structure are checked together. || يُراجع الارتفاع والهواء والإنشائي معًا.
+scope: No change outside the corridor. || لا تغيير خارج الممر.
+people: Two colleagues solve one problem instead of defending two drawings. || يحل زميلان مشكلة واحدة بدل الدفاع عن رسمين.
+~ Assign the clash to mechanical in the model, set a date for Sunday and follow it up in the weekly meeting || كلّف الميكانيكي بالتعارض في النموذج، وحدد الأحد موعدًا، وتابعه في الاجتماع الأسبوعي
+why: An owner and a date are good. But the mechanical engineer cannot decide alone about the beam or the ceiling. || وجود مسؤول وموعد أمر جيد، لكن الميكانيكي لا يستطيع وحده حسم الكمرة أو السقف.
+time: One more round of comments is likely. || جولة ملاحظات أخرى متوقعة.
+quality: Depends on what can be seen from one side. || تعتمد على ما يراه من جانبه.
+scope: Unchanged. || دون تغيير.
+people: The engineer feels responsible for a problem that belongs to three people. || يشعر بأنه مسؤول وحده عن مشكلة تخص ثلاثة.
+- Lower the ceiling to 2.25 m, note it in the drawing and inform the team in the next issue || انزل بالسقف إلى 2.25 م واكتب ملاحظة وأبلغ الفريق في الإصدار القادم
+why: The clear height comes from the brief. You would close the clash by breaking a requirement that is not yours. || الارتفاع الصافي من متطلبات البرنامج. ستغلق التعارض بكسر متطلب ليس لك.
+time: Fast today, expensive on site. || سريع اليوم ومكلف في الموقع.
+quality: The corridor misses its brief. || الممر لا يحقق المطلوب.
+scope: A silent change of the brief. || تغيير صامت للبرنامج.
+people: The architect finds it in the ceiling plan later. || يكتشفه المعماري لاحقًا في مسقط السقف.
+@ option: Structure can allow an opening of 300 mm in the middle third. Mechanical can flatten the duct to 280 mm if the fan is checked. Which step closes it? || يستطيع الإنشائي السماح بفتحة 300 مم في الثلث الأوسط، ويستطيع الميكانيكي تقليل المجرى إلى 280 مم إذا فُحصت المروحة. ما الخطوة التي تغلق الموضوع؟
++ Record both conditions with an owner and a date, and update the section after both answers || سجّل الشرطين بمسؤول وموعد، وحدّث القطاع بعد وصول الردين
+why: The solution stands on two checks. It is closed only when both are written. || الحل قائم على فحصين، ولا يُغلق إلا عندما يُكتب الاثنان.
+time: Three days with clear dates. || ثلاثة أيام بمواعيد واضحة.
+quality: The assumption becomes a confirmed value. || يتحول الافتراض إلى قيمة مؤكدة.
+scope: Stays in the corridor. || يبقى داخل الممر.
+people: Nobody has to guess what was agreed. || لا يضطر أحد لتخمين ما اتُفق عليه.
+~ Show the opening in the drawing now, mark it "to be confirmed" and continue with the next corridor || ارسم الفتحة الآن واكتب «قيد التأكيد» وانتقل إلى الممر التالي
+why: The reader sees that it is open. But such notes easily survive until the site. || يرى القارئ أنها غير مؤكدة، لكن مثل هذه الملاحظات كثيرًا ما تبقى حتى الموقع.
+time: Saves a day now. || يوفر يومًا الآن.
+quality: Risky if nobody follows the note. || فيه خطر إذا لم يتابع أحد الملاحظة.
+scope: Unchanged. || دون تغيير.
+people: The next reader has to ask again. || سيضطر القارئ التالي للسؤال مجددًا.
+- Close the clash in the model, because the solution is obvious || أغلق التعارض في النموذج فالحل واضح
+why: Two values are still assumptions. A closed clash tells everybody that they are facts. || ما زالت هناك قيمتان افتراضيتان، والتعارض المغلق يقول للجميع إنهما حقيقتان.
+time: Looks finished today. || يبدو منتهيًا اليوم.
+quality: An unchecked opening in a beam. || فتحة غير مفحوصة في كمرة.
+scope: Unchanged. || دون تغيير.
+people: Trust in the clash list suffers. || تتراجع الثقة في قائمة التعارضات.
+action: Make the shared section the place of the decision. Ask each owner for an option inside the own limits, write the conditions, and close the clash only after the confirmations. || اجعل القطاع المشترك مكان القرار. اطلب من كل مسؤول بديلًا ضمن حدوده، واكتب الشروط، ولا تغلق التعارض إلا بعد التأكيدات.
+tech: Three limits meet here: clear height, pressure of the fan and the zone for openings in the beam. None can be judged from the plan alone. || تلتقي هنا ثلاثة حدود: الارتفاع الصافي، وضغط المروحة، ومنطقة الفتحات في الكمرة. ولا يمكن الحكم على أي منها من المسقط وحده.
+money: A decision now costs an hour. The same decision after the steel order costs a change on site. || القرار الآن يكلف ساعة. والقرار نفسه بعد طلب الحديد يكلف تعديلًا في الموقع.
+talk: "We are 150 mm short. What can each of you offer without breaking your own limit?" || «ينقصنا 150 مم. ماذا يستطيع كل منكما أن يقدم دون أن يكسر حدوده؟»
+sample: Clash | Corridor C2, beam B14 and supply duct || التعارض | الممر C2، الكمرة B14 ومجرى التغذية
+sample: Requirement | Clear height 2.40 m, now 2.25 m || المتطلب | ارتفاع صافٍ 2.40 م، والحالي 2.25 م
+sample: Option chosen | Opening of 300 mm in the middle third, duct flattened to 280 mm || البديل المختار | فتحة 300 مم في الثلث الأوسط ومجرى بارتفاع 280 مم
+sample: Confirmations | Structure: opening, Tuesday. Mechanical: fan pressure, Wednesday || التأكيدات | الإنشائي: الفتحة، الثلاثاء. الميكانيكي: ضغط المروحة، الأربعاء
+sample: Owner and next date | Coordinator updates the section on Thursday || المسؤول والموعد التالي | يحدّث المنسق القطاع يوم الخميس
+check: Shows the clash in a section with levels || يوضح التعارض في قطاع بالمناسيب
+check: Has at least one option from each discipline || يتضمن بديلًا واحدًا على الأقل من كل تخصص
+check: Leaves each limit with its owner || يترك كل حد لصاحبه
+check: Closes only after written confirmation || لا يُغلق إلا بعد تأكيد مكتوب
+=== pool-level
+number: 3
+discipline: landscape structure mechanical architecture pm
+stage: senior team-leader section-head
+minutes: 15
+skills: risk-change coordination planning-control
+next: epp-change
+template: change-request
+title: The pool goes down by 40 centimetres || حمام السباحة ينزل 40 سنتيمترًا
+summary: A small level change moves the slab, the waterproofing, the pump room and the programme. || تغيير صغير في المنسوب يحرّك البلاطة والعزل وغرفة المضخات والبرنامج الزمني.
+role: You lead the landscape package of a resort villa. || أنت تقود حزمة تنسيق الموقع في فيلا بمنتجع.
+objective: Follow one level through every discipline that it touches. || تتبّع منسوب واحد عبر كل تخصص يمسه.
+objective: Give the programme a real figure instead of a feeling. || إعطاء البرنامج الزمني رقمًا حقيقيًا بدل الانطباع.
+background: The operator wants the pool deck level with the terrace. That lowers the pool by 400 mm. The slab beneath covers a parking ramp. Excavation starts in 18 days. The site team asks: "Which drawing is valid?" || يريد المشغّل أن يكون سطح الحمام في مستوى التراس، وهذا ينزل بالحمام 400 مم. البلاطة أسفله تغطي منحدر جراج، والحفر يبدأ بعد 18 يومًا. ويسأل فريق الموقع: «أي رسم هو الساري؟»
+fact: The ramp has 2.55 m clear height today. The requirement is 2.30 m. || الارتفاع الصافي للمنحدر اليوم 2.55 م، والمطلوب 2.30 م.
+fact: The pump room sits on the same level as the pool floor. || غرفة المضخات في منسوب قاع الحمام نفسه.
+limit: The structural drawings of this zone were already issued for construction. || صدرت بالفعل الرسومات الإنشائية لهذه المنطقة للتنفيذ.
+@ first: What is your first move? || ما أول خطوة لك؟
++ Hold only the pool zone in writing, and send everybody affected one section with both levels || أوقف منطقة الحمام فقط كتابيًا، وأرسل للمتأثرين قطاعًا واحدًا بالمنسوبين
+why: The site knows what not to build, everything else continues, and all disciplines judge the same section. || يعرف الموقع ما لا يُنفذ، ويستمر الباقي، وتحكم كل التخصصات على القطاع نفسه.
+time: A few days for one zone. || أيام قليلة لمنطقة واحدة.
+quality: No work on an outdated level. || لا عمل على منسوب قديم.
+scope: The affected area has clear edges. || المنطقة المتأثرة واضحة الحدود.
+people: The site gets an answer the same day. || يحصل الموقع على إجابة في اليوم نفسه.
+~ Ask structure whether 400 mm are possible, because the slab is the most critical part of the change || اسأل الإنشائي إن كانت 400 مم ممكنة لأن البلاطة أكثر الأجزاء حساسية في التعديل
+why: Structure matters most, but the pump room, the waterproofing and the ramp can stop the idea just as well. || الإنشائي هو الأهم، لكن غرفة المضخات والعزل والمنحدر قد توقف الفكرة أيضًا.
+time: A second round follows. || ستتبعها جولة ثانية.
+quality: Surprises come late. || المفاجآت تأتي متأخرة.
+scope: Only half known. || معروف نصفه فقط.
+people: Mechanical hears about it last. || يعلم الميكانيكي في النهاية.
+- Tell the site to continue and correct the level later || اطلب من الموقع الاستمرار وصحّح المنسوب لاحقًا
+why: Excavation and slab follow the old level. Correcting afterwards means breaking what was just built. || سيتبع الحفر والبلاطة المنسوب القديم، والتصحيح بعدها يعني تكسير ما نُفذ للتو.
+time: Saves days now, costs weeks. || يوفر أيامًا الآن ويكلف أسابيع.
+quality: Repairs in the waterproofing. || إصلاحات في العزل.
+scope: Demolition that nobody has priced. || هدم لم يُسعّر.
+people: The site trusts your drawings less. || تقل ثقة الموقع في رسوماتك.
+@ ramp: The ramp would keep 2.15 m. The operator says: "Cars are lower than that." How do you answer? || سيبقى للمنحدر 2.15 م. ويقول المشغّل: «السيارات أقل من ذلك». كيف ترد؟
++ Offer two alternatives that keep 2.30 m and let the owner choose || قدّم بديلين يحافظان على 2.30 م ودع المالك يختار
+why: The clear height is a requirement. You protect it and still help the operator: a raised terrace edge, or a pool that goes down by 150 mm only. || الارتفاع الصافي متطلب. أنت تحميه وتساعد المشغّل: رفع حافة التراس أو خفض الحمام 150 مم فقط.
+time: One decision with a date. || قرار واحد بموعد.
+quality: The ramp stays usable for service vehicles. || يظل المنحدر صالحًا لسيارات الخدمة.
+scope: The owner chooses with open eyes. || يختار المالك وهو يعرف الأثر.
+people: The operator sees that the wish was taken seriously. || يرى المشغّل أن رغبته أُخذت بجدية.
+~ Refuse the 400 mm, keep the old level and explain the rule for ramps to the operator || ارفض 400 مم وأبقِ المنسوب القديم واشرح للمشغّل قاعدة المنحدرات
+why: Correct about the ramp. But the operator’s reason, a level deck, remains unsolved and will return. || صحيح بخصوص المنحدر، لكن سبب المشغّل، وهو السطح المستوي، يبقى دون حل وسيعود.
+time: No delay. || لا تأخير.
+quality: Safe. || آمن.
+scope: Unchanged. || دون تغيير.
+people: The operator feels unheard. || يشعر المشغّل بأنه لم يُسمع.
+- Accept 2.15 m, add a warning sign at the entrance and mention it in the operation manual || اقبل 2.15 م وأضف لوحة تحذير عند المدخل واذكرها في دليل التشغيل
+why: A sign does not meet a requirement. The next service vehicle proves it. || اللوحة لا تحقق المتطلب، وأول سيارة خدمة ستثبت ذلك.
+time: No delay today. || لا تأخير اليوم.
+quality: A fault for the life of the building. || عيب طوال عمر المبنى.
+scope: A requirement is changed without its owner. || متطلب يتغير دون صاحبه.
+people: You carry a decision that is not yours. || تحمل قرارًا ليس لك.
+action: Freeze only the affected zone, show old and new level in one section, collect the effect from structure, waterproofing, mechanical and the ramp, and give the owner alternatives that keep the requirements. || جمّد المنطقة المتأثرة فقط، ووضّح المنسوبين في قطاع واحد، واجمع الأثر من الإنشائي والعزل والميكانيكا والمنحدر، وقدّم للمالك بدائل تحافظ على المتطلبات.
+tech: A pool level is a chain: water, slab, waterproofing, pump suction, ramp height. Test every link before you agree. || منسوب الحمام سلسلة: الماء والبلاطة والعزل وسحب المضخات وارتفاع المنحدر. افحص كل حلقة قبل الموافقة.
+money: Drawings for construction were issued, so the project manager checks how a revision is approved and paid. || صدرت رسومات التنفيذ، لذلك يراجع مدير المشروع طريقة اعتماد التعديل ودفع مقابله.
+talk: "The deck can be level. Not with 400 mm, because the ramp needs 2.30 m. Here are two ways that work." || «يمكن أن يكون السطح مستويًا، لكن ليس بـ400 مم لأن المنحدر يحتاج 2.30 م. هاتان طريقتان مناسبتان.»
+sample: Hold | Pool zone only, axes 4 to 7. All other areas continue || إيقاف | منطقة الحمام فقط، المحاور من 4 إلى 7. وتستمر بقية المناطق
+sample: Change | Pool floor from −1.60 to −2.00 || التعديل | قاع الحمام من −1.60 إلى −2.00
+sample: Effect on height | Ramp 2.15 m, below the required 2.30 m || الأثر على الارتفاع | المنحدر 2.15 م، أقل من المطلوب 2.30 م
+sample: Alternatives | A: lower by 150 mm. B: raise the terrace edge by 250 mm || البدائل | أ: خفض 150 مم. ب: رفع حافة التراس 250 مم
+sample: Decision | Owner, by Sunday. Later than that moves the excavation || القرار | المالك، قبل الأحد. وبعد ذلك يتحرك موعد الحفر
+check: Limits the hold to the affected zone || يقصر الإيقاف على المنطقة المتأثرة
+check: Names every discipline that the level touches || يذكر كل تخصص يمسه المنسوب
+check: Keeps the clear height, or leaves it to its owner || يحافظ على الارتفاع الصافي أو يتركه لصاحبه
+check: Gives alternatives with time and cost || يقدم بدائل بالوقت والتكلفة
+=== early-start
+number: 4
+discipline: pm architecture contracts business-development
+stage: team-leader section-head department-manager pm
+minutes: 12
+skills: commercial risk-change negotiation
+next: deliver-scope
+template: decision-log
+title: "Just start, the contract is on its way" || «ابدأوا والعقد في الطريق»
+summary: A valued client asks the team to begin the next phase before the authorization is there. || عميل مهم يطلب من الفريق بدء المرحلة التالية قبل وصول التفويض.
+role: You manage the project. The design team reports to you for this job. || أنت مدير المشروع، ويتبعك فريق التصميم في هذا العمل.
+objective: Separate a friendly wish from an authorization to proceed. || التفريق بين الرغبة الودية والإذن بالبدء.
+objective: Keep the relationship and the position of the company. || الحفاظ على العلاقة وعلى موقف الشركة.
+background: The concept phase was accepted. The client’s representative calls: "Our lawyers need two more weeks. Please start schematic design on Sunday, otherwise we lose the opening date." The head of design has six people free from Sunday. Nothing about the next phase is signed. || قُبلت مرحلة الفكرة. يتصل ممثل العميل: «يحتاج محامونا أسبوعين إضافيين. رجاءً ابدأوا التصميم المبدئي يوم الأحد وإلا ضاع موعد الافتتاح». لدى رئيس التصميم ستة أشخاص متاحون من الأحد. ولم يُوقّع شيء عن المرحلة التالية.
+fact: The proposal says that each phase starts after a written instruction. || ينص العرض على أن تبدأ كل مرحلة بعد تعليمات مكتوبة.
+fact: The representative is friendly, but you do not know what they may sign. || ممثل العميل ودود، لكنك لا تعرف ما الذي يحق له توقيعه.
+limit: You may not commit the company to unpaid work above the limit that management has set. || لا يحق لك إلزام الشركة بعمل غير مدفوع فوق الحد الذي وضعته الإدارة.
+@ call: What do you answer on the phone? || بماذا ترد في الهاتف؟
++ "We want to keep your date. Two written lines for a limited first step, and we start on Sunday" || «نريد الحفاظ على موعدكم. سطران مكتوبان لخطوة أولى محدودة ونبدأ الأحد»
+why: You show a way that can work by Sunday. The limited instruction protects both sides while the lawyers finish. || أنت تعرض طريقًا ممكنًا قبل الأحد، والتعليمات المحدودة تحمي الطرفين حتى ينتهي المحامون.
+time: The date can still be kept. || يمكن الحفاظ على الموعد.
+quality: The first step has a clear content. || محتوى الخطوة الأولى واضح.
+scope: Small, written and limited. || صغير ومكتوب ومحدود.
+people: The client hears "yes, and this is how". || يسمع العميل «نعم، وهكذا».
+~ "We are sorry, but our rules do not allow us to do anything before the contract has been signed by both sides" || «نعتذر، لكن قواعدنا لا تسمح بفعل أي شيء قبل توقيع العقد من الطرفين»
+why: Safe for the company, but it leaves the client alone with the problem although an interim step may exist. || آمن للشركة، لكنه يترك العميل وحده مع المشكلة رغم احتمال وجود خطوة مرحلية.
+time: Two weeks are lost. || يضيع أسبوعان.
+quality: No effect. || لا أثر.
+scope: Protected. || محمي.
+people: The client sees a wall. || يرى العميل حائطًا.
+- "Of course. We trust you, and the paper can follow when your lawyers have finished" || «بالطبع، نثق بكم والورق يأتي عندما ينتهي المحامون»
+why: Six people work on a risk that nobody in the company has accepted. If the project stops, there is no basis to be paid. || يعمل ستة أشخاص على خطر لم تقبله الشركة. وإذا توقف المشروع فلا أساس للمطالبة بالمقابل.
+time: Fast start, uncertain end. || بداية سريعة ونهاية غير مؤكدة.
+quality: The brief for the phase is not agreed. || متطلبات المرحلة غير متفق عليها.
+scope: Open on all sides. || مفتوح من كل الجهات.
+people: Pleasant today, difficult when the invoice arrives. || لطيف اليوم وصعب عند إرسال الفاتورة.
+@ email: On Saturday the representative writes: "Noted, thank you, please proceed as discussed." What is this email? || يكتب يوم السبت: «علم، شكرًا، رجاءً المتابعة كما ناقشنا». ما قيمة هذه الرسالة؟
++ A good sign, but unclear. Ask who instructs which step up to which limit, and involve contracts || إشارة جيدة لكنها غير واضحة. اسأل من يأمر بأي خطوة وبأي حد، وأشرك مسؤول العقود
+why: Whether such an email is an instruction depends on the agreement and on the authority of the sender. The answer comes from the documents, not from the tone. || كون الرسالة تعليمات أم لا يعتمد على الاتفاق وعلى صلاحيته. الإجابة في المستندات لا في نبرة الرسالة.
+time: One question, one day. || سؤال واحد ويوم واحد.
+quality: The first step is described. || الخطوة الأولى موصوفة.
+scope: Known before the start. || معروف قبل البداية.
+people: Precise and friendly at the same time. || دقيق وودود في الوقت نفسه.
+~ A reason to start with two people for three days, as a risk that management has approved in writing || سبب للبدء بشخصين لثلاثة أيام كمخاطرة اعتمدتها الإدارة كتابيًا
+why: This can be right when somebody with authority accepts the risk knowingly. It is still a risk and needs an end date. || قد يكون صحيحًا إذا قبل صاحب صلاحية المخاطرة وهو يعرفها. لكنها تظل مخاطرة وتحتاج نهاية.
+time: Keeps the date alive. || يبقي الموعد ممكنًا.
+quality: Preparation only. || تجهيز فقط.
+scope: Limited by an internal decision. || محدود بقرار داخلي.
+people: The team knows that it can stop. || يعرف الفريق أن العمل قد يتوقف.
+- A clear authorization in writing, so the six people can start on Sunday as planned || إذن واضح ومكتوب، فيبدأ الأشخاص الستة يوم الأحد كما هو مخطط
+why: "As discussed" refers to a call that nobody wrote down. It names no step, no limit and no authority. || «كما ناقشنا» تشير إلى مكالمة لم يكتبها أحد. لا تذكر خطوة ولا حدًا ولا صلاحية.
+time: Everything starts on an assumption. || كل شيء يبدأ على افتراض.
+quality: The team guesses the content. || يخمن الفريق المحتوى.
+scope: Unlimited. || بلا حدود.
+people: A later dispute is almost built in. || خلاف لاحق شبه مؤكد.
+action: Say yes to the goal and make the way explicit: a limited first step, in writing, from an authorized person, checked against the agreement. Use the waiting time for preparation that you may do anyway. || قل نعم للهدف ووضّح الطريق: خطوة أولى محدودة ومكتوبة من شخص مخوّل ومراجَعة على الاتفاق. واستغل وقت الانتظار في تجهيز يحق لك القيام به.
+tech: List what can be prepared without a new decision: input lists, open questions, the programme of the phase. || اكتب ما يمكن تجهيزه دون قرار جديد: قوائم المدخلات والأسئلة المفتوحة وبرنامج المرحلة.
+money: An acknowledgment is not an instruction. What counts is written in the agreement. If it is unclear, ask contracts before you act. || العلم بالشيء ليس تعليمات. المعتبر مكتوب في الاتفاق، وإذا لم يكن واضحًا فاسأل مسؤول العقود قبل التصرف.
+talk: "I want your opening date as much as you do. Two lines from your side make it possible." || «يهمني موعد افتتاحكم مثلكم تمامًا. سطران منكم يجعلانه ممكنًا.»
+sample: Subject | First step of the schematic phase || الموضوع | الخطوة الأولى من التصميم المبدئي
+sample: Step | Space programme and one plan option, ten working days || الخطوة | برنامج الفراغات وبديل واحد للمسقط، عشرة أيام عمل
+sample: Limit | The amount stated for this step in the proposal, nothing beyond it || الحد | المبلغ المذكور لهذه الخطوة في العرض دون زيادة
+sample: Needed from you | Written instruction from the authorized signatory by Saturday 4 pm || المطلوب منكم | تعليمات مكتوبة من المفوض بالتوقيع قبل السبت 4 مساءً
+sample: Until then | We prepare the input list and the open questions || حتى ذلك الحين | نجهز قائمة المدخلات والأسئلة المفتوحة
+check: Distinguishes an acknowledgment from an instruction to proceed || يفرّق بين العلم والتعليمات بالبدء
+check: Offers a limited way forward || يعرض طريقًا محدودًا للتقدم
+check: Names the authority and checks the agreement || يحدد الصلاحية ويراجع الاتفاق
+check: Commits nothing beyond the own limit || لا يلتزم بما يتجاوز حدوده

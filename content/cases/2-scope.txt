@@ -1,0 +1,272 @@
+=== rfp-gap
+number: 5
+discipline: tendering business-development pm architecture
+stage: senior team-leader section-head pm
+minutes: 12
+skills: cost-tender commercial communication
+next: craft-tender
+template: rfi
+title: The request says one thing, our proposal another || طلب العرض يقول شيئًا وعرضنا يقول شيئًا آخر
+summary: Three renders in the RFP, one in the proposal. Nobody noticed until the kick-off. || ثلاثة مناظير في طلب العرض وواحد في عرضنا. ولم يلاحظ أحد حتى اجتماع البداية.
+role: You prepare the kick-off of a new office building. || أنت تجهز اجتماع بداية مشروع مبنى إداري جديد.
+objective: Find a gap between two documents before it becomes an argument. || اكتشاف الفجوة بين مستندين قبل أن تصبح خلافًا.
+objective: Clarify in a way that both sides can sign. || التوضيح بطريقة يستطيع الطرفان توقيعها.
+background: The RFP lists three exterior renders, a facade mock-up review and monthly reports. The technical proposal lists one render and "reports as required". The award letter refers to both documents. The client’s first agenda says "review of the three renders". || يذكر طلب العرض ثلاثة مناظير خارجية ومراجعة عينة واجهة وتقارير شهرية. ويذكر العرض الفني منظورًا واحدًا و«تقارير حسب الحاجة». ويشير خطاب الترسية إلى المستندين. وفي أول جدول أعمال للعميل: «مراجعة المناظير الثلاثة».
+fact: Nobody has checked yet which document takes priority. || لم يراجع أحد بعد أي المستندين له الأولوية.
+fact: The fee was calculated with one render. || حُسبت الأتعاب على أساس منظور واحد.
+limit: You prepare the clarification. The project manager sends it. || أنت تجهز التوضيح، ومدير المشروع يرسله.
+@ find: You discover the gap two days before the meeting. What do you do first? || اكتشفت الفجوة قبل الاجتماع بيومين. ما أول ما تفعله؟
++ Compare both documents line by line, and look up which one has priority || قارن المستندين سطرًا بسطر، وابحث أيهما له الأولوية
+why: One difference is rarely alone. With the full list and the order of priority the project manager can speak once and clearly. || نادرًا ما يكون الاختلاف وحيدًا. وبالقائمة الكاملة وترتيب الأولوية يتحدث مدير المشروع مرة واحدة وبوضوح.
+time: Half a day now. || نصف يوم الآن.
+quality: The team knows what it has to deliver. || يعرف الفريق ما يجب تسليمه.
+scope: All gaps are on one page. || كل الفجوات في صفحة واحدة.
+people: No surprise in the first meeting. || لا مفاجأة في الاجتماع الأول.
+~ Tell the project manager about the renders right away, so that there is time to react || أخبر مدير المشروع بالمناظير فورًا حتى يكون هناك وقت للتصرف
+why: Good to speak early. But the project manager will ask "is that all?", and you do not know yet. || الحديث المبكر جيد، لكنه سيسأل «هل هذا كل شيء؟» وأنت لا تعرف بعد.
+time: Quick. || سريع.
+quality: One gap known, others open. || فجوة معروفة وأخرى مفتوحة.
+scope: Partly known. || معروف جزئيًا.
+people: The project manager is informed, but cannot act fully. || أُبلغ لكنه لا يستطيع التصرف بالكامل.
+- Bring one render to the meeting and wait whether somebody asks about the other two || أحضر منظورًا واحدًا إلى الاجتماع وانتظر هل يسأل أحد عن الآخرين
+why: The client’s agenda already says three. Silence turns a gap in documents into a question of honesty. || جدول أعمال العميل يذكر ثلاثة بالفعل. الصمت يحوّل فجوة مستندات إلى سؤال عن الأمانة.
+time: The discussion moves into the kick-off. || ينتقل النقاش إلى اجتماع البداية.
+quality: The team prepares the wrong thing. || يجهز الفريق شيئًا خاطئًا.
+scope: The client’s reading becomes the rule. || يصبح فهم العميل هو القاعدة.
+people: Trust is damaged on day one. || تتضرر الثقة من اليوم الأول.
+@ word: Which clarification fits? || أي توضيح هو المناسب؟
++ "The RFP names three renders, our proposal one. Please confirm: one as priced, or three at the attached cost" || «يذكر الطلب ثلاثة مناظير وعرضنا واحدًا. رجاءً التأكيد: واحد كما في السعر أو ثلاثة بالتكلفة المرفقة»
+why: It shows both sources without blame and gives the client two choices that can be approved. || يوضح المصدرين دون لوم ويعطي العميل خيارين يمكن اعتمادهما.
+time: One answer closes the point. || رد واحد يغلق النقطة.
+quality: Clear for the design team. || واضح لفريق التصميم.
+scope: Confirmed in writing. || مؤكد كتابيًا.
+people: Fair to both sides. || عادل للطرفين.
+~ "Kindly advise about the number of exterior renders that you expect from us in this phase of the project" || «رجاءً الإفادة بعدد المناظير الخارجية التي تتوقعونها منا في هذه المرحلة من المشروع»
+why: Polite, but it hides the reason. The client will answer "three, as in the RFP", without knowing that the price holds one. || مهذب لكنه يخفي السبب. سيرد العميل «ثلاثة كما في الطلب» دون أن يعرف أن السعر يشمل واحدًا.
+time: A second email is needed. || تحتاج رسالة ثانية.
+quality: Fine. || مقبولة.
+scope: Still open. || ما زال مفتوحًا.
+people: Friendly, but the hard part is postponed. || ودود، لكن الجزء الصعب مؤجل.
+- "Your RFP is not clear in this point and was written before our offer, so our proposal with one render applies" || «طلبكم غير واضح في هذه النقطة وسبق عرضنا، لذلك يسري عرضنا بمنظور واحد فقط»
+why: You decide a question of priority that the documents have to answer, and you blame the client for it. || أنت تحسم مسألة أولوية يجب أن تجيب عنها المستندات، وتلوم العميل عليها.
+time: An argument starts. || يبدأ خلاف.
+quality: No gain. || لا فائدة.
+scope: Claimed, not agreed. || مُدّعى وليس متفقًا عليه.
+people: A cold start. || بداية باردة.
+action: Compare all documents before the start, look up which one has priority, and send one clarification with the sources, the effect and two options. || قارن كل المستندات قبل البداية، وابحث عن صاحب الأولوية، وأرسل توضيحًا واحدًا بالمصادر والأثر وبديلين.
+tech: Read the lists of deliverables next to each other: number, level of detail, format, number of review rounds. || اقرأ قوائم المخرجات جنبًا إلى جنب: العدد ومستوى التفصيل والصيغة وعدد جولات المراجعة.
+money: The order of priority decides who carries the gap. Contracts or the project manager confirms it. || ترتيب الأولوية يحدد من يتحمل الفجوة، ويؤكده مسؤول العقود أو مدير المشروع.
+talk: "We found a difference between two documents and want to settle it before we begin." || «وجدنا اختلافًا بين مستندين ونريد حسمه قبل البداية.»
+sample: Item | Exterior renders || البند | المناظير الخارجية
+sample: RFP, page 12 | Three || طلب العرض، صفحة 12 | ثلاثة
+sample: Proposal, page 7 | One || العرض، صفحة 7 | واحد
+sample: Effect | Two more renders: 6 working days, price attached || الأثر | منظوران إضافيان: 6 أيام عمل والسعر مرفق
+sample: Please confirm | Option A or B by 9 June, before the design starts || رجاءً التأكيد | البديل أ أو ب قبل 9 يونيو وقبل بدء التصميم
+check: Names both sources with their page || يذكر المصدرين مع الصفحة
+check: Lists all differences, not only the first || يذكر كل الاختلافات وليس الأول فقط
+check: Shows the effect in time and cost || يوضح الأثر بالوقت والتكلفة
+check: Leaves the decision to the client and the sending to the authorized person || يترك القرار للعميل والإرسال لصاحب الصلاحية
+=== authority-no
+number: 6
+discipline: urban infrastructure architecture pm
+stage: senior team-leader section-head pm
+minutes: 14
+skills: problem-solving communication risk-change
+next: solve-frame
+template: submittal-review
+title: The authority rejects the entrance road || الجهة ترفض طريق المدخل
+summary: A planning submission comes back with one line of text and a client who asks for an appeal. || يعود تقديم تخطيطي بسطر واحد وعميل يطلب الاعتراض.
+role: You lead the master plan of a mixed-use site. || أنت تقود المخطط العام لموقع متعدد الاستخدامات.
+objective: Read a rejection as information, then answer it with evidence. || قراءة الرفض كمعلومة ثم الرد عليه بأدلة.
+objective: Keep the rest of the plan alive while one part changes. || إبقاء بقية المخطط حيًا أثناء تغيير جزء منه.
+background: The authority returned the submission: "Access from the main road not accepted. Circulation to be revised." The client is upset: "Other projects have it. Fight it." The meeting with the authority can be booked for next week. The parking, the drop-off and two retail units depend on this entrance. || أعادت الجهة التقديم: «الدخول من الطريق الرئيسي غير مقبول. تُراجع الحركة». العميل غاضب: «مشروعات أخرى لديها ذلك، اعترضوا». يمكن حجز اجتماع مع الجهة الأسبوع القادم. ويعتمد على هذا المدخل الجراج ومنطقة الإنزال ومحلان.
+fact: The note does not say which rule or distance was the reason. || لا توضح الملاحظة أي قاعدة أو مسافة كانت السبب.
+fact: A side street exists. It would add about 90 m to the way in. || يوجد شارع جانبي، ويضيف نحو 90 مترًا إلى طريق الدخول.
+limit: The team cannot promise what the authority will accept. || لا يستطيع الفريق الوعد بما ستقبله الجهة.
+@ read: What comes first? || ما أول خطوة؟
++ Ask which requirement was not met, and check the plan against the published rules || اسأل عن المتطلب الذي لم يتحقق، وراجع المخطط على القواعد المنشورة
+why: One line can mean the distance to a junction, the queue length or the road class. Each needs another answer. || السطر الواحد قد يعني المسافة إلى تقاطع أو طول الطابور أو تصنيف الطريق، ولكل منها رد مختلف.
+time: Three days that save a second rejection. || ثلاثة أيام توفر رفضًا ثانيًا.
+quality: The redesign solves the real reason. || يعالج التعديل السبب الحقيقي.
+scope: Only the access is touched. || يُمس المدخل فقط.
+people: The authority meets a prepared team. || تقابل الجهة فريقًا مستعدًا.
+~ Prepare an alternative with the side street at once, so that the client sees progress || جهّز فورًا بديلًا بالشارع الجانبي حتى يرى العميل تقدمًا
+why: A useful alternative. But without the reason it may fail for the same rule. || بديل مفيد، لكن دون معرفة السبب قد يفشل للقاعدة نفسها.
+time: Feels fast, may be repeated. || يبدو سريعًا وقد يتكرر.
+quality: One option without a basis. || بديل واحد دون أساس.
+scope: The retail units move, perhaps for nothing. || يتحرك المحلان وربما دون فائدة.
+people: The client sees action. || يرى العميل حركة.
+- Send the same plan again with a letter that names other projects with such an entrance || أرسل المخطط نفسه مع خطاب يذكر مشروعات أخرى لديها هذا المدخل
+why: Other sites have other roads. The letter answers a question that the authority did not ask. || للمواقع الأخرى طرق أخرى، والخطاب يجيب عن سؤال لم تطرحه الجهة.
+time: A full review cycle is lost. || تضيع دورة مراجعة كاملة.
+quality: Nothing improves. || لا يتحسن شيء.
+scope: Unchanged and still refused. || دون تغيير وما زال مرفوضًا.
+people: The reviewer feels challenged, not helped. || يشعر المراجع بالتحدي لا بالمساعدة.
+@ meet: The reason is the distance to a junction: 45 m instead of the required 70 m. How do you use the meeting? || السبب هو المسافة إلى تقاطع: 45 مترًا بدل 70 المطلوبة. كيف تستغل الاجتماع؟
++ Show two compliant options with figures, and ask for comments before the resubmission || اعرض بديلين مطابقين بالأرقام، واطلب الملاحظات قبل إعادة التقديم
+why: The reviewer can react to something concrete, and the client chooses between options that can pass. || يستطيع المراجع التعليق على شيء ملموس، ويختار العميل بين بديلين يمكن قبولهما.
+time: One resubmission instead of two. || إعادة تقديم واحدة بدل اثنتين.
+quality: The figures support the plan. || الأرقام تدعم المخطط.
+scope: The effect on retail and parking is shown. || يظهر الأثر على المحلات والجراج.
+people: The authority becomes a partner in the solution. || تصبح الجهة شريكًا في الحل.
+~ Ask for an exception for this site and offer to send a traffic study within the next weeks || اطلب استثناءً لهذا الموقع واعرض إرسال دراسة مرورية خلال الأسابيع القادمة
+why: An exception may be possible, but it needs the study first. Say clearly to the client that the result is open. || قد يكون الاستثناء ممكنًا لكنه يحتاج الدراسة أولًا. وضّح للعميل أن النتيجة غير مضمونة.
+time: Weeks, with an open end. || أسابيع بنهاية مفتوحة.
+quality: The first plan could survive. || قد يبقى المخطط الأول.
+scope: A study is added. || تضاف دراسة.
+people: Hope grows on the client’s side. || يكبر أمل العميل.
+- Tell the client that the authority will accept the entrance once the meeting has taken place || أخبر العميل بأن الجهة ستقبل المدخل بمجرد عقد الاجتماع
+why: You promise a decision that belongs to somebody else. || أنت تعد بقرار يملكه غيرك.
+time: The programme rests on a hope. || البرنامج مبني على أمل.
+quality: No alternative is prepared. || لا يوجد بديل جاهز.
+scope: Dependent packages go on with a risk. || تستمر الحزم المرتبطة وعليها خطر.
+people: The next rejection becomes your fault. || يصبح الرفض القادم خطأك.
+action: Find the reason, test compliant options, show the effect on the rest of the plan and agree the way of resubmission. Tell the client what is certain and what is not. || اعرف السبب، واختبر بدائل مطابقة، ووضّح الأثر على بقية المخطط، واتفق على طريقة إعادة التقديم. وأخبر العميل بما هو مؤكد وما ليس كذلك.
+tech: Check junction distance, queue length, sight lines, turning circles and fire access together. Moving one can break another. || راجع معًا المسافة إلى التقاطع وطول الطابور وخطوط الرؤية ودوائر الدوران ومدخل الإطفاء، فتحريك واحد قد يكسر آخر.
+money: Two retail units depend on the entrance. The client needs their loss of area in the comparison. || يعتمد محلان على المدخل، ويحتاج العميل إلى معرفة المساحة المفقودة في المقارنة.
+talk: "They did not reject the project. They rejected 45 metres. Here are two ways to reach 70." || «لم يرفضوا المشروع بل رفضوا 45 مترًا. هاتان طريقتان للوصول إلى 70.»
+sample: Comment of the authority | Access not accepted: 45 m to the junction, 70 m required || ملاحظة الجهة | المدخل غير مقبول: 45 م إلى التقاطع والمطلوب 70 م
+sample: Option A | Entrance moved 28 m east. One retail unit loses 60 m² || البديل أ | نقل المدخل 28 م شرقًا. يفقد محل واحد 60 م²
+sample: Option B | Entrance from the side street. Way in is 90 m longer || البديل ب | مدخل من الشارع الجانبي. طريق الدخول أطول بـ90 م
+sample: Not affected | Towers, basement structure, utilities || غير متأثر | الأبراج وهيكل البدروم والمرافق
+sample: Next step | Comments from the authority on 14 June, client decision on 16 June || الخطوة التالية | ملاحظات الجهة 14 يونيو وقرار العميل 16 يونيو
+check: States the exact reason of the rejection || يذكر السبب الدقيق للرفض
+check: Offers at least two compliant options || يقدم بديلين مطابقين على الأقل
+check: Shows what depends on the change and what does not || يوضح ما يتأثر بالتعديل وما لا يتأثر
+check: Promises nothing on behalf of the authority || لا يعد بشيء نيابة عن الجهة
+=== extra-work
+number: 7
+discipline: pm interior architecture contracts
+stage: intermediate senior team-leader pm
+minutes: 12
+skills: client-service commercial negotiation
+next: deliver-scope
+template: change-request
+title: "Could you also quickly add…" || «هل يمكن أيضًا أن تضيفوا بسرعة…»
+summary: Small extra requests reach your engineers directly. Together they are three weeks of work. || طلبات إضافية صغيرة تصل إلى مهندسيك مباشرة، ومجموعها ثلاثة أسابيع عمل.
+role: You lead an interior team. The client’s staff write to your designers in a chat group. || أنت تقود فريق تصميم داخلي، ويكتب موظفو العميل لمصمميك في مجموعة دردشة.
+objective: Bring scattered requests into one visible list. || جمع الطلبات المتفرقة في قائمة واحدة ظاهرة.
+objective: Stay helpful without giving the scope away. || الاستمرار في المساعدة دون التفريط في النطاق.
+background: In four weeks the client’s marketing team asked for a furniture video, two more material boards, a signage idea and a changed reception desk. Each time a designer said yes. Now the main package is five days late, and the client asks why. || خلال أربعة أسابيع طلب فريق التسويق لدى العميل فيديو للأثاث ولوحتي خامات إضافيتين وفكرة لوحات إرشادية وتعديل مكتب الاستقبال. وفي كل مرة قال أحد المصممين نعم. الآن الحزمة الرئيسية متأخرة خمسة أيام ويسأل العميل عن السبب.
+fact: The agreed scope holds two material boards and no video. || يشمل النطاق المتفق عليه لوحتي خامات ولا يشمل فيديو.
+fact: The reception desk is in the scope. Its change came after the approval. || مكتب الاستقبال ضمن النطاق، لكن تعديله جاء بعد الاعتماد.
+limit: Extra fees are agreed by the project manager only. || يتفق مدير المشروع وحده على الأتعاب الإضافية.
+@ list: How do you explain the delay? || كيف تشرح التأخير؟
++ Send the list of requests with date, sender and effort, and mark what is inside the scope || أرسل قائمة الطلبات بالتاريخ والمرسل والجهد، وحدد ما داخل النطاق
+why: The client’s manager probably sees the whole for the first time. A fact sheet is stronger than an excuse. || غالبًا يرى مدير العميل الصورة الكاملة لأول مرة، والحقائق أقوى من التبرير.
+time: The five days get a reason. || يصبح للخمسة أيام سبب.
+quality: The team knows what comes first. || يعرف الفريق ما له الأولوية.
+scope: Visible and countable. || ظاهر ويمكن عدّه.
+people: No designer is blamed. || لا يُلام أي مصمم.
+~ Explain that many extra requests took the time of the team, and ask for understanding and one more week || اشرح أن الطلبات الكثيرة أخذت وقت الفريق، واطلب التفهم وأسبوعًا إضافيًا
+why: True, but without a list it sounds like a complaint, and tomorrow the next request arrives. || صحيح، لكنه دون قائمة يبدو شكوى، وغدًا يصل الطلب التالي.
+time: The delay stays. || يبقى التأخير.
+quality: No change. || لا تغيير.
+scope: Still invisible. || ما زال غير ظاهر.
+people: The client is not sure whom to believe. || لا يعرف العميل من يصدق.
+- Say that the designers were slower than planned, and promise to catch up || قل إن المصممين كانوا أبطأ من المخطط، ووعد بالتعويض
+why: It is not true, it hurts the team, and it hides the reason that will cause the next delay. || هذا غير صحيح ويؤذي الفريق ويخفي السبب الذي سيؤدي إلى التأخير القادم.
+time: The next delay is already prepared. || التأخير القادم جاهز بالفعل.
+quality: Tired people make mistakes. || المتعبون يخطئون.
+scope: Keeps growing. || يستمر في النمو.
+people: Your team learns that you do not stand by them. || يتعلم فريقك أنك لا تقف معه.
+@ rule: The client understands. How do requests arrive from now on? || تفهّم العميل. كيف تصل الطلبات من الآن؟
++ One contact and one list on each side. Whatever is outside the scope gets an effect and a decision || جهة اتصال وقائمة واحدة لكل طرف. وما خارج النطاق يأخذ أثرًا وقرارًا
+why: The client keeps a fast way for small things, and larger ones are decided by somebody who sees the date and the cost. || يحتفظ العميل بطريق سريع للأشياء الصغيرة، ويقرر الأكبر من يرى الموعد والتكلفة.
+time: Decisions once a week. || قرارات مرة أسبوعيًا.
+quality: Work is not interrupted all day. || لا ينقطع العمل طوال اليوم.
+scope: Every addition is a choice. || كل إضافة اختيار.
+people: Designers can say "I put it on the list". || يستطيع المصممون قول «أضفته إلى القائمة».
+~ Designers may accept anything that takes less than two hours, as long as they tell you about it afterwards || يقبل المصممون أي شيء يأخذ أقل من ساعتين، بشرط أن يخبروك به لاحقًا
+why: A simple rule, but ten small things are again a week. It needs a weekly limit and a list. || قاعدة بسيطة، لكن عشرة أشياء صغيرة أسبوع مرة أخرى. تحتاج حدًا أسبوعيًا وقائمة.
+time: Better than before. || أفضل من السابق.
+quality: Interruptions remain. || تبقى المقاطعات.
+scope: Leaks slowly. || يتسرب ببطء.
+people: Easy to follow. || سهلة التطبيق.
+- Leave the chat group and answer nothing that does not come by formal letter || اترك المجموعة ولا ترد إلا على الخطابات الرسمية
+why: The requests will find another way, and the client loses a good contact. || ستجد الطلبات طريقًا آخر ويفقد العميل تواصلًا جيدًا.
+time: Quiet for a week. || هدوء لأسبوع.
+quality: Useful information is lost, too. || تضيع معلومات مفيدة أيضًا.
+scope: Unclear. || غير واضح.
+people: The relationship suffers. || تتضرر العلاقة.
+action: Make the additions visible, separate what belongs to the scope, protect the team, and agree one way for new requests with an effect and a decision. || أظهر الإضافات، وافصل ما يخص النطاق، واحمِ الفريق، واتفق على طريق واحد للطلبات الجديدة بأثر وقرار.
+tech: Estimate each request in hours, including checking and file updates. "Quick" rarely includes them. || قدّر كل طلب بالساعات شاملًا المراجعة وتحديث الملفات، فكلمة «بسرعة» نادرًا ما تشملهما.
+money: A request outside the scope can be a gift, a swap or a paid change. All three are fine if somebody with authority decides it. || الطلب خارج النطاق قد يكون هدية أو مبادلة أو تعديلًا مدفوعًا. وكلها مقبولة إذا قررها صاحب صلاحية.
+talk: "We are glad to help with the video. It is not part of the agreed package, so here is the effect. Do you want it before or after the main issue?" || «يسعدنا المساعدة في الفيديو. لكنه ليس ضمن الحزمة المتفق عليها، وهذا أثره. هل تريدونه قبل الإصدار الرئيسي أم بعده؟»
+sample: Request | Furniture video, asked by marketing on 3 March || الطلب | فيديو الأثاث، طلبه التسويق في 3 مارس
+sample: Scope | Not included. Effort: 6 days || النطاق | غير مشمول. الجهد: 6 أيام
+sample: Request | Changed reception desk, after approval on 11 March || الطلب | تعديل مكتب الاستقبال بعد اعتماد 11 مارس
+sample: Scope | Included, but repeated work. Effort: 3 days || النطاق | مشمول لكنه إعادة عمل. الجهد: 3 أيام
+sample: Decision | Client manager and project manager, every Wednesday || القرار | مدير العميل ومدير المشروع كل أربعاء
+check: Lists all requests with date and sender || يذكر كل الطلبات بالتاريخ والمرسل
+check: Separates scope, repeated work and additions || يفصل النطاق وإعادة العمل والإضافات
+check: Gives the effort in time || يعطي الجهد بالوقت
+check: Agrees one way and one decision maker for new requests || يتفق على طريق واحد وصاحب قرار واحد للطلبات الجديدة
+=== late-input
+number: 8
+discipline: electrical mechanical structure architecture mep
+stage: junior intermediate senior team-leader
+minutes: 10
+skills: coordination self-management communication
+next: connect-updates
+template: weekly-update
+title: The input that does not arrive || المعلومة التي لا تصل
+summary: You need loads from another discipline. It is Tuesday, and your issue is on Thursday. || تحتاج أحمالًا من تخصص آخر. اليوم الثلاثاء وإصدارك الخميس.
+role: You size the electrical panels of a school. || أنت تحدد مقاسات لوحات الكهرباء في مدرسة.
+objective: Make a dependency visible while there is still time. || إظهار الاعتماد على الآخرين بينما ما زال هناك وقت.
+objective: Continue safely with a marked assumption. || الاستمرار بأمان بافتراض واضح.
+background: You need the final loads of the air handling units. You asked twice in passing. The mechanical engineer is busy with another project and says "soon". Your drawings leave on Thursday at 2 pm. Without the loads two of nine panels cannot be fixed. || تحتاج الأحمال النهائية لوحدات مناولة الهواء. سألت مرتين بشكل عابر. مهندس الميكانيكا مشغول بمشروع آخر ويقول «قريبًا». رسوماتك تخرج الخميس الساعة 2. ودون الأحمال لا يمكن تثبيت لوحتين من تسع.
+fact: Last month’s loads are known. They may grow by up to 20%. || أحمال الشهر الماضي معروفة وقد تزيد حتى 20%.
+fact: Seven panels do not depend on these units. || سبع لوحات لا تعتمد على هذه الوحدات.
+limit: An assumption may be used for coordination, not for ordering. || يمكن استخدام الافتراض للتنسيق وليس للشراء.
+@ ask: How do you ask now? || كيف تطلب الآن؟
++ Write once: two values, needed by Wednesday 3 pm, and what happens without them || اكتب مرة واحدة: قيمتان قبل الأربعاء 3 عصرًا، وما الذي يحدث دونهما
+why: The colleague can answer in five minutes, because the question is exact. And the effect is clear before it hurts. || يستطيع الزميل الرد في خمس دقائق لأن السؤال محدد، والأثر واضح قبل وقوعه.
+time: A day in hand. || يوم احتياطي.
+quality: Final values instead of guesses. || قيم نهائية بدل التخمين.
+scope: Two panels, not nine. || لوحتان وليس تسعًا.
+people: Respectful of a busy colleague. || يحترم زميلًا مشغولًا.
+~ Go to the colleague’s desk and wait for the answer, since a talk is faster than an email || اذهب إلى مكتب الزميل وانتظر الرد، فالحديث أسرع من الرسائل
+why: Often it works. Write one line afterwards, otherwise nobody can find the value later. || كثيرًا ما تنجح. اكتب سطرًا بعدها وإلا فلن يجد أحد القيمة لاحقًا.
+time: Quick, if they are there. || سريع إذا كان موجودًا.
+quality: Good, but not recorded. || جيدة لكنها غير مسجلة.
+scope: Unchanged. || دون تغيير.
+people: Personal, but it interrupts them. || شخصي لكنه يقاطعه.
+- Complain to the manager that this colleague blocks the project, and ask for somebody else || اشكُ للمدير بأن هذا الزميل يعطل المشروع واطلب شخصًا آخر
+why: The colleague has never received a clear request with a date. Escalation comes after that, not instead of it. || لم يصله طلب واضح بموعد أصلًا. التصعيد يأتي بعد ذلك وليس بدلًا منه.
+time: A day of discussion. || يوم من النقاش.
+quality: No value has arrived. || لم تصل أي قيمة.
+scope: Unchanged. || دون تغيير.
+people: The colleague will remember it. || سيتذكر ذلك.
+@ thursday: Wednesday 3 pm passes without an answer. What do you issue on Thursday? || مر الأربعاء الساعة 3 دون رد. ماذا تصدر الخميس؟
++ Seven final panels, two on hold with an assumed load, and tell your lead today || سبع لوحات نهائية واثنتان معلقتان بحمل مفترض، وأخبر قائدك اليوم
+why: Seven panels are useful at once. The two open ones cannot be mistaken for final, and your lead can still help. || سبع لوحات مفيدة فورًا، واللوحتان لا يمكن اعتبارهما نهائيتين، وما زال قائدك قادرًا على المساعدة.
+time: The issue leaves on time. || يخرج الإصدار في موعده.
+quality: The assumption can be seen. || الافتراض ظاهر.
+scope: The hold is small and named. || التعليق صغير ومحدد.
+people: No surprise for anybody. || لا مفاجأة لأحد.
+~ Move the whole issue by one day, so that all nine panels leave together || أخّر الإصدار كله يومًا حتى تخرج اللوحات التسع معًا
+why: Honest, but seven finished panels wait for two values. Agree it with your lead before you decide. || صادق، لكن سبع لوحات منتهية تنتظر قيمتين. اتفق مع قائدك قبل أن تقرر.
+time: One day later for everybody. || يوم متأخر للجميع.
+quality: Complete, if the loads arrive. || كاملة إذا وصلت الأحمال.
+scope: Unchanged. || دون تغيير.
+people: Others wait as well. || ينتظر آخرون أيضًا.
+- Use last month’s loads for the two open panels and issue all nine as final on time || استخدم أحمال الشهر الماضي للوحتين المفتوحتين وأصدر التسع كنهائية في الموعد
+why: The next reader orders panels from a guess that nobody can see. || القارئ التالي سيطلب لوحات بناءً على تخمين لا يراه أحد.
+time: On time, for now. || في الموعد مؤقتًا.
+quality: Two panels may be too small. || لوحتان قد تكونان أصغر من اللازم.
+scope: A hidden risk. || خطر مخفي.
+people: You will explain it alone. || ستشرح ذلك وحدك.
+action: Ask once, exactly and with a date. If the answer does not come, issue what is finished, mark what is assumed, name the owner of the open value and tell your lead before the date. || اطلب مرة واحدة بدقة وبموعد. وإذا لم يصل الرد فأصدر ما انتهى، وحدد ما هو مفترض، واذكر المسؤول عن القيمة المفتوحة، وأخبر قائدك قبل الموعد.
+tech: An assumption needs a value, a margin, a place on the drawing and an end date. || الافتراض يحتاج قيمة وهامشًا ومكانًا على الرسم وتاريخ انتهاء.
+money: Never order equipment from an assumed load. || لا تطلب معدات بناءً على حمل مفترض.
+talk: "I need two values by Wednesday 3 pm: the loads of AHU 1 and 2. Without them, panels 4 and 5 go out on hold." || «أحتاج قيمتين قبل الأربعاء 3 عصرًا: أحمال وحدتي AHU 1 و2. ودونهما تخرج اللوحتان 4 و5 معلقتين.»
+sample: Needed | Final electrical loads of AHU 1 and AHU 2, in kW || المطلوب | الأحمال الكهربائية النهائية لوحدتي AHU 1 وAHU 2 بالكيلوواط
+sample: For | Panels 4 and 5, issue of Thursday 2 pm || الغرض | اللوحتان 4 و5، إصدار الخميس 2 ظهرًا
+sample: By | Wednesday 3 pm || الموعد | الأربعاء 3 عصرًا
+sample: If not | Panels go out on hold with last month’s value + 20% || وإلا | تخرج اللوحتان معلقتين بقيمة الشهر الماضي + 20%
+sample: Owner of the value | Mechanical lead || المسؤول عن القيمة | قائد الميكانيكا
+check: Asks for exact values with a date || يطلب قيمًا محددة بموعد
+check: States the effect if the input is missing || يذكر الأثر عند غياب المعلومة
+check: Marks every assumption as an assumption || يوضح كل افتراض على أنه افتراض
+check: Informs the lead before the date, not after it || يبلغ القائد قبل الموعد لا بعده

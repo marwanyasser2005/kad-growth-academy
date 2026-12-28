@@ -3,6 +3,7 @@
 import {readFileSync,readdirSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
+import {readCases,readLead} from "./content-programs.mjs";
 import {AI_FIELDS,buildQuestion,lessonProblems,splitLesson} from "../../src/core/lesson-schema.mjs";
 
 export const contentRoot=resolve(fileURLToPath(new URL("../../content",import.meta.url)));
@@ -255,6 +256,9 @@ export function loadContent({fresh=false}={}){
   for(const j of journeys)for(const p of j.phases)check(`journeys ${j.id}`,p.tasks.map(t=>t.lesson).filter(Boolean),ids,"lesson");
   for(const s of simulations){check(`simulations ${s.id}`,[s.next],ids,"lesson");check(`simulations ${s.id}`,s.skills,skillIds,"competency");}
   for(const c of careers)check(`careers ${c.id}`,c.skills,skillIds,"competency");
+  const tools={readItems,parsePair},studies=guard(()=>readCases(contentRoot,tools)),lead=guard(()=>readLead(contentRoot,tools),{units:[],levels:[],keys:{}}),stageIds=new Set(stages.map(s=>s.id)),departmentIds=new Set(departments.map(d=>d.id)),templateIds=new Set(templates.map(t=>t.id));
+  for(const x of studies){check(`cases ${x.id}`,[x.next],ids,"lesson");check(`cases ${x.id}`,x.skills,skillIds,"competency");check(`cases ${x.id}`,x.discipline,departmentIds,"department");check(`cases ${x.id}`,x.stage.filter(s=>s!=="pm"),stageIds,"stage");check(`cases ${x.id}`,[x.template],templateIds,"template");}
+  for(const x of lead.levels){check(`lead ${x.id}`,x.lessons,ids,"lesson");check(`lead ${x.id}`,x.stages,stageIds,"stage");check(`lead ${x.id}`,x.departments,departmentIds,"department");}
   const library=json("library/videos.json");for(const v of library.lessons){if(seenVideos.has(v.youtubeId))problems.push(`videos.txt: ${v.youtubeId} is already in library/videos.json`);if(!LENGTH.test(v.length))problems.push(`library/videos.json ${v.id}: write the length as 11:45`);}
   const cases=json("library/cases.json"),company=json("company.json");
   for(const x of company.services)check(`company ${x.title.en}`,x.departments,new Set(departments.map(d=>d.id)),"department");for(const x of company.projects)check(`company ${x.title}`,[x.sector],new Set(sectors.map(s=>s.id)),"sector");
@@ -265,6 +269,6 @@ export function loadContent({fresh=false}={}){
     const right=q.options.find(o=>o.id===q.correctId),built=buildQuestion(q.id,{type:"single",prompt:q.prompt,correct:[right.text],wrong:q.options.filter(o=>o!==right).map(o=>o.text),why:q.explanation});
     return {question:built.question,key:built.key};
   })]));
-  cache={...lessons,specializations,clips,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,company};
+  cache={...lessons,specializations,clips,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,studies,lead,company};
   return cache;
 }

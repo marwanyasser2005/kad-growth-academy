@@ -1,0 +1,202 @@
+// KAD LEAD: ten levels. "-- unit" opens the part of this level in a unit. Under it: context, weak, strong, task, model,
+// apply, and one decision ("@") with options (+ recommended, ~ workable, - weak) and "why:". All situations are invented.
+=== junior
+number: 1
+stages: intern junior
+icon: footprints
+title: Intern and junior || متدرب ومبتدئ
+focus: Lead yourself || قُد نفسك
+summary: Accountability, good questions, dates and clear messages. || المساءلة والأسئلة الجيدة والمواعيد والرسائل الواضحة.
+outcome: Ask with a reference, name what is unknown, its impact and the date you need || السؤال بمرجع وذكر المجهول وأثره والموعد المطلوب
+outcome: Say early that a date is in danger || الإبلاغ مبكرًا عندما يصبح الموعد في خطر
+outcome: Take feedback as information || تلقي الملاحظات كمعلومة
+product: A clarification request with reference, unknowns, impact and response date || طلب توضيح بمرجع ومجهول وأثر وموعد رد
+lessons: connect-listen soft-email deliver-priorities soft-receive-feedback
+-- handover
+context: Your senior gave you 40 room data sheets at 4 pm and left for a meeting. Three rooms have no area. || أعطاك المهندس الأول 40 نموذج بيانات غرف الساعة 4 وذهب إلى اجتماع. ثلاث غرف بلا مساحة.
+weak: "Some rooms are missing. What should I do?" || «بعض الغرف ناقصة، ماذا أفعل؟»
+strong: "Rooms 1.14, 1.15 and 2.03 have no area in revision B, sheet A-110. The other 37 are finished. Without the areas the ventilation cannot be sized on Thursday. May I take them from the model, or do you want to decide? I need it by tomorrow 10 am." || «الغرف 1.14 و1.15 و2.03 بلا مساحة في الإصدار B، اللوحة A-110. انتهت الـ37 الأخرى. دون المساحات لن يُحسب التكييف الخميس. هل آخذها من النموذج أم تفضل أن تقرر؟ أحتاج الرد غدًا قبل 10 صباحًا.»
+task: Write to your senior about a task in which something is missing. Use the four points. || اكتب للمهندس الأول عن مهمة ينقصها شيء، واستخدم النقاط الأربع.
+model: Finished: 37 of 40. Missing: area of 1.14, 1.15 and 2.03 (A-110, rev. B). Impact: ventilation on Thursday. Decision: you, whether the model counts. Needed by: tomorrow, 10 am. || انتهى: 37 من 40. ناقص: مساحة 1.14 و1.15 و2.03 (A-110، الإصدار B). الأثر: تكييف الخميس. القرار: لك، هل يُعتمد النموذج. المطلوب قبل: غدًا 10 صباحًا.
+apply: Send one real question this week with all four points. Keep the text without project names. || أرسل سؤالًا حقيقيًا واحدًا هذا الأسبوع بالنقاط الأربع، واحتفظ بالنص دون أسماء مشروعات.
+@ It is 4:30 pm. You are not sure whether the areas in the model are final. What do you do? || الساعة 4:30 ولست متأكدًا أن مساحات النموذج نهائية. ماذا تفعل؟
++ Finish the 37, and send one question about the other three with sheet and time || أنهِ الـ37 وأرسل سؤالًا واحدًا عن الثلاث باللوحة ووقت الرد
+why: You deliver what is certain and make the gap small and clear. || تسلّم ما هو مؤكد وتجعل الفجوة صغيرة وواضحة.
+~ Fill in the three areas from the model, mark them yellow and hand everything in as finished today || اكتب المساحات الثلاث من النموذج وحددها بالأصفر وسلّم الكل اليوم على أنه منتهٍ
+why: The mark is good. But your senior learns it only when they open the file. Write one line, too. || التحديد جيد، لكن المهندس الأول لن يعرف إلا عند فتح الملف. اكتب سطرًا أيضًا.
+- Wait until the meeting is over, so that you can explain it in person || انتظر انتهاء الاجتماع حتى تشرح الأمر وجهًا لوجه
+why: The meeting may end at 7 pm. Until then 37 finished sheets and three questions lie on your desk. || قد ينتهي الاجتماع الساعة 7. وحتى ذلك الحين تبقى 37 نموذجًا منتهيًا وثلاثة أسئلة على مكتبك.
+-- delegation
+context: You received a task for the first time that you decide partly on your own: naming and filing 80 drawings. || استلمت لأول مرة مهمة تقرر جزءًا منها بنفسك: تسمية وحفظ 80 رسمًا.
+weak: "I did it the way I thought was right." || «نفذتها بالطريقة التي رأيتها صحيحة.»
+strong: "I will follow the naming rule in folder 00. I decide the order alone. If a drawing has two revisions with the same letter, I ask you first. May I show you the first ten at 11 am?" || «سأتبع قاعدة التسمية في المجلد 00، وأقرر الترتيب وحدي. وإذا وُجد إصداران بالحرف نفسه أسألك أولًا. هل أعرض عليك أول عشرة الساعة 11؟»
+task: You received a task. Write down what you decide alone, what you decide and tell, and what you ask first. || استلمت مهمة. اكتب ما تقرره وحدك، وما تقرره وتخبر به، وما تسأل عنه أولًا.
+model: Alone: order, my own check list. Tell: ten minutes more or less. Ask first: two drawings with the same revision, files without a number. Check-in: first ten drawings at 11 am. || وحدي: الترتيب وقائمة مراجعتي. أخبر: فرق عشر دقائق. أسأل أولًا: رسمان بالإصدار نفسه وملفات بلا رقم. المتابعة: أول عشرة رسومات الساعة 11.
+apply: At your next task ask: "What may I decide alone, and what do you want to see first?" || في مهمتك القادمة اسأل: «ما الذي أقرره وحدي وما الذي تريد رؤيته أولًا؟»
+@ Two files carry the same number and letter, but differ. Your senior is on site. What now? || ملفان بالرقم والحرف نفسيهما لكنهما مختلفان، والمهندس الأول في الموقع. ماذا الآن؟
++ Put both aside, continue with the others, and send one question with the difference || ضع الاثنين جانبًا، وأكمل البقية، وأرسل سؤالًا واحدًا بالاختلاف
+why: The case lies beyond your limit, but the rest does not. One exact question is enough. || الحالة خارج حدودك، أما البقية فلا. سؤال واحد دقيق يكفي.
+~ Call your senior on site right away, because two files with the same number are a serious matter || اتصل بالمهندس الأول في الموقع فورًا لأن وجود ملفين بالرقم نفسه أمر خطير
+why: Correct person, but the matter can wait two hours. A message lets them answer when they have a hand free. || الشخص الصحيح، لكن الأمر يحتمل ساعتين. الرسالة تتيح له الرد عندما يستطيع.
+- Keep the newer one, delete the other and note it in your list || احتفظ بالأحدث واحذف الآخر وسجّل ذلك في قائمتك
+why: The date of a file does not say which one is valid. A deleted drawing cannot answer. || تاريخ الملف لا يحدد أيهما ساري، والرسم المحذوف لا يجيب.
+=== intermediate
+number: 2
+stages: intermediate
+icon: package-check
+title: Intermediate || متوسط الخبرة
+focus: Own your work || امتلك عملك
+summary: Priorities, checks, risks and coordination without being asked. || الأولويات والمراجعة والمخاطر والتنسيق دون أن يُطلب منك.
+outcome: Plan a delivery with its dependencies || تخطيط تسليم مع ما يعتمد عليه
+outcome: Check your own work before others do || مراجعة عملك قبل أن يراجعه غيرك
+outcome: Report a risk while something can still be done || الإبلاغ عن الخطر بينما ما زال هناك ما يمكن فعله
+product: A delivery plan with dependencies and an explicit handover || خطة تسليم بالاعتمادات وتسليم صريح
+lessons: deliver-priorities connect-updates craft-checking solve-frame
+-- handover
+context: You go on leave on Thursday. Your part of the package, 14 details, is 80% ready. A colleague takes over for a week. || إجازتك تبدأ الخميس. جزؤك من الحزمة، 14 تفصيلة، جاهز بنسبة 80%، وسيتولاه زميل لمدة أسبوع.
+weak: "Everything is in my folder. Call me if you need something." || «كل شيء في مجلدي. اتصل بي إذا احتجت شيئًا.»
+strong: "Details 1 to 11 are checked. 12 and 13 wait for the window supplier, reply promised for Sunday. 14 is not started, four hours. The lead decides whether 14 goes into this issue. Let us look at it together today at 3 pm." || «التفاصيل من 1 إلى 11 مراجعة. 12 و13 تنتظران مورد النوافذ والرد موعود الأحد. و14 لم تبدأ وتحتاج أربع ساعات. يقرر القائد إن كانت 14 ضمن هذا الإصدار. لننظر فيها معًا اليوم الساعة 3.»
+task: Write a one-page handover for work that somebody else continues tomorrow. || اكتب تسليمًا في صفحة واحدة لعمل سيكمله شخص آخر غدًا.
+model: Status: 11 checked, 2 waiting, 1 open. Dependency: supplier, Sunday. Risk: if the reply is late, 12 and 13 leave on hold. Decision owner: lead, about detail 14. Next look: today, 3 pm. || الحالة: 11 مراجعة، 2 تنتظران، 1 مفتوحة. الاعتماد: المورد يوم الأحد. الخطر: إذا تأخر الرد تخرج 12 و13 معلقتين. صاحب القرار: القائد بشأن 14. المتابعة: اليوم 3 مساءً.
+apply: Hand over one part of your work this month with a plan that shows what depends on whom. || سلّم جزءًا من عملك هذا الشهر بخطة توضح من يعتمد على من.
+@ Your colleague asks: "Is that all?" You remember that the supplier often answers late. || يسأل زميلك: «هل هذا كل شيء؟» وتتذكر أن المورد كثيرًا ما يتأخر.
++ Say it, and agree what happens on Monday if the reply is missing || قل ذلك، واتفقا على ما يحدث الاثنين إذا غاب الرد
+why: A known risk with a next step is a gift. Without it your colleague is surprised alone. || الخطر المعروف مع خطوة تالية هدية. ودونه يتفاجأ زميلك وحده.
+~ Hand over the phone number of the supplier, so that your colleague can ask directly if necessary || أعطِ زميلك رقم هاتف المورد حتى يسأل مباشرة عند الحاجة
+why: Useful, but your colleague also needs to know from which day on to worry. || مفيد، لكنه يحتاج أيضًا أن يعرف متى يبدأ القلق.
+- Say "yes". Why make anybody nervous before your holiday || قل «نعم»، فلماذا تقلق أحدًا قبل إجازتك
+why: You keep quiet about exactly the point at which the work may fail. || أنت تسكت عن النقطة التي قد يفشل عندها العمل.
+-- delegation
+context: A junior supports you for three days. You need the areas of 25 rooms compared with the brief. || يساعدك زميل مبتدئ ثلاثة أيام. تحتاج مقارنة مساحات 25 غرفة بالبرنامج.
+weak: "Here is the list, please do it like I always do." || «هذه القائمة، نفذها كما أفعل دائمًا.»
+strong: "At the end I want to know which rooms differ by more than 5%. You choose how you work. If the brief has two values, ask me. Let us look at the first five after an hour." || «في النهاية أريد معرفة الغرف التي تختلف بأكثر من 5%. طريقة العمل لك. إذا وُجدت قيمتان في البرنامج فاسألني. لننظر في أول خمس بعد ساعة.»
+task: Pass on a small task to somebody with less experience: result, limits, check-in. || انقل مهمة صغيرة لشخص أقل خبرة: النتيجة والحدود والمتابعة.
+model: Result: list of rooms with more than 5% difference. Alone: tool and order. Ask first: two values in the brief, rooms without a number. Check-in: five rooms after one hour. || النتيجة: قائمة غرف بفرق أكثر من 5%. وحده: الأداة والترتيب. يسأل أولًا: قيمتان في البرنامج وغرف بلا رقم. المتابعة: خمس غرف بعد ساعة.
+apply: Delegate one task of up to half a day, and write down one thing that you would explain better next time. || فوّض مهمة حتى نصف يوم، واكتب شيئًا واحدًا ستشرحه أفضل في المرة القادمة.
+@ After an hour the first five rooms are right, but the table looks different from yours. || بعد ساعة أول خمس غرف صحيحة لكن الجدول يختلف عن جدولك.
++ Say that the result is right, and leave the form as it is || قل إن النتيجة صحيحة واترك الشكل كما هو
+why: You delegated a result. The form was not a limit. || فوّضت نتيجة، ولم يكن الشكل من الحدود.
+~ Ask for your own form from now on, because the lead is used to it and expects it || اطلب شكلك أنت من الآن لأن القائد معتاد عليه ويتوقعه
+why: Fair, if it is a real requirement. Then say that it was missing in your task. || منصف إذا كان متطلبًا حقيقيًا، وعندها قل إنه كان ناقصًا في طلبك.
+- Rebuild the table yourself in the evening, so that nobody has to be corrected || أعد بناء الجدول بنفسك مساءً حتى لا تضطر لتصحيح أحد
+why: You do the work twice, and your colleague learns nothing from it. || تنفذ العمل مرتين ولا يتعلم زميلك شيئًا.
+=== senior
+number: 3
+stages: senior
+icon: compass
+title: Senior || أول (Senior)
+focus: Lead through expertise || قُد بخبرتك
+summary: Influence without a title: alternatives, mentoring and clear technical language. || التأثير دون منصب: بدائل وإرشاد ولغة فنية واضحة.
+outcome: Compare two options and recommend one || مقارنة بديلين والتوصية بأحدهما
+outcome: Explain a technical risk to people from other fields || شرح خطر فني لأشخاص من مجالات أخرى
+outcome: Let a colleague grow through a review || جعل المراجعة فرصة لنمو الزميل
+product: A two-option comparison with a recommendation and a coaching note || مقارنة بديلين مع توصية وملاحظة إرشادية
+lessons: connect-recommend lead-coach soft-influence solve-options
+-- handover
+context: You pass your facade study to the team leader, who presents it to the client tomorrow without you. || تسلّم دراسة الواجهة لقائد الفريق الذي سيعرضها على العميل غدًا من دونك.
+weak: "Both options work. The details are in the 40 pages." || «البديلان ممكنان، والتفاصيل في الأربعين صفحة.»
+strong: "I recommend B. It costs 6% more and saves the outside maintenance. A is right if the first cost decides. The wind load is assumed until Tuesday. If the client asks about cleaning, page 12 helps. The decision is with the client’s technical director." || «أوصي بالبديل ب. يكلف 6% أكثر ويوفر الصيانة الخارجية. والبديل أ مناسب إذا كانت التكلفة الأولى هي الحاسمة. حمل الرياح مفترض حتى الثلاثاء. وإذا سأل العميل عن التنظيف فصفحة 12 تفيد. القرار لدى المدير الفني للعميل.»
+task: Hand over a technical study to somebody who will explain it to others. || سلّم دراسة فنية لشخص سيشرحها لآخرين.
+model: Recommendation: B. Because: no outside maintenance, +6% cost. Against it: longer delivery. Assumed: wind load until Tuesday. Likely question: cleaning, page 12. Decision owner: technical director of the client. || التوصية: ب. السبب: دون صيانة خارجية وبزيادة 6%. ضدها: توريد أطول. مفترض: حمل الرياح حتى الثلاثاء. سؤال متوقع: التنظيف، صفحة 12. صاحب القرار: المدير الفني للعميل.
+apply: Turn one of your studies into half a page that somebody else can present. || حوّل إحدى دراساتك إلى نصف صفحة يستطيع غيرك عرضها.
+@ The team leader asks: "And if they insist on A?" || يسأل قائد الفريق: «وإذا أصروا على أ؟»
++ "Then A works with two conditions. Both are on page 1 of the study" || «عندها ينجح أ بشرطين، وكلاهما في الصفحة الأولى من الدراسة»
+why: You give your colleague a way that is still safe. Expertise opens options. || تعطي زميلك طريقًا ما زال آمنًا. الخبرة تفتح البدائل.
+~ "Then call me from the meeting, and I will explain to them on the phone why B is better" || «عندها اتصل بي من الاجتماع وسأشرح لهم هاتفيًا لماذا ب أفضل»
+why: Helpful, but the meeting then depends on your phone. Write the two conditions down. || مفيد، لكن الاجتماع سيعتمد على هاتفك. اكتب الشرطين.
+- "A is wrong, and they must not take it whatever the reason is" || «أ خطأ ولا يجوز أن يختاروه مهما كان السبب»
+why: Your study says that A is possible. A sudden "wrong" costs you trust. || دراستك تقول إن أ ممكن. وكلمة «خطأ» المفاجئة تكلفك الثقة.
+-- delegation
+context: A younger colleague asks you to check the stair detail for the third time. The same mistake is in it again. || يطلب منك زميل أصغر مراجعة تفصيلة السلم للمرة الثالثة وفيها الخطأ نفسه.
+weak: "Give it to me, I will fix it quickly." || «أعطني إياها سأصلحها بسرعة.»
+strong: "The handrail height is still 85 cm. Where can you find the required value? Please check the other two stairs for the same point. You decide when they are ready, and I look at one of them tomorrow at 2 pm." || «ارتفاع الدرابزين ما زال 85 سم. أين تجد القيمة المطلوبة؟ رجاءً راجع السلمين الآخرين للنقطة نفسها. أنت تقرر متى يصبحان جاهزين، وسأنظر في أحدهما غدًا الساعة 2.»
+task: Write a coaching note after a review: what you saw, a question, and what the person decides next time. || اكتب ملاحظة إرشادية بعد مراجعة: ما رأيته، وسؤال، وما الذي سيقرره الشخص في المرة القادمة.
+model: Seen: handrail 85 cm in all three stairs. Question: which value applies, and where does it stand? From now on: you check the stairs against the list alone and tell me only about deviations. Check-in: one stair tomorrow, 2 pm. || ما رأيته: الدرابزين 85 سم في السلالم الثلاثة. السؤال: ما القيمة السارية وأين توجد؟ من الآن: تراجع السلالم بالقائمة وحدك وتخبرني بالاختلافات فقط. المتابعة: سلم واحد غدًا الساعة 2.
+apply: Give one review this month as a question instead of a correction. || قدّم مراجعة واحدة هذا الشهر كسؤال بدل تصحيح.
+@ The answer: "But you know it much better than I do." || يرد: «لكنك تعرفها أفضل مني بكثير».
++ "That is why I show you where it stands. You check two, I check one" || «لهذا أريك أين توجد القيمة. أنت تراجع اثنين وأنا واحدًا»
+why: You share the source and leave the work with your colleague, with a safe look at the end. || تشاركه المصدر وتترك العمل له مع نظرة آمنة في النهاية.
+~ "Then let us sit down and do all three stairs together this afternoon" || «إذن لنجلس وننفذ السلالم الثلاثة معًا بعد ظهر اليوم»
+why: Good for the first time. This is the third, so agree which part your colleague does alone. || جيد في المرة الأولى. هذه الثالثة، فاتفقا على الجزء الذي ينفذه وحده.
+- "All right, I will do it just this once, but next time you try it alone" || «حسنًا سأفعلها هذه المرة فقط، وفي المرة القادمة تحاول وحدك»
+why: It has been "just this once" two times already. || كانت «هذه المرة فقط» مرتين بالفعل.
+=== team-leader
+number: 4
+stages: team-leader
+icon: users
+title: Team leader || قائد فريق
+focus: Lead people || قُد الناس
+summary: Delegation, follow-up, conflicts, motivation and workload. || التفويض والمتابعة والخلافات والتحفيز وحجم العمل.
+outcome: Give a task that the person has accepted, with criteria and a check-in || إعطاء مهمة قبلها الشخص بمعايير ومتابعة
+outcome: Balance the work before somebody breaks down || موازنة العمل قبل أن ينهار أحد
+outcome: Settle a conflict about work without taking sides || حل خلاف على العمل دون انحياز
+product: An accepted task brief with owner, acceptance criteria and check-in || تكليف مقبول بمسؤول ومعايير قبول ومتابعة
+lessons: ldr-first-lead lead-delegate lead-conflict ldr-motivation ldr-safety
+-- handover
+context: A new submission has to be ready in nine working days. Three of your six people are already full. || تقديم جديد يجب أن يجهز خلال تسعة أيام عمل، وثلاثة من ستة لديك ممتلئون بالفعل.
+weak: "Team, we have a new submission. Everybody please support." || «يا فريق، لدينا تقديم جديد. رجاءً الدعم من الجميع.»
+strong: "Rana, will you lead the submission? Result: 22 sheets, checked against list Q3, on the 18th at 2 pm. You have Omar for three days. If a sheet needs a new input, I decide with you. What would you need to say yes?" || «رنا، هل تقودين التقديم؟ النتيجة: 22 لوحة مراجعة على القائمة Q3 يوم 18 الساعة 2. معك عمر ثلاثة أيام. وإذا احتاجت لوحة مدخلًا جديدًا نقرر معًا. ماذا تحتاجين لتقولي نعم؟»
+task: Write a task brief for one person of your team, including the question that lets them accept or object. || اكتب تكليفًا لشخص واحد في فريقك يتضمن السؤال الذي يتيح له القبول أو الاعتراض.
+model: Owner: Rana. Result: 22 checked sheets, 18th, 2 pm. Accepted when: list Q3 is signed, no open comment of class 1. Support: Omar, 3 days. Decision on new inputs: me. Check-in: 12th, ten sheets. Condition: handover of the old task to Lina. || المسؤول: رنا. النتيجة: 22 لوحة مراجعة يوم 18 الساعة 2. تُقبل عندما: توقّع القائمة Q3 ولا توجد ملاحظة من الفئة 1. الدعم: عمر 3 أيام. قرار المدخلات الجديدة: لي. المتابعة: يوم 12، عشر لوحات. شرطها: تسليم المهمة القديمة إلى لينا.
+apply: Give one task this week and ask: "What do you need to say yes?" Note the answer. || أعطِ مهمة هذا الأسبوع واسأل: «ماذا تحتاج لتقول نعم؟» وسجّل الإجابة.
+@ Rana says: "Yes, but then the hotel details will be late." || تقول رنا: «نعم، لكن تفاصيل الفندق ستتأخر».
++ Decide together which of the two moves, and tell the person who waits || قررا معًا أيهما يتحرك، وأخبرا من ينتظره
+why: Rana made the price visible. Now it is your task to choose, and to say it. || أظهرت الثمن، ومهمتك الآن أن تختار وتعلن ذلك.
+~ Give the hotel details to somebody else in the team, so that Rana is completely free || أعطِ تفاصيل الفندق لشخص آخر في الفريق حتى تتفرغ رنا تمامًا
+why: Possible. Look first who really has time, otherwise you only move the problem. || ممكن. انظر أولًا من لديه وقت فعلًا، وإلا فأنت تنقل المشكلة فقط.
+- "You will manage both. You always do, and that is why I came to you" || «ستنجزين الاثنين كعادتك، ولهذا جئت إليك»
+why: It sounds like praise and works like pressure. Next time you will not hear about it. || يبدو مدحًا ويعمل كضغط. في المرة القادمة لن تخبرك.
+-- delegation
+context: You check every drawing yourself. On issue days the team waits for you until 9 pm. || تراجع كل رسم بنفسك، وفي أيام الإصدار ينتظرك الفريق حتى 9 مساءً.
+weak: "Check it yourselves, but show me everything before it goes out." || «راجعوا بأنفسكم، لكن اعرضوا عليّ كل شيء قبل الخروج.»
+strong: "From this issue on Omar releases details up to 1:10. Omar asks me first about fire, structure and anything new for the client. I look at five sheets of my choice after the issue." || «من هذا الإصدار يعتمد عمر التفاصيل حتى 1:10. ويسألني أولًا عن الحريق والإنشائي وأي جديد على العميل. وأنظر في خمس لوحات أختارها بعد الإصدار.»
+task: Choose one decision that waits for you every week. Delegate it with limits and an exception. || اختر قرارًا ينتظرك كل أسبوع، وفوّضه بحدود واستثناء.
+model: Decision: release of details up to 1:10. To: Omar. Alone: layout, notes, repeated details. Ask first: fire, structure, new for the client. Check-in: five sheets after each issue, for four weeks. Backup: Lina. || القرار: اعتماد التفاصيل حتى 1:10. إلى: عمر. وحده: التوزيع والملاحظات والتفاصيل المكررة. يسأل أولًا: الحريق والإنشائي والجديد على العميل. المتابعة: خمس لوحات بعد كل إصدار لأربعة أسابيع. البديل: لينا.
+apply: Delegate one repeated decision for four weeks, and count how often it comes back to you. || فوّض قرارًا متكررًا لأربعة أسابيع وعدّ كم مرة عاد إليك.
+@ In the second week Omar releases a sheet with a wrong note. Nobody was harmed. || في الأسبوع الثاني يعتمد عمر لوحة بها ملاحظة خاطئة، ولم يتضرر أحد.
++ Find the cause together, add one point to the list, and leave the release with Omar || ابحثا معًا عن السبب، وأضف نقطة إلى القائمة، واترك الاعتماد لعمر
+why: The limit held, the check did not. You improve the check and keep the trust. || الحد صمد والمراجعة لم تصمد. تحسّن المراجعة وتحافظ على الثقة.
+~ Look at ten sheets instead of five from now on, so that such a mistake is found in time || انظر من الآن في عشر لوحات بدل خمس حتى يُكتشف مثل هذا الخطأ في وقته
+why: Reasonable, if you say when it ends. Otherwise control comes back quietly. || معقول إذا حددت متى ينتهي، وإلا عادت الرقابة بهدوء.
+- Take the release back, because the client may see the next mistake || استرد الاعتماد لأن العميل قد يرى الخطأ التالي
+why: One wrong note, and the whole team waits for you until 9 pm again. || ملاحظة خاطئة واحدة ويعود الفريق كله لانتظارك حتى 9 مساءً.
+=== section-head
+number: 5
+stages: section-head
+icon: gauge
+title: Section head || رئيس وحدة
+focus: Lead performance || قُد الأداء
+summary: Capacity, coaching and performance of several teams. || القدرات والإرشاد وأداء عدة فرق.
+outcome: See overload four weeks ahead || رؤية الضغط قبل أربعة أسابيع
+outcome: Talk about performance with facts and an agreement || الحديث عن الأداء بحقائق واتفاق
+outcome: Coach team leaders instead of solving for them || إرشاد قادة الفرق بدل الحل بدلًا منهم
+product: A resourcing change with a measurable follow-up || تعديل في الموارد مع متابعة قابلة للقياس
+lessons: ldr-capacity ldr-performance lead-coach pm-resources
+-- handover
+context: Team A is 30% over its capacity in weeks 23 to 26. Team B has some room until week 25. Two people should move. || الفريق أ فوق طاقته بنسبة 30% في الأسابيع 23 إلى 26، ولدى الفريق ب مساحة حتى الأسبوع 25. ينبغي نقل شخصين.
+weak: "Team B will help Team A for a while." || «سيساعد الفريق ب الفريق أ لفترة.»
+strong: "Hana and Ziad work for team A in weeks 23 to 25, on the shaft drawings. Team A prepares inputs and a place. The two keep their review with team B on Wednesdays. We compare planned and used days every Sunday. The end is week 25, and only I extend it." || «تعمل هنا وزياد مع الفريق أ في الأسابيع 23 إلى 25 على رسومات المناور. يجهز الفريق أ المدخلات والمكان. ويحتفظان بمراجعتهما مع الفريق ب كل أربعاء. نقارن الأيام المخططة والمستخدمة كل أحد. النهاية الأسبوع 25 ولا يمددها غيري.»
+task: Move capacity between two teams on paper: who, for what, until when, and how you measure whether it helped. || انقل قدرات بين فريقين على الورق: من ولماذا وحتى متى وكيف تقيس الفائدة.
+model: Move: 2 people, weeks 23 to 25, shaft drawings. Prepared by: lead of team A. Protected: Wednesday review of team B. Measure: open drawings and overtime, every Sunday. Decision on extension: section head. || النقل: شخصان، الأسابيع 23 إلى 25، رسومات المناور. يجهزها: قائد الفريق أ. محمي: مراجعة الأربعاء للفريق ب. القياس: الرسومات المفتوحة والعمل الإضافي كل أحد. قرار التمديد: رئيس الوحدة.
+apply: Hand over one change of capacity with an end date and one figure that you follow weekly. || سلّم تعديلًا في القدرات بتاريخ نهاية ورقم واحد تتابعه أسبوعيًا.
+@ The lead of team B says: "You always take my best people." || يقول قائد الفريق ب: «أنت تأخذ دائمًا أفضل من لدي».
++ Show the load of both teams, agree what team B keeps, and name the end || اعرض حمل الفريقين، واتفقا على ما يحتفظ به ب، وحدد النهاية
+why: There may be truth in it about the past. Facts and a fixed end make it fair. || قد يكون محقًا بشأن الماضي، والحقائق والنهاية المحددة تجعل الأمر عادلًا.
+~ Let the lead of team B choose who goes, and accept the choice without a discussion || دع قائد الفريق ب يختار من يذهب واقبل الاختيار دون نقاش
+why: Good for the relationship. Say which skill is needed, or team A gets no help. || جيد للعلاقة. حدد المهارة المطلوبة وإلا فلن يستفيد الفريق أ.
+- "It is decided at my level. I expect your support, as from everybody else" || «تقرر الأمر على مستواي، وأتوقع دعمك كغيرك»
+why: You may decide. But without the reason you lose the lead whose team has to carry it. || يحق لك أن تقرر، لكن دون السبب تخسر القائد الذي سيتحمل فريقه القرار.
+-- delegation
+context: Your team leaders bring you every conflict about drawings and time. Your calendar is full of small decisions. || يعرض عليك قادة الفرق كل خلاف حول الرسومات والوقت، وجدولك مليء بقرارات صغيرة.
+weak: "Please solve such things among yourselves." || «رجاءً حلوا هذه الأمور بينكم.»
+strong: "Up to three days of shift between two teams you decide together and write it in the plan. Above that, or if a client date moves, you come with two options. On Thursdays we look at what you have decided." || «حتى ثلاثة أيام إزاحة بين فريقين تقررانها معًا وتكتبانها في الخطة. وما زاد على ذلك أو حرّك موعدًا لعميل تعرضانه ببديلين. ويوم الخميس ننظر فيما قررتماه.»
+task: Write a rule for conflicts that your team leaders settle without you. || اكتب قاعدة للخلافات التي يحلها قادة الفرق دونك.
+model: Alone: shifts up to 3 days, order of checks. Tell: use of a third team. Ask first: client dates, overtime above 8 hours a week. Form: two options, one recommendation. Check-in: Thursdays, 15 minutes. || وحدهما: إزاحة حتى 3 أيام وترتيب المراجعات. يخبران: الاستعانة بفريق ثالث. يسألان أولًا: مواعيد العملاء والعمل الإضافي فوق 8 ساعات أسبوعيًا. الشكل: بديلان وتوصية. المتابعة: الخميس 15 دقيقة.
+apply: Agree the rule with two team leaders, and count for a month what still reaches you. || اتفق على القاعدة مع قائدي فريقين وعدّ خلال شهر ما يصل إليك.
+@ A team leader comes with a two-day shift: "What do you say?" || يأتي قائد فريق بإزاحة يومين: «ما رأيك؟»
++ "That is yours. What have you both considered?" || «هذا قراركما. ما الذي فكرتما فيه؟»
+why: You stay interested and leave the decision where it belongs. || تبقى مهتمًا وتترك القرار في مكانه.
+~ Give your opinion with all your reasons, and add "but of course you decide" || قل رأيك بكل أسبابه، ثم أضف «لكن القرار لكم بالطبع»
+why: Your opinion weighs like a decision. Ask first, speak later. || رأيك له وزن القرار. اسأل أولًا وتحدث لاحقًا.
+- Decide quickly, because it takes only a minute and both teams can go on || قرر بسرعة فالأمر دقيقة ويستطيع الفريقان الاستمرار
+why: One minute today, and the same question every week. || دقيقة اليوم والسؤال نفسه كل أسبوع.

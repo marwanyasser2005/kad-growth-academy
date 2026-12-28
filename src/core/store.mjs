@@ -139,7 +139,7 @@ export const mySectors=()=>(state.profile.sectors||[]).map(sector).filter(Boolea
 export const targets=()=>skillTargets({department:myDepartment(),rank:Number(myStage()?.rank||0),company:teamFacts.companyTargets});
 export function practiceCount(skillId){
   const lessons=catalog.lessons.filter(l=>l.skills.includes(skillId)&&(state.unitProgress[l.id]?.application||"").trim().length>=80).length;
-  const runs=catalog.simulations.filter(s=>s.skills.includes(skillId)&&state.simulations[s.id]?.runs?.length).length;
+  const runs=catalog.simulations.filter(s=>s.skills.includes(skillId)&&state.simulations[s.id]?.runs?.length).length+catalog.studies.filter(s=>s.skills.includes(skillId)&&state.simulations[`case:${s.id}`]?.runs?.length).length;
   return lessons+runs;
 }
 export function statuses(){

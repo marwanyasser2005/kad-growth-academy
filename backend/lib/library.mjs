@@ -29,7 +29,7 @@ export function createLibrary({all}){
   }
   const get=()=>view||build();
   // Questions outside the academies: sector guides and video lessons.
-  const extra=new Map([...base.sectors.flatMap(s=>s.check.map(q=>[q.id,{question:q,key:base.sectorKeys[q.id]}])),...Object.values(base.libraryQuestions).flat().map(x=>[x.question.id,x])]);
+  const extra=new Map([...base.sectors.flatMap(s=>s.check.map(q=>[q.id,{question:q,key:base.sectorKeys[q.id]}])),...Object.values(base.libraryQuestions).flat().map(x=>[x.question.id,x]),...base.lead.units.flatMap(u=>u.check.map(q=>[q.id,{question:q,key:base.lead.keys[q.id]}]))]);
   const lessonOfQuestion=id=>id.replace(/-q\d+$/,"");
   const question=id=>{const own=get().lessons.get(lessonOfQuestion(id));if(own){const q=own.lesson.check.find(x=>x.id===id);return q?{question:q,key:own.keys[id]}:null;}return extra.get(id)||null;};
   return {

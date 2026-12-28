@@ -1,0 +1,202 @@
+=== department-head
+number: 6
+stages: department-manager
+icon: building-2
+title: Head of department || رئيس قسم
+focus: Lead departments || قُد الأقسام
+summary: Decisions across teams, commercial awareness, quality and successors. || قرارات بين الفرق ووعي تجاري وجودة وخلفاء.
+outcome: Record a decision with its limits and reasons || تسجيل قرار بحدوده وأسبابه
+outcome: Name a second person for every critical task || تحديد شخص ثانٍ لكل مهمة حرجة
+outcome: Escalate a commercial matter without losing the technical position || تصعيد أمر تجاري دون فقدان الموقف الفني
+product: A decision record with escalation limits and a second person || سجل قرار بحدود التصعيد وشخص ثانٍ
+lessons: lead-strategy lead-succession biz-commercial ldr-uncertainty
+-- handover
+context: Two departments use different levels for the same floor. The issue is in four days, and both heads say that theirs is right. || قسمان يستخدمان منسوبين مختلفين للدور نفسه. الإصدار بعد أربعة أيام ويقول كل رئيس إن منسوبه هو الصحيح.
+weak: "Both departments please coordinate urgently." || «على القسمين التنسيق بشكل عاجل.»
+strong: "Decision of 4 June: the structural level applies from revision D. Reason: it is confirmed by the survey. MEP changes 11 sheets by Sunday, owner Hossam. Not decided: who pays the repeated shop drawings, that goes to the project manager. Second person for questions: Samir." || «قرار 4 يونيو: يسري المنسوب الإنشائي من الإصدار D. السبب: مؤكد بالرفع المساحي. تعدّل الكهروميكانيكا 11 لوحة قبل الأحد، المسؤول حسام. لم يُحسم: من يدفع رسومات التنفيذ المعادة، وينتقل لمدير المشروع. الشخص الثاني للأسئلة: سمير.»
+task: Write a decision record for a conflict between two departments. || اكتب سجل قرار لخلاف بين قسمين.
+model: Decision: structural level from revision D. Reason: survey. Effect: 11 sheets, 2 days. Owner: Hossam. Second person: Samir. Not decided here: cost of repeated shop drawings, project manager, by Tuesday. Review: after the issue. || القرار: المنسوب الإنشائي من الإصدار D. السبب: الرفع المساحي. الأثر: 11 لوحة ويومان. المسؤول: حسام. الشخص الثاني: سمير. لم يُحسم هنا: تكلفة رسومات التنفيذ المعادة، مدير المشروع، قبل الثلاثاء. المراجعة: بعد الإصدار.
+apply: Record one decision across departments with its reason, its limits and a second person. || سجّل قرارًا واحدًا بين الأقسام بسببه وحدوده وشخص ثانٍ.
+@ The other head says: "And the cost of the change is yours, of course." || يقول الرئيس الآخر: «وتكلفة التعديل عليكم بالطبع».
++ "Today we settle the level. The cost goes to the project manager with our facts" || «اليوم نحسم المنسوب، والتكلفة تذهب لمدير المشروع بحقائقنا»
+why: You separate the technical decision from the commercial one, and nobody gives anything away. || تفصل القرار الفني عن التجاري ولا يتنازل أحد عن شيء.
+~ "Let us share the cost between our two departments, then nobody has to discuss it any longer" || «لنتقاسم التكلفة بين القسمين حتى لا يحتاج أحد إلى النقاش أكثر»
+why: It sounds fair. But whether there is something to share depends on the agreement, and it is not yours to give. || يبدو عادلًا، لكن وجود ما يُقتسم يعتمد على الاتفاق، وليس لك أن تمنحه.
+- "Then we keep our level, and you change your drawings instead of ours" || «إذن نبقى على منسوبنا وتعدّلون رسوماتكم بدلًا منا»
+why: You use a technical fact as a bargaining chip. The issue pays for it. || تستخدم حقيقة فنية كورقة تفاوض، والإصدار يدفع الثمن.
+-- delegation
+context: Every submittal above class 2 needs your signature. When you travel, 14 of them wait. || كل اعتماد فوق الفئة 2 يحتاج توقيعك. وعندما تسافر تنتظر 14 منها.
+weak: "I will sign them when I am back." || «سأوقعها عند عودتي.»
+strong: "From Sunday the two section heads release class 3. Alone: if the specification is met. Ask first: deviations, new products, everything about fire. If I am away, they release for each other. Once a month I look at six cases." || «من الأحد يعتمد رئيسا الوحدتين الفئة 3. وحدهما: إذا تحققت المواصفات. يسألان أولًا: الاختلافات والمنتجات الجديدة وكل ما يخص الحريق. وفي غيابي يعتمد كل منهما للآخر. وأراجع ست حالات شهريًا.»
+task: Take one of your signatures. Delegate it with limits, a second person and a sample check. || اختر أحد توقيعاتك وفوّضه بحدود وشخص ثانٍ ومراجعة عينة.
+model: Decision: release of class 3. To: both section heads. Limit: specification met. Ask first: deviation, new product, fire. Second person: each for the other. Check: six cases a month. Start: Sunday. || القرار: اعتماد الفئة 3. إلى: رئيسي الوحدتين. الحد: تحقق المواصفات. يسألان أولًا: اختلاف أو منتج جديد أو حريق. الشخص الثاني: كل منهما للآخر. المراجعة: ست حالات شهريًا. البداية: الأحد.
+apply: Delegate one signature for a month and name the person who could do your most critical task tomorrow. || فوّض توقيعًا واحدًا لمدة شهر وحدد من يستطيع القيام بأكثر مهامك حرجًا غدًا.
+@ A section head is unsure and wants your signature "just to be safe" although the specification is met. || رئيس وحدة غير متأكد ويريد توقيعك «احتياطًا» رغم تحقق المواصفات.
++ Ask what makes them unsure, and leave the signature with them || اسأل عما يثير الشك، واترك التوقيع لهم
+why: Perhaps a limit is unclear. Then you improve the limit, not the signature. || ربما أحد الحدود غير واضح، وعندها تحسّن الحد لا التوقيع.
+~ Look at it together this one time, and sign it together so that both are covered || راجعاه معًا هذه المرة ووقّعاه معًا حتى يكون الاثنان في الأمان
+why: Good at the start. Agree that the next one goes out without you. || جيد في البداية. اتفقا على أن التالي يخرج من دونك.
+- Sign it, because it is faster than a long discussion about limits || وقّعه فهذا أسرع من نقاش طويل عن الحدود
+why: From now on "to be safe" is a reason to wait for you. || من الآن تصبح «احتياطًا» سببًا لانتظارك.
+=== project-manager
+number: 7
+stages: team-leader senior section-head
+departments: pm planning
+icon: route
+title: Project manager || مدير مشروع
+focus: Lead delivery || قُد التسليم
+summary: Scope, programme, change, clients and negotiation. || النطاق والبرنامج والتغيير والعملاء والتفاوض.
+outcome: Tell a client’s acknowledgment from an authorization to proceed || التفريق بين علم العميل والإذن بالبدء
+outcome: Bring a change to a decision with its effect || الوصول بالتغيير إلى قرار مع أثره
+outcome: Keep one voice towards the client || الحفاظ على صوت واحد أمام العميل
+product: A message in which the client’s acknowledgment and the authorization to proceed are separate || رسالة تفصل بين علم العميل والإذن بالبدء
+lessons: deliver-scope epp-change pm-risk connect-negotiate
+-- handover
+context: The phase ends today. The next phase has another project team and starts in two weeks. || تنتهي المرحلة اليوم، وللمرحلة التالية فريق مشروع آخر يبدأ بعد أسبوعين.
+weak: "The files are on the server. Good luck with the client!" || «الملفات على الخادم. بالتوفيق مع العميل!»
+strong: "Accepted by the client: concept, letter of 2 June. Acknowledged only: the larger lobby, no instruction yet. Open: three comments of the authority, owner Rana, answer until 20 June. Promised to the client: programme by Thursday. Let us go to the client together once." || «اعتمده العميل: الفكرة، خطاب 2 يونيو. أُبلغ به فقط: البهو الأكبر ولا توجد تعليمات بعد. مفتوح: ثلاث ملاحظات للجهة، المسؤولة رنا، الرد قبل 20 يونيو. وُعد به العميل: البرنامج يوم الخميس. لنذهب إلى العميل معًا مرة واحدة.»
+task: Hand over a project phase. Separate what the client has accepted, only acknowledged and not yet seen. || سلّم مرحلة مشروع، وافصل ما اعتمده العميل عما أُبلغ به فقط وما لم يره بعد.
+model: Accepted: concept (letter, 2 June). Acknowledged: larger lobby, no instruction. Not seen: new parking option. Promises: programme, Thursday. Risks: authority, 20 June. Decision owner of the client: technical director. Joint visit: Sunday, 10 am. || معتمد: الفكرة (خطاب 2 يونيو). أُبلغ به: بهو أكبر دون تعليمات. لم يُعرض: بديل الجراج. وعود: البرنامج الخميس. مخاطر: الجهة 20 يونيو. صاحب القرار لدى العميل: المدير الفني. زيارة مشتركة: الأحد 10 صباحًا.
+apply: Take one real project and mark for five agreements: instructed, acknowledged or assumed. || خذ مشروعًا حقيقيًا وصنّف خمسة اتفاقات: بتعليمات أو بعلم أو بافتراض.
+@ The new team asks about the lobby: "So we draw it larger?" || يسأل الفريق الجديد عن البهو: «إذن نرسمه أكبر؟»
++ "Not yet. The client knows about it but has not instructed it. I ask today" || «ليس بعد. العميل يعلم لكنه لم يصدر تعليمات. سأسأل اليوم»
+why: You prevent work on an assumption and take the next step yourself. || تمنع العمل على افتراض وتتخذ الخطوة التالية بنفسك.
+~ "Prepare the larger lobby as an option for now, but leave the other disciplines out of it" || «جهزوا البهو الأكبر كبديل الآن، لكن دون إشراك بقية التخصصات»
+why: Possible, if somebody with authority carries the hours. Say who that is. || ممكن إذا تحمّل صاحب صلاحية الساعات. حدد من هو.
+- "Yes, the client liked the larger lobby very much in the last meeting" || «نعم، أعجب العميل كثيرًا بالبهو الأكبر في الاجتماع الأخير»
+why: Liking is not an instruction. The hours would be spent on a mood. || الإعجاب ليس تعليمات، وستُصرف الساعات على انطباع.
+-- delegation
+context: You answer 60 emails of the client a day. Your project engineer sits beside you and waits. || ترد على 60 رسالة من العميل يوميًا، ومهندس المشروع يجلس بجانبك وينتظر.
+weak: "Take over the emails, but copy me on everything." || «تولَّ الرسائل لكن ضعني في نسخة من كل شيء.»
+strong: "From Monday you answer dates, documents and clarifications. If a sentence could change time, price or scope, you write a draft and we decide together. The client knows it from me. Every day at 4 pm ten minutes." || «من الاثنين ترد على المواعيد والمستندات والتوضيحات. وأي جملة قد تغيّر الوقت أو السعر أو النطاق تكتب لها مسودة ونقرر معًا. سأخبر العميل بذلك. وكل يوم الساعة 4 عشر دقائق.»
+task: Delegate a part of the contact with the client. Where exactly is the limit? || فوّض جزءًا من التواصل مع العميل. أين يقع الحد بالضبط؟
+model: Alone: dates, documents, clarifications inside the approved scope. Tell: complaints. Ask first: time, price, scope, anything that can be read as an instruction. The client is informed. Check-in: daily 4 pm, after two weeks weekly. || وحده: المواعيد والمستندات والتوضيحات داخل النطاق المعتمد. يخبر: الشكاوى. يسأل أولًا: الوقت والسعر والنطاق وكل ما قد يُفهم كتعليمات. العميل على علم. المتابعة: يوميًا الساعة 4، ثم أسبوعيًا بعد أسبوعين.
+apply: Hand over one type of client message for two weeks, with a sentence that marks the limit. || سلّم نوعًا واحدًا من رسائل العميل لأسبوعين مع جملة تحدد الحد.
+@ The client writes to your engineer: "Can you also include the signage?" The engineer asks you. || يكتب العميل لمهندسك: «هل يمكن إضافة اللوحات الإرشادية؟» فيسألك.
++ "Draft the effect in days. I add the commercial part, and you send it" || «اكتب الأثر بالأيام، وأضيف الجزء التجاري، ثم ترسله أنت»
+why: The limit worked. The engineer stays the contact, and the decision follows the right way. || نجح الحد. يبقى هو جهة التواصل ويسير القرار في طريقه الصحيح.
+~ "I will answer this one myself, because questions like this can become expensive" || «سأرد على هذه بنفسي لأن مثل هذه الأسئلة قد تصبح مكلفة»
+why: Correct in content. But the client learns to write to you again. || صحيح في المضمون، لكن العميل يتعلم العودة إليك.
+- "Say yes. It is small, and the client will remember that we were generous" || «قل نعم، فهو أمر صغير وسيتذكر العميل كرمنا»
+why: You give away scope, and your engineer learns that the limit does not count. || تفرّط في النطاق ويتعلم مهندسك أن الحد لا قيمة له.
+=== director
+number: 8
+stages: director
+icon: chart-line
+title: Director || مدير
+focus: Lead business || قُد الأعمال
+summary: Portfolio, risk, economics and the interplay of departments. || محفظة المشروعات والمخاطر والاقتصاديات وتكامل الأقسام.
+outcome: Decide between two good projects when people are scarce || الاختيار بين مشروعين جيدين عند ندرة الأشخاص
+outcome: Explain a no with criteria || شرح الرفض بمعايير
+outcome: Turn a department view into a company view || تحويل نظرة القسم إلى نظرة الشركة
+product: A prioritized resourcing decision with its reasons || قرار موارد مرتّب بالأولوية مع أسبابه
+lessons: lead-strategy ldr-uncertainty biz-commercial pm-risk
+-- handover
+context: Two tenders fall into the same three weeks. There are people for one of them. || عطاءان في الأسابيع الثلاثة نفسها، ولا يوجد أشخاص إلا لواحد منهما.
+weak: "Let us try to do both, somehow." || «لنحاول الاثنين بطريقة ما.»
+strong: "We take the hospital. Reasons: references, a client we know, a margin in our range. We decline the mall by Tuesday, in person. Dina leads the tender with five people. If the date moves by more than a week, we look at it again. What we give up: a new client." || «نأخذ المستشفى. الأسباب: سابقة أعمال وعميل نعرفه وهامش ضمن نطاقنا. ونعتذر عن المول قبل الثلاثاء شخصيًا. تقود دينا العطاء بخمسة أشخاص. وإذا تحرك الموعد أكثر من أسبوع ننظر مجددًا. ما نتخلى عنه: عميل جديد.»
+task: Decide between two uses of the same people. Write the decision, the criteria and the price. || قرر بين استخدامين للأشخاص أنفسهم، واكتب القرار والمعايير والثمن.
+model: Decision: hospital. Criteria: references 5/5, client 4/5, margin in range, risk medium. Price: no new client. Owner: Dina, five people, three weeks. Look again if the date moves by a week. Informed by Tuesday: both heads and the mall client. || القرار: المستشفى. المعايير: السابقة 5/5، العميل 4/5، الهامش ضمن النطاق، الخطر متوسط. الثمن: لا عميل جديد. المسؤول: دينا وخمسة أشخاص وثلاثة أسابيع. ننظر مجددًا إذا تحرك الموعد أسبوعًا. يُبلّغ قبل الثلاثاء: رئيسا القسمين وعميل المول.
+apply: Take one current decision about people and write its criteria and its price in five lines. || خذ قرارًا حاليًا يخص الأشخاص واكتب معاييره وثمنه في خمسة أسطر.
+@ The head who wanted the mall says: "I promised the client that we will offer." || يقول الرئيس الذي أراد المول: «وعدت العميل بأننا سنتقدم».
++ Keep the decision, call the client together, and agree how such promises are decided || ثبّت القرار، واتصلا بالعميل معًا، واتفقا على كيف تُقرر مثل هذه الوعود
+why: You support your colleague outside and clear the limit inside. || تدعم زميلك خارجيًا وتوضح الحد داخليًا.
+~ Send a small offer with a few pages, so that the promise is kept and nobody loses face || أرسل عرضًا صغيرًا في صفحات قليلة للوفاء بالوعد دون إحراج أحد
+why: A weak offer can hurt more than an honest no. Check whether it is really small. || العرض الضعيف قد يضر أكثر من رفض صادق. تأكد أنه صغير فعلًا.
+- Reverse the decision, because a conflict between two heads costs more than a tender || تراجع عن القرار، فخلاف بين رئيسين يكلف أكثر من عطاء
+why: The criteria are then only decoration. The next promise will be made faster. || تصبح المعايير مجرد زينة، والوعد التالي سيُعطى أسرع.
+-- delegation
+context: You approve every resourcing change between departments, also for two days. || تعتمد كل تعديل في الموارد بين الأقسام حتى لو كان ليومين.
+weak: "The heads should think more like entrepreneurs." || «على الرؤساء التفكير كأصحاب عمل.»
+strong: "Up to ten person-days a month the heads agree among themselves. I look at the sum. They come to me when a tender, a client date or a margin below our range is touched. The first review is on 30 June." || «حتى عشرة أيام عمل شهريًا يتفق الرؤساء فيما بينهم، وأنظر في المجموع. ويأتون إليّ عندما يُمس عطاء أو موعد عميل أو هامش دون نطاقنا. أول مراجعة 30 يونيو.»
+task: Turn an approval of yours into a rule with a limit and a monthly look. || حوّل اعتمادًا من اعتماداتك إلى قاعدة بحد ونظرة شهرية.
+model: Decision: moves up to 10 person-days a month. To: heads, jointly. Ask first: tender, client date, margin below range. Seen by me: the monthly sum. Review: 30 June. Stops if: two client dates slip because of it. || القرار: نقل حتى 10 أيام عمل شهريًا. إلى: الرؤساء معًا. يسألون أولًا: عطاء أو موعد عميل أو هامش دون النطاق. ما أراه: المجموع الشهري. المراجعة: 30 يونيو. تتوقف إذا: تأخر موعدان لعميل بسببها.
+apply: Replace one approval by a rule for a month. Look at the result, not at the single cases. || استبدل اعتمادًا واحدًا بقاعدة لمدة شهر، وانظر إلى النتيجة لا إلى الحالات المفردة.
+@ In the first month the heads use nine days. One of the moves would have been different with you. || في الشهر الأول استخدم الرؤساء تسعة أيام، وكان أحد القرارات سيختلف لو كان لك.
++ Ask for the reason, share your view, and leave the rule and the limit unchanged || اسأل عن السبب، وشارك رأيك، واترك القاعدة والحد كما هما
+why: Different is not wrong. The rule held, and the talk makes the next decision better. || المختلف ليس خطأ. صمدت القاعدة والحديث يحسّن القرار التالي.
+~ Lower the limit to five days, until the heads have more experience with such decisions || خفّض الحد إلى خمسة أيام حتى تزيد خبرة الرؤساء بمثل هذه القرارات
+why: Only if there was damage. Otherwise you punish a decision because it was not yours. || فقط إذا وقع ضرر، وإلا فأنت تعاقب قرارًا لأنه ليس قرارك.
+- Reverse this one move and explain what you would have done || ألغِ هذا النقل ووضّح ما كنت ستفعله
+why: From now on everybody asks you before they decide. || من الآن سيسألك الجميع قبل أن يقرروا.
+=== principal
+number: 9
+stages: director
+icon: landmark
+title: Principal || الإدارة العليا (Principal)
+focus: Lead the organization || قُد المؤسسة
+summary: Strategy, structure, growth, culture, succession and teams that work without you. || الاستراتيجية والهيكل والنمو والثقافة والتعاقب وفرق تعمل من دونك.
+outcome: Delegate repeated decisions for good and define the exceptions || تفويض القرارات المتكررة نهائيًا وتحديد الاستثناءات
+outcome: Look at the results of a decision with a peer || مراجعة نتائج قرار مع نظير
+outcome: Build teams that decide without you || بناء فرق تقرر من دونك
+product: Three delegated types of decision with exceptions and two reviewed results || ثلاثة أنواع قرارات مفوّضة باستثناءات ونتيجتان مراجعتان
+lessons: lead-scale lead-strategy lead-succession lead-change
+-- handover
+context: A client you have known for years only calls you. From next year a colleague shall lead the relationship. || عميل تعرفه منذ سنوات لا يتصل إلا بك. ومن العام القادم سيقود زميل هذه العلاقة.
+weak: "From January Karim is your contact. I am always there for you." || «من يناير كريم هو جهة التواصل، وأنا موجود دائمًا.»
+strong: "Karim, you lead from now on. You decide about team and programme. We decide the fee together until June, then you alone. I join two meetings and say nothing. Known sore point: the delay of 2024. On 30 June we look at how often the client still called me." || «كريم، أنت تقود من الآن. تقرر الفريق والبرنامج. ونقرر الأتعاب معًا حتى يونيو ثم تقررها وحدك. أحضر اجتماعين ولا أتحدث. نقطة حساسة معروفة: تأخير 2024. وفي 30 يونيو ننظر كم مرة اتصل بي بعد.»
+task: Hand over a relationship that so far depends on you. || سلّم علاقة تعتمد عليك حتى الآن.
+model: To: Karim. Alone from now: team, programme. Together until June: fee. History: delay of 2024, solved with weekly calls. My part: two meetings as a listener. Sign of success: in June fewer than two calls to me. Review: 30 June. || إلى: كريم. وحده من الآن: الفريق والبرنامج. معًا حتى يونيو: الأتعاب. الخلفية: تأخير 2024 وحُل بمكالمات أسبوعية. دوري: مستمع في اجتماعين. علامة النجاح: أقل من مكالمتين لي في يونيو. المراجعة: 30 يونيو.
+apply: Choose one relationship or decision that depends on you alone, and set the day on which it no longer does. || اختر علاقة أو قرارًا يعتمد عليك وحدك، وحدد اليوم الذي لن يعود كذلك.
+@ In March the client calls you: "Just between us, can you approve this quickly?" || في مارس يتصل بك العميل: «بيني وبينك، هل تعتمد هذا بسرعة؟»
++ "Karim decides this. I will pass on that you are waiting" || «كريم يقرر ذلك، وسأبلغه بأنك تنتظر»
+why: Friendly, and the relationship learns the new way. || بأسلوب ودود، وتتعلم العلاقة الطريق الجديد.
+~ Listen to everything, promise nothing, and decide it with Karim right after the call || استمع إلى كل شيء ولا تعد بشيء، ثم قرر مع كريم بعد المكالمة مباشرة
+why: Better than alone. But the client has learned that the short way still works. || أفضل من القرار وحدك، لكن العميل تعلم أن الطريق المختصر ما زال يعمل.
+- Approve it, because it is a good client and the matter is really small || اعتمده، فهو عميل جيد والأمر صغير فعلًا
+why: With one sentence you take back what you have built in three months. || بجملة واحدة تسترد ما بنيته في ثلاثة أشهر.
+-- delegation
+context: In one week 41 decisions reached you. Three types return again and again: discounts up to 5%, replacement of team members, dates of issues. || وصلك في أسبوع واحد 41 قرارًا. ثلاثة أنواع تتكرر: خصومات حتى 5% واستبدال أعضاء الفريق ومواعيد الإصدارات.
+weak: "I have to delegate more." || «يجب أن أفوّض أكثر.»
+strong: "For 30 days three types go to the heads: discounts up to 5%, replacements inside a department, dates that shift by up to three days. It comes back to me when a key client, a penalty or a second shift is touched. On day 30 I look at two results with a peer." || «لمدة 30 يومًا تنتقل ثلاثة أنواع إلى الرؤساء: خصومات حتى 5%، واستبدال داخل القسم، وإزاحة مواعيد حتى ثلاثة أيام. وتعود إليّ عند عميل رئيسي أو غرامة أو إزاحة ثانية. وفي اليوم 30 أراجع نتيجتين مع نظير.»
+task: Plan your 30-day experiment: three types of decision, limits, exceptions, a peer. || خطّط تجربتك لمدة 30 يومًا: ثلاثة أنواع قرارات وحدود واستثناءات ونظير.
+model: 1. Discounts up to 5%: heads. Exception: key clients. 2. Replacements inside a department: heads. Exception: project managers. 3. Dates up to 3 days: project managers. Exception: penalty, second shift. Review of two results on day 30 with the finance director. || 1. خصومات حتى 5%: الرؤساء. الاستثناء: العملاء الرئيسيون. 2. الاستبدال داخل القسم: الرؤساء. الاستثناء: مديرو المشروعات. 3. المواعيد حتى 3 أيام: مديرو المشروعات. الاستثناء: غرامة أو إزاحة ثانية. مراجعة نتيجتين في اليوم 30 مع المدير المالي.
+apply: Run the 30-day experiment. The page "Delegation experiment" keeps your notes private. || نفّذ تجربة الثلاثين يومًا. صفحة «تجربة التفويض» تحفظ ملاحظاتك خاصة.
+@ On day 12 a head gives a discount of 5% that you would not have given. || في اليوم 12 يمنح أحد الرؤساء خصم 5% لم تكن لتمنحه.
++ Note it for the review on day 30, let it stand and carry on with the experiment || سجّله لمراجعة اليوم 30، واتركه قائمًا، وأكمل التجربة
+why: It lies inside the limit. If the experiment ends at the first difference, you learn nothing. || هو داخل الحد. وإذا انتهت التجربة عند أول اختلاف فلن تتعلم شيئًا.
+~ Ask the head today for the reasons, and say what you would have considered || اسأل الرئيس اليوم عن الأسباب، وقل ما كنت ستضعه في الحسبان
+why: Interest is good. Make sure that it does not sound like an approval afterwards. || الاهتمام جيد. احرص ألا يبدو كاعتماد لاحق.
+- Lower the limit to 2% at once, before another discount is given || خفّض الحد إلى 2% فورًا قبل منح خصم آخر
+why: You change the rule in the middle. The heads learn that the limit follows your mood. || تغيّر القاعدة في المنتصف ويتعلم الرؤساء أن الحد يتبع مزاجك.
+=== support
+number: 10
+stages: junior intermediate senior team-leader section-head
+departments: hr it finance support document-control
+icon: life-buoy
+title: Support functions || الوظائف المساندة
+focus: Lead service || قُد الخدمة
+summary: HR, IT, accounting and document control: complete inputs, privacy and a clear end. || الموارد البشرية وتقنية المعلومات والحسابات وضبط المستندات: مدخلات كاملة وخصوصية ونهاية واضحة.
+outcome: Ask for complete inputs once || طلب المدخلات كاملة مرة واحدة
+outcome: Protect personal and financial data in every handover || حماية البيانات الشخصية والمالية في كل تسليم
+outcome: Close a request so that both sides know it || إغلاق الطلب بحيث يعرف الطرفان
+product: An HR, IT or accounting request with complete inputs and closure || طلب موارد بشرية أو تقنية معلومات أو حسابات بمدخلات كاملة وإغلاق
+lessons: soft-email connect-updates sec-phishing deliver-close-loop
+-- handover
+context: On Sunday a new colleague starts. HR, IT and accounting each need something from the others. || يبدأ زميل جديد يوم الأحد، ويحتاج كل من الموارد البشرية وتقنية المعلومات والحسابات شيئًا من الآخرين.
+weak: "New employee on Sunday, please prepare everything." || «موظف جديد يوم الأحد، رجاءً تجهيز كل شيء.»
+strong: "Start: Sunday, 9 am. IT: laptop type 2 and access to groups A and C, ready on Thursday, owner Adam. Accounting: only the personnel number, the contract stays in HR. Decision on additional rights: head of department. I confirm on Thursday at 3 pm that all is ready." || «البداية: الأحد 9 صباحًا. تقنية المعلومات: حاسوب فئة 2 وصلاحيات المجموعتين A وC، جاهز الخميس، المسؤول آدم. الحسابات: الرقم الوظيفي فقط، والعقد يبقى في الموارد البشرية. قرار الصلاحيات الإضافية: رئيس القسم. أؤكد الخميس 3 مساءً أن كل شيء جاهز.»
+task: Write a request to another support function with all inputs, and without data that it does not need. || اكتب طلبًا لوظيفة مساندة أخرى بكل المدخلات ودون بيانات لا تحتاجها.
+model: To IT: laptop type 2, groups A and C, Thursday. Not included: salary, address, contract. Decision on more rights: head of department. Finished when: first sign-in tested on Thursday at 3 pm. Contact: HR service, not a private number. || إلى تقنية المعلومات: حاسوب فئة 2، المجموعتان A وC، الخميس. غير مرفق: الراتب والعنوان والعقد. قرار صلاحيات أكثر: رئيس القسم. ينتهي عندما: يُختبر أول دخول الخميس 3 مساءً. التواصل: خدمة الموارد البشرية وليس رقمًا شخصيًا.
+apply: Take a request that comes back often, and write a form with exactly the inputs that you need. || خذ طلبًا يعود كثيرًا واكتب نموذجًا بالمدخلات التي تحتاجها بالضبط.
+@ IT asks for a copy of the contract "to be complete". || تطلب تقنية المعلومات نسخة من العقد «لاكتمال الملف».
++ Ask what they need it for, and send only the one fact that answers it || اسأل عن الغرض وأرسل المعلومة الواحدة التي تحققه فقط
+why: Perhaps they need the end date of the account. For that nobody has to see a salary. || ربما يحتاجون تاريخ نهاية الحساب، ولا يلزم لذلك أن يرى أحد الراتب.
+~ Send the contract with the salary blacked out, so that the file is complete || أرسل العقد مع حجب الراتب حتى يكتمل الملف
+why: Better, but a contract holds more personal data than the salary. Send the single fact. || أفضل، لكن العقد يحوي بيانات شخصية أخرى. أرسل المعلومة وحدها.
+- Send it. They are colleagues, and they are careful with documents || أرسله، فهم زملاء ويحافظون على المستندات
+why: Access follows the task, not the friendship. || الاطلاع يتبع المهمة لا الزمالة.
+-- delegation
+context: Accounting: invoices with a missing project number stop at your desk, about 20 a week. || الحسابات: فواتير بلا رقم مشروع تتوقف على مكتبك، نحو 20 أسبوعيًا.
+weak: "Please always write the project number." || «رجاءً كتابة رقم المشروع دائمًا.»
+strong: "Nader completes missing project numbers alone if the order names the project. If two projects fit, the project manager decides. New suppliers and changed bank details always come to me, and I call back on a number that we know. On Thursdays we look at the open ones." || «يكمل نادر أرقام المشروعات الناقصة وحده إذا ذكر أمر الشراء المشروع. وإذا احتمل مشروعان يسأل مدير المشروع. الموردون الجدد وتغيير الحسابات البنكية تأتي إليّ دائمًا، وأتصل على رقم نعرفه. ونراجع المفتوح كل خميس.»
+task: Delegate one step of your service, and name the cases that must always come back. || فوّض خطوة من خدمتك وحدد الحالات التي يجب أن تعود دائمًا.
+model: Alone: project number, if the order names it. Ask the project manager: two possible projects. Always to me: new supplier, changed bank details, amounts above the limit. Check-in: Thursdays, open cases. Finished when: posted, and the sender is informed. || وحده: رقم المشروع إذا ذكره أمر الشراء. يسأل مدير المشروع: مشروعان محتملان. إليّ دائمًا: مورد جديد أو تغيير حساب بنكي أو مبلغ فوق الحد. المتابعة: الخميس للمفتوح. ينتهي عندما: يُسجل ويُبلّغ المرسل.
+apply: Delegate one repeated step for a month, and count the cases that came back rightly. || فوّض خطوة متكررة لمدة شهر وعدّ الحالات التي عادت عن حق.
+@ An email from a known supplier: "Our bank details have changed, please pay today." Nader brings it to you. || رسالة من مورد معروف: «تغيّر حسابنا البنكي، رجاءً الدفع اليوم». يعرضها عليك نادر.
++ Call the supplier on the number in your own file, and pay only after that || اتصل بالمورد على الرقم المسجل لديك، وادفع بعد ذلك فقط
+why: The exception did its work. The number in the email may belong to the person who wrote it. || أدى الاستثناء دوره. فالرقم الموجود في الرسالة قد يخص من كتبها.
+~ Reply to the email, ask for a written confirmation and pay as soon as it has arrived || رد على الرسالة واطلب تأكيدًا مكتوبًا وادفع فور وصوله
+why: The answer comes from the same sender. If the mailbox is stolen, it will confirm anything. || سيأتي الرد من المرسل نفسه. وإذا كان البريد مخترقًا فسيؤكد أي شيء.
+- Pay. The supplier is known, the matter is urgent and a reminder would cost a fee || ادفع، فالمورد معروف والأمر عاجل والتأخير له رسوم
+why: "Known and urgent" is exactly what such a message is built on. || «معروف وعاجل» هو بالضبط ما تقوم عليه مثل هذه الرسائل.

@@ -1,0 +1,119 @@
+// KAD LEAD: the two units that every level works through. What is the same for everybody stands here, what differs per
+// level stands in levels.txt. Status: proposed, waiting for KAD review.
+=== handover
+title: A clear task and a clean handover || مهمة واضحة وتسليم نظيف
+summary: Four points make the difference between passing on work and passing on worry. || أربع نقاط تفرّق بين تسليم العمل وتسليم القلق.
+lesson: 12
+exercise: 12
+goal: Hand over a task with request, impact, decision owner and next date || تسليم مهمة بطلب واضح وأثر وصاحب قرار وموعد تالٍ
+goal: Recognize what is missing in a handover before you accept it || اكتشاف ما ينقص التسليم قبل قبوله
+goal: Agree how you both know that it is finished || الاتفاق على علامة الانتهاء
+q: A colleague writes: "Please check the attached file." What is missing first? || يكتب زميل: «رجاءً مراجعة الملف المرفق». ما أول ما ينقص؟
++ What to check, and what happens with the result || ما الذي يُراجع وماذا يحدث بالنتيجة
+- A friendlier greeting || تحية ألطف
+- A larger attachment || مرفق أكبر
+? Without the question and its purpose you can only guess how deep to look. || دون السؤال والغرض منه لا تملك إلا تخمين عمق المراجعة.
+q: When is a task handed over? || متى تكون المهمة قد سُلّمت؟
++ When the other person has confirmed the result, the date and the open points || عندما يؤكد الشخص الآخر النتيجة والموعد والنقاط المفتوحة
+- When the email has left your outbox || عندما تخرج الرسالة من بريدك
+- When the file is in the shared folder || عندما يصبح الملف في المجلد المشترك
+? Sending is your part. A handover needs the other side. || الإرسال جزؤك أنت. أما التسليم فيحتاج الطرف الآخر.
+q: The impact of a problem is not known yet. What do you write? || أثر المشكلة غير معروف بعد. ماذا تكتب؟
++ "Not known yet. I will find out by Tuesday noon" || «غير معروف بعد. سأعرفه قبل ظهر الثلاثاء»
+- Nothing, so that nobody worries || لا شيء حتى لا يقلق أحد
+- A number that sounds plausible || رقمًا يبدو معقولًا
+? An honest gap with a date is a good handover. A hidden gap is a trap. || الفجوة الصادقة بموعد تسليم جيد، والفجوة المخفية فخ.
+learn: Four points, one minute || أربع نقاط في دقيقة || Request: what exactly do I need? Impact: what does it touch in time, quality, scope or people? Decision owner: who may decide? Next date: when do we look at it again? If one of the four is missing, the other person has to come back to you. || الطلب: ما الذي أحتاجه بالضبط؟ الأثر: ماذا يمس من وقت وجودة ونطاق وناس؟ صاحب القرار: من يحق له أن يقرر؟ الموعد التالي: متى ننظر فيه مجددًا؟ إذا غابت واحدة فسيعود إليك الشخص الآخر.
+learn: Say what finished looks like || قل كيف يبدو الانتهاء || "Check the doors" has no end. "All 60 doors compared with the schedule, differences marked in red, list sent to Sara" has one. Two or three signs are enough. || «راجع الأبواب» بلا نهاية. أما «مقارنة 60 بابًا بالجدول، والاختلافات بالأحمر، والقائمة عند سارة» فلها نهاية. تكفي علامتان أو ثلاث.
+learn: Separate facts, assumptions and gaps || افصل الحقائق والافتراضات والفجوات || Mark what you know, what you assume and what you do not know. The next person builds on it. A guess that looks like a fact travels to the site. || وضّح ما تعرفه وما تفترضه وما لا تعرفه، فالشخص التالي سيبني عليه. والتخمين الذي يبدو حقيقة يصل إلى الموقع.
+learn: Name one person || اذكر شخصًا واحدًا || "The team will look at it" means that nobody will. One name for the task, one name for the decision. They can be two different people. || «سينظر الفريق في الأمر» تعني أن لا أحد سينظر. اسم واحد للمهمة واسم واحد للقرار، وقد يكونان شخصين مختلفين.
+learn: Close the loop || أغلق الدائرة || Ask the other person to repeat the result and the first step in their own words. It takes 30 seconds and finds most misunderstandings. || اطلب من الشخص الآخر أن يعيد النتيجة والخطوة الأولى بكلماته. يستغرق ذلك 30 ثانية ويكشف أغلب سوء الفهم.
+mistake: Forwarding a long email chain with "see below" || تحويل سلسلة رسائل طويلة مع «انظر أدناه»
+mistake: A date without an hour on the day of an issue || موعد دون ساعة في يوم الإصدار
+mistake: Two people named as responsible || تحديد شخصين كمسؤولين
+field: request || Request: what do I need, in one sentence? || الطلب: ما الذي أحتاجه في جملة واحدة؟ || Compare 60 doors on plan A-201 with the door schedule || مقارنة 60 بابًا في اللوحة A-201 بجدول الأبواب
+field: done || Finished means || الانتهاء يعني || Differences marked, list with door numbers sent || الاختلافات محددة وقائمة بأرقام الأبواب مرسلة
+field: impact || Impact on time, quality, scope or people || الأثر على الوقت أو الجودة أو النطاق أو الناس || Wrong doors would delay the order by three weeks || الأبواب الخاطئة تؤخر الطلب ثلاثة أسابيع
+field: facts || Known, assumed, not known || معروف ومفترض وغير معروف || Widths are final. Fire ratings are assumed from revision B || العروض نهائية. مقاومة الحريق مفترضة من الإصدار B
+field: owner || Decision owner || صاحب القرار || Quality lead decides about changes to fire ratings || قائد الجودة يقرر تغييرات مقاومة الحريق
+field: next || Next date and hour || الموعد والساعة التاليان || Wednesday, 11 am, ten minutes || الأربعاء 11 صباحًا، عشر دقائق
+rubric: Clear request || طلب واضح || The other person can start without asking what is meant || يستطيع الشخص الآخر البدء دون السؤال عن المقصود
+rubric: Impact || الأثر || Time, quality, scope or people is named, or "not known yet" with a date || الوقت أو الجودة أو النطاق أو الناس، أو «غير معروف بعد» بموعد
+rubric: Decision owner || صاحب القرار || One person who has the authority. This point is always required || شخص واحد يملك الصلاحية. هذه النقطة إلزامية دائمًا
+rubric: Next date || الموعد التالي || Day and hour of the next look || يوم وساعة المتابعة التالية
+follow: Did you use the four points in the last month? What did they change? || هل استخدمت النقاط الأربع في الشهر الماضي؟ ماذا غيّرت؟
+follow: Which of the four do you still forget, and in which situation? || أي نقطة من الأربع ما زلت تنساها وفي أي موقف؟
+follow: Who around you uses them now because of you? || من حولك يستخدمها الآن بسببك؟
+agenda: 5 || Arrive: one handover that went wrong this month, no names || الافتتاح: تسليم لم ينجح هذا الشهر دون أسماء
+agenda: 10 || The four points on one real, anonymous example || النقاط الأربع على مثال حقيقي بلا أسماء
+agenda: 20 || Pairs hand over the task of their level, the partner checks with the rubric || يسلّم كل اثنين مهمة مستواهما ويراجع الشريك بالمعايير
+agenda: 10 || Flagship case, first two roles, in groups of three || الحالة الرئيسية، أول دورين، في مجموعات من ثلاثة
+agenda: 10 || Debrief and one promise per person with a date || المناقشة الختامية ووعد واحد لكل شخص بموعد
+note: Ask for examples without project names, people or figures. || اطلب أمثلة دون أسماء مشروعات أو أشخاص أو أرقام.
+note: Mixed levels in a pair work well. The junior hands over first. || اختلاف المستوى داخل الثنائي مفيد، ويبدأ الأحدث.
+note: If somebody has had no chance to apply it, write "no opportunity yet". It is not a failure. || إذا لم تتح لشخص فرصة التطبيق فاكتب «لا فرصة بعد»، وهذا ليس إخفاقًا.
+debrief: Which point was missing most often, and why? || أي نقطة غابت أكثر ولماذا؟
+debrief: What did you have to ask your partner, although it was clear to them? || ما الذي اضطررت لسؤال شريكك عنه رغم وضوحه لديه؟
+debrief: Where in our own work would these four points save the most time? || أين في عملنا ستوفر هذه النقاط أكبر وقت؟
+=== delegation
+title: Delegate the decision, escalate the exception || فوّض القرار وصعّد الاستثناء
+summary: Give the result, the limits and the check-in. Take back only what crosses a limit. || أعطِ النتيجة والحدود وموعد المتابعة، ولا تسترد إلا ما يتجاوز الحد.
+lesson: 14
+exercise: 15
+goal: Delegate a result with limits instead of a list of steps || تفويض نتيجة بحدود بدل قائمة خطوات
+goal: Agree when a matter has to come back to you || الاتفاق على متى يعود الأمر إليك
+goal: Escalate with facts, options and a recommendation || التصعيد بحقائق وبدائل وتوصية
+q: What do you delegate? || ما الذي تفوّضه؟
++ A result with the limits in which the person may decide || نتيجة مع الحدود التي يحق للشخص أن يقرر داخلها
+- Every step in the order in which you would do it || كل خطوة بالترتيب الذي كنت ستنفذه
+- The responsibility, so that it is no longer yours || المسؤولية حتى لا تعود عليك
+? You give away the work and part of the decisions. You stay accountable for the result. || أنت تعطي العمل وجزءًا من القرارات، وتبقى مساءلًا عن النتيجة.
+q: When is an escalation useful? || متى يكون التصعيد مفيدًا؟
++ When a decision lies beyond the own limit, and the options are prepared || عندما يتجاوز القرار حدودك وتكون البدائل جاهزة
+- When a colleague has not answered for an hour || عندما لا يرد زميل لمدة ساعة
+- When you want to be on the safe side || عندما تريد أن تكون في الأمان
+? An escalation moves a decision to the person who may take it. It is neither a complaint nor insurance. || التصعيد ينقل القرار إلى من يحق له اتخاذه. ليس شكوى ولا تأمينًا.
+q: You delegated a task on Sunday. It is due on Thursday. When do you look at it? || فوّضت مهمة يوم الأحد وموعدها الخميس. متى تنظر إليها؟
++ At a check-in that you agreed on Sunday, for example at 30% || في متابعة اتفقتما عليها يوم الأحد، مثلًا عند 30%
+- Every two hours || كل ساعتين
+- On Thursday || يوم الخميس
+? An agreed check-in helps while there is still time, and it does not feel like control. || المتابعة المتفق عليها تساعد وما زال هناك وقت، ولا تبدو كرقابة.
+learn: Result, limits, support, check-in || النتيجة والحدود والدعم والمتابعة || Say what should be true at the end, what the person may decide alone, whom they can ask, and when you both look at it. The way there belongs to them. || قل ما الذي يجب أن يكون صحيحًا في النهاية، وما يحق للشخص أن يقرره وحده، ومن يسأل، ومتى تنظران معًا. أما الطريق فهو له.
+learn: Match the freedom to the person and the risk || وازن الحرية مع الشخص والخطر || New task or high risk: short steps and an early look. Familiar task and low risk: only the result and the date. Tell the person why. || مهمة جديدة أو خطر مرتفع: خطوات قصيرة ونظرة مبكرة. مهمة معتادة وخطر منخفض: النتيجة والموعد فقط. وقل السبب للشخص.
+learn: Three kinds of decisions || ثلاثة أنواع من القرارات || Decide alone. Decide and tell me. Ask me first. Sort typical cases into these three before the work starts. || قرر وحدك. قرر وأخبرني. اسألني أولًا. صنّف الحالات المعتادة على هذه الثلاثة قبل بدء العمل.
+learn: Escalate in five lines || صعّد في خمسة أسطر || Fact. Effect. Options. Recommendation. Decision needed by when. Without a recommendation you hand over a problem. With one you hand over a decision. || الحقيقة. الأثر. البدائل. التوصية. القرار المطلوب ومتى. دون توصية أنت تسلّم مشكلة، ومعها تسلّم قرارًا.
+learn: Do not take it back || لا تسترده || When somebody comes with a half-finished task, ask: "What do you suggest?" If you finish it yourself, both of you learn that delegation does not work. || عندما يأتيك شخص بمهمة غير مكتملة فاسأل: «ماذا تقترح؟». إذا أكملتها بنفسك سيتعلم كلاكما أن التفويض لا ينجح.
+mistake: Delegating the task and keeping the reason for yourself || تفويض المهمة والاحتفاظ بالسبب لنفسك
+mistake: Limits that appear only after somebody has crossed them || حدود لا تظهر إلا بعد أن يتجاوزها أحد
+mistake: Escalating without having asked the owner of the next level || التصعيد دون سؤال صاحب المستوى التالي
+field: result || Result: what is true at the end? || النتيجة: ما الذي يكون صحيحًا في النهاية؟ || All ceiling comments are closed before the issue of 20 June || كل ملاحظات الأسقف مغلقة قبل إصدار 20 يونيو
+field: why || Why it matters || لماذا يهم || The client orders the ceiling right after it || يطلب العميل الأسقف بعده مباشرة
+field: alone || May decide alone || يقرر وحده || Order of work, layout of up to 5 lights per room || ترتيب العمل وتوزيع حتى 5 وحدات إضاءة لكل غرفة
+field: tell || Decides and tells me || يقرر ويخبرني || Changes that cost another discipline up to one day || تغييرات تكلف تخصصًا آخر حتى يوم واحد
+field: ask || Asks me first || يسألني أولًا || Clear height, fire strategy, anything towards the client || الارتفاع الصافي وخطة الحريق وكل ما يخص العميل
+field: checkin || Check-in: when, and what do we look at? || المتابعة: متى وفيمَ ننظر؟ || Tuesday 10 am, first two rooms || الثلاثاء 10 صباحًا، أول غرفتين
+field: backup || Who helps when I am away? || من يساعد في غيابي؟ || Senior architect, same limits || المعماري الأول بالحدود نفسها
+rubric: Result, not steps || نتيجة لا خطوات || The end is described so that both would recognize it || النهاية موصوفة بحيث يتعرف عليها الطرفان
+rubric: Limits || الحدود || Alone, tell and ask first are sorted with an example || «وحدك» و«أخبرني» و«اسألني أولًا» مصنفة بمثال
+rubric: Decision owner || صاحب القرار || One person for exceptions. This point is always required || شخص واحد للاستثناءات. هذه النقطة إلزامية دائمًا
+rubric: Agreed check-in || متابعة متفق عليها || A day before it is too late, and what will be shown || يوم قبل فوات الأوان وما الذي سيُعرض
+follow: Which decision do others take now that used to wait for you? || أي قرار يتخذه الآخرون الآن وكان ينتظرك؟
+follow: Which escalation of the last weeks came with options, and which did not? || أي تصعيد في الأسابيع الماضية جاء ببدائل وأيها لم يأتِ؟
+follow: What have you taken back, and what would you do differently? || ما الذي استرددته وما الذي ستفعله بشكل مختلف؟
+agenda: 5 || Arrive: one decision that only waits for you || الافتتاح: قرار لا ينتظر إلا أنت
+agenda: 10 || Alone, tell, ask first: sort six cards || «وحدك» و«أخبرني» و«اسألني أولًا»: صنّفوا ست بطاقات
+agenda: 20 || Pairs delegate the task of their level and check it with the rubric || يفوّض كل اثنين مهمة مستواهما ويراجعان بالمعايير
+agenda: 15 || Escalate in five lines: one minute each, the group answers with a decision || التصعيد في خمسة أسطر: دقيقة لكل شخص والمجموعة ترد بقرار
+agenda: 10 || Debrief and one delegated decision per person || المناقشة الختامية وقرار مفوّض واحد لكل شخص
+note: Leaders tend to talk about people. Bring the talk back to decisions and limits. || يميل القادة للحديث عن الأشخاص. أعد الحديث إلى القرارات والحدود.
+note: Limits in the exercise are invented. Real limits come from the company. || الحدود في التمرين مؤلفة. والحدود الحقيقية تأتي من الشركة.
+note: Write no names of employees on boards or photos. || لا تكتب أسماء موظفين على اللوحات أو الصور.
+debrief: Which card was sorted differently in your pair? What does that say about your limits? || أي بطاقة اختلف تصنيفها بينكما؟ وماذا يقول ذلك عن حدودكما؟
+debrief: What would you need to delegate this decision for good? || ماذا تحتاج لتفويض هذا القرار نهائيًا؟
+debrief: When did an escalation help you, and what was different about it? || متى ساعدك تصعيد وما الذي ميّزه؟
+card: Order of the drawings in a package || ترتيب اللوحات داخل الحزمة
+card: A price in an email to the client || سعر في رسالة إلى العميل
+card: One day of overtime for two people || يوم عمل إضافي لشخصين
+card: A comment that contradicts the brief || ملاحظة تخالف متطلبات المشروع
+card: Another colour for a schedule || لون آخر لجدول
+card: Postponing an issue to the client by a day || تأجيل إصدار للعميل يومًا

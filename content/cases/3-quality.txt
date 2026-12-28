@@ -1,0 +1,204 @@
+=== submittal-evidence
+number: 9
+discipline: supervision quality architecture mep structure
+stage: intermediate senior team-leader
+minutes: 12
+skills: quality site-support communication
+next: epp-submittals
+template: submittal-review
+title: Not proven, or not compliant? || غير مُثبت أم غير مطابق؟
+summary: Two submittals look equally bad. One lacks a certificate, the other misses the requirement. || اعتمادان يبدوان بالسوء نفسه. الأول تنقصه شهادة والآخر لا يحقق المتطلب.
+role: You review contractor submittals for a hotel. || أنت تراجع اعتمادات المقاول في فندق.
+objective: Tell missing evidence from demonstrated noncompliance. || التفريق بين نقص الدليل وعدم المطابقة المثبت.
+objective: Write a comment that the contractor can act on. || كتابة ملاحظة يستطيع المقاول التصرف بناءً عليها.
+background: Two submittals wait on your desk. Submittal 31, fire doors: the data sheet looks right, but the test certificate belongs to another door size. Submittal 32, floor tiles: the test report shows slip class R9. The specification asks for R11 in the pool area. The contractor writes: "Both urgent, please approve." || اعتمادان ينتظران على مكتبك. الاعتماد 31 أبواب حريق: البيانات تبدو صحيحة لكن شهادة الاختبار لمقاس باب آخر. والاعتماد 32 بلاط أرضيات: يوضح تقرير الاختبار مقاومة انزلاق R9، والمواصفات تطلب R11 في منطقة الحمام. ويكتب المقاول: «كلاهما عاجل، رجاءً الاعتماد».
+fact: The project uses four review codes, defined in the review procedure. || يستخدم المشروع أربعة أكواد مراجعة محددة في إجراء المراجعة.
+fact: The doors are ordered in five weeks, the tiles in one week. || تُطلب الأبواب بعد خمسة أسابيع والبلاط بعد أسبوع.
+limit: You review for conformity. You do not select another product for the contractor. || أنت تراجع المطابقة ولا تختار منتجًا آخر للمقاول.
+@ codes: How do you answer the two? || كيف ترد على الاثنين؟
++ 31: return and ask for the right certificate. 32: return as not compliant, with the clause || 31: إعادة مع طلب الشهادة الصحيحة. 32: إعادة كغير مطابق مع رقم البند
+why: The door may be right, it is only not proven. The tile is proven to be wrong for this place. The contractor has to do two different things. || الباب قد يكون صحيحًا لكنه غير مثبت. والبلاط ثبت أنه غير مناسب لهذا المكان. وعلى المقاول فعل شيئين مختلفين.
+time: The tile gets a new search today. || يبدأ البحث عن بلاط جديد اليوم.
+quality: Both requirements stay. || يبقى المتطلبان.
+scope: Unchanged. || دون تغيير.
+people: The contractor knows exactly what to send. || يعرف المقاول بالضبط ما يرسله.
+~ Reject both with the note "not in line with the specification", and ask the contractor for two new products || ارفض الاثنين بملاحظة «غير مطابق للمواصفات» واطلب من المقاول منتجين جديدين
+why: For the tile it is right, but it does not say where. For the door it is not correct, because nobody has shown a failure. || صحيح بالنسبة للبلاط لكنه لا يحدد أين، وغير صحيح للباب لأن أحدًا لم يثبت فشلًا.
+time: The contractor asks back. || سيسأل المقاول مجددًا.
+quality: Protected. || محمية.
+scope: Unchanged. || دون تغيير.
+people: The contractor may look for another door without need. || قد يبحث عن باب آخر دون داعٍ.
+- Approve both "with comments", because the contractor needs the orders and the site is waiting || اعتمد الاثنين «مع ملاحظات» لأن المقاول يحتاج الطلبيات والموقع ينتظر
+why: A comment does not change a tile. On site the code counts, not the small text. || الملاحظة لا تغيّر البلاط، وفي الموقع يُعتد بالكود لا بالنص الصغير.
+time: Quick now, demolition later. || سريع الآن وهدم لاحقًا.
+quality: A slippery pool area. || منطقة حمام زلقة.
+scope: Accepts a lower standard. || يقبل مستوى أقل.
+people: Your approval stands in the file. || اعتمادك موجود في الملف.
+@ reply: The contractor answers on 32: "R9 is fine, we used it elsewhere." || يرد المقاول على 32: «R9 جيد واستخدمناه في مكان آخر».
++ "Clause 9.3 asks for R11. Please send a tile with R11, or a formal request to deviate" || «البند 9.3 يطلب R11. رجاءً إرسال بلاط R11 أو طلب رسمي للاختلاف»
+why: The requirement stays and a proper way for an exception is open. You do not discuss another project. || يبقى المتطلب ويوجد طريق سليم للاستثناء، ولا تناقش مشروعًا آخر.
+time: One clear round. || جولة واحدة واضحة.
+quality: The decision stays with the designer. || يبقى القرار مع المصمم.
+scope: A deviation needs an approval. || الاختلاف يحتاج اعتمادًا.
+people: Firm without an insult. || حازم دون إهانة.
+~ Name two tiles from other suppliers that have R11 and a similar colour, so that the search is short || اذكر نوعين من موردين آخرين بمقاومة R11 ولون قريب حتى يقصر البحث
+why: Helpful, but it becomes your selection. If something goes wrong, the contractor points to you. || مساعدة، لكنها تصبح اختيارك. وإذا حدث خطأ سيشير المقاول إليك.
+time: Fast. || سريع.
+quality: Probably fine. || جيدة غالبًا.
+scope: You take over a task of the contractor. || تتولى مهمة من مهام المقاول.
+people: The contractor will ask again next time. || سيسأل مرة أخرى.
+- Accept it for the areas that "do not get very wet", and ask for R11 only around the pool itself || اقبله للمناطق التي «لا تبتل كثيرًا»، واطلب R11 حول الحمام نفسه فقط
+why: You rewrite the specification in an email, and nobody has checked where these areas end. || أنت تعيد كتابة المواصفات في رسالة، ولم يحدد أحد أين تنتهي هذه المناطق.
+time: No delay today. || لا تأخير اليوم.
+quality: Two tiles, one accident. || نوعان من البلاط وحادث واحد.
+scope: A silent deviation. || اختلاف صامت.
+people: The site team has to guess. || سيضطر فريق الموقع للتخمين.
+action: Compare requirement and evidence line by line. Missing proof: ask for exactly this proof. Proven difference: return it with the clause, both values and the way for a formal exception. || قارن المتطلب بالدليل سطرًا بسطر. الدليل الناقص: اطلب هذا الدليل بالذات. الاختلاف المثبت: أعده مع البند والقيمتين وطريق الاستثناء الرسمي.
+tech: A certificate counts for the tested size, thickness and fixing. Read what was tested, not only the headline. || الشهادة تسري على المقاس والسماكة وطريقة التثبيت المختبرة. اقرأ ما اختُبر وليس العنوان فقط.
+money: A wrong approval can move the responsibility. The review procedure and the agreement say what a code means. || الاعتماد الخاطئ قد ينقل المسؤولية. ومعنى الكود محدد في إجراء المراجعة والاتفاق.
+talk: "31 is open, not refused. We need the certificate for 1.10 × 2.40 m." || «الاعتماد 31 مفتوح وليس مرفوضًا. نحتاج شهادة مقاس 1.10 × 2.40 م.»
+sample: Submittal 31 | Fire doors: evidence missing || الاعتماد 31 | أبواب حريق: الدليل ناقص
+sample: Needed | Test certificate for size 1.10 × 2.40 m, with this frame || المطلوب | شهادة اختبار لمقاس 1.10 × 2.40 م مع هذا الحلق
+sample: Submittal 32 | Floor tiles: not compliant || الاعتماد 32 | بلاط أرضيات: غير مطابق
+sample: Difference | Required R11, clause 9.3. Submitted R9, report page 2 || الاختلاف | المطلوب R11 في البند 9.3. المقدم R9 في صفحة 2 من التقرير
+sample: Next step | New tile, or a formal request to deviate, by Monday || الخطوة التالية | بلاط آخر أو طلب رسمي للاختلاف قبل الاثنين
+check: Uses different answers for missing proof and proven difference || يستخدم ردين مختلفين لنقص الدليل والاختلاف المثبت
+check: Quotes clause, required value and submitted value || يذكر البند والقيمة المطلوبة والقيمة المقدمة
+check: Says exactly what to send next || يحدد بالضبط ما يُرسل بعد ذلك
+check: Selects no product and accepts no silent deviation || لا يختار منتجًا ولا يقبل اختلافًا صامتًا
+=== drawing-spec
+number: 10
+discipline: architecture structure supervision quality contracts
+stage: junior intermediate senior team-leader
+minutes: 10
+skills: quality communication site-support
+next: craft-information
+template: rfi-reply
+title: The drawing says 100, the specification says 150 || الرسم يقول 100 والمواصفات تقول 150
+summary: The site asks which insulation is right. Everybody has a quick opinion. || يسأل الموقع عن سمك العزل الصحيح، ولدى الجميع رأي سريع.
+role: You answer questions from the site for the design team. || أنت ترد على أسئلة الموقع نيابة عن فريق التصميم.
+objective: Solve a contradiction by its source, not by habit. || حل التناقض من مصدره لا بالعادة.
+objective: Correct every document that carries the mistake. || تصحيح كل مستند يحمل الخطأ.
+background: An RFI arrives at 11 am: "Roof insulation: detail 7 shows 100 mm, specification 07.2 says 150 mm. The roofer starts tomorrow." A colleague says: "The drawing always wins." Another says: "No, the specification does." || يصل استفسار الساعة 11: «عزل السطح: التفصيلة 7 توضح 100 مم والمواصفة 07.2 تقول 150 مم. يبدأ المقاول الفرعي غدًا». يقول زميل: «الرسم هو الأقوى دائمًا»، ويقول آخر: «لا، المواصفات».
+fact: The energy calculation is based on 150 mm. || حساب الطاقة مبني على 150 مم.
+fact: The parapet height in detail 7 was drawn for 100 mm. || رُسم ارتفاع الدروة في التفصيلة 7 على أساس 100 مم.
+limit: Which document has priority is written in the agreement of this project. || ترتيب الأولوية بين المستندات مكتوب في اتفاق هذا المشروع.
+@ which: What do you do before you answer? || ماذا تفعل قبل الرد؟
++ Check the order of priority in the agreement, and ask which value the energy design needs || راجع ترتيب الأولوية في الاتفاق، واسأل عن القيمة التي يحتاجها حساب الطاقة
+why: One question is contractual, the other technical. You need both answers, and both can be had today. || أحد السؤالين تعاقدي والآخر فني. تحتاج الإجابتين، ويمكن الحصول عليهما اليوم.
+time: Three hours. || ثلاث ساعات.
+quality: The value has a reason. || للقيمة سبب.
+scope: No hidden change. || لا تغيير مخفي.
+people: The site gets a time for the answer. || يعرف الموقع موعد الرد.
+~ Tell the site to stop all work on the roof until further notice, so that nothing wrong is built || اطلب من الموقع إيقاف كل أعمال السطح حتى إشعار آخر كيلا يُنفذ شيء خاطئ
+why: It prevents a mistake, but "until further notice" has no date and no owner. || يمنع الخطأ، لكن «حتى إشعار آخر» بلا موعد ولا مسؤول.
+time: Unknown delay. || تأخير غير معروف.
+quality: Nothing wrong is built. || لا يُنفذ شيء خاطئ.
+scope: Unchanged. || دون تغيير.
+people: The roofer books another job. || يحجز المقاول الفرعي عملًا آخر.
+- Answer at once: 100 mm, because the site builds from drawings || رد فورًا: 100 مم لأن الموقع ينفذ من الرسومات
+why: This is a habit, not a rule of this project. The roof would miss the value that the calculation needs. || هذه عادة وليست قاعدة هذا المشروع. ولن يحقق السطح القيمة التي يحتاجها الحساب.
+time: Answered in a minute. || رد في دقيقة.
+quality: A roof with too little insulation. || سطح بعزل أقل من المطلوب.
+scope: A requirement is dropped by email. || يسقط متطلب برسالة.
+people: Your colleagues learn it later. || يعرف زملاؤك لاحقًا.
+@ fix: 150 mm is right. What belongs into the reply? || القيمة الصحيحة 150 مم. ماذا يتضمن الرد؟
++ 150 mm, the reason, and all corrected details, including the higher parapet || 150 مم والسبب وكل التفاصيل المصححة بما فيها الدروة الأعلى
+why: The number alone would leave the parapet too low. The mistake probably stands in more than one detail. || الرقم وحده يترك الدروة منخفضة. وغالبًا يتكرر الخطأ في أكثر من تفصيلة.
+time: Half a day for the correction. || نصف يوم للتصحيح.
+quality: Drawing and specification match again. || يتطابق الرسم والمواصفات من جديد.
+scope: If the parapet costs more, it is reported. || إذا زادت تكلفة الدروة يُبلّغ عنها.
+people: The site asks only once. || يسأل الموقع مرة واحدة.
+~ "Please follow the specification: 150 mm. The drawing will be corrected in one of the next issues" || «رجاءً اتباع المواصفات: 150 مم. سيُصحح الرسم في أحد الإصدارات القادمة»
+why: The right number. But the site still has a detail that does not fit. || الرقم صحيح، لكن الموقع ما زال يحمل تفصيلة لا تناسبه.
+time: A second question tomorrow. || سؤال ثانٍ غدًا.
+quality: The parapet is open. || الدروة ما زالت مفتوحة.
+scope: Unchanged. || دون تغيير.
+people: Better than silence. || أفضل من الصمت.
+- "Contractor to verify the thickness on site and to inform the consultant" || «على المقاول التحقق من السمك في الموقع وإبلاغ الاستشاري»
+why: The contractor cannot verify which of your two documents is right. || لا يستطيع المقاول معرفة أي مستنديك هو الصحيح.
+time: The question comes back. || يعود السؤال.
+quality: Left to chance. || متروكة للصدفة.
+scope: You pass on your own task. || تنقل مهمتك إلى غيرك.
+people: The site feels left alone. || يشعر الموقع بأنه وحده.
+action: Find the contractual priority and the technical reason, answer with both, and correct every document with the same mistake. || اعرف الأولوية التعاقدية والسبب الفني، ورد بهما معًا، وصحح كل مستند يحمل الخطأ نفسه.
+tech: Changing one layer moves others: parapet, outlets, door thresholds. Check the whole detail. || تغيير طبقة واحدة يحرّك غيرها: الدروة والمصارف وعتبات الأبواب. راجع التفصيلة كاملة.
+money: Whether the difference costs something for somebody depends on the documents that were priced. Contracts looks at it. || ما إذا كان الفرق يكلف أحدًا يعتمد على المستندات التي سُعّرت، ويراجعه مسؤول العقود.
+talk: "You get the answer by 2 pm. Please prepare the area, but do not lay the insulation yet." || «سيصلك الرد قبل الساعة 2. رجاءً تجهيز المكان دون تركيب العزل الآن.»
+sample: RFI 118 | Roof insulation, detail 7 against specification 07.2 || استفسار 118 | عزل السطح، التفصيلة 7 مقابل المواصفة 07.2
+sample: Answer | 150 mm applies || الرد | تسري 150 مم
+sample: Reason | Energy calculation, and the specification has priority in this project || السبب | حساب الطاقة، وللمواصفات الأولوية في هذا المشروع
+sample: Also changed | Parapet +50 mm, details 7, 9 and 12, revision C || تغيّر أيضًا | الدروة +50 مم، التفاصيل 7 و9 و12، الإصدار C
+sample: To be reported | Possible extra cost of the parapet, to the project manager || يُبلّغ عنه | تكلفة إضافية محتملة للدروة إلى مدير المشروع
+check: Uses the order of priority of this project || يستخدم ترتيب الأولوية الخاص بهذا المشروع
+check: Gives the technical reason || يذكر السبب الفني
+check: Corrects all affected details || يصحح كل التفاصيل المتأثرة
+check: Reports a possible effect on cost || يبلّغ عن أثر محتمل على التكلفة
+=== room-count
+number: 11
+discipline: architecture interior mep pm realestate
+stage: senior team-leader section-head department-manager pm
+minutes: 14
+skills: client-service risk-change problem-solving
+next: solve-options
+template: decision-log
+title: From 120 rooms to 150 || من 120 غرفة إلى 150
+summary: The client wants 30 more hotel rooms in the same envelope, and expects the same comfort. || يريد العميل 30 غرفة فندقية إضافية داخل الكتلة نفسها ويتوقع الراحة نفسها.
+role: You lead the design of a city hotel in the concept phase. || أنت تقود تصميم فندق في المدينة في مرحلة الفكرة.
+objective: Turn a number into a brief with consequences. || تحويل رقم إلى متطلبات لها نتائج.
+objective: Help the client to choose, not to hope. || مساعدة العميل على الاختيار لا على التمني.
+background: The bank’s model works only with 150 rooms, says the client. The envelope may not grow. The operator’s standard asks for rooms of 28 m². Lifts, kitchen, laundry and parking were sized for 120 rooms. The client adds: "You are creative. Find the space." || يقول العميل إن نموذج البنك لا ينجح إلا مع 150 غرفة. ولا يمكن زيادة الكتلة. ويطلب معيار المشغّل غرفًا بمساحة 28 م². المصاعد والمطبخ والمغسلة والجراج محسوبة على 120 غرفة. ويضيف العميل: «أنتم مبدعون، أوجدوا المساحة».
+fact: With 28 m² the present floors hold 126 rooms. || بمساحة 28 م² تستوعب الأدوار الحالية 126 غرفة.
+fact: With 24 m² they would hold 147, but the operator has to agree. || وبمساحة 24 م² تستوعب 147 لكن المشغّل يجب أن يوافق.
+limit: The operator’s standard is not yours to change. || معيار المشغّل ليس لك تغييره.
+@ first: How do you answer in the meeting? || كيف ترد في الاجتماع؟
++ "150 needs something else to move. In a week we show three options with their price" || «150 تحتاج أن يتغيّر شيء آخر. خلال أسبوع نعرض ثلاثة بدائل بثمنها»
+why: You take the goal seriously and make the price visible. A decision between options is something a client can do. || تأخذ الهدف بجدية وتُظهر ثمنه. والاختيار بين بدائل أمر يستطيع العميل فعله.
+time: One week, clearly named. || أسبوع واحد محدد.
+quality: The consequences are studied. || تُدرس النتائج.
+scope: The study is limited to three options. || الدراسة محدودة بثلاثة بدائل.
+people: The client keeps a partner. || يبقى للعميل شريك.
+~ "With the operator’s standard of 28 square metres, 126 rooms are the maximum in this envelope" || «بمعيار المشغّل 28 مترًا مربعًا، 126 غرفة هي الحد الأقصى في هذه الكتلة»
+why: Correct and honest. It ends the talk without asking what else the bank or the operator could accept. || صحيح وصادق، لكنه ينهي الحديث دون السؤال عما يمكن أن يقبله البنك أو المشغّل.
+time: Quick. || سريع.
+quality: Standard kept. || المعيار محفوظ.
+scope: Unchanged. || دون تغيير.
+people: The client may ask another office. || قد يسأل العميل مكتبًا آخر.
+- "We will make 150 work. Give us two weeks and we will find the space somewhere" || «سنجعل 150 ممكنة. أعطونا أسبوعين وسنجد المساحة في مكان ما»
+why: You promise a result that the area, the lifts and the operator do not support yet. || تعد بنتيجة لا تدعمها المساحة ولا المصاعد ولا المشغّل بعد.
+time: Weeks of trying. || أسابيع من المحاولات.
+quality: Cuts nobody has agreed to. || اختصارات لم يوافق عليها أحد.
+scope: Kitchen, lifts and parking are forgotten. || المطبخ والمصاعد والجراج منسية.
+people: The team carries your promise. || يحمل الفريق وعدك.
+@ option: Option B with 147 rooms of 24 m² pleases the client. What is needed before you continue with it? || أعجب العميل البديل ب: 147 غرفة بمساحة 24 م². ما المطلوب قبل المتابعة به؟
++ The operator’s written agreement, and a check of lifts, kitchen and plant for 147 rooms || موافقة المشغّل المكتوبة، ومراجعة المصاعد والمطبخ والأنظمة على 147 غرفة
+why: The rooms are only the visible part. The option is real when the services carry it and the owner of the standard accepts it. || الغرف هي الجزء الظاهر فقط. يصبح البديل حقيقيًا عندما تتحمله الخدمات ويقبله صاحب المعيار.
+time: Two weeks before the next phase. || أسبوعان قبل المرحلة التالية.
+quality: No bottleneck after opening. || لا اختناق بعد الافتتاح.
+scope: The new brief is written down. || المتطلبات الجديدة مكتوبة.
+people: Client, operator and team share one basis. || للعميل والمشغّل والفريق أساس واحد.
+~ Continue with B, and mention lifts, kitchen and parking as open points in the report || أكمل بالبديل ب، واذكر المصاعد والمطبخ والجراج كنقاط مفتوحة في التقرير
+why: Open points in a report are easily overlooked. Name a person and a date for each one. || النقاط المفتوحة في التقارير تُنسى بسهولة. حدد شخصًا وموعدًا لكل منها.
+time: Keeps moving. || يستمر العمل.
+quality: Risk of a late stop. || خطر توقف متأخر.
+scope: Only half agreed. || متفق على نصفه.
+people: The operator may feel passed over. || قد يشعر المشغّل بأنه لم يُستشر.
+- Continue with B, because the client decides about the project and not the operator || أكمل بالبديل ب، لأن العميل هو من يقرر في المشروع وليس المشغّل
+why: The client chose this operator and its standard. Without the operator’s agreement the hotel may lose its name. || العميل اختار هذا المشغّل ومعياره. ودون موافقته قد يفقد الفندق اسمه.
+time: A stop in the next phase. || توقف في المرحلة التالية.
+quality: Unknown. || غير معروفة.
+scope: Rests on a missing agreement. || قائم على موافقة غائبة.
+people: Two partners of the client meet in your drawing. || يتصادم شريكان للعميل في رسمك.
+action: Translate the new target into options, show what each one costs in comfort, services and money, and write the chosen one as a new brief that every owner of a requirement has accepted. || حوّل الهدف الجديد إلى بدائل، ووضّح تكلفة كل منها من الراحة والخدمات والمال، واكتب المختار كمتطلبات جديدة قبلها كل صاحب متطلب.
+tech: Rooms drive lifts, hot water, laundry, kitchen, back of house, waste and parking. Check them as one system. || عدد الغرف يحدد المصاعد والمياه الساخنة والمغسلة والمطبخ ومناطق الخدمة والنفايات والجراج. راجعها كمنظومة واحدة.
+money: A new target after the accepted concept can be a change of the brief. The project manager looks at the agreement. || الهدف الجديد بعد قبول الفكرة قد يكون تغييرًا في المتطلبات، ويراجع مدير المشروع الاتفاق.
+talk: "The number is possible. Let us look together at what pays for it." || «الرقم ممكن. لننظر معًا فيما سيدفع ثمنه.»
+sample: Option A | 126 rooms of 28 m², services unchanged || البديل أ | 126 غرفة بمساحة 28 م² والخدمات كما هي
+sample: Option B | 147 rooms of 24 m², operator must agree, one more lift || البديل ب | 147 غرفة بمساحة 24 م²، موافقة المشغّل ومصعد إضافي
+sample: Option C | 150 rooms, restaurant reduced by 30%, parking deviation || البديل ج | 150 غرفة، تقليل المطعم 30%، واستثناء في الجراج
+sample: Our recommendation | B, if the operator confirms in writing by 20 May || توصيتنا | ب، إذا أكد المشغّل كتابيًا قبل 20 مايو
+sample: Not yet known | Effect on energy and laundry, study until 27 May || غير معروف بعد | الأثر على الطاقة والمغسلة، دراسة حتى 27 مايو
+check: Shows at least two options with their price || يوضح بديلين على الأقل مع ثمنهما
+check: Tests services, not only rooms || يختبر الخدمات وليس الغرف فقط
+check: Asks the owner of the standard || يسأل صاحب المعيار
+check: Records the new brief and what is still unknown || يسجل المتطلبات الجديدة وما زال مجهولًا

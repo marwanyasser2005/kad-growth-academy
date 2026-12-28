@@ -1,6 +1,6 @@
 // Pieces that show learning items in the same way on every page.
 import {esc} from "../core/dom.mjs";
-import {catalog,details,lessonCard,moduleOf,simulationCard,skill} from "../core/content.mjs";
+import {catalog,details,lessonCard,moduleOf,simulationCard,skill,studyCard} from "../core/content.mjs";
 import {T,dateText,isDone,isMarked,isStarted,nMinutes,number,state,tr} from "../core/store.mjs";
 import {INTERESTS} from "../core/skills.mjs";
 import {hueStyle} from "./hues.mjs";
@@ -19,7 +19,7 @@ export function lessonRow(id,{number:n="",reason="",end="",showAcademy=false}={}
 // Anything that can be saved or that was opened: {type, id, title for articles}. Returns null for something that is gone.
 export function itemOf({type,id,title}){
   const find=list=>list?.find(x=>x.id===id),kinds={lesson:[lessonCard(id),`/lesson/${id}`,"book-open",T("Lesson","درس")],video:[find(details?.videos.lessons),`/knowledge/video/${id}`,"video",T("Video lesson","درس فيديو")],prompt:[find(details?.prompts),`/ai/prompts/${id}`,"brain-circuit",T("Prompt","أمر")],
-    template:[find(details?.templates),`/resources/${id}`,"clipboard-list",T("Template","نموذج")],guide:[find(details?.articles),`/knowledge/guide/${id}`,"file-text",T("Guide","دليل")],sim:[simulationCard(id),`/practice/sim/${id}`,"flask-conical",T("Simulation","محاكاة")],article:[title?{title:{en:title,ar:title}}:null,`/knowledge/article/${id}`,"file-text",T("Article","مقال")]};
+    template:[find(details?.templates),`/resources/${id}`,"clipboard-list",T("Template","نموذج")],guide:[find(details?.articles),`/knowledge/guide/${id}`,"file-text",T("Guide","دليل")],study:[studyCard(id),`/cases/${id}`,"folder-open",T("Case study","حالة هندسية")],sim:[simulationCard(id),`/practice/sim/${id}`,"flask-conical",T("Simulation","محاكاة")],article:[title?{title:{en:title,ar:title}}:null,`/knowledge/article/${id}`,"file-text",T("Article","مقال")]};
   const [item,path,name,label]=kinds[type]||[];return item?{title:tr(item.title),path,icon:name,label}:null;
 }
 export function itemRow(entry,{mark=false}={}){const x=itemOf(entry);return x?row({path:x.path,title:esc(x.title),text:`<span class="tiny muted">${x.label}</span>`,mark:icon(x.icon,"s"),end:mark?`<span class="above">${markButton(entry.type,entry.id)}</span>`:icon("chevron-right","s")}):"";}
