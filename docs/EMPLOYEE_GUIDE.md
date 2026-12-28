@@ -57,7 +57,7 @@
 | الرئيسية | الخطوة التالية، وأسبوعك، وكلمة اليوم، وشهادتك القادمة، وما كُلفت به |
 | تعلمي | كل ما بدأته أو حفظته أو أكملته |
 | الكورسات | 12 كورسًا و6 مسارات يمكن البحث والتصفية داخلها |
-| التخصصات المهنية | 7 تخصصات، كل منها مجموعة كورسات بشهادة كبيرة |
+| التخصصات المهنية | 7 تخصصات، كل منها مجموعة كورسات بشهادة إتمام التخصص |
 | الفيديوهات | كل الفيديوهات في مكان واحد |
 | معمل التطبيق | مواقف حقيقية تتخذ فيها القرار وترى نتيجته |
 | الذكاء الاصطناعي | مكتبة أوامر، ومدقق يكتشف البيانات التي يجب ألا تخرج من الشركة |
@@ -120,7 +120,7 @@
 
 **A lesson is complete** after three steps in any order, in the player or on the page: confirm the reading, score 80% or more, and write at least 80 characters about what you tried at work or plan to try. The player confirms the reading after all explaining screens; a jump to the questions is allowed but does not count as reading. Attempts are unlimited. Right answers appear after a pass or after the third attempt. Your company can set another pass mark; every test shows it before you start. Three short review questions return after 7 and 30 days.
 
-**Certificates.** A track certificate after all its lessons, a course certificate after the required lessons and the final test, and a large specialization certificate after all courses of the specialization. It lists every course with its lessons, hours, result and date. Choose the language, download PDF or picture, or print. They are internal: no accreditation and no professional licence. In personal mode nobody has verified them. In Team mode the company server issues them with a number and a verification code.
+**Certificates.** A track certificate after all its lessons, a course certificate after the required lessons and the final test, and a specialization certificate after all courses of the specialization. It lists every course with its lessons, hours, result and date. Choose the language, download PDF or picture, or print. They are internal: no accreditation and no professional licence. In personal mode nobody has verified them. In Team mode the company server issues them with a number and a verification code.
 
 **Your town.** Every course is a building that rises with your lessons. Points lead through nine levels. Only you see this.
 

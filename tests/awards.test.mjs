@@ -69,3 +69,18 @@ test("the voice reads whole sentences and prefers a natural voice of the languag
   const {sentences,voiceFor,voicesFor,seconds}=await import("../src/ui/speech.mjs");assert.deepEqual(sentences("أعد المعنى. ثم اسأل سؤالًا واحدًا فقط؟ أكد كتابةً."),["أعد المعنى. ","ثم اسأل سؤالًا واحدًا فقط؟ أكد كتابةً."]);for(const l of content.lessons.map(x=>x.lesson))for(const t of [l.why,l.case,l.weak,l.strong])for(const language of ["ar","en"])assert.equal(sentences(t[language]).join(""),t[language],"nothing gets lost");
   assert.match(voiceFor("ar").name,/Salma/);assert.equal(voiceFor("ar",{local:true}).name,"Hoda","company lessons stay on the device");assert.equal(voicesFor("en").length,1);assert(seconds("one two three four five six seven")>seconds("one two"));
 });
+
+test("points: finished lessons of an old record count, and nothing counts twice",async()=>{
+  const store=await import("../src/core/store.mjs"),learning=await import("../src/core/learning.mjs"),ids=required("onboarding").slice(0,3);
+  setState({unitProgress:{},tests:{},activity:{}});assert.equal(store.totalPoints(),0);
+  setState({unitProgress:progress(ids),tests:{"final:soft":passed(90)},activity:{}});assert.equal(store.totalPoints(),3*store.LESSON_POINTS+store.POINTS.final,"release 3 kept no points");
+  setState({unitProgress:progress(ids),tests:{},activity:{"2026-12-01":{minutes:10,points:500}}});assert.equal(store.totalPoints(),500,"the larger number, not the sum");
+  setState({unitProgress:{},tests:{},activity:{}});const long=x=>x.repeat(90);learning.confirmRead("soft-email");learning.confirmRead("soft-email",false);learning.confirmRead("soft-email");learning.saveApplication("soft-email",long("y"));learning.saveApplication("soft-email","");learning.saveApplication("soft-email",long("z"));
+  assert.equal(store.totalPoints(),store.POINTS.read+store.POINTS.application,"a confirmation or a text earns its points once");
+});
+test("shares: names, shared lessons once, no 100 before the end, no percentage of nothing",async()=>{
+  const {courseCounts,share,specCounts,trackCounts}=await import("../src/ui/measure.mjs");assert.deepEqual([share(0,0),share(0,5),share(199,200),share(200,200),share(1,3)],[null,0,99,100,33]);
+  const must=required("onboarding");setState({unitProgress:progress(must),tests:{}});const [lessons,test_]=[courseCounts(catalog.academies.find(a=>a.id==="onboarding"))[0],courseCounts(catalog.academies.find(a=>a.id==="onboarding")).find(x=>x.total===1)];assert.deepEqual([lessons.done,lessons.total,lessons.percent],[must.length,must.length,100]);assert.deepEqual([test_.done,test_.percent],[0,0]);
+  const track=catalog.tracks[0];setState({unitProgress:progress(track.lessons.slice(0,2))});assert.deepEqual(trackCounts(track).map(x=>[x.done,x.total]),[[2,track.lessons.length]]);
+  const spec=specCounts(catalog.specializations[0].courses.map(id=>catalog.academies.find(a=>a.id===id)));assert.equal(spec[0].done,0);assert.equal(spec.at(-1).percent<100,true);
+});

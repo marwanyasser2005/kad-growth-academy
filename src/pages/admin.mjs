@@ -5,7 +5,7 @@ import {on,redraw,refresh} from "../core/kit.mjs";
 import {parseCsv,toCsv} from "../core/csv.mjs";
 import {normalize} from "../core/search.mjs";
 import {skillTargets} from "../core/skills.mjs";
-import {T,dateText,nAccounts,nPeople,number,timeText,tr} from "../core/store.mjs";
+import {T,dateText,nAccounts,nPeople,number,timeText,tr,acc,gen} from "../core/store.mjs";
 import {can,refreshTeam,request} from "../core/team.mjs";
 import {stats} from "../ui/charts.mjs";
 import {icon} from "../ui/icons.mjs";
@@ -136,7 +136,7 @@ on({
   "submit ad-import":async()=>{
     const lines=parseCsv(val("im-text")),head=(lines.shift()||[]).map(h=>h.trim().toLowerCase());if(!fieldError("im-text",!["name","name_en","name_ar"].some(h=>head.includes(h))||!head.includes("email")||!lines.length?T("The text needs a first line with email and a name column, and at least one person.","يحتاج النص إلى سطر أول به عمود email وعمود للاسم، وشخص واحد على الأقل."):""))return;
     importRows=lines.map(l=>Object.fromEntries(head.map((h,i)=>[h,l[i]||""])));const r=await request("POST","/admin/users/import",{rows:importRows,dryRun:true});
-    openDialog({title:T("Result of the trial run","نتيجة التجربة"),wide:true,body:`<p><b>${T(`${number(r.ready)} of ${nAccounts(r.total)} can be created`,`يمكن إنشاء ${number(r.ready)} من ${nAccounts(r.total)}`)}</b>. ${T("Nothing has been written yet.","لم يُكتب أي شيء بعد.")}</p>${problemList("danger",T("These lines are left out","هذه الأسطر لن تُنشأ"),r.errors)}${problemList("warn",T("Created, but please check","ستُنشأ، لكن راجعها"),r.warnings)}`,foot:`${button(T("Change the file","عدّل الملف"),{action:"ad-import"})}${r.ready?button(T(`Create ${nAccounts(r.ready)}`,`أنشئ ${nAccounts(r.ready)}`),{action:"ad-import-go",variant:"primary"}):""}`});
+    openDialog({title:T("Result of the trial run","نتيجة التجربة"),wide:true,body:`<p><b>${T(`${number(r.ready)} of ${nAccounts(r.total)} can be created`,`يمكن إنشاء ${number(r.ready)} من ${gen(nAccounts(r.total))}`)}</b>. ${T("Nothing has been written yet.","لم يُكتب أي شيء بعد.")}</p>${problemList("danger",T("These lines are left out","هذه الأسطر لن تُنشأ"),r.errors)}${problemList("warn",T("Created, but please check","ستُنشأ، لكن راجعها"),r.warnings)}`,foot:`${button(T("Change the file","عدّل الملف"),{action:"ad-import"})}${r.ready?button(T(`Create ${nAccounts(r.ready)}`,`أنشئ ${acc(nAccounts(r.ready))}`),{action:"ad-import-go",variant:"primary"}):""}`});
   },
   "click ad-import-go":async()=>{
     if(!importRows)return;const rows=importRows;importRows=null;const r=await request("POST","/admin/users/import",{rows});await refresh();

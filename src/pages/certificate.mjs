@@ -2,7 +2,7 @@ import {award,localNumber,markAwards} from "../core/awards.mjs";
 import {safeFilename,esc} from "../core/dom.mjs";
 import {academy,catalog,lessonCard,track} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,isDone,nCourses,nLessons,number,requiredModules,state,testPassed,tr} from "../core/store.mjs";
+import {T,isDone,nCourses,nLessons,number,requiredModules,state,testPassed,tr,gen} from "../core/store.mjs";
 import {request,signedIn} from "../core/team.mjs";
 import {certificateSvg,pageOf} from "../ui/cert.mjs";
 import {alert,bar,button,copyText,linkButton,openDialog,pageHead,row,rows,section,toast} from "../ui/components.mjs";
@@ -15,7 +15,7 @@ import {missing} from "./missing.mjs";
 
 const view={lang:"",sign:false};let open=null;
 const verifyUrl=code=>`${location.origin}${location.pathname}#/verify/${code}`;
-export const KIND=()=>({course:T("Course certificate","شهادة كورس"),track:T("Track certificate","شهادة مسار"),spec:T("Specialization certificate","شهادة تخصص مهني"),library:T("Certificate","شهادة")});
+export const KIND=()=>({course:T("Course certificate","شهادة كورس"),track:T("Track certificate","شهادة مسار"),spec:T("Specialization certificate","شهادة إتمام التخصص"),library:T("Certificate","شهادة")});
 const nameNow=(language=view.lang||state.language)=>nameFor(myNames(),language);
 // Everything that the drawing needs, from the record and, in Team mode, from the server.
 function options(a,issued,sample=false){
@@ -51,7 +51,7 @@ export const page={
 // What still separates a person from this certificate.
 function left(a){
   const list=(items,more)=>`<ul class="left-list">${items.join("")}</ul>${more>0?`<p class="small soft">${T(`and ${number(more)} more`,`و${number(more)} أخرى`)}</p>`:""}`,item=(done,path,title,text="")=>`<li class="${done?"is-done":""}">${icon(done?"circle-check":"circle-dot")}<span><a href="#${path}">${title}</a>${text?`<small>${text}</small>`:""}</span></li>`;
-  if(a.kind==="spec")return list(a.courses.map(c=>item(c.ready,`/academies/${c.id}`,esc(tr(c.title)),c.ready?T("Finished","مكتمل"):`${T(`${number(c.done)} of ${nLessons(c.total)}`,`${number(c.done)} من ${nLessons(c.total)}`)}${c.final?"":T(", then the final test","، ثم الاختبار النهائي")}`)),0);
+  if(a.kind==="spec")return list(a.courses.map(c=>item(c.ready,`/academies/${c.id}`,esc(tr(c.title)),c.ready?T("Finished","مكتمل"):`${T(`${number(c.done)} of ${nLessons(c.total)}`,`${number(c.done)} من ${gen(nLessons(c.total))}`)}${c.final?"":T(", then the final test","، ثم الاختبار النهائي")}`)),0);
   if(a.kind==="library")return `<p>${T("Pass the quizzes of the 20 video lessons, write the nine cases and submit the leadership challenge.","اجتز اختبارات دروس الفيديو العشرين، واكتب الحالات التسع، وسلّم تحدي القيادة.")}</p>`;
   const ids=a.kind==="track"?track(a.id).lessons:requiredModules(academy(a.id)).flatMap(m=>m.lessons),rest=ids.filter(x=>!isDone(x)),shown=rest.slice(0,5);
   return list([...shown.map(x=>item(false,`/lesson/${x}`,esc(tr(lessonCard(x).title)))),...(a.kind==="course"&&!testPassed("final",a.id)&&rest.length<=5?[item(false,`/test/final/${a.id}`,T("The final test","الاختبار النهائي"))]:[])],rest.length-shown.length);

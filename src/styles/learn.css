@@ -152,6 +152,7 @@
 /* ---- Achievements ---- */
 .level-hero{display:grid;grid-template-columns:12.5rem minmax(0,1fr) auto;gap:var(--s6);align-items:center;background:var(--hero);color:#fff;border-radius:var(--r4);padding:var(--s5) var(--s8)}
 .level-hero-art{margin-block:-1rem}.level-hero p{color:var(--on-night-2);margin-block-end:var(--s3)}.level-hero .bar{background:var(--night-3)}.level-hero .bar>i{background:var(--gold)}.level-hero .progress-line{max-width:26rem;font-weight:700;color:#fff}
+.level-hero .link{color:var(--on-night-2);margin-block-start:var(--s3)}
 .level-facts{display:flex;gap:var(--s5)}.level-facts>div{display:grid;justify-items:center;gap:var(--s2);text-align:center;font-size:.8125rem;color:var(--on-night-2)}.level-hero .ring .track{stroke:var(--night-3)}.level-hero .ring small{color:var(--on-night-2)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:var(--s5);margin-block-start:var(--s5)}
 .acard{position:relative;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r3);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--mid) var(--ease),box-shadow var(--mid) var(--ease)}

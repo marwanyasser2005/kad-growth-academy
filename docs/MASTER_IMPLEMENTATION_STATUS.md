@@ -1,0 +1,57 @@
+# Implementation status: 5.1 to 6.0
+
+One durable tracker for the KAD ELEVATE master assignment. Update it at every checkpoint.
+
+- **Baseline:** `main` at `15ef906`, release 5.0.1, live at kad-growth-academy-main.vercel.app.
+- **Working branch:** `claude/compassionate-ramanujan-41f6ho`. Local commits only. Nothing is pushed, merged or deployed until the owner says so.
+- **Statuses:** Not Started · In Progress · Implemented (code there, not fully tested) · Locally Verified (automated or manual evidence in this repository) · Requires External Verification · Blocked · Completed.
+
+## Resume here
+
+1. `git log --oneline 15ef906..HEAD` shows the finished steps. `git status` must be clean before new work.
+2. `npm ci && npm run check && npm run build && npm test && npm run test:e2e`.
+3. Continue with the first row below that is not verified. Never edit a finished migration that was released (1 to 8). Steps 9 and later are not released yet.
+
+## Baseline measurements (5.0.1)
+
+| What | Result |
+|---|---|
+| Unit and API tests | 220 of 220 |
+| Browser scenarios | 62 (35 personal, 12 team, 15 page sweeps) |
+| Lighthouse, live site | mobile 98 (LCP 2.3 s, 282 KiB), desktop 100 |
+| First load | 127 KiB script |
+| Content | 12 courses, 160 lessons (13 flagged for specialists), 7 specializations, 26 departments, 136 videos, 567 lesson questions, 19 simulations, 78 prompts, 27 templates |
+| Known gaps at the start | one name per person; no points for lessons from release 3; assignments did not ask for an approval; managers were the only reviewers; no follow-up after a review; no program per leadership level; no engineering case library |
+
+## Requirements
+
+| ID | Requirement | Mode | Status | Evidence | Open |
+|---|---|---|---|---|---|
+| R-NAME-1 | Name in Arabic and English, asked for, used in greetings, certificates, lists, notices, reports | both | Locally Verified | `tests/names.test.mjs`, `tests/api-admin.test.mjs`, browser "first visit", "a certificate asks for the name" | |
+| R51-TXT | Text fixes: specialization certificate, درسًا واحدًا, نحو ساعتين, plural and case rules | both | Locally Verified | `tests/store.test.mjs`, `tests/helpers/arabic.mjs` in every page sweep | |
+| R51-PROG | Named done/of/percent for track, course, specialization, overall, skills; points explained; zero-points case | both | Locally Verified | `src/ui/measure.mjs`, `tests/awards.test.mjs` | |
+| R51-FIRST | Keep "أول دور في الطريق…" and the Team request limit fix | both | Locally Verified | browser "first visit", `tests/server.test.mjs` | |
+| R51-ORG | Reviewer, acting reviewer, subdiscipline, second department, executive role, titles apart from permissions | team | Locally Verified | `tests/api-admin.test.mjs` | department names need KAD confirmation |
+| R51-IMP | Import with template, trial run and error report | team | Locally Verified | `tests/api-admin.test.mjs`, browser "administration" | |
+| R51-HOME | Home order and states | both | Not Started | | |
+| R51-STAGE | Building stages from assessment to occupancy | both | Not Started | | |
+| R51-GOV | Draft → Under Review → Technically Reviewed → KAD Approved, revision-specific, gate for assignments | team | Not Started | | |
+| R51-VID | Video register, ratings, broken links, watch queue | both | Not Started | | |
+| R51-BRAND | Brand review sheet | docs | Not Started | | |
+| R51-OPS | Windows and Linux setup, environments, backup drill | team | Not Started | | |
+| R52-LEAD | KAD LEAD, ten levels, two units each, facilitator kit, print | both | Not Started | | |
+| R52-EXEC | 30-day delegation experiment | both | Not Started | | |
+| R52-CASES | Twelve bilingual cases with search, retry, saved results | both | Not Started | | |
+| R52-FLAG | Case 12 across roles, two outcomes, decision log, team exercise | both | Not Started | | |
+| R52-RUB | Four-point handover rubric, second reviewer, no opportunity | team | Not Started | | |
+| R53-IDP | Individual development plan, adjustments with reason, history | both | Not Started | | |
+| R53-FLOW | Evidence → review → revision → verified → 30/60/90 | team | Not Started | | |
+| R53-DASH | Employee, manager, HR and executive views, suppression, CSV, print | team | Not Started | | |
+| R53-PILOT | 90-day pilot template, targets, handover quality, six-month scorecard, external measures | team | Not Started | | |
+| R54-HUB | Twelve knowledge sections with samples, filters, expiry, feedback | both | Not Started | | |
+| R54-SHOP | Workshop to approved knowledge | team | Not Started | | |
+| R54-INT | Integrations audited, off by default, documented | team | Not Started | | |
+| R60-MEN | KAD Mentor without AI | both | Not Started | | |
+| R60-AI | Optional AI: disclosure, permission-aware retrieval, budget, cancel, kill switch | team | Not Started | | |
+| R70-QA | Full suites, browsers, widths, zoom, concurrency, performance, independent audit | both | Not Started | | |
+| R70-DOC | Guides, registers, changelog, rollback, PR text | docs | Not Started | | |

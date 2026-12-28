@@ -24,11 +24,14 @@ export function count(n,[one,many],[single,two,few,rest],language=state.language
   if(n===1)return single;if(n===2)return two;
   return `${number(n)} ${n%100>=3&&n%100<=10?few:rest}`;
 }
+// The words above stand alone or as a subject. After a verb Arabic says درسًا واحدًا and درسين, after a preposition درسين.
+export const gen=text=>text.replace(/(?<=[\u0621-\u064A]{3})ان$/,"ين");
+export const acc=text=>gen(text).replace(/^([\u0621-\u064A]+) واحد$/,"$1ًا واحدًا");
 export const nLessons=(n,language)=>count(n,["lesson","lessons"],["درس واحد","درسان","دروس","درسًا"],language);
 export const nQuestions=n=>count(n,["question","questions"],["سؤال واحد","سؤالان","أسئلة","سؤالًا"]);
 export const nMinutes=n=>count(n,["min","min"],["دقيقة","دقيقتان","دقائق","دقيقة"]);
 export const nHours=(n,language)=>count(n,["hour","hours"],["ساعة واحدة","ساعتان","ساعات","ساعة"],language);
-export const nTime=minutes=>minutes<90?nMinutes(minutes):`${T("about","نحو")} ${nHours(Math.round(minutes/60))}`;
+export const nTime=minutes=>minutes<90?nMinutes(minutes):`${T("about","نحو")} ${gen(nHours(Math.round(minutes/60)))}`;
 export const nDays=n=>count(n,["day","days"],["يوم واحد","يومان","أيام","يومًا"]);
 export const nMissed=n=>count(n,["wrong answer","wrong answers"],["إجابة خاطئة واحدة","إجابتان خاطئتان","إجابات خاطئة","إجابة خاطئة"]);
 export const nSessions=n=>count(n,["session","sessions"],["جلسة واحدة","جلستان","جلسات","جلسة"]);
@@ -185,7 +188,12 @@ export function addActivity(kind,minutes=0,day=today()){
 export const weekStart=(date=new Date())=>{const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return d;}; // Sunday, the first work day in Egypt
 export function weekDays(date=new Date()){const start=weekStart(date);return Array.from({length:7},(_,i)=>{const d=new Date(start);d.setDate(d.getDate()+i);const key=localDay(d);return {key,date:d,...(state.activity[key]||{minutes:0,points:0})};});}
 export const weekMinutes=()=>weekDays().reduce((sum,d)=>sum+d.minutes,0);
-export const totalPoints=()=>Object.values(state.activity).reduce((sum,d)=>sum+(d.points||0),0);
+// Points of finished work. Records from releases 1 to 3 and restored backups name finished lessons and passed tests but
+// no points for them, so somebody could stand at zero with lessons done. The total is never below what the record proves,
+// and nothing is written or counted twice: it is the larger of the two numbers.
+export const LESSON_POINTS=POINTS.read+POINTS.application+POINTS.lesson;
+export const provenPoints=()=>catalog.lessons.filter(l=>isDone(l.id)).length*LESSON_POINTS+Object.entries(state.tests).reduce((sum,[key,t])=>sum+(t.passedAt?POINTS[key.split(":")[0]]*(/^(module|final):/.test(key)?1:0):0),0);
+export const totalPoints=()=>Math.max(Object.values(state.activity).reduce((sum,d)=>sum+(d.points||0),0),provenPoints());
 export function weekStreak(){
   let weeks=0;const start=weekStart();
   for(let i=0;i<520;i++){const d=new Date(start);d.setDate(d.getDate()-7*i);if(weekDays(d).some(x=>x.minutes>0))weeks++;else if(i>0)break;}

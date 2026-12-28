@@ -41,7 +41,7 @@ answer: Open a lesson and press "Start with the voice". It reads every screen an
 === certificates-kinds
 group: learning
 title: Which certificates can I earn? || ما الشهادات التي يمكنني الحصول عليها؟
-answer: Three kinds. A track certificate after all its lessons, a course certificate after the required lessons and the final test, and a large specialization certificate after a group of courses. You find them under Achievements as PDF or picture. || ثلاثة أنواع: شهادة المسار بعد كل دروسه، وشهادة الكورس بعد الدروس المطلوبة والاختبار النهائي، وشهادة التخصص المهني الكبيرة بعد مجموعة كورسات. تجدها في «إنجازاتي وشهاداتي» كملف PDF أو صورة.
+answer: Three kinds. A track certificate after all its lessons, a course certificate after the required lessons and the final test, and a specialization certificate after a group of courses. You find them under Achievements as PDF or picture. || ثلاثة أنواع: شهادة المسار بعد كل دروسه، وشهادة الكورس بعد الدروس المطلوبة والاختبار النهائي، وشهادة إتمام التخصص بعد مجموعة كورسات. تجدها في «إنجازاتي وشهاداتي» كملف PDF أو صورة.
 === certificate
 group: learning
 title: Is the certificate accredited? || هل الشهادة معتمدة؟

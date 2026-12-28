@@ -42,3 +42,10 @@ test("an old tab adds its work and never replaces the record, however this visit
   await start({},{[NEW]:current()});write(older("a"));assert.deepEqual(now(),[1,["a"]],"after a restore");
   await store.resetRecord();store.state.plan.goals=[goal];store.persist();write(older("b"));assert.deepEqual(now(),[1,["b"]],"after a reset");
 });
+
+test("Arabic counts follow the grammar of the sentence around them",()=>{
+  const {acc,gen,nCourses,nDays,nHours,nLessons,nMinutes,nTime,state}=store;state.language="ar";
+  assert.equal(`أنهيت ${acc(nLessons(1))}`,"أنهيت درسًا واحدًا");assert.equal(`أنهيت ${acc(nLessons(2))}`,"أنهيت درسين");assert.equal(`أنهيت ${acc(nLessons(3))}`,"أنهيت 3 دروس");assert.equal(`أنهيت ${acc(nLessons(11))}`,"أنهيت 11 درسًا");
+  assert.equal(nTime(120),"نحو ساعتين");assert.equal(nTime(95),"نحو ساعتين");assert.equal(nTime(300),"نحو 5 ساعات");assert.equal(gen(nMinutes(2)),"دقيقتين");assert.equal(gen(nDays(2)),"يومين");assert.equal(gen(nCourses(1)),"كورس واحد");assert.equal(gen(nHours(1)),"ساعة واحدة");
+  state.language="en";assert.equal(acc(nLessons(1)),"1 lesson");assert.equal(nTime(120),"about 2 hours");
+});

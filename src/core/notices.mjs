@@ -1,7 +1,7 @@
 // Notices come from two places: the learning record on this device, and the team server when someone is signed in.
 import {addDays,daysBetween,localDay,today} from "./dom.mjs";
 import {catalog,lessonCard} from "./content.mjs";
-import {T,academyRecordReady,dateText,isDone,nDays,nLessons,reviewsDue,state,teamFacts,timeText,tr} from "./store.mjs";
+import {T,academyRecordReady,dateText,isDone,nDays,nLessons,reviewsDue,state,teamFacts,timeText,tr,gen} from "./store.mjs";
 export const NOTICE_TYPES={
   assignment:["Assignments and due dates","التكليفات والمواعيد"],review:["Review checks","اختبارات المراجعة"],plan:["Development plan","خطة التطوير"],feedback:["Reviewed evidence and feedback","الأدلة المراجعة والملاحظات"],
   suggestion:["Suggestions for the week","اقتراحات الأسبوع"],content:["New and updated content","المحتوى الجديد والمحدّث"],workshop:["Workshops","ورش العمل"],certificate:["Certificates and milestones","الشهادات والإنجازات"],idea:["Ideas","الأفكار"],mentoring:["Mentoring and onboarding","الإرشاد والتأهيل"]
@@ -10,7 +10,7 @@ export const serverNotices={items:[]};
 export function notices(){
   const out=[],off=new Set(state.notices.off),read=new Set(state.notices.read),now=today();
   const add=(id,type,title,text,path,at)=>{if(!off.has(type))out.push({id,type,title,text,path,at,read:read.has(id),local:true});};
-  for(const r of reviewsDue().slice(0,8))add(`review:${r.lesson}:${r.days}`,"review",T("Time for a short review","حان وقت مراجعة قصيرة"),T(`${tr(lessonCard(r.lesson).title)}: ${r.days}-day check`,`${tr(lessonCard(r.lesson).title)}: مراجعة بعد ${nDays(r.days)}`),`/test/review/${r.lesson}.${r.days}`,new Date(r.since).toISOString());
+  for(const r of reviewsDue().slice(0,8))add(`review:${r.lesson}:${r.days}`,"review",T("Time for a short review","حان وقت مراجعة قصيرة"),T(`${tr(lessonCard(r.lesson).title)}: ${r.days}-day check`,`${tr(lessonCard(r.lesson).title)}: مراجعة بعد ${gen(nDays(r.days))}`),`/test/review/${r.lesson}.${r.days}`,new Date(r.since).toISOString());
   for(const a of teamFacts.assignments)if(a.status==="assigned"&&a.due){
     const left=daysBetween(now,a.due),title=tr(lessonCard(a.lesson)?.title||a.title||"");
     if(left<0)add(`due:${a.id}:late`,"assignment",T("A due date has passed","مر موعد محدد"),T(`${title}: due ${dateText(a.due)}`,`${title}: كان الموعد ${dateText(a.due)}`),a.lesson?`/lesson/${a.lesson}`:"/learning",a.due);
