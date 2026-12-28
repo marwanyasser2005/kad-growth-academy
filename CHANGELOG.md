@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.0.1 · December 2026
+
+- After the start of the very first lesson, Home no longer says "0 lessons done". It says that the first floor is on its way.
+- A ring at zero stays empty instead of showing a dot.
+
 ## 5.0.0 · 28 December 2026
 
 The same curriculum, but easier, livelier and more rewarding: lessons play as short screens with a voice, 116 more videos, a new identity, and a certificate for every track, course and professional specialization.

@@ -12,7 +12,7 @@ import {hasVideo} from "./videos.mjs";
 export const heightOf=a=>{const s=academyState(a);return academyRecordReady(a)?1:Math.min(.99,s.percent/100);};
 export function ring(value,label,{size=88,text=`${number(Math.round(value))}%`,small=""}={}){
   const r=(size-10)/2,len=2*Math.PI*r,v=Math.max(0,Math.min(100,value));
-  return `<span class="ring" role="img" aria-label="${esc(label)}" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="track"/><circle cx="${size/2}" cy="${size/2}" r="${r}" class="value" stroke-dasharray="${(len*v/100).toFixed(1)} ${len.toFixed(1)}"/></svg><span><b>${text}</b>${small?`<small>${small}</small>`:""}</span></span>`;
+  return `<span class="ring" role="img" aria-label="${esc(label)}" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" class="track"/>${v?`<circle cx="${size/2}" cy="${size/2}" r="${r}" class="value" stroke-dasharray="${(len*v/100).toFixed(1)} ${len.toFixed(1)}"/>`:""}</svg><span><b>${text}</b>${small?`<small>${small}</small>`:""}</span></span>`;
 }
 export function courseCard(a,{note=""}={}){
   const s=academyState(a),ready=academyRecordReady(a),h=hue(a.id);

@@ -12,6 +12,7 @@ export const checks={
     assert.match(await text(page,"h1"),/Mona/);assert.match(await text(page,".hero-role"),/MEP/);assert.equal(await page.locator(".hero-next h2").count(),1);assert((await text(page,".hero-next p")).length>8,"the first step says why");assert(await page.locator("#main .lcard").count()>=3);assert.equal(await page.locator(".hero-town .lot").count(),12,"every course is a building in the town");
     const deep=await open(site.url,{path:"/search?q=RFI"});assert.match(deep.url(),/search\?q=RFI/,"a link from a colleague leads to its page after the questions");await deep.close();
     const main=await page.locator("#main").innerText();assert(!/\b0%/.test(main.split("Your week")[0]),"no empty statistics on the first day");await page.click(".hero-next .btn");await settle(page);assert.match(page.url(),/#\/play\//);
+    await go(page,"/lesson/connect-listen");await page.click('[data-action="confirm-read"]');await settle(page);await go(page,"/");assert.match(await text(page,".hero-sub"),/first floor is on its way/,"a lesson that has only begun is not counted as zero lessons done");
   },
   async "a lesson in any order: drafts, language switch, wrong answers, pass, completion"({open}){
     const page=await open(site.url),l=lesson("connect-listen");await go(page,"/lesson/connect-listen");await page.fill("#apply-text",NOTE);await answer(page,"lesson",l.check.slice(0,2));
