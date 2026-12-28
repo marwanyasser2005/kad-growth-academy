@@ -3,7 +3,7 @@ import {clean,httpsLink,integer,isObject,oneOf,pair,parse,reject,strings} from "
 import {now} from "../db.mjs";
 import {RULES} from "../../src/core/assess.mjs";
 const FEATURES={mentoring:true,workshops:true,ideas:true,directory:true,documents:true,ai:false,mail:false,teams:false,calendar:false};
-const DEFAULTS={company:{profile:{},onboarding:{},privacy:{},policies:[]},features:FEATURES,skillTargets:{},departments:{changes:{},added:[],stages:{}},ai:{dailyLimit:40,notice:{en:"",ar:""}},
+const DEFAULTS={company:{profile:{},onboarding:{},privacy:{},policies:[]},features:FEATURES,skillTargets:{},departments:{changes:{},added:[],stages:{}},ai:{dailyLimit:40,monthlyTokens:0,notice:{en:"",ar:""}},
   tests:{...RULES},retention:{notifications:180,audit:0,aiUsage:0}};
 export function createSettings({one,run,audit},library){
   const base=library.base,departments=new Set(base.departments.map(d=>d.id)),stages=new Set(base.stages.map(s=>s.id)),skills=new Set(base.skills.map(s=>s.id)),cache=new Map();
@@ -30,7 +30,7 @@ export function createSettings({one,run,audit},library){
       if(stages.size&&[...stages].every(k=>named[k]?.hidden))reject(400,"INVALID_STAGE","Keep at least one career stage","أبقِ مرحلة مهنية واحدة على الأقل");
       return {changes,added,stages:named};
     },
-    ai:v=>({dailyLimit:integer(v.dailyLimit,1,1000,40),notice:pair(v.notice,600)}),
+    ai:v=>({dailyLimit:integer(v.dailyLimit,1,1000,40),monthlyTokens:integer(v.monthlyTokens,0,1000000000,0),notice:pair(v.notice,600)}),
     tests:v=>({pass:integer(v.pass,50,100,RULES.pass),reveal:integer(v.reveal,1,10,RULES.reveal),wait:integer(v.wait,0,168,0)}),
     // Days after which old entries are deleted. 0 keeps them. The audit log is kept for at least 90 days.
     retention(v){const days=(x,min,standard)=>{const n=integer(x,0,3650,standard);return n&&n<min?min:n;};return {notifications:days(v.notifications,30,180)||180,audit:days(v.audit,90,0),aiUsage:days(v.aiUsage,30,0)};}

@@ -79,3 +79,15 @@ export function readLead(root,{readItems,parsePair}){
   }).sort((a,b)=>a.number-b.number);
   return {units,levels,keys};
 }
+// The conversations of KAD Mentor (content/mentor.txt): what the other person says, which rules look at the answer, and a model.
+export function readTalks(root,{readItems,parsePair},rules){
+  return readItems(resolve(root,"mentor.txt")).map(item=>{
+    const t={id:item.id,turns:[]};
+    for(const {text,where} of item.lines){
+      const m=/^([a-z]+): (.*)$/.exec(text);if(!m)throw new Error(`${where}: cannot read this line`);const [,key,value]=m;
+      if(["title","scene","goal"].includes(key))t[key]=parsePair(value,where);else if(["kind","lesson"].includes(key))t[key]=value.trim();else if(key==="line")t.turns.push({line:parsePair(value,where)});
+      else{const turn=t.turns.at(-1);if(!turn)throw new Error(`${where}: "${key}" belongs to a line`);if(key==="want"){turn.want=words(value);for(const w of turn.want)if(!rules[w])throw new Error(`${where}: unknown rule ${w}`);}else if(key==="model")turn.model=parsePair(value,where);else throw new Error(`${where}: unknown field "${key}"`);}
+    }
+    for(const key of ["title","scene","goal","kind","lesson"])if(!t[key])throw new Error(`${item.where}: ${item.id} needs "${key}"`);if(t.turns.length<3||t.turns.some(x=>!x.want?.length||!x.model))throw new Error(`${item.where}: ${item.id} needs three turns with want and model`);return t;
+  });
+}

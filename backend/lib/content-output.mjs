@@ -26,7 +26,7 @@ export function contentFiles(options){
     departments:Object.fromEntries(c.departments.map(({id,focus,interfaces,habits,lens})=>[id,{focus,interfaces,habits,lens:lens||null}])),
     sectors:Object.fromEntries(c.sectors.map(({id,intro,words})=>[id,{intro,words}])),simulations:Object.fromEntries(c.simulations.map(({id,summary})=>[id,{summary}])),
     specializations:Object.fromEntries(c.specializations.map(({id,summary,outcomes})=>[id,{summary,outcomes}])),careers:c.careers,journeys:c.journeys,prompts:pick(c.prompts,"id","title","purpose","group","level","data","input","format","tool","depts"),templates:pick(c.templates,"id","title","purpose","group"),
-    studies:pick(c.studies,"id","summary","discipline","stage"),samples:pick(c.samples,"id","section","title","use","stages","depts","lesson"),
+    studies:pick(c.studies,"id","summary","discipline","stage"),talks:pick(c.talks,"id","kind","title","scene","lesson"),samples:pick(c.samples,"id","section","title","use","stages","depts","lesson"),
     articles:pick(c.articles,"id","title","summary","group"),videos:{modules,lessons:pick(videos,"id","youtubeId","moduleId","title","language","minutes","difficulty","questionCount","source")},
     clips:c.clips.map(({watch,...x})=>video(x)),cases:pick(c.cases,"id","title","summary","moduleId","minutes"),sources:c.sources
   };
@@ -35,7 +35,7 @@ export function contentFiles(options){
     const own=c.lessons.filter(l=>l.lesson.academy===academy.id&&l.lesson.module===module.id),name=`${academy.id}.${module.id}.json`;
     files[`lessons/${name}`]={lessons:own.map(l=>l.lesson)};files[`keys/${name}`]=Object.assign({},...own.map(l=>l.keys));
   }
-  files["company.json"]=c.company;files["simulations.json"]=c.simulations;files["prompts.json"]=c.prompts;files["templates.json"]=c.templates;files["samples.json"]=c.samples;
+  files["company.json"]=c.company;files["simulations.json"]=c.simulations;files["prompts.json"]=c.prompts;files["templates.json"]=c.templates;files["samples.json"]=c.samples;files["mentor.json"]=c.talks;
   files["knowledge.json"]={glossary:c.glossary,faq:c.faq,articles:c.articles};
   files["sectors.json"]=c.sectors;files["keys/sectors.json"]=c.sectorKeys;
   files["library.json"]={videos,cases:c.cases,

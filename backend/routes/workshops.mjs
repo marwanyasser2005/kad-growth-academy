@@ -3,6 +3,7 @@
 import {id,now} from "../db.mjs";
 import {SHELF_IDS} from "../../src/core/shelves.mjs";
 import {validZone} from "../../src/core/zones.mjs";
+import {published} from "../lib/reading.mjs";
 import {clean,dateOnly,httpsLink,integer,moment,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 const ON={feature:"workshops"},KINDS=["workshop","transfer","case"],ANSWERS=3;
 export default function workshops({one,all,run,transaction,audit,library,settings,delivery,notify,nameOf}){
@@ -13,7 +14,7 @@ export default function workshops({one,all,run,transaction,audit,library,setting
   // The linked article appears only for people who may read it in the hub.
   function article(session,w){
     const a=w.article_id&&one("SELECT * FROM articles WHERE id=?",w.article_id);if(!a)return null;if(a.author_id===session.userId||session.can("knowledge.review"))return {id:a.id,title:parse(a.data,{}).title,status:a.status};
-    const live=parse(a.live,null);return live&&(!live.audience?.length||live.audience.includes(session.user.department))?{id:a.id,title:live.title,status:"published"}:null;
+    const live=published(session,a);return live?{id:a.id,title:live.title,status:"published"}:null;
   }
   function fields(data){
     const zone=clean(data.zone,60)||"Africa/Cairo",department=clean(data.department,40);if(!validZone(zone))reject(400,"INVALID_CHOICE","Unknown time zone","منطقة زمنية غير معروفة");if(department&&!settings.departmentIds().has(department))reject(400,"INVALID_DEPARTMENT","Choose a valid department","اختر قسمًا صحيحًا");

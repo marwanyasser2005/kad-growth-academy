@@ -3,6 +3,7 @@
 import {id,now} from "../db.mjs";
 import {prepare,search} from "../../src/core/search.mjs";
 import {SHELF_IDS,shelfOf} from "../../src/core/shelves.mjs";
+import {inAudience} from "../lib/reading.mjs";
 import {clean,dateOnly,httpsLink,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 const CATEGORIES=["lesson","practice","procedure","template","reference","standard","mistake","case","project","software","ai","faq","workshop","recording"];
 // From each status: where it may go, and whether a reviewer is needed.
@@ -11,7 +12,6 @@ const STEPS={draft:{review:false},review:{approved:true,draft:true},approved:{pu
 export default function knowledge({one,all,run,transaction,audit,settings,library,delivery,notify,usersWith,nameOf}){
   const reviewer=session=>session.can("knowledge.review");
   const fields=data=>({title:text(data.title,{min:5,max:160,en:"The title",ar:"العنوان"}),summary:text(data.summary,{min:10,max:300,en:"The summary",ar:"الملخص"}),body:text(data.body,{min:40,max:30000,en:"The text",ar:"النص"}),category:oneOf(data.category,CATEGORIES),section:SHELF_IDS.includes(data.section)?data.section:shelfOf({category:data.category}),stages:strings(data.stages,12,40).filter(s=>settings.stageIds.has(s)),lesson:library.has(data.lesson)?data.lesson:"",language:oneOf(data.language,["ar","en"]),tags:strings(data.tags,10,40),audience:strings(data.audience,30,40).filter(d=>settings.departmentIds().has(d)),links:strings(data.links,10,500).map(httpsLink),owner:clean(data.owner,120),reviewAt:dateOnly(data.reviewAt)});
-  const inAudience=(session,data)=>!data.audience?.length||data.audience.includes(session.user.department)||reviewer(session);
   // The version of an article that this person may see, or null.
   function visible(session,row){
     const own=row.author_id===session.userId;if(own||reviewer(session))return {data:parse(row.data,{}),status:row.status,version:row.version,full:true};

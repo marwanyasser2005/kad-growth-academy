@@ -11,10 +11,10 @@ export class TeamError extends Error{constructor(code,message,status=0,details=n
 const watchers=new Set();
 export const onTeamChange=fn=>watchers.add(fn);
 export function mark(flag,value){if(team[flag]===value)return;team[flag]=value;for(const fn of watchers)fn();}
-export async function request(method,path,body){
+export async function request(method,path,body,{signal}={}){
   let response;
-  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",headers:{Accept:"application/json","Accept-Language":state.language||"ar",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
-  catch{throw new TeamError("OFFLINE","The team service cannot be reached");}
+  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",signal,headers:{Accept:"application/json","Accept-Language":state.language||"ar",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
+  catch(error){if(error.name==="AbortError")throw new TeamError("STOPPED","Stopped");throw new TeamError("OFFLINE","The team service cannot be reached");}
   let data=null;try{data=await response.json();}catch{}
   if(!data)throw new TeamError("UNAVAILABLE","The team service is not available here",response.status);
   if(!response.ok){if(response.status===401&&data.error?.code==="AUTH_REQUIRED"&&team.user)mark("expired",true);throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}

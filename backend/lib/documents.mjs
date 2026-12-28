@@ -21,9 +21,9 @@ export function createDocuments({all,run,ai,log=()=>{}}){
     const points=new Map();for(const list of [byWords,byMeaning])list.forEach((row,i)=>{const p=points.get(row.id)||{row,score:0};p.score+=1/(60+i);points.set(row.id,p);});
     return [...points.values()].sort((a,b)=>b.score-a.score).slice(0,limit).map(({row:{score:_,...row}})=>row);
   }
-  async function answer({userId,question,passages}){
+  async function answer({userId,question,passages,signal}){
     if(!ai.enabled()||!passages.length)return "";const nonce=randomBytes(6).toString("hex");
-    const result=await ai.complete({userId,tool:"documents",system:systemPrompt("documents",{nonce}),messages:[{role:"user",content:`PASSAGES-${nonce}\n${passages.map((p,i)=>`[${i+1}] ${p.title}${p.section?`, ${p.section}`:""}\n${p.text}`).join("\n\n")}\nPASSAGES-${nonce}\n\nQuestion: ${question}`}]});
+    const result=await ai.complete({userId,signal,tool:"documents",system:systemPrompt("documents",{nonce}),messages:[{role:"user",content:`PASSAGES-${nonce}\n${passages.map((p,i)=>`[${i+1}] ${p.title}${p.section?`, ${p.section}`:""}\n${p.text}`).join("\n\n")}\nPASSAGES-${nonce}\n\nQuestion: ${question}`}]});
     // An answer without a valid reference is not shown: the passages speak for themselves.
     const cited=[...result.text.matchAll(/\[(\d{1,2})\]/g)].map(m=>Number(m[1]));return cited.length&&cited.every(n=>n>=1&&n<=passages.length)?result.text:"";
   }
