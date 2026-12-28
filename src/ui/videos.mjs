@@ -17,7 +17,7 @@ export const clipSeen=id=>Boolean(state.activities[seenKey(id)]?.done);
 export const videoDone=id=>lessonComplete(state.progress[id]);
 export function allVideos(){
   const library=details.videos.lessons.map(v=>{const [hueId,symbol]=CHAPTERS[v.moduleId]||["lead","clapperboard"];return {kind:"lesson",id:v.id,path:`/knowledge/video/${v.id}`,title:esc(tr(v.title)),text:`${v.title.en} ${v.title.ar} ${v.source}`,source:publisher(v.source),language:v.language,minutes:v.minutes,hueId,symbol,course:"lead",lessons:[],done:videoDone(v.id)};});
-  const clips=(details.clips||[]).map(c=>({kind:"clip",id:c.id,path:`/knowledge/video/${c.id}`,title:esc(tr(c.title)),text:`${c.title.en} ${c.title.ar} ${c.source.en} ${c.source.ar}`,source:publisher(c.source),language:c.language,minutes:c.minutes,hueId:c.course,symbol:lessonCard(c.lessons[0])?.icon||"clapperboard",course:c.course,lessons:c.lessons,done:clipSeen(c.id)}));
+  const clips=details.clips.map(c=>({kind:"clip",id:c.id,path:`/knowledge/video/${c.id}`,title:esc(tr(c.title)),text:`${c.title.en} ${c.title.ar} ${c.source.en} ${c.source.ar}`,source:publisher(c.source),language:c.language,minutes:c.minutes,hueId:c.course,symbol:lessonCard(c.lessons[0])?.icon||"clapperboard",course:c.course,lessons:c.lessons,done:clipSeen(c.id)}));
   return mine([...clips,...library]);
 }
 // The videos of one lesson: the one that its text names, and the clips that belong to it.

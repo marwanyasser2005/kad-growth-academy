@@ -26,7 +26,7 @@ export function contentFiles(options){
     sectors:Object.fromEntries(c.sectors.map(({id,intro,words})=>[id,{intro,words}])),simulations:Object.fromEntries(c.simulations.map(({id,summary})=>[id,{summary}])),
     specializations:Object.fromEntries(c.specializations.map(({id,summary,outcomes})=>[id,{summary,outcomes}])),careers:c.careers,journeys:c.journeys,prompts:pick(c.prompts,"id","title","purpose","group","level","data","input","format","tool","depts"),templates:pick(c.templates,"id","title","purpose","group"),
     articles:pick(c.articles,"id","title","summary","group"),videos:{modules,lessons:pick(videos,"id","youtubeId","moduleId","title","language","minutes","difficulty","questionCount","source")},
-    clips:c.clips.map(video),cases:pick(c.cases,"id","title","summary","moduleId","minutes"),sources:c.sources
+    clips:c.clips.map(({watch,...x})=>video(x)),cases:pick(c.cases,"id","title","summary","moduleId","minutes"),sources:c.sources
   };
   // One file per module: small enough for a slow phone, and the rest of the module is ready for the next lesson.
   for(const academy of c.academies)for(const module of academy.modules){
@@ -38,6 +38,8 @@ export function contentFiles(options){
   files["sectors.json"]=c.sectors;files["keys/sectors.json"]=c.sectorKeys;
   files["library.json"]={videos,cases:c.cases,
     questions:Object.fromEntries(Object.entries(c.libraryQuestions).map(([id,list])=>[id,list.map(x=>x.question)]))};
+  // What to look for in a video of a course. Only its own page needs it.
+  files["clips.json"]=Object.fromEntries(c.clips.map(x=>[x.id,x.watch]));
   files["keys/library.json"]=Object.fromEntries(Object.values(c.libraryQuestions).flat().map(x=>[x.question.id,x.key]));
   return files;
 }

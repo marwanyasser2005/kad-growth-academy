@@ -26,7 +26,7 @@ const server=http.createServer(async(req,res)=>{
     const file=resolve(root,"."+path);if(!file.startsWith(root+sep)){res.writeHead(403);res.end("Forbidden");return;}
     const type=mime[extname(file)]||"application/octet-stream";let data=await readFile(file);
     const zip=/text|json|javascript|svg/.test(type)&&/\bgzip\b/.test(req.headers["accept-encoding"]||"");if(zip)data=gzipSync(data);
-    res.writeHead(200,{...headers,"Content-Type":type,"Content-Length":data.length,"Cache-Control":!dev&&/^\/(js|css|fonts|content)\//.test(path)?"public, max-age=31536000, immutable":"no-cache",...(zip?{"Content-Encoding":"gzip",Vary:"Accept-Encoding"}:{})});
+    res.writeHead(200,{...headers,"Content-Type":type,"Content-Length":data.length,"Cache-Control":!dev&&/^\/(?:(?:js|css|fonts|content)\/|assets\/icons-)/.test(path)?"public, max-age=31536000, immutable":"no-cache",...(zip?{"Content-Encoding":"gzip",Vary:"Accept-Encoding"}:{})});
     res.end(req.method==="HEAD"?undefined:data);
   }catch{res.writeHead(404,{"Content-Type":"text/plain; charset=utf-8"});res.end("Not found");}
 });

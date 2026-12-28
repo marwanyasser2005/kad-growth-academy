@@ -200,6 +200,8 @@
   .cert-page .cert-sheet{display:block!important;position:fixed;inset:0;width:100vw;box-shadow:none;border-radius:0}.cert-page{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 .video-filters{display:grid;gap:var(--s3)}.video-filters .search{max-width:26rem}.video-filters .chip .icon{width:1.0625rem;height:1.0625rem}.video-filters .chip.hue:not([aria-pressed="true"]) .icon{color:var(--a-text)}
+/* Cards outside the window wait with their drawing. A page with all videos stays quick on a slow phone. */
+.vgrid>.vcard,.shelf.videos{content-visibility:auto;contain-intrinsic-size:auto 18rem}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:var(--s5)}
 .section>header>button.link{min-height:2rem}
 .watch{display:grid;gap:var(--s5)}

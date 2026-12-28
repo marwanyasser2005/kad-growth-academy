@@ -23,7 +23,7 @@ function draft(id){const d=state.quizDrafts[id];if(d&&!d.optionOrder&&!d.submitt
 const videoId=v=>{const o=state.contentOverrides[v.id]?.youtubeId;return validYoutubeId(o)?o:v.youtubeId;};
 export const page={
   details:true,title:(p,v)=>tr(v?.title)||T("Not found","غير موجود"),crumbs:(p,v)=>[[T("Videos","الفيديوهات"),"/knowledge/videos"],[tr(v?.title)||"—"]],
-  async load({id}){const clip=(details.clips||[]).find(c=>c.id===id);if(clip)return {...clip,clip:true};const f=await loadFile("library.json"),v=f.videos.find(x=>x.id===id);return v?{...v,questions:f.questions[id]}:null;},
+  async load({id}){const clip=details.clips.find(c=>c.id===id);if(clip)return {...clip,clip:true,watch:(await loadFile("clips.json"))[id]};const f=await loadFile("library.json"),v=f.videos.find(x=>x.id===id);return v?{...v,questions:f.questions[id]}:null;},
   view({id},v){
     if(!v)return missing();open=v;if(v.clip)return clipView(v);const p=state.progress[id]||{},d=draft(id),list=details.videos.lessons,at=list.findIndex(x=>x.id===id),next=list[at+1],text=state.drafts[`reflect:${id}`]??p.reflection??"",cover=allVideos().find(x=>x.id===id);
     return `<div class="page read hue" style="${hueStyle(cover?.hueId||"lead")}">${watchHead(v,cover?.symbol||"clapperboard",esc(tr(details.videos.modules.find(m=>m.id===v.moduleId)?.title)),`${p.attempts?.length?`<span>${icon("list-checks")}${number(p.bestScore)}%</span>`:""}`,v.checkedAt)}

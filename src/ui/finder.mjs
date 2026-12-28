@@ -1,5 +1,5 @@
 // One search index over everything a person may open. It is built once, when it is first needed.
-import {catalog,details,loadDetails,loadFile} from "../core/content.mjs";
+import {catalog,details,lessonCard,loadDetails,loadFile} from "../core/content.mjs";
 import {prepare,search} from "../core/search.mjs";
 import {T,tr} from "../core/store.mjs";
 import {request,team} from "../core/team.mjs";
@@ -34,7 +34,7 @@ export async function buildIndex(){
     ...catalog.sectors.map(s=>({type:"sector",id:s.id,path:`/knowledge/sectors/${s.id}`,title:s.title,note:s.intro,text:`${both(s.intro)} ${s.words||""}`})),
     ...catalog.departments.map(d=>({type:"department",id:d.id,path:`/knowledge/departments/${d.id}`,title:d.title,note:d.focus,text:both(d.focus)})),
     ...details.videos.lessons.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:{en:v.source,ar:v.source},weight:-12,text:""})),
-    ...(details.clips||[]).map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:v.source,weight:-8,text:v.watch.map(both).join(" ")})),
+    ...details.clips.map(v=>({type:"video",id:v.id,path:`/knowledge/video/${v.id}`,title:v.title,note:v.source,weight:-8,text:both(lessonCard(v.lessons[0])?.title)})),
     ...catalog.specializations.map(x=>({type:"spec",id:x.id,path:`/specializations/${x.id}`,title:x.title,note:x.short,weight:3,text:`${both(x.short)} شهادة certificate تخصص specialization`})),
     ...knowledge.faq.map(f=>({type:"faq",id:f.id,path:`/help?q=${f.id}`,title:f.title,note:f.answer,weight:-1,text:both(f.answer)}))
   ];
