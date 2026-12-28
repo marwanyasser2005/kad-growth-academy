@@ -1,0 +1,198 @@
+=== last-48-hours
+number: 12
+flagship: 1
+discipline: architecture structure mep interior pm cost document-control
+stage: junior intermediate senior team-leader section-head department-manager pm director
+minutes: 25
+skills: risk-change coordination leading-people
+next: epp-change
+template: decision-log
+title: Forty-eight hours before delivery || ثمانٍ وأربعون ساعة قبل التسليم
+summary: One late request travels from an engineer to the project manager. You take each role in turn and hand over properly. || طلب متأخر ينتقل من مهندس إلى مدير المشروع. تؤدي كل دور بالترتيب وتسلّم الأمر كما يجب.
+role: You play six roles, one after the other. Each one may decide only what belongs to it. || تؤدي ستة أدوار واحدًا بعد الآخر، وكل دور يقرر ما يخصه فقط.
+objective: Pass a problem on with request, impact, decision owner and next date. || تسليم المشكلة بطلب واضح وأثر وصاحب قرار وموعد تالٍ.
+objective: Escalate only what crosses a limit of authority, and keep the rest of the work going. || تصعيد ما يتجاوز حدود الصلاحية فقط مع استمرار بقية العمل.
+background: Thursday 5 pm is the delivery of the design development package of a small hospital wing. On Tuesday at 5 pm an email arrives from the client’s facility manager: "Imaging will get a heavier scanner. Please adapt the room." The room lies above a lecture hall. Structure, HVAC, power, partitions and the room layout may change. Eight other packages are nearly ready. || الخميس الساعة 5 مساءً موعد تسليم حزمة تطوير التصميم لجناح مستشفى صغير. ويوم الثلاثاء الساعة 5 تصل رسالة من مدير المرافق لدى العميل: «سيحصل قسم الأشعة على جهاز أثقل. رجاءً تعديل الغرفة». تقع الغرفة فوق قاعة محاضرات. وقد يتغير الإنشائي والتكييف والكهرباء والقواطع وتوزيع الغرفة. وهناك ثماني حزم أخرى شبه جاهزة.
+fact: The new scanner weighs 7.8 t. The slab was designed for a machine of 4.5 t. || وزن الجهاز الجديد 7.8 طن، وصُممت البلاطة لجهاز وزنه 4.5 طن.
+fact: The facility manager is not named as a decision maker in the project plan. || مدير المرافق غير مذكور كصاحب قرار في خطة المشروع.
+fact: In this exercise a department head may accept effects of up to five days. More than that, or a change of the commercial position, goes to the project manager and from there to the Principal. || في هذا التمرين يقبل رئيس القسم أثرًا حتى خمسة أيام. وما زاد على ذلك أو غيّر الموقف التجاري يذهب إلى مدير المشروع ومنه إلى الإدارة العليا (Principal).
+limit: The figures for authority are part of the exercise, not rules of KAD. || حدود الصلاحية هنا جزء من التمرين وليست قواعد كاد.
+@ engineer [junior]: Engineer, Tuesday 5:20 pm. You read the email first. What do you hand to your senior? || مهندس، الثلاثاء 5:20 مساءً. أنت أول من قرأ الرسالة. ماذا تسلّم للمهندس الأول (Senior)؟
++ "Scanner 7.8 t instead of 4.5 t, slab and four disciplines affected. Your decision who studies it, by 9 am" || «جهاز 7.8 طن بدل 4.5، تتأثر البلاطة وأربعة تخصصات. القرار لك فيمن يدرسه قبل 9 صباحًا»
+why: Request, impact, decision owner and next date in five lines. Your senior can act at once. || الطلب والأثر وصاحب القرار والموعد التالي في خمسة أسطر. يستطيع المهندس الأول التصرف فورًا.
+time: The clock starts tonight. || يبدأ العد من الليلة.
+quality: The critical value is named. || القيمة الحرجة مذكورة.
+scope: Nothing is changed yet. || لم يتغير شيء بعد.
+people: Your senior is not surprised in the morning. || لا يتفاجأ المهندس الأول في الصباح.
+log: 17:20 Engineer: request recorded with source, weight 7.8 t against 4.5 t || 17:20 المهندس: سُجل الطلب بمصدره، الوزن 7.8 طن مقابل 4.5
+~ Forward the email to your senior and to all four disciplines with "please see below and advise" || حوّل الرسالة للمهندس الأول وللتخصصات الأربعة مع «رجاءً الاطلاع أدناه والإفادة»
+why: The information moves, the work does not. Your senior has to find out alone what is critical. || تنتقل المعلومة ولا ينتقل العمل. على المهندس الأول اكتشاف الخطر وحده.
+time: Perhaps read tomorrow. || ربما تُقرأ غدًا.
+quality: The weight may be overlooked. || قد لا يُلاحظ الوزن.
+scope: Unchanged. || دون تغيير.
+people: Your senior asks you the same questions later. || سيسألك الأسئلة نفسها لاحقًا.
+log: 17:20 Engineer: email forwarded, effect not named || 17:20 المهندس: حُولت الرسالة دون ذكر الأثر
+- Start to change the room tonight, so that the new layout is ready when your senior arrives in the morning || ابدأ تعديل الغرفة الليلة حتى يكون التوزيع الجديد جاهزًا عندما يصل المهندس الأول صباحًا
+why: You change a package that others are checking, before anybody has decided that it changes. || أنت تعدّل حزمة يراجعها آخرون قبل أن يقرر أحد أنها ستتغير.
+time: Your night and tomorrow’s check are lost. || تضيع ليلتك ومراجعة الغد.
+quality: Two versions exist. || توجد نسختان.
+scope: Work without a decision. || عمل دون قرار.
+people: Your colleagues check the wrong file. || يراجع زملاؤك ملفًا خاطئًا.
+log: 17:20 Engineer: drawing changed without a decision || 17:20 المهندس: عُدل الرسم دون قرار
+@ senior [senior]: Senior engineer, Wednesday 8 am. You need a technical picture by noon. How? || مهندس أول، الأربعاء 8 صباحًا. تحتاج صورة فنية قبل الظهر. كيف؟
++ Ask the four disciplines for one line each by 11:30: affected, days, condition || اطلب من التخصصات الأربعة سطرًا من كل منها قبل 11:30: متأثر، الأيام، الشرط
+why: You need the size of the effect, not the solution. Four short answers are enough for a decision. || تحتاج حجم الأثر لا الحل. أربعة ردود قصيرة تكفي لاتخاذ القرار.
+time: Three and a half hours. || ثلاث ساعات ونصف.
+quality: Each owner speaks for the own part. || كل مسؤول يتحدث عن جزئه.
+scope: The effect gets edges. || تظهر حدود الأثر.
+people: Nobody is pulled out of the final check for long. || لا يُسحب أحد طويلًا من المراجعة النهائية.
+log: 11:30 Senior: structure 8 days with a new check, HVAC 2, power 1, architecture 1 || 11:30 المهندس الأول: الإنشائي 8 أيام مع فحص جديد، التكييف 2، الكهرباء 1، المعماري 1
+~ Estimate all effects yourself from experience, so that nobody is disturbed during the final check || قدّر كل الآثار بنفسك من خبرتك حتى لا يُزعج أحد أثناء المراجعة النهائية
+why: Useful for a first feeling. But the slab decides everything, and that is a value of the structural engineer. || مفيد كانطباع أول، لكن البلاطة تحسم كل شيء، وهي قيمة تخص المهندس الإنشائي.
+time: One hour. || ساعة واحدة.
+quality: Your estimate says 3 days. Structure says 8 later. || تقديرك 3 أيام، ثم يقول الإنشائي 8.
+scope: Looks smaller than it is. || يبدو أصغر من حقيقته.
+people: Structure hears about it late. || يعلم الإنشائي متأخرًا.
+log: 09:00 Senior: own estimate of 3 days, not confirmed by structure || 09:00 المهندس الأول: تقدير شخصي 3 أيام دون تأكيد الإنشائي
+- Call a meeting with all fifteen people at 10 am, so that everybody hears the same || ادعُ الخمسة عشر شخصًا لاجتماع الساعة 10 حتى يسمع الجميع الكلام نفسه
+why: Eleven of them are not affected, and they are finishing eight packages. || أحد عشر منهم غير متأثرين، وهم ينهون ثماني حزم.
+time: Fifteen hours of work gone. || تضيع خمس عشرة ساعة عمل.
+quality: The final checks stop. || تتوقف المراجعات النهائية.
+scope: The discussion grows. || يتسع النقاش.
+people: Tired people, no result. || أشخاص متعبون دون نتيجة.
+log: 10:00 Senior: general meeting, final checks interrupted || 10:00 المهندس الأول: اجتماع عام أوقف المراجعات النهائية
+@ lead [team-leader]: Team leader, Wednesday noon. Structure needs 8 days. Delivery is in 29 hours. What do you do with the team? || قائد الفريق، الأربعاء ظهرًا. يحتاج الإنشائي 8 أيام والتسليم بعد 29 ساعة. ماذا تفعل بالفريق؟
++ Two people prepare the effect, all others finish the eight unaffected packages || شخصان يجهزان الأثر، وينهي الباقون الحزم الثماني غير المتأثرة
+why: You protect what can be delivered and give the difficult part to a small group. || تحمي ما يمكن تسليمه وتعطي الجزء الصعب لمجموعة صغيرة.
+time: Eight packages stay on time. || ثماني حزم تبقى في موعدها.
+quality: Final checks continue. || تستمر المراجعات النهائية.
+scope: The affected part is separated. || الجزء المتأثر منفصل.
+people: Clear tasks, and nobody works all night. || مهام واضحة ولا أحد يعمل طوال الليل.
+log: 12:15 Team leader: eight packages continue, two people on the effect || 12:15 قائد الفريق: تستمر ثماني حزم، وشخصان على الأثر
+~ Everybody finishes the package as it is, and the scanner is dealt with in a revision after the delivery || ينهي الجميع الحزمة كما هي، ويُعالج الجهاز في إصدار لاحق بعد التسليم
+why: The date is kept, but the client receives a room that is known to be outdated. That must be said openly. || يُحافظ على الموعد، لكن العميل يستلم غرفة معروف أنها قديمة، ويجب قول ذلك بوضوح.
+time: On time. || في الموعد.
+quality: One room is outdated on delivery. || غرفة قديمة عند التسليم.
+scope: Unchanged for now. || دون تغيير الآن.
+people: Relief today, questions on Friday. || ارتياح اليوم وأسئلة يوم الجمعة.
+log: 12:15 Team leader: full package continues, scanner not mentioned yet || 12:15 قائد الفريق: تستمر الحزمة كاملة ولم يُذكر الجهاز بعد
+- The whole team works through the night, so that the new room is part of the delivery || يعمل الفريق كله طوال الليل حتى تدخل الغرفة الجديدة في التسليم
+why: Eight days of structural work do not fit into one night, and the finished packages lose their check. || ثمانية أيام من عمل الإنشائي لا تدخل في ليلة، وتفقد الحزم المنتهية مراجعتها.
+time: Everything is at risk. || كل شيء في خطر.
+quality: Mistakes at 3 am. || أخطاء في الثالثة صباحًا.
+scope: Unapproved work. || عمل غير معتمد.
+people: The team pays for a decision that is missing. || يدفع الفريق ثمن قرار غائب.
+log: 12:15 Team leader: night shift for all, no approval || 12:15 قائد الفريق: سهر للجميع دون اعتماد
+@ head [department-manager]: Head of department, Wednesday 1 pm. You may accept effects of up to five days. Structure needs eight. What do you do? || رئيس القسم، الأربعاء 1 ظهرًا. يمكنك قبول أثر حتى خمسة أيام، والإنشائي يحتاج ثمانية. ماذا تفعل؟
++ Confirm the technical part, and pass it to the project manager with two options and your recommendation || أكّد الجزء الفني، ومرره لمدير المشروع ببديلين وتوصيتك
+why: You decide what is yours, the technical position, and pass on what is not. A recommendation makes the next decision easy. || تقرر ما يخصك وهو الموقف الفني، وتنقل ما لا يخصك. والتوصية تسهّل القرار التالي.
+time: One hour. || ساعة واحدة.
+quality: The technical basis is confirmed. || الأساس الفني مؤكد.
+scope: Two options on the table. || بديلان على الطاولة.
+people: The project manager gets a decision, not a problem. || يستلم مدير المشروع قرارًا لا مشكلة.
+log: 13:50 Head: technical position confirmed, two options and a recommendation passed to the project manager || 13:50 رئيس القسم: تأكد الموقف الفني وسُلّم بديلان وتوصية لمدير المشروع
+~ Call the Principal directly, because it is a hospital and the client will certainly complain at that level || اتصل بالإدارة العليا مباشرة لأنه مستشفى وسيشتكي العميل على هذا المستوى بالتأكيد
+why: The Principal will ask what the project manager says. First the owner of the next level, then the one above. || ستسأل الإدارة العليا عن رأي مدير المشروع. أولًا صاحب المستوى التالي ثم الأعلى.
+time: Waiting for a call back. || انتظار معاودة الاتصال.
+quality: No new facts. || لا حقائق جديدة.
+scope: Unchanged. || دون تغيير.
+people: The project manager is passed over. || تم تجاوز مدير المشروع.
+log: 13:20 Head: Principal called before the project manager knew || 13:20 رئيس القسم: اتصال بالإدارة العليا قبل علم مدير المشروع
+- Accept the eight days in the name of the department, so that the team can start || اقبل الأيام الثمانية باسم القسم حتى يبدأ الفريق
+why: Your limit is five. The programme and the commercial position belong to the project manager. || حدك خمسة أيام. والبرنامج والموقف التجاري يخصان مدير المشروع.
+time: A new date without agreement. || موعد جديد دون اتفاق.
+quality: The technical side is fine. || الجانب الفني سليم.
+scope: Accepted without authority. || قُبل دون صلاحية.
+people: You put the project manager in a difficult position. || تضع مدير المشروع في موقف صعب.
+log: 13:10 Head: eight days accepted beyond the limit of authority || 13:10 رئيس القسم: قُبلت ثمانية أيام خارج حدود الصلاحية
+@ pm [pm]: Project manager, Wednesday 2:30 pm. The facility manager wants the new room on Thursday. What do you propose to the client? || مدير المشروع، الأربعاء 2:30 ظهرًا. يريد مدير المرافق الغرفة الجديدة يوم الخميس. ماذا تقترح على العميل؟
++ Deliver eight packages on Thursday, hold imaging, and ask the authorized representative for a decision || سلّم ثماني حزم الخميس، وعلّق الأشعة، واطلب قرارًا من الممثل المخوّل
+why: The client gets value on time, sees openly what is missing, and the right person decides about time and cost. || يحصل العميل على قيمة في موعدها، ويرى بوضوح ما ينقص، ويقرر الشخص المناسب الوقت والتكلفة.
+time: Eight on time, one with a new date after the decision. || ثمانٍ في الموعد وواحدة بموعد جديد بعد القرار.
+quality: No outdated room in the package. || لا غرفة قديمة في الحزمة.
+scope: Change starts only after a decision. || يبدأ التعديل بعد القرار فقط.
+people: Facility manager and representative are both informed. || أُبلغ مدير المرافق وممثل العميل معًا.
+log: 15:00 Project manager: partial delivery proposed, decision requested from the authorized representative || 15:00 مدير المشروع: اقتراح تسليم جزئي وطلب قرار من الممثل المخوّل
+-> partial
+~ Ask the client to move the whole delivery by eight working days, so that one complete package is issued || اطلب من العميل تأجيل التسليم كله ثمانية أيام عمل حتى تصدر حزمة واحدة كاملة
+why: One complete package later can be a good solution, if the client agrees. It costs eight finished packages a week, so the client has to want it. || حزمة كاملة لاحقًا قد تكون حلًا جيدًا إذا وافق العميل. لكنها تكلف ثماني حزم منتهية أسبوعًا، فيجب أن يرغب العميل فيها.
+time: Eight days for everything. || ثمانية أيام للكل.
+quality: One complete package. || حزمة واحدة كاملة.
+scope: Waits for the client’s written agreement. || ينتظر موافقة العميل المكتوبة.
+people: Other teams of the client may be waiting. || قد تنتظر فرق أخرى لدى العميل.
+log: 15:00 Project manager: full delivery with a new date proposed || 15:00 مدير المشروع: اقتراح تسليم كامل بموعد جديد
+-> principal
+- Promise both for Thursday, because the facility manager will use the building || عِد بالاثنين يوم الخميس لأن مدير المرافق هو من سيستخدم المبنى
+why: You know since noon that structure needs eight days. A promise does not change the slab. || تعرف منذ الظهر أن الإنشائي يحتاج ثمانية أيام، والوعد لا يغيّر البلاطة.
+time: Broken in 26 hours. || ينكسر خلال 26 ساعة.
+quality: An unchecked slab under a heavy machine. || بلاطة غير مفحوصة تحت جهاز ثقيل.
+scope: Accepted without price or approval. || قُبل دون سعر أو اعتماد.
+people: Nobody believes the next date. || لن يصدق أحد الموعد التالي.
+log: 15:00 Project manager: both promised for Thursday against the technical position || 15:00 مدير المشروع: وعد بالاثنين يوم الخميس خلافًا للموقف الفني
+-> principal
+@ partial [pm]: Project manager, Wednesday 4 pm. The representative accepts the partial delivery in writing. Does this go to the Principal? || مدير المشروع، الأربعاء 4 عصرًا. قبل الممثل التسليم الجزئي كتابيًا. هل يذهب الأمر إلى الإدارة العليا؟
++ No. Inform with two lines, and brief document control, cost and the lecture hall’s owner today || لا. أبلغ بسطرين، وأخطر اليوم ضبط المستندات والتكلفة ومسؤول قاعة المحاضرات
+why: Escalation is for decisions beyond a limit. Here information is enough, while the supporting teams need exact inputs today. || التصعيد للقرارات التي تتجاوز الحد. هنا تكفي المعلومة، بينما تحتاج الفرق المساندة إلى مدخلات دقيقة اليوم.
+time: Support starts at once. || يبدأ الدعم فورًا.
+quality: The right revision is issued. || يصدر الإصدار الصحيح.
+scope: Hold and reason are recorded. || التعليق وسببه مسجلان.
+people: The Principal is free for real exceptions. || الإدارة العليا متفرغة للاستثناءات الحقيقية.
+log: 16:10 Project manager: no escalation, document control and cost briefed with revision, hold and date || 16:10 مدير المشروع: دون تصعيد، وأُبلغ ضبط المستندات والتكلفة بالإصدار والتعليق والموعد
+-> good
+~ Yes, to be on the safe side. Ask the Principal to confirm the partial delivery before anything is sent || نعم، احتياطًا. اطلب من الإدارة العليا تأكيد التسليم الجزئي قبل إرسال أي شيء
+why: Understandable, but it makes every normal decision wait for one person. || مفهوم، لكنه يجعل كل قرار عادي ينتظر شخصًا واحدًا.
+time: Perhaps tomorrow. || ربما غدًا.
+quality: No gain. || لا فائدة.
+scope: Unchanged. || دون تغيير.
+people: You teach the project that you do not decide. || تعلّم المشروع أنك لا تقرر.
+log: 16:10 Project manager: Principal asked although no limit was crossed || 16:10 مدير المشروع: سؤال الإدارة العليا دون تجاوز حد
+-> good
+- No, and nobody else needs to hear about it. The delivery speaks for itself || لا، ولا داعي أن يعرف أحد غيرنا. التسليم يتحدث عن نفسه
+why: Document control does not know about the hold, and may issue the old room as valid. || لا يعرف ضبط المستندات بالتعليق، وقد يصدر الغرفة القديمة كسارية.
+time: A correction on Friday. || تصحيح يوم الجمعة.
+quality: Two readings of one package. || قراءتان لحزمة واحدة.
+scope: The hold is not recorded. || التعليق غير مسجل.
+people: Support is blamed for a missing input. || يُلام الدعم على معلومة ناقصة.
+log: 16:10 Project manager: support teams not informed of the hold || 16:10 مدير المشروع: لم تُبلغ الفرق المساندة بالتعليق
+-> repair
+@ principal [director]: Principal, Wednesday 5 pm. The project manager brings a new date for the whole delivery and an open fee. This crosses the limit. What is your part? || الإدارة العليا، الأربعاء 5 مساءً. يعرض مدير المشروع موعدًا جديدًا للتسليم كله وأتعابًا مفتوحة، وهذا يتجاوز الحد. ما دورك؟
++ Decide the commercial position with a limit, and leave solution and client contact with the team || قرر الموقف التجاري بحد، واترك الحل والتواصل مع العميل للفريق
+why: You decide what only you can decide, and the project manager stays the one voice towards the client. || تقرر ما لا يقرره غيرك، ويظل مدير المشروع الصوت الواحد أمام العميل.
+time: Twenty minutes. || عشرون دقيقة.
+quality: The team keeps its responsibility. || يحتفظ الفريق بمسؤوليته.
+scope: Limit and conditions are written. || الحد والشروط مكتوبة.
+people: Next time the project manager comes with a clearer proposal. || في المرة القادمة يأتي مدير المشروع بعرض أوضح.
+log: 17:20 Principal: new date acceptable if the client confirms in writing. Fee limit set. Contact stays with the project manager || 17:20 الإدارة العليا: الموعد الجديد مقبول إذا أكد العميل كتابيًا. حُدد حد الأتعاب. ويبقى التواصل مع مدير المشروع
+-> full
+~ Call the client yourself tonight and settle date, fee and scanner in one conversation || اتصل بالعميل بنفسك الليلة واحسم الموعد والأتعاب والجهاز في مكالمة واحدة
+why: It may work today. From tomorrow the client calls you, not the project manager. || قد ينجح اليوم، ومن الغد سيتصل العميل بك لا بمدير المشروع.
+time: Fast. || سريع.
+quality: Details may be missing. || قد تغيب تفاصيل.
+scope: Agreed by phone. || متفق عليه هاتفيًا.
+people: The project manager loses standing. || يفقد مدير المشروع مكانته.
+log: 17:20 Principal: agreed with the client by phone, written confirmation missing || 17:20 الإدارة العليا: اتفاق هاتفي مع العميل دون تأكيد مكتوب
+-> full
+- Send it back to the project manager with the words "solve it yourselves, that is your job" || أعده إلى مدير المشروع بعبارة «حلوه بأنفسكم فهذا عملكم»
+why: The question reached you because it is above their limit. Without your answer nobody may decide. || وصل السؤال إليك لأنه فوق حدهم. ودون إجابتك لا يحق لأحد أن يقرر.
+time: Stops until tomorrow. || يتوقف حتى الغد.
+quality: Unchanged. || دون تغيير.
+scope: Open. || مفتوح.
+people: People stop asking and start guessing. || يتوقف الناس عن السؤال ويبدؤون بالتخمين.
+log: 17:20 Principal: returned without a decision || 17:20 الإدارة العليا: أُعيد دون قرار
+-> repair
+@ good!: Eight packages leave on Thursday at 4:40 pm. Imaging is on hold with a reason, an owner and a date. On Monday the client’s representative approves the scanner and eight working days. || تخرج ثماني حزم الخميس 4:40 مساءً. والأشعة معلقة بسبب ومسؤول وموعد. ويوم الاثنين يعتمد ممثل العميل الجهاز وثمانية أيام عمل.
+@ full!: The client confirms the new date in writing. One complete package with the checked slab leaves eight working days later. Two other teams of the client had to wait. || يؤكد العميل الموعد الجديد كتابيًا. وتخرج حزمة كاملة بالبلاطة المفحوصة بعد ثمانية أيام عمل. واضطر فريقان آخران لدى العميل للانتظار.
+@ repair!: On Friday two versions of the imaging room are in use. The team needs two days to call back the wrong one and to rebuild the record. The design was never the problem. The handover was. || يوم الجمعة تُستخدم نسختان من غرفة الأشعة. ويحتاج الفريق يومين لسحب الخاطئة وإعادة بناء السجل. لم يكن التصميم هو المشكلة، بل التسليم بين الأشخاص.
+action: Each level adds its part and nothing else: source and weight, effect in days, a protected team, a technical position with options, one proposal to the authorized client. Deliver what is not affected, put the rest on hold with an owner and a date, and escalate only what crosses a limit. || كل مستوى يضيف جزءه فقط: المصدر والوزن، والأثر بالأيام، وفريق محمي، وموقف فني ببدائل، وعرض واحد للعميل المخوّل. سلّم ما لم يتأثر، وعلّق الباقي بمسؤول وموعد، وصعّد فقط ما يتجاوز الحد.
+tech: The slab decides. No layout, however clever, helps before structure has confirmed the load. || البلاطة هي الحاسمة. لا يفيد أي توزيع مهما كان ذكيًا قبل تأكيد الإنشائي للحمل.
+money: Who may instruct a change, and what counts as one, is written in the agreement. If it is unclear, ask contracts and write down the question. || من يحق له إصدار التعديل وما الذي يُعد تعديلًا مكتوب في الاتفاق. وإذا لم يكن واضحًا فاسأل مسؤول العقود وسجّل السؤال.
+talk: "Eight of nine packages reach you tomorrow. For the ninth we need one decision from you. Here is the effect of each choice." || «تصلكم غدًا ثماني حزم من تسع. وللتاسعة نحتاج منكم قرارًا واحدًا. هذا أثر كل اختيار.»
+sample: Request | Heavier scanner, 7.8 t, email of Tuesday 5:02 pm || الطلب | جهاز أثقل 7.8 طن، رسالة الثلاثاء 5:02 مساءً
+sample: Impact | Structure 8 days, HVAC 2, power 1. Eight packages not affected || الأثر | الإنشائي 8 أيام، التكييف 2، الكهرباء 1. ثماني حزم غير متأثرة
+sample: Decision owner | Authorized client representative, through the project manager || صاحب القرار | ممثل العميل المخوّل عبر مدير المشروع
+sample: Next date | Decision by Monday noon, imaging eight working days later || الموعد التالي | القرار قبل ظهر الاثنين، والأشعة بعده بثمانية أيام عمل
+sample: On hold | Room 2.14 and slab field C, revision B stays valid for all else || معلق | الغرفة 2.14 وباكية البلاطة C، والإصدار B سارٍ لكل ما عداهما
+check: Clear request: what is asked, by whom, with the source || طلب واضح: ما المطلوب وممن مع المصدر
+check: Impact: time, quality, scope and people, or an honest "not known yet" || الأثر: الوقت والجودة والنطاق والناس، أو «غير معروف بعد» بصدق
+check: Decision owner: a person with the authority for it || صاحب القرار: شخص يملك الصلاحية
+check: Follow-up date: day and hour of the next step || موعد المتابعة: يوم وساعة الخطوة التالية

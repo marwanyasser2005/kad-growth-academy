@@ -1,13 +1,16 @@
 import {addDays,downloadFile,esc,localDay,today} from "../core/dom.mjs";
 import {academy,catalog,details,lessonCard,moduleOf} from "../core/content.mjs";
 import {on} from "../core/kit.mjs";
-import {T,academyState,dateText,isDone,isStarted,missedLessons,nDays,nMinutes,nMissed,number,state,tr,weekStart} from "../core/store.mjs";
+import {T,academyState,dateText,isDone,isStarted,missedLessons,statuses,nDays,nMinutes,nMissed,number,state,tr,weekStart,gen} from "../core/store.mjs";
+import {signedIn} from "../core/team.mjs";
 import {toCsv} from "../core/csv.mjs";
 import {columns,hbars,stats} from "../ui/charts.mjs";
 import {icon} from "../ui/icons.mjs";
 import {button,empty,linkButton,pageHead,rows,section,table,toast} from "../ui/components.mjs";
+import {stagesView} from "../ui/stages.mjs";
+import {countTable,overallCounts} from "../ui/measure.mjs";
 import {lessonRow} from "../ui/learning.mjs";
-const testName=key=>{const [kind,ref]=key.split(":");if(kind==="review"){const [id,days]=ref.split(".");return `${tr(lessonCard(id)?.title||id)} · ${T(`${days}-day review`,`مراجعة بعد ${nDays(Number(days))}`)}`;}const [a,m]=ref.split("."),x=academy(a);return `${tr(m?x?.modules.find(i=>i.id===m)?.title:x?.title)||ref} · ${{module:T("module test","اختبار الوحدة"),final:T("final test","الاختبار النهائي"),base:T("starting check","اختبار البداية")}[kind]}`;};
+const testName=key=>{const [kind,ref]=key.split(":");if(kind==="review"){const [id,days]=ref.split(".");return `${tr(lessonCard(id)?.title||id)} · ${T(`${days}-day review`,`مراجعة بعد ${gen(nDays(Number(days)))}`)}`;}const [a,m]=ref.split("."),x=academy(a);return `${tr(m?x?.modules.find(i=>i.id===m)?.title:x?.title)||ref} · ${{module:T("module test","اختبار الوحدة"),final:T("final test","الاختبار النهائي"),base:T("starting check","اختبار البداية")}[kind]}`;};
 export const page={
   details:true,title:()=>T("My progress","تقدمي"),
   view(){
@@ -17,6 +20,8 @@ export const page={
     const active=catalog.academies.map(a=>[a,academyState(a)]).filter(([,s])=>s.done).sort((a,b)=>b[1].percent-a[1].percent);
     return `<div class="page">${pageHead(T("My progress","تقدمي"),T("Only you see this page. In Team mode your manager sees completed lessons, best scores and assignments, nothing else.","لا يرى هذه الصفحة سواك. وفي وضع الفريق يرى مديرك الدروس المكتملة وأفضل الدرجات والتكليفات فقط."),{actions:`${button(T("Export as CSV","تصدير CSV"),{action:"progress-csv",small:true,icon:"download"})}${button(T("Print","طباعة"),{action:"print",small:true,icon:"printer"})}`})}
     ${stats([[T("Lessons completed","الدروس المكتملة"),`${number(done.length)}<small>${T(`${number(started.length)} in progress`,`${number(started.length)} قيد التقدم`)}</small>`],[T("Learning time","وقت التعلم"),`${number(Math.round(minutes/6)/10)}<small>${T("hours recorded","ساعة مسجلة")}</small>`],[T("Tests passed","الاختبارات المجتازة"),`${number(Object.values(state.tests).filter(t=>t.passedAt).length)}<small>${T("module and final tests","اختبارات الوحدات والنهائية")}</small>`],[T("Applied at work","طُبق في العمل"),`${number(catalog.lessons.filter(l=>(state.unitProgress[l.id]?.application||"").trim().length>=80).length)}<small>${T("saved applications","تطبيقات محفوظة")}</small>`]])}
+    ${stagesView()}
+    ${section(T("What the numbers stand for","ما الذي تمثله الأرقام"),`<div class="card">${countTable(overallCounts(signedIn()?statuses():null),T("Overall progress","التقدم العام"))}</div>`,{text:T("Learning is counted here. A skill counts as verified only after a review of your work.","يُحسب هنا التعلم. ولا تُعد المهارة متحققًا منها إلا بعد مراجعة عملك.")})}
     ${section(T("Time per week","الوقت كل أسبوع"),`<div class="card">${columns({title:T("Minutes per week","الدقائق كل أسبوع"),points:weeks,goal:state.profile.weeklyGoal,goalLabel:`${T("Goal","الهدف")} ${number(state.profile.weeklyGoal)}`})}</div>`,{text:T("Last twelve weeks. Completed lessons count with their planned time, tests with the measured time.","آخر اثني عشر أسبوعًا. تُحسب الدروس المكتملة بوقتها المخطط والاختبارات بوقتها الفعلي.")})}
     ${active.length?section(T("Courses","الكورسات"),`<div class="card">${hbars({title:T("Share of lessons completed","نسبة الدروس المكتملة"),max:100,unit:"%",items:active.map(([a,s])=>({label:tr(a.title),value:s.percent,note:`${number(s.done)} / ${number(s.lessons)}`,path:`/academies/${a.id}`}))})}</div>`):""}
     ${missed.length?section(T("Worth repeating","يستحق المراجعة"),rows(missed.map(([id,n])=>lessonRow(id,{showAcademy:true,reason:`${nMissed(n)} ${T("in your last tests","في آخر اختباراتك")}`,end:icon("chevron-right","s")}))),{text:T("Topics from questions that you answered wrongly.","موضوعات من أسئلة أجبت عنها خطأ.")}):""}

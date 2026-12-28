@@ -1,4 +1,5 @@
 // Learning figures for HR, heads of department and management. Definitions are shown beside the figures in the browser.
+import {inLanguage,personName} from "../lib/language.mjs";
 import {now} from "../db.mjs";
 import {toCsv} from "../../src/core/csv.mjs";
 import {clean,dateOnly} from "../lib/http.mjs";
@@ -38,7 +39,7 @@ export default function analytics({one,all,audit,library,settings,scoped,gaps}){
     const ideas=all("SELECT user_id,stage,saving,measured_hours,created_at FROM ideas").filter(r=>mine(r)&&(!filter.from&&!filter.to||inside(r.created_at))),shops=all("SELECT r.user_id,r.attended,w.at,w.id FROM workshop_registrations r JOIN workshops w ON w.id=r.workshop_id WHERE w.cancelled=0").filter(r=>mine(r)&&r.at<now()&&(!filter.from&&!filter.to||inside(r.at)));
     const journeys=library.base.journeys,onb=all("SELECT * FROM onboarding WHERE status='active'").filter(mine).map(o=>{const total=journeys.find(j=>j.id===o.journey)?.phases.flatMap(p=>p.tasks).length||1;return one("SELECT COUNT(*) n FROM onboarding_tasks WHERE onboarding_id=?",o.id).n/total;});
     // One row per person and lesson. Heads and HR may see names; nothing here ranks people.
-    const rowOf=(person,lesson,p,a)=>({person:byId.get(person).name,department:byId.get(person).department,stage:byId.get(person).stage,lesson,title:cards.get(lesson).title,academy:cards.get(lesson).academy,module:cards.get(lesson).module,status:p?.completed_at?"completed":a&&a.due_at&&a.due_at<today?"late":p?"started":"assigned",best:p?.best_score||0,completedAt:p?.completed_at?.slice(0,10)||"",due:a?.due_at||""});
+    const rowOf=(person,lesson,p,a)=>({person:personName(byId.get(person)),department:byId.get(person).department,stage:byId.get(person).stage,lesson,title:cards.get(lesson).title,academy:cards.get(lesson).academy,module:cards.get(lesson).module,status:p?.completed_at?"completed":a&&a.due_at&&a.due_at<today?"late":p?"started":"assigned",best:p?.best_score||0,completedAt:p?.completed_at?.slice(0,10)||"",due:a?.due_at||""});
     const open=new Map(assigned.filter(a=>a.status==="assigned").map(a=>[`${a.user_id}|${a.unit_id}`,a])),seen=new Set(),rows=[];
     for(const p of progress){const key=`${p.user_id}|${p.unit_id}`;seen.add(key);rows.push([p.updated_at,rowOf(p.user_id,p.unit_id,p,open.get(key))]);}for(const [key,a] of open)if(!seen.has(key))rows.push([a.created_at,rowOf(a.user_id,a.unit_id,null,a)]);
     const table=rows.filter(([at,r])=>(!filter.status||r.status===filter.status)&&(!filter.from&&!filter.to||inside(r.completedAt||at))).sort((a,b)=>b[0].localeCompare(a[0])).map(([,r])=>r);
@@ -54,7 +55,7 @@ export default function analytics({one,all,audit,library,settings,scoped,gaps}){
   return [
     ["GET","/api/analytics",({session,url})=>{const {rows,...data}=build(session,url);return {body:{...data,rowCount:rows.length,rows:rows.slice(0,5000)}};},"analytics"],
     ["GET","/api/analytics/export",({session,url})=>{
-      const data=build(session,url),ar=url.searchParams.get("lang")!=="en",l=ar?"ar":"en",head=ar?AR:EN,dep=new Map([...library.base.departments,...settings.read("departments").added].map(d=>[d.id,settings.read("departments").changes[d.id]?.title||d.title])),stage=new Map(library.base.stages.map(s=>[s.id,s.title])),name=(map,key)=>map.get(key)?.[l]||key||"";
+      const ar=url.searchParams.get("lang")!=="en",l=ar?"ar":"en",data=inLanguage(l,()=>build(session,url)),head=ar?AR:EN,dep=new Map([...library.base.departments,...settings.read("departments").added].map(d=>[d.id,settings.read("departments").changes[d.id]?.title||d.title])),stage=new Map(library.base.stages.map(s=>[s.id,s.title])),name=(map,key)=>map.get(key)?.[l]||key||"";
       const rows=[Object.keys(EN).map(k=>head[k]),...data.rows.map(r=>[r.person,name(dep,r.department),name(stage,r.stage),library.academy(r.academy)?.title[l]||r.academy,library.academy(r.academy)?.modules.find(m=>m.id===r.module)?.title[l]||r.module,r.title[l],STATUS[r.status][ar?1:0],r.best,r.completedAt,r.due])],file=`kad-elevate-report-${data.generatedAt.slice(0,10)}`;
       audit(session.userId,"report_exported","report",null,{format:url.searchParams.get("format")==="xlsx"?"xlsx":"csv",rows:data.rows.length});
       if(url.searchParams.get("format")!=="xlsx")return {file:`${file}.csv`,type:"text/csv; charset=utf-8",raw:Buffer.from(toCsv(rows))};

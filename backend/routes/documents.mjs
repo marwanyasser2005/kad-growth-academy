@@ -1,6 +1,6 @@
 import {createHash} from "node:crypto";
 import {id,now} from "../db.mjs";
-import {clean,dateOnly,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
+import {clean,dateOnly,notFound,oneOf,parse,reject,strings,text,whileOpen} from "../lib/http.mjs";
 const MAX=10*1048576;
 export default function documentsRoutes({one,all,run,transaction,audit,settings,documents,ai,nameOf}){
   const manager=session=>session.can("documents"),view=d=>({id:d.id,title:d.title,name:d.file_name,size:d.size,category:d.category,audience:parse(d.audience,[]),reviewAt:d.review_at,status:d.status,version:d.version,updatedAt:d.updated_at,uploadedBy:nameOf(d.uploaded_by)});
@@ -18,9 +18,9 @@ export default function documentsRoutes({one,all,run,transaction,audit,settings,
     ["GET","/api/documents/:id/file",({session,params})=>{const d=one("SELECT * FROM documents WHERE id=?",params.id);if(!d||!readable(session,d))notFound();audit(session.userId,"document_downloaded","document",d.id);return {file:d.file_name,type:"application/octet-stream",raw:Buffer.from(one("SELECT data FROM document_files WHERE document_id=?",d.id).data)};},null,{feature:"documents"}],
     ["POST","/api/documents/:id/status",({session,params,data})=>{const d=one("SELECT * FROM documents WHERE id=?",params.id);if(!d)notFound();const status=oneOf(data.status,["approved","archived"]);run("UPDATE documents SET status=?,approved_by=?,updated_at=? WHERE id=?",status,session.userId,now(),d.id);audit(session.userId,"document_status","document",d.id,{status});return {body:{ok:true}};},"documents",{feature:"documents"}],
     ["DELETE","/api/documents/:id",({session,params})=>{if(!one("SELECT id FROM documents WHERE id=?",params.id))notFound();transaction(()=>{documents.drop(params.id);run("DELETE FROM documents WHERE id=?",params.id);audit(session.userId,"document_deleted","document",params.id);});return {body:{ok:true}};},"documents",{feature:"documents"}],
-    ["POST","/api/documents/ask",async({session,data})=>{
+    ["POST","/api/documents/ask",async({session,data,req})=>{
       const question=text(data.question,{min:3,max:400,en:"The question",ar:"السؤال"}),passages=await documents.find(question,{department:session.user.department,everything:manager(session)});let answer="";
-      try{answer=await documents.answer({userId:session.userId,question,passages});}catch(error){if(!error.code?.startsWith("AI_"))throw error;}
+      try{answer=await whileOpen(req,signal=>documents.answer({userId:session.userId,question,passages,signal}));}catch(error){if(!error.code?.startsWith("AI_"))throw error;}
       return {body:{answer,passages:passages.map(({id:_,...p})=>p)}};
     },null,{feature:"documents"}]
   ];

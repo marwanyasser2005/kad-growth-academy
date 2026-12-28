@@ -9,6 +9,7 @@ import {gzipSync} from "node:zlib";
 import {ApiError,createApi} from "./api.mjs";
 import {openDatabase} from "./db.mjs";
 import {aiConfig} from "./lib/ai.mjs";
+import {checkEnvironment,fileLog} from "./lib/environment.mjs";
 import {createOidc,oidcConfig} from "./lib/oidc.mjs";
 
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".woff2":"font/woff2",".txt":"text/plain; charset=utf-8",".webmanifest":"application/manifest+json; charset=utf-8"};
@@ -16,8 +17,8 @@ const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inlin
 const baseHeaders={"Content-Security-Policy":csp,"Cross-Origin-Opener-Policy":"same-origin","Cross-Origin-Resource-Policy":"same-origin","Permissions-Policy":"camera=(), microphone=(), geolocation=()","Referrer-Policy":"strict-origin-when-cross-origin","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","X-Robots-Tag":"noindex, nofollow"};
 const defaultDist=resolve(fileURLToPath(new URL("../dist",import.meta.url)));
 
-export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,origin="",trustProxy=false,ai,oidc=null,delivery,deliveryDelay,log=error=>console.error(error),access=null}={}){
-  const database=openDatabase(dataDir),api=createApi(database,{secureCookie,origin,trustProxy,ai,oidc,delivery,deliveryDelay,log}),distRoot=resolve(dist),files=new Map(),hits=new Map();
+export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,origin="",trustProxy=false,ai,oidc=null,delivery,deliveryDelay,environment="",log=error=>console.error(error),access=null}={}){
+  const database=openDatabase(dataDir),api=createApi(database,{secureCookie,origin,trustProxy,ai,oidc,delivery,deliveryDelay,environment,log}),distRoot=resolve(dist),files=new Map(),hits=new Map();
   const headers=secureCookie?{...baseHeaders,"Strict-Transport-Security":"max-age=15552000"}:baseHeaders;let active=0,closing=false;
   function sendJson(res,status,data,extra={}){res.writeHead(status,{...headers,"Cache-Control":"no-store","Content-Type":"application/json; charset=utf-8",Vary:"Accept-Language, Cookie",...extra});res.end(status===204?undefined:JSON.stringify(data));}
   const sendError=(res,status,code,message,details=null)=>sendJson(res,status,{error:{code,message,...(details?{details}:{})}});
@@ -69,9 +70,10 @@ export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,or
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const env=process.env,host=env.KAD_TEAM_HOST||"127.0.0.1",port=Number(env.KAD_TEAM_PORT||env.PORT||3000),secureCookie=env.KAD_COOKIE_SECURE==="true",origin=(env.KAD_ORIGIN||"").replace(/\/+$/,"");
+  const place=checkEnvironment(env);if(place.problems.length){console.error(`The service did not start:\n- ${place.problems.join("\n- ")}`);process.exit(1);}for(const w of place.warnings)console.warn(`Warning: ${w}`);
+  const file=env.KAD_LOG_DIR?fileLog(env.KAD_LOG_DIR,Number(env.KAD_LOG_DAYS)||30):null,line=text=>file?file(text):console.log(text),fault=error=>{console.error(error);file?.(JSON.stringify({time:new Date().toISOString(),error:String(error.message).slice(0,300)}));};
   await readFile(resolve(defaultDist,"index.html")).catch(()=>{console.error("dist/ is missing. Run: npm ci && npm run build");process.exit(1);});
-  const oidc=await createOidc(oidcConfig(env,origin)),team=createTeamServer({secureCookie,origin,trustProxy:env.KAD_TRUST_PROXY==="true",ai:aiConfig(env),oidc,delivery:deliveryConfig(env),access:env.KAD_LOG==="off"?null:entry=>console.log(JSON.stringify(entry))});
-  if(!["127.0.0.1","localhost","::1"].includes(host)&&!secureCookie)console.warn("Warning: the service accepts outside connections without secure cookies. Put it behind HTTPS and set KAD_COOKIE_SECURE=true.");
+  const oidc=await createOidc(oidcConfig(env,origin)),team=createTeamServer({secureCookie,origin,trustProxy:env.KAD_TRUST_PROXY==="true",ai:aiConfig(env),oidc,delivery:deliveryConfig(env),environment:place.name,log:fault,access:env.KAD_LOG==="off"?null:entry=>line(JSON.stringify(entry))});
   if(team.database.upgradedFrom!==null)console.log(`The database was upgraded from version ${team.database.upgradedFrom}. The copy from before the upgrade is ${team.database.upgradeCopy}`);
   team.server.listen(port,host,()=>console.log(`KAD ELEVATE Team: http://${host}:${port}\nDatabase: ${team.database.databasePath}`));
   for(const signal of ["SIGINT","SIGTERM"])process.once(signal,()=>team.close().then(()=>process.exit(0)));

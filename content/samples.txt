@@ -1,0 +1,409 @@
+// Samples for the knowledge hub. Original texts, all names and figures invented. Status: proposed, not a KAD standard.
+// section, title, use (when it helps), stages, depts, lesson, then "line" entries. A line that starts with "#" is a heading.
+=== email-clarify
+section: email
+title: Ask a clear question || اطرح سؤالًا واضحًا
+use: You need one missing fact before you can continue. || تحتاج معلومة واحدة ناقصة قبل أن تكمل.
+stages: intern junior intermediate
+lesson: soft-email
+line: Subject: Areas of rooms 1.14 and 1.15, needed by Tuesday 10 am || الموضوع: مساحتا الغرفتين 1.14 و1.15، مطلوبتان قبل الثلاثاء 10 صباحًا
+line: Good morning [name], || صباح الخير [الاسم]،
+line: in revision [B], sheet [A-110], the areas of rooms 1.14 and 1.15 are missing. || في الإصدار [B]، اللوحة [A-110]، مساحتا الغرفتين 1.14 و1.15 غير موجودتين.
+line: Without them the ventilation cannot be sized on Tuesday. || ودونهما لا يمكن حساب التكييف يوم الثلاثاء.
+line: May I take the values from the model, or do you want to send others? || هل آخذ القيم من النموذج أم ترسل قيمًا أخرى؟
+line: I need the answer by Tuesday, 10 am. Until then I continue with the other rooms. || أحتاج الرد قبل الثلاثاء 10 صباحًا، وأكمل بقية الغرف حتى ذلك الحين.
+=== email-delay
+section: email
+title: Say early that a date moves || أبلغ مبكرًا بتغير موعد
+use: You know today that a promised date cannot be kept. || تعرف اليوم أن موعدًا وعدت به لن يتحقق.
+stages: intermediate senior team-leader
+depts: pm architecture structure mep
+lesson: connect-updates
+line: Subject: [Package]: new date [24 June] instead of [20 June] || الموضوع: [الحزمة]: موعد جديد [24 يونيو] بدل [20 يونيو]
+line: Dear [name], || الأستاذ/ة [الاسم]،
+line: the [package] will be ready on [24 June], four days later than agreed. || ستكون [الحزمة] جاهزة في [24 يونيو]، متأخرة أربعة أيام عن المتفق عليه.
+line: Reason: the final loads arrived on [16 June], and two panels had to be sized again. || السبب: وصلت الأحمال النهائية في [16 يونيو] واحتاجت لوحتان إلى حساب جديد.
+line: What stays: plans and schedules leave on [20 June] as agreed. || ما لا يتغير: المساقط والجداول تخرج في [20 يونيو] كما هو متفق.
+line: If the later date affects your order, please tell me today. Then we look for a partial delivery. || إذا كان الموعد الجديد يؤثر على طلبيتكم فأخبروني اليوم لنبحث عن تسليم جزئي.
+=== email-scope
+section: email
+title: Answer a request outside the scope || الرد على طلب خارج النطاق
+use: A client asks for something extra, and you want to stay helpful. || يطلب العميل شيئًا إضافيًا وتريد أن تبقى متعاونًا.
+stages: senior team-leader section-head
+depts: pm architecture interior
+lesson: epp-change
+line: Subject: Your request of [3 March]: furniture video || الموضوع: طلبكم بتاريخ [3 مارس]: فيديو الأثاث
+line: Dear [name], || الأستاذ/ة [الاسم]،
+line: thank you for the idea. The video is not part of the agreed package. || شكرًا على الفكرة. الفيديو ليس ضمن الحزمة المتفق عليها.
+line: Effect: [6] working days. If we begin now, the main issue moves from [12] to [18 March]. || الأثر: [6] أيام عمل. وإذا بدأنا الآن ينتقل الإصدار الرئيسي من [12] إلى [18 مارس].
+line: Option A: video after the main issue. Option B: video first, with the later date. || البديل أ: الفيديو بعد الإصدار الرئيسي. البديل ب: الفيديو أولًا مع الموعد المتأخر.
+line: We start after the written decision of the authorized person. [Project manager] adds the commercial part. || نبدأ بعد القرار المكتوب من صاحب الصلاحية، ويضيف [مدير المشروع] الجزء التجاري.
+=== email-thanks-close
+section: email
+title: Close a topic || أغلق موضوعًا
+use: Something is finished, and everybody should know what applies now. || انتهى أمر ويجب أن يعرف الجميع ما الساري الآن.
+stages: junior intermediate senior support
+lesson: deliver-close-loop
+line: Subject: Closed: [door schedule], revision [C] applies || الموضوع: مغلق: [جدول الأبواب]، يسري الإصدار [C]
+line: All [14] comments of [2 May] are included in revision [C]. || تم تضمين كل الملاحظات [14] بتاريخ [2 مايو] في الإصدار [C].
+line: Two were not taken over, with the reason in the list: numbers [7] and [11]. || لم تُؤخذ ملاحظتان والسبب موضح في القائمة: رقما [7] و[11].
+line: Please use only revision [C] from today. Earlier files are marked as replaced. || رجاءً استخدام الإصدار [C] فقط من اليوم. والملفات السابقة معلّمة بأنها مُستبدلة.
+line: Without an objection by [Thursday] the topic is closed. || وإذا لم يصل اعتراض قبل [الخميس] يُعد الموضوع مغلقًا.
+=== rfi-drawing-conflict
+section: rfi
+title: RFI: two documents contradict each other || استفسار: مستندان متعارضان
+use: Drawing and specification give different values. || الرسم والمواصفات يعطيان قيمتين مختلفتين.
+stages: junior intermediate senior
+depts: supervision architecture structure mep
+lesson: aie-rfi
+line: # Question || # السؤال
+line: Detail [7], sheet [A-501], shows [100 mm] of roof insulation. Specification [07.2] asks for [150 mm]. Which value applies? || توضح التفصيلة [7] في اللوحة [A-501] عزل سطح بسمك [100 مم]، وتطلب المواصفة [07.2] سمك [150 مم]. أي القيمتين تسري؟
+line: # Why it matters || # لماذا يهم
+line: The parapet was drawn for [100 mm]. With [150 mm] its height has to change. || رُسمت الدروة على أساس [100 مم]، ومع [150 مم] يجب تغيير ارتفاعها.
+line: # Our proposal || # مقترحنا
+line: Follow the specification and raise the parapet by [50 mm]. || اتباع المواصفات ورفع الدروة [50 مم].
+line: # Needed by || # مطلوب قبل
+line: [Sunday, 2 pm]. The roofer starts on [Monday]. Attachments: marked detail, page of the specification. || [الأحد 2 ظهرًا]. يبدأ مقاول السطح يوم [الاثنين]. المرفقات: التفصيلة المؤشرة وصفحة المواصفات.
+=== rfi-missing-information
+section: rfi
+title: RFI: information is missing || استفسار: معلومة ناقصة
+use: Something needed for the work does not appear in any document. || شيء لازم للعمل لا يظهر في أي مستند.
+stages: junior intermediate senior
+depts: supervision mep structure
+lesson: aie-rfi
+line: # Question || # السؤال
+line: What is the finished floor level of room [2.14]? Plans [A-112] and [S-112] give no value. || ما منسوب التشطيب النهائي للغرفة [2.14]؟ لا تعطي اللوحتان [A-112] و[S-112] قيمة.
+line: # Checked already || # ما تمت مراجعته
+line: Room data sheet [2.14], section [B-B], revision list of [12 May]. || نموذج بيانات الغرفة [2.14] والقطاع [B-B] وقائمة إصدارات [12 مايو].
+line: # Effect || # الأثر
+line: The threshold of door [D-31] and the floor drain wait for this level. || عتبة الباب [D-31] ومصرف الأرضية ينتظران هذا المنسوب.
+line: # Needed by || # مطلوب قبل
+line: [Tuesday, noon]. || [الثلاثاء ظهرًا].
+=== rfi-answer
+section: rfi
+title: A complete answer to an RFI || رد كامل على استفسار
+use: You answer a question so that nobody has to ask again. || ترد على سؤال بحيث لا يحتاج أحد للسؤال مجددًا.
+stages: intermediate senior team-leader
+depts: architecture structure mep supervision
+lesson: craft-information
+line: # Answer || # الرد
+line: [150 mm] applies. || تسري القيمة [150 مم].
+line: # Reason || # السبب
+line: Energy calculation, page [4]. In this project the specification has priority over the drawings, clause [1.3]. || حساب الطاقة، صفحة [4]. وفي هذا المشروع للمواصفات أولوية على الرسومات، البند [1.3].
+line: # What changes || # ما يتغير
+line: Details [7, 9 and 12] are issued as revision [C]. The parapet rises by [50 mm]. || تصدر التفاصيل [7 و9 و12] بالإصدار [C]، وترتفع الدروة [50 مم].
+line: # What does not change || # ما لا يتغير
+line: Outlets, falls and all other layers. || المصارف والميول وبقية الطبقات.
+line: # Possible effect on cost or time || # أثر محتمل على التكلفة أو الوقت
+line: Reported to [project manager] on [date]. This answer gives no commercial approval. || أُبلغ به [مدير المشروع] في [التاريخ]. وهذا الرد ليس موافقة تجارية.
+=== coord-meeting
+section: coordination
+title: Agenda for a coordination meeting || جدول أعمال اجتماع تنسيق
+use: 45 minutes with several disciplines. || 45 دقيقة مع عدة تخصصات.
+stages: intermediate senior team-leader
+depts: bim architecture structure mep
+lesson: craft-coordination
+line: # Before || # قبل الاجتماع
+line: The list of open clashes, sorted by effect, two days ahead. Each discipline brings one option for its own items. || قائمة التعارضات المفتوحة مرتبة حسب الأثر قبل يومين. ويأتي كل تخصص ببديل لبنوده.
+line: # 5 min || # 5 دقائق
+line: What was closed since the last time, and what came back? || ما الذي أُغلق منذ المرة السابقة وما الذي عاد؟
+line: # 30 min || # 30 دقيقة
+line: The [five] items with the largest effect. For each one: section, options, decision or owner of the decision, date. || أكبر [خمسة] بنود أثرًا. لكل منها: القطاع والبدائل والقرار أو صاحبه والموعد.
+line: # 5 min || # 5 دقائق
+line: What does somebody need from another discipline this week? || ماذا يحتاج كل شخص من تخصص آخر هذا الأسبوع؟
+line: # 5 min || # 5 دقائق
+line: Read decisions aloud. Minutes go out on the same day. || قراءة القرارات بصوت عالٍ. ويخرج المحضر في اليوم نفسه.
+=== coord-matrix
+section: coordination
+title: Who needs what from whom || من يحتاج ماذا ممن
+use: At the start of a phase, so that no input arrives by chance. || في بداية المرحلة حتى لا تصل معلومة بالصدفة.
+stages: senior team-leader section-head
+depts: pm bim planning
+lesson: deliver-priorities
+line: # Input | from | to | needed by | state || # المعلومة | من | إلى | مطلوبة قبل | الحالة
+line: Column grid and levels | Architecture | Structure, MEP | [day 5] | [open] || شبكة الأعمدة والمناسيب | المعماري | الإنشائي والكهروميكانيكا | [اليوم 5] | [مفتوح]
+line: Beam depths, zones for openings | Structure | MEP, Architecture | [day 12] | [open] || أعماق الكمرات ومناطق الفتحات | الإنشائي | الكهروميكانيكا والمعماري | [اليوم 12] | [مفتوح]
+line: Sizes of plant rooms and shafts | MEP | Architecture, Structure | [day 12] | [open] || مقاسات غرف المعدات والمناور | الكهروميكانيكا | المعماري والإنشائي | [اليوم 12] | [مفتوح]
+line: Ceiling heights and lighting | Interior | MEP | [day 16] | [open] || ارتفاعات الأسقف والإضاءة | التصميم الداخلي | الكهروميكانيكا | [اليوم 16] | [مفتوح]
+line: # Rule || # القاعدة
+line: A late input is reported before its day, with a marked assumption and an owner. || تُبلّغ المعلومة المتأخرة قبل يومها مع افتراض واضح ومسؤول.
+=== qaqc-own-check
+section: qaqc
+title: Own check before you pass on a drawing || مراجعتك الذاتية قبل تسليم رسم
+use: Ten minutes that save a round of comments. || عشر دقائق توفر جولة ملاحظات.
+stages: intern junior intermediate
+lesson: craft-checking
+line: ☐ Title block: number, revision, date, scale, status || ☐ خانة البيانات: الرقم والإصدار والتاريخ والمقياس والحالة
+line: ☐ North arrow, axes and levels are there and match the base file || ☐ سهم الشمال والمحاور والمناسيب موجودة ومطابقة للملف الأساسي
+line: ☐ Every section and detail mark leads to an existing drawing || ☐ كل علامة قطاع أو تفصيلة تشير إلى رسم موجود
+line: ☐ Dimensions close, and no dimension was typed over || ☐ مجموع الأبعاد صحيح ولا يوجد بُعد مكتوب يدويًا
+line: ☐ Room names and numbers match the schedule || ☐ أسماء الغرف وأرقامها مطابقة للجدول
+line: ☐ Assumptions are marked, with an owner and a date || ☐ الافتراضات محددة بمسؤول وموعد
+line: ☐ Clouds show only the changes of this revision || ☐ سحب التعديل توضح تغييرات هذا الإصدار فقط
+line: ☐ I printed it once or looked at it at full size || ☐ طبعته مرة أو رأيته بالحجم الكامل
+=== qaqc-interdisciplinary
+section: qaqc
+title: Check between disciplines || مراجعة بين التخصصات
+use: Before an issue that several disciplines build on. || قبل إصدار تعتمد عليه عدة تخصصات.
+stages: senior team-leader section-head
+depts: quality architecture structure mep
+lesson: epp-design-review
+line: ☐ Same base file and revision in all disciplines: [name, revision] || ☐ الملف الأساسي والإصدار نفسه في كل التخصصات: [الاسم، الإصدار]
+line: ☐ Columns, beams and walls: architecture against structure || ☐ الأعمدة والكمرات والحوائط: المعماري مقابل الإنشائي
+line: ☐ Shafts and openings: MEP against structure, sizes confirmed in writing || ☐ المناور والفتحات: الكهروميكانيكا مقابل الإنشائي، والمقاسات مؤكدة كتابيًا
+line: ☐ Clear heights in corridors and plant rooms, shown in a section || ☐ الارتفاعات الصافية في الممرات وغرف المعدات موضحة في قطاع
+line: ☐ Fire compartments, doors and dampers match the fire strategy || ☐ قطاعات الحريق والأبواب والخوانق مطابقة لخطة الحريق
+line: ☐ Open clashes: number, owner, date || ☐ التعارضات المفتوحة: الرقم والمسؤول والموعد
+line: ☐ What was not checked, and why: [text] || ☐ ما لم يُراجع ولماذا: [النص]
+=== qaqc-comment-log
+section: qaqc
+title: Comments that get closed || ملاحظات تصل إلى الإغلاق
+use: Review comments that others have to act on. || ملاحظات مراجعة يجب على غيرك التصرف بناءً عليها.
+stages: intermediate senior
+depts: quality supervision
+lesson: epp-submittals
+line: # Number | place | comment | class | owner | due | answer | closed by || # الرقم | المكان | الملاحظة | الفئة | المسؤول | الموعد | الرد | أغلقها
+line: 1 | A-201, axis C/4 | Door D-12: 90 cm drawn, 100 cm in the schedule | 1 | [name] | [date] | | || 1 | A-201، المحور C/4 | الباب D-12: مرسوم 90 سم وفي الجدول 100 سم | 1 | [الاسم] | [التاريخ] | |
+line: # Classes || # الفئات
+line: 1: must be solved before the issue. 2: solve in the next revision. 3: question or hint. || 1: يجب حلها قبل الإصدار. 2: تُحل في الإصدار التالي. 3: سؤال أو تنبيه.
+line: # Rule || # القاعدة
+line: Whoever wrote the comment closes it. "Done" without a drawing number closes nothing. || من كتب الملاحظة هو من يغلقها. وكلمة «تم» دون رقم رسم لا تغلق شيئًا.
+=== handover-phase
+section: handover
+title: Handover at the end of a phase || التسليم في نهاية المرحلة
+use: Another team continues the project. || فريق آخر يكمل المشروع.
+stages: senior team-leader section-head
+depts: pm architecture
+lesson: epp-handover
+line: # Accepted by the client || # ما اعتمده العميل
+line: [document, revision, date, by whom] || [المستند والإصدار والتاريخ ومن اعتمد]
+line: # Only acknowledged, no instruction || # أُبلغ به فقط دون تعليمات
+line: [topic, date] || [الموضوع والتاريخ]
+line: # Open points || # النقاط المفتوحة
+line: [point, impact, decision owner, next date] || [النقطة والأثر وصاحب القرار والموعد التالي]
+line: # Promises to the client || # وعود للعميل
+line: [what, by when, who made it] || [ماذا ومتى ومن وعد به]
+line: # Valid files || # الملفات السارية
+line: [place, naming, last issue] || [المكان والتسمية وآخر إصدار]
+line: # First joint appointment || # أول موعد مشترك
+line: [date, hour, both teams with the client] || [التاريخ والساعة والفريقان مع العميل]
+=== handover-absence
+section: handover
+title: Handover for a week of absence || تسليم لأسبوع غياب
+use: A colleague takes over while you are away. || زميل يتولى عملك أثناء غيابك.
+stages: junior intermediate senior support
+lesson: deliver-handover
+line: # Finished and checked || # منتهٍ ومراجَع
+line: [list with revision] || [القائمة مع الإصدار]
+line: # Waiting for somebody || # بانتظار شخص
+line: [what, from whom, promised for, what to do if it does not come] || [ماذا وممن وموعد الوعد وماذا نفعل إذا لم يصل]
+line: # Due this week || # مستحق هذا الأسبوع
+line: [what, day and hour, who receives it] || [ماذا واليوم والساعة ومن يستلم]
+line: # You may decide || # يمكنك أن تقرر
+line: [examples] || [أمثلة]
+line: # Ask first || # اسأل أولًا
+line: [person and topic] || [الشخص والموضوع]
+line: # Private data || # بيانات خاصة
+line: [Which folder holds personal or financial data, and who may open it] || [أي مجلد يحوي بيانات شخصية أو مالية ومن يحق له فتحه]
+=== decision-options
+section: decisions
+title: Decision paper on one page || ورقة قرار في صفحة
+use: Somebody has to choose between options. || على شخص أن يختار بين بدائل.
+stages: senior team-leader section-head department-manager
+depts: pm architecture structure mep
+lesson: solve-options
+line: # Decision needed || # القرار المطلوب
+line: [one sentence, by whom, by when] || [جملة واحدة ومن يقرر ومتى]
+line: # Why now || # لماذا الآن
+line: [what depends on it] || [ما الذي يعتمد عليه]
+line: # Options || # البدائل
+line: A: [short name] | time [ ] | quality [ ] | cost [ ] | risk [ ] || أ: [اسم قصير] | الوقت [ ] | الجودة [ ] | التكلفة [ ] | الخطر [ ]
+line: B: [short name] | time [ ] | quality [ ] | cost [ ] | risk [ ] || ب: [اسم قصير] | الوقت [ ] | الجودة [ ] | التكلفة [ ] | الخطر [ ]
+line: # Recommendation || # التوصية
+line: [option] because [reason]. It would be another one if [condition]. || [البديل] بسبب [السبب]. وسيكون غيره إذا [الشرط].
+line: # Not known yet || # غير معروف بعد
+line: [gap, who finds out, until when] || [الفجوة ومن يعرفها ومتى]
+=== decision-change
+section: decisions
+title: Record of a change || سجل تغيير
+use: A request changes something that was agreed. || طلب يغيّر شيئًا متفقًا عليه.
+stages: senior team-leader section-head
+depts: pm contracts cost
+lesson: epp-change
+line: # Request || # الطلب
+line: [what, by whom, date, source] || [ماذا وممن والتاريخ والمصدر]
+line: # Affected || # المتأثر
+line: [packages, disciplines, issued documents] || [الحزم والتخصصات والمستندات الصادرة]
+line: # Effect || # الأثر
+line: Time [days], quality [ ], scope [ ], cost [estimate, by whom] || الوقت [أيام]، الجودة [ ]، النطاق [ ]، التكلفة [تقدير وممن]
+line: # Decision || # القرار
+line: [approved, rejected, on hold], by [authorized person], on [date], document [ ] || [معتمد أو مرفوض أو معلق]، من [صاحب الصلاحية]، في [التاريخ]، المستند [ ]
+line: # Until then || # حتى ذلك الحين
+line: Continues: [ ]. On hold: [ ]. || يستمر: [ ]. معلق: [ ].
+=== lesson-after-issue
+section: lessons
+title: Lesson learned after an issue || درس مستفاد بعد إصدار
+use: Fifteen minutes after a delivery, while everybody still remembers. || خمس عشرة دقيقة بعد التسليم بينما يتذكر الجميع.
+stages: team-leader section-head senior
+lesson: solve-review
+line: # What did we expect? || # ماذا توقعنا؟
+line: [plan in one sentence] || [الخطة في جملة]
+line: # What happened? || # ماذا حدث؟
+line: [facts, no names] || [حقائق دون أسماء]
+line: # Why? || # لماذا؟
+line: [cause in the process, not a person] || [سبب في طريقة العمل لا في شخص]
+line: # What do we do differently? || # ماذا سنفعل بشكل مختلف؟
+line: [one change, owner, date] || [تغيير واحد ومسؤول وموعد]
+line: # Who else can use it? || # من غيرنا يستفيد؟
+line: [departments]. Published after a review, without names of projects or clients. || [الأقسام]. يُنشر بعد المراجعة دون أسماء مشروعات أو عملاء.
+=== lesson-near-miss
+section: lessons
+title: A mistake that was caught in time || خطأ اكتُشف في الوقت المناسب
+use: Something almost went wrong. That is cheap knowledge. || كاد شيء أن يخطئ، وهذه معرفة رخيصة الثمن.
+stages: junior intermediate senior team-leader
+lesson: solve-root-cause
+line: # What was almost issued? || # ما الذي كاد يصدر؟
+line: [short description] || [وصف قصير]
+line: # Who or what caught it? || # من أو ما الذي كشفه؟
+line: [check, question, tool] || [مراجعة أو سؤال أو أداة]
+line: # Where could it happen again? || # أين قد يتكرر؟
+line: [similar places] || [أماكن مشابهة]
+line: # What makes the catch certain next time? || # ما الذي يضمن اكتشافه في المرة القادمة؟
+line: [one line for a checklist] || [سطر واحد في قائمة مراجعة]
+=== standard-file-names
+section: standards
+title: Names of files: proposal || تسمية الملفات: مقترح
+use: A starting point for the discussion about a common rule. || نقطة بداية لنقاش قاعدة مشتركة.
+stages: junior intermediate senior team-leader
+depts: document-control bim
+lesson: dig-files
+line: # Structure || # البنية
+line: [project]-[discipline]-[type]-[number]-[revision] || [المشروع]-[التخصص]-[النوع]-[الرقم]-[الإصدار]
+line: # Example, invented || # مثال مؤلف
+line: DEMO-AR-PL-0101-B || DEMO-AR-PL-0101-B
+line: # Rules || # القواعد
+line: No "final", no personal names, no spaces. The revision changes with every issue. || دون «نهائي» أو أسماء أشخاص أو مسافات. ويتغير الإصدار مع كل إرسال.
+line: # Still open for KAD || # ما زال مفتوحًا لكاد
+line: Codes of disciplines, number ranges, status letters. || رموز التخصصات ونطاقات الأرقام وحروف الحالة.
+=== standard-review-times
+section: standards
+title: Times for checks: proposal || مواعيد المراجعات: مقترح
+use: A basis for agreeing how much time a check needs. || أساس للاتفاق على الوقت الذي تحتاجه المراجعة.
+stages: team-leader section-head department-manager
+depts: quality pm
+lesson: epp-design-review
+line: # Proposal, to be confirmed || # مقترح للتأكيد
+line: Own check: same day. Check inside the discipline: [2] working days. Check between disciplines: [3] working days. || مراجعة ذاتية: في اليوم نفسه. داخل التخصص: [2] يوم عمل. بين التخصصات: [3] أيام عمل.
+line: # If time is short || # إذا كان الوقت ضيقًا
+line: Reduce the package, not the check. Name what was not checked. || قلّل الحزمة لا المراجعة، واذكر ما لم يُراجع.
+line: # Still open for KAD || # ما زال مفتوحًا لكاد
+line: Exceptions, who may shorten a check, and how it is recorded. || الاستثناءات ومن يحق له تقصير المراجعة وكيف يُسجل ذلك.
+=== technical-basis
+section: templates
+title: Basis of design on one page || أساس التصميم في صفحة
+use: Before the first calculation, so that all work from the same values. || قبل أول حساب حتى يعمل الجميع بالقيم نفسها.
+stages: intermediate senior team-leader
+depts: structure mep mechanical electrical infrastructure
+lesson: craft-brief
+line: # Purpose and limits of this document || # الغرض والحدود
+line: [ ] || [ ]
+line: # Codes and editions, as agreed for this project || # الأكواد وإصداراتها كما اتُفق لهذا المشروع
+line: [name, edition, source] || [الاسم والإصدار والمصدر]
+line: # Values || # القيم
+line: [value] | [unit] | [source] | [confirmed or assumed] || [القيمة] | [الوحدة] | [المصدر] | [مؤكدة أو مفترضة]
+line: # Assumptions with an end date || # افتراضات لها تاريخ انتهاء
+line: [assumption, owner, until] || [الافتراض والمسؤول وحتى متى]
+line: # Checked by || # راجعه
+line: [responsible engineer, date]. Without this line the page is a draft. || [المهندس المسؤول والتاريخ]. ودون هذا السطر تبقى الصفحة مسودة.
+=== technical-site-note
+section: templates
+title: Site note with a clear request || ملاحظة موقع بطلب واضح
+use: You saw something on site that somebody has to act on. || رأيت شيئًا في الموقع يحتاج إلى تصرف.
+stages: junior intermediate senior
+depts: supervision
+lesson: epp-ncr
+line: # Place, date, weather || # المكان والتاريخ والطقس
+line: [level, axis, room], [date, hour], [weather] || [الدور والمحور والغرفة]، [التاريخ والساعة]، [الطقس]
+line: # What I saw || # ما رأيته
+line: [fact, photo number]. No guess about the cause. || [حقيقة ورقم الصورة]. دون تخمين السبب.
+line: # What the documents ask for || # ما تطلبه المستندات
+line: [drawing or clause, revision] || [الرسم أو البند والإصدار]
+line: # Request || # المطلوب
+line: [answer or action, by whom, by when] || [رد أو إجراء وممن ومتى]
+line: # Safety || # السلامة
+line: [Was anybody in danger? Who was told at once?] || [هل كان أحد في خطر؟ ومن أُبلغ فورًا؟]
+=== management-one-to-one
+section: management
+title: Fifteen minutes one to one || خمس عشرة دقيقة لقاء فردي
+use: Every two weeks with each person of your team. || كل أسبوعين مع كل شخص في فريقك.
+stages: team-leader section-head department-manager
+lesson: lead-coach
+line: # 5 min || # 5 دقائق
+line: What is going well, and what stands in the way? || ما الذي يسير جيدًا وما الذي يعوقك؟
+line: # 5 min || # 5 دقائق
+line: One piece of work: what did you decide yourself, and what would you do differently? || عمل واحد: ماذا قررت بنفسك وماذا كنت ستغيّر؟
+line: # 5 min || # 5 دقائق
+line: What do you try until next time, and how can I help? || ماذا ستجرب حتى المرة القادمة وكيف أساعد؟
+line: # Afterwards || # بعد اللقاء
+line: Note agreements only. Personal matters do not belong into a shared file. || سجّل الاتفاقات فقط. ولا مكان للأمور الشخصية في ملف مشترك.
+=== management-workload
+section: management
+title: Workload of four weeks || حجم عمل أربعة أسابيع
+use: Before you accept new work for the team. || قبل قبول عمل جديد للفريق.
+stages: team-leader section-head department-manager
+depts: pm planning
+lesson: ldr-capacity
+line: # Role | days available | days planned | difference || # الدور | الأيام المتاحة | الأيام المخططة | الفرق
+line: [role] | [ ] | [ ] | [ ] || [الدور] | [ ] | [ ] | [ ]
+line: # Take off first || # اطرح أولًا
+line: Leave, training, meetings, and one day in ten for the unexpected. || الإجازات والتدريب والاجتماعات ويومًا من كل عشرة للمفاجآت.
+line: # If the difference is negative || # إذا كان الفرق سالبًا
+line: What moves, what gets smaller, who helps? Decide before the week begins. || ما الذي يتحرك وما الذي يصغر ومن يساعد؟ قرر قبل بداية الأسبوع.
+=== leadership-delegate-card
+section: leadership
+title: Card for a delegated decision || بطاقة قرار مفوّض
+use: You hand over a decision that returns often. || تسلّم قرارًا يتكرر كثيرًا.
+stages: team-leader section-head department-manager director
+lesson: lead-delegate
+line: # Decision || # القرار
+line: [type of decision] goes to [role] from [date]. || ينتقل [نوع القرار] إلى [الدور] من [التاريخ].
+line: # Alone || # وحده
+line: [cases] || [الحالات]
+line: # Decide and tell || # يقرر ويخبر
+line: [cases] || [الحالات]
+line: # Ask first || # يسأل أولًا
+line: [cases, who answers, how fast] || [الحالات ومن يجيب وبأي سرعة]
+line: # We look at it on || # نراجعه في
+line: [date], with [two] real results. || [التاريخ] مع نتيجتين حقيقيتين [2].
+=== leadership-feedback
+section: leadership
+title: Difficult feedback in four sentences || ملاحظة صعبة في أربع جمل
+use: Something has to change, and the relationship should stay good. || يجب أن يتغير شيء وتبقى العلاقة جيدة.
+stages: senior team-leader section-head department-manager
+lesson: lead-feedback
+line: # Fact || # الحقيقة
+line: On [day] the package left without the check list. || يوم [اليوم] خرجت الحزمة دون قائمة المراجعة.
+line: # Effect || # الأثر
+line: The client found [three] missing sheets, and we had to issue it again. || وجد العميل [ثلاث] لوحات ناقصة واضطررنا لإعادة الإصدار.
+line: # Question || # السؤال
+line: How did you see it? What stood in the way? || كيف رأيت الأمر؟ وما الذي أعاقك؟
+line: # Agreement || # الاتفاق
+line: From [date] the list is signed before every issue. We look at it together on [date]. || من [التاريخ] تُوقّع القائمة قبل كل إصدار، ونراجع الأمر معًا في [التاريخ].
+=== technical-expert-video
+section: templates
+title: Plan for a short video by a colleague || خطة فيديو قصير من زميل
+use: Somebody in the company explains one thing better than any public video. || شخص في الشركة يشرح أمرًا أفضل من أي فيديو عام.
+stages: senior team-leader section-head support
+lesson: connect-meetings
+line: # One question || # سؤال واحد
+line: After [five] minutes people can [one action, for example check a door schedule]. || بعد [خمس] دقائق يستطيع المشاهد [فعل واحد، مثل مراجعة جدول أبواب].
+line: # Plan || # الخطة
+line: 20 seconds: the problem. 3 minutes: show it on an invented example. 1 minute: the usual mistake. 30 seconds: try it today. || 20 ثانية: المشكلة. 3 دقائق: عرض على مثال مؤلف. دقيقة: الخطأ الشائع. 30 ثانية: جرّبه اليوم.
+line: # On the screen || # على الشاشة
+line: Demo files only. No client names, prices, faces, emails or other open windows. || ملفات تجريبية فقط. دون أسماء عملاء أو أسعار أو وجوه أو بريد أو نوافذ أخرى مفتوحة.
+line: # Consent || # الموافقة
+line: [Speaker] agrees in writing to recording, place of storage and date of deletion: [date]. || يوافق [المتحدث] كتابيًا على التسجيل ومكان الحفظ وتاريخ الحذف: [التاريخ].
+line: # For everybody || # للجميع
+line: Captions in [Arabic or English], a text with the same content, clear sound, no important text smaller than [24 pt]. || ترجمة نصية [بالعربية أو الإنجليزية]، ونص بالمحتوى نفسه، وصوت واضح، ولا نص مهم أصغر من [24 نقطة].
+line: # Before publication || # قبل النشر
+line: Checked by a specialist: [name, date]. Approved for KAD: [name, date]. Next check: [date]. || راجعه متخصص: [الاسم، التاريخ]. اعتمده باسم كاد: [الاسم، التاريخ]. المراجعة القادمة: [التاريخ].

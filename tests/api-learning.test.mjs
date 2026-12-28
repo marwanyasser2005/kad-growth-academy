@@ -5,7 +5,7 @@ let t,e;before(async()=>{t=await startTeam();e=t.as.employee;});after(()=>t.stop
 const APPLICATION="In the Tuesday meeting I repeated the client's concern first. They confirmed it, and we changed one line in the brief.";
 
 test("a lesson is complete only after reading, application and a passed check, in any order",async()=>{
-  await t.as.manager.post("/api/team/assign",{people:["employee"],lessons:["connect-listen"]});
+  await t.approve("connect-listen");await t.as.manager.post("/api/team/assign",{people:["employee"],lessons:["connect-listen"]});
   assert.equal((await e.put("/api/progress/connect-listen",{application:APPLICATION})).data.progress.completed_at,null);
   assert.equal((await e.post("/api/quizzes/connect-listen/attempts",{answers:t.answers("connect-listen")})).data.passed,true);
   let row=(await e.get("/api/me")).data.progress.find(p=>p.unit_id==="connect-listen");assert.equal(row.completed_at,null);assert.equal(row.application,APPLICATION,"saving one step keeps the other");

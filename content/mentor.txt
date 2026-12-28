@@ -1,0 +1,123 @@
+// Conversations to rehearse with KAD Mentor. No AI: the other person says fixed lines, and fixed rules look at each answer.
+// line: what the other person says. want: which rules look at the answer (see src/core/mentor.mjs). model: one strong answer.
+// All people, projects and figures are invented.
+=== client-first-meeting
+kind: client
+title: The client changes the subject || العميل يغيّر الموضوع
+scene: Second meeting for a small clinic. You planned to decide the waiting area. The client talks about the facade. || الاجتماع الثاني لعيادة صغيرة. خططت لحسم منطقة الانتظار، لكن العميل يتحدث عن الواجهة.
+goal: Take the wish seriously and still leave with a decision about the waiting area. || أن تأخذ الرغبة بجدية وتخرج مع ذلك بقرار عن منطقة الانتظار.
+lesson: connect-meetings
+line: Before we start: I saw a facade in white stone. That is what I want! || قبل أن نبدأ: رأيت واجهة من الحجر الأبيض. هذا ما أريده!
+want: acknowledge question
+model: White stone gives a calm, clean look. What do you like most about it: the colour, the material or the way it feels? || الحجر الأبيض يعطي مظهرًا هادئًا ونظيفًا. ما أكثر ما يعجبك فيه: اللون أم الخامة أم الإحساس؟
+line: The feeling. It should look clean. But can we not decide everything today? || الإحساس. أريده أن يبدو نظيفًا. لكن ألا يمكننا حسم كل شيء اليوم؟
+want: reason option date
+model: Let us keep both. Today we decide the waiting area, because the structure waits for its size. For the facade I bring two options with prices on Tuesday. || لنحتفظ بالاثنين. نحسم اليوم منطقة الانتظار لأن الإنشائي ينتظر مساحتها. وللواجهة أحضر بديلين بأسعارهما يوم الثلاثاء.
+line: Fine. Then twelve seats, or fourteen? You are the expert. || حسنًا. إذن 12 مقعدًا أم 14؟ أنت الخبير.
+want: reason question owner
+model: I recommend twelve, because a wheelchair can then turn easily. The decision is yours. Shall I write down twelve? || أوصي بـ12 لأن الكرسي المتحرك يستطيع عندها الدوران بسهولة. القرار لك. هل أسجل 12؟
+=== client-delay
+kind: client
+title: You bring bad news || تحمل خبرًا سيئًا
+scene: The drawings will be five days late, because the soil report arrived late. The client does not know it yet. || ستتأخر الرسومات خمسة أيام لأن تقرير التربة وصل متأخرًا. والعميل لا يعرف بعد.
+goal: Say it early and clearly, with the effect and the next step, without blaming anybody. || أن تقوله مبكرًا وبوضوح مع الأثر والخطوة التالية دون لوم أحد.
+lesson: connect-updates
+line: Good morning! Everything on time, I hope? || صباح الخير! أرجو أن كل شيء في موعده؟
+want: fact date noblame
+model: Not everything. The foundation drawings come on 14 May instead of 9 May. The soil report reached us five days later than planned. || ليس كل شيء. ستصل رسومات الأساسات في 14 مايو بدلًا من 9 مايو. وصلنا تقرير التربة متأخرًا خمسة أيام عن الخطة.
+line: Five days! The contractor starts on the 12th. What now? || خمسة أيام! المقاول يبدأ يوم 12. ماذا الآن؟
+want: acknowledge option effect
+model: I understand that this matters for the start. The excavation plan can leave on 9 May, so the contractor can begin. Only the reinforcement waits until 14 May. || أفهم أهمية ذلك لبداية العمل. يمكن أن يخرج مسقط الحفر في 9 مايو فيبدأ المقاول. وينتظر التسليح فقط حتى 14 مايو.
+line: And who makes sure that it does not get even later? || ومن يضمن ألا يتأخر أكثر من ذلك؟
+want: owner date
+model: I do. You get a short update from me on Monday and Thursday until the package is out. || أنا. سيصلك مني تحديث قصير يومي الاثنين والخميس حتى تخرج الحزمة.
+=== feedback-late-files
+kind: feedback
+title: Feedback to a good colleague || ملاحظة لزميل جيد
+scene: A colleague draws very well, but has given files to the next team too late three times. || زميل يرسم بإتقان، لكنه سلّم الملفات للفريق التالي متأخرًا ثلاث مرات.
+goal: Name facts and effect, listen, and agree on one change. || أن تذكر الحقائق والأثر وتستمع ثم تتفقا على تغيير واحد.
+lesson: lead-feedback
+line: You wanted to talk to me? Did I do something wrong? || أردت أن تتحدث معي؟ هل أخطأت في شيء؟
+want: fact noblame
+model: Your details are clear, and the site uses them. I want to talk about one point: the last three packages left one to two days after the agreed day. || تفاصيلك واضحة ويستخدمها الموقع. أريد الحديث عن نقطة واحدة: خرجت آخر ثلاث حزم بعد الموعد المتفق بيوم أو يومين.
+line: Well, I wanted them to be perfect. || أردتها أن تكون متقنة.
+want: acknowledge effect question
+model: I see how much care goes into them. The effect is that the MEP team worked at the weekend twice. What takes most time at the end? || أرى كم تعتني بها. والأثر أن فريق الكهروميكانيكا عمل في عطلة الأسبوع مرتين. ما الذي يأخذ أغلب الوقت في النهاية؟
+line: The last corrections. I never know when it is enough. || التصحيحات الأخيرة. لا أعرف أبدًا متى يكفي.
+want: option date
+model: Shall we agree on a check two days before the issue? We go through the list together and decide what is enough. First time next Tuesday. || هل نتفق على مراجعة قبل الإصدار بيومين؟ نمر على القائمة معًا ونقرر ما يكفي. أول مرة الثلاثاء القادم.
+=== feedback-upwards
+kind: feedback
+title: Feedback to your own manager || ملاحظة لمديرك
+scene: Your manager changes priorities several times a day by message. Work gets started and not finished. || يغيّر مديرك الأولويات عدة مرات يوميًا برسائل. فيبدأ العمل ولا يكتمل.
+goal: Say what you need without an accusation. || أن تقول ما تحتاجه دون اتهام.
+lesson: soft-assertive
+line: You look stressed. What is the matter? || تبدو مضغوطًا. ما الأمر؟
+want: fact effect noblame
+model: On Monday three tasks changed during the day. I finished none of them, and the door schedule is still open. || يوم الاثنين تغيّرت ثلاث مهام خلال اليوم. لم أنهِ أيًا منها وما زال جدول الأبواب مفتوحًا.
+line: The clients call me all the time. I cannot help it. || العملاء يتصلون بي طوال الوقت. لا حيلة لي.
+want: acknowledge option
+model: I believe that. What if we collect the changes and look at them at noon, except for real emergencies? || أصدق ذلك. ما رأيك أن نجمع التغييرات وننظر فيها ظهرًا باستثناء الطوارئ الحقيقية؟
+line: Hmm. And if something urgent comes in between? || وإذا جاء شيء عاجل بين ذلك؟
+want: option question date
+model: Then you call me and tell me what may wait instead. Shall we try it for one week and talk again on Sunday? || عندها تتصل بي وتخبرني بما يمكن تأجيله بدلًا منه. هل نجرب ذلك أسبوعًا ونتحدث يوم الأحد؟
+=== negotiation-scope
+kind: negotiation
+title: More work for the same fee || عمل أكثر بالأتعاب نفسها
+scene: The client wants a second version of the interior. The agreement covers one. You may not promise anything about fees. || يريد العميل نسخة ثانية من التصميم الداخلي، والاتفاق يشمل واحدة. ولا تملك أن تعد بشيء عن الأتعاب.
+goal: Stay friendly and firm, offer a choice, and leave the price to the authorized person. || أن تبقى ودودًا وحازمًا وتقدم اختيارًا وتترك السعر لصاحب الصلاحية.
+lesson: epp-change
+line: A second version is a small thing for you, is it not? || نسخة ثانية أمر بسيط بالنسبة لكم، أليس كذلك؟
+want: acknowledge fact
+model: I understand that you want to compare. A second version means about eight working days: plans, views and materials. || أفهم أنك تريد المقارنة. النسخة الثانية تعني نحو ثمانية أيام عمل: مساقط ومناظير وخامات.
+line: Other offices include that. || مكاتب أخرى تقدم ذلك ضمن العمل.
+want: option noblame
+model: There are two ways: we change three points of the present version, which fits our agreement. Or we prepare a full second version as an extra task. || هناك طريقان: نعدّل ثلاث نقاط في النسخة الحالية وهذا ضمن اتفاقنا. أو نُعد نسخة ثانية كاملة كمهمة إضافية.
+line: And what would the second one cost? || وكم ستكلف الثانية؟
+want: limit owner date
+model: I cannot confirm a price. Our project manager sends you a written offer by Wednesday. || لا أستطيع تأكيد سعر. سيرسل لك مدير المشروع عرضًا مكتوبًا قبل الأربعاء.
+=== negotiation-deadline
+kind: negotiation
+title: Too much for one week || كثير على أسبوع واحد
+scene: Your manager asks for a complete package in five days. You planned eight. || يطلب مديرك حزمة كاملة في خمسة أيام، وقد خططت لثمانية.
+goal: No quick yes and no hard no: show what fits into the time. || لا موافقة سريعة ولا رفض حاد: اعرض ما يسعه الوقت.
+lesson: deliver-priorities
+line: The package has to leave on Thursday. You can do that! || يجب أن تخرج الحزمة يوم الخميس. تستطيع ذلك!
+want: fact question
+model: Until Thursday we have five days, and the package needs eight. What does the client need first? || أمامنا خمسة أيام حتى الخميس والحزمة تحتاج ثمانية. ما الذي يحتاجه العميل أولًا؟
+line: The plans, I think. And the views for the presentation. || المساقط على ما أظن. والمناظير للعرض.
+want: option effect
+model: Then plans and two views leave on Thursday. Sections and schedules follow on Tuesday, and nobody skips the check. || إذن تخرج المساقط ومنظوران يوم الخميس، وتلحقها القطاعات والجداول يوم الثلاثاء، ولا نتخطى المراجعة.
+line: And if the client complains about the missing schedules? || وإذا اشتكى العميل من الجداول الناقصة؟
+want: owner date
+model: I write to the client today what arrives on which day. Then it is no surprise. || أكتب للعميل اليوم ما الذي يصل وفي أي يوم، فلا تكون مفاجأة.
+=== objection-price
+kind: objection
+title: "Why do we need this study?" || «لماذا نحتاج هذه الدراسة؟»
+scene: The owner does not see why a coordination review before the tender is worth the time. || لا يرى المالك سببًا لقضاء وقت في مراجعة تنسيق قبل الطرح.
+goal: Take the doubt seriously and answer with an example, not with pressure. || أن تأخذ الشك بجدية وترد بمثال لا بضغط.
+lesson: biz-needs
+line: Another review? That only costs time. || مراجعة أخرى؟ هذا يضيع الوقت فقط.
+want: acknowledge question
+model: Time matters before a tender. May I ask what worries you most: the date or the use of it? || الوقت مهم قبل الطرح. هل لي أن أسأل ما أكثر ما يقلقك: الموعد أم الفائدة؟
+line: The use. The drawings are finished, are they not? || الفائدة. الرسومات انتهت، أليس كذلك؟
+want: fact effect
+model: Every discipline has finished its own. In the plant room we found four places where a duct meets a beam. On site each of them would stop the work. || أنهى كل تخصص رسوماته. لكننا وجدنا في غرفة المعدات أربعة أماكن يتقاطع فيها مجرى هواء مع كمرة. وكل منها يوقف العمل في الموقع.
+line: And how long would it take? || وكم ستستغرق؟
+want: date option
+model: Three days for the plant rooms only, or six for the whole building. The date of the tender stays in both cases. || ثلاثة أيام لغرف المعدات فقط أو ستة للمبنى كله. وموعد الطرح ثابت في الحالتين.
+=== objection-new-way
+kind: objection
+title: "We have always done it this way" || «هكذا نعمل دائمًا»
+scene: You suggest a shared check list. An experienced colleague is against it. || تقترح قائمة مراجعة مشتركة، وزميل خبير يعارضها.
+goal: Respect the experience, find the real concern, and agree on a small trial. || أن تحترم الخبرة وتجد القلق الحقيقي وتتفقا على تجربة صغيرة.
+lesson: lead-change
+line: I have been drawing for twenty years without a list. || أرسم منذ عشرين عامًا دون قائمة.
+want: acknowledge question
+model: I would like to use exactly that experience. Which mistakes do you see most often in the work of others? || هذه الخبرة بالذات أريد الاستفادة منها. ما الأخطاء التي تراها أكثر في عمل الآخرين؟
+line: Missing levels, always the same. But a list does not help against that. || مناسيب ناقصة، الأمر نفسه دائمًا. لكن القائمة لن تفيد في ذلك.
+want: reason option
+model: Perhaps not a long one. What about three points only, and levels are the first, because you see them most often? || ربما ليست قائمة طويلة. ما رأيك في ثلاث نقاط فقط والمناسيب أولها لأنك تراها أكثر من غيرها؟
+line: Three points. And who has the time to check whether it helps? || ثلاث نقاط. ومن لديه الوقت ليرى إن كانت تفيد؟
+want: owner date
+model: I count the comments for two weeks. On the 15th we look at them together and decide whether it stays. || أنا أعدّ الملاحظات لأسبوعين. وفي يوم 15 ننظر فيها معًا ونقرر هل تبقى.

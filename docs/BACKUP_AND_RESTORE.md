@@ -32,7 +32,13 @@ npm run team:restore -- /secure/folder/kad-elevate-2027-01-15T02-00-00-000Z.sqli
 
 Without `--yes` it only shows what is inside. The replaced database is kept beside the new one with the ending `.replaced-…`. Delete it when everything works.
 
-**Practise.** Restore a copy into an empty folder every three months:
+**Practise.** Every month run a drill. It only reads the live database, restores a copy into a temporary folder, starts the service on it twice, compares schema, rows and links, and deletes the copy:
+
+```bash
+npm run team:drill
+```
+
+To look at a restored copy yourself:
 
 ```bash
 KAD_DATA_DIR=tmp/restore-test npm run team:restore -- /secure/folder/kad-elevate-2027-01-15T02-00-00-000Z.sqlite --yes

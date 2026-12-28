@@ -23,6 +23,9 @@ export const RISKS=[
   {id:"secret",title:{en:"words that mark confidential content",ar:"كلمات تدل على محتوى سري"},test:/(?<!\p{L})(?:confidential|strictly private|not for distribution|سري|سرية|غير مخصص للنشر)(?!\p{L})/iu}
 ];
 export const findRisks=text=>RISKS.filter(r=>r.test.test(text)).map(({id,title})=>({id,title,sample:RISKS.find(r=>r.id===id).test.exec(text)[0].slice(0,40)}));
+// Takes out what is certain to be private before a text leaves the server: addresses, numbers of people, passwords.
+const MASKED={email:"[email]",phone:"[phone]",id:"[number]",password:"[password]"};
+export function mask(text){const found=[];let out=String(text||"");for(const r of RISKS){const word=MASKED[r.id];if(!word)continue;const all=new RegExp(r.test.source,`${r.test.flags.replace("g","")}g`);const next=out.replace(all,word);if(next!==out){found.push(r.id);out=next;}}return {text:out,found};}
 export function checkPrompt(input){
   const text=String(input||"").trim(),parts=PARTS.map(p=>({id:p.id,title:p.title,ok:text.length>0&&p.test(text),tip:p.tip,add:p.add}));
   const vague=[...new Set(VAGUE.flatMap(v=>[...text.matchAll(new RegExp(v.source,"giu"))].map(m=>m[0].toLowerCase())))].slice(0,5),open=[...new Set([...text.matchAll(/\[[^\]]{1,40}\]|\{[^}]{1,40}\}/gu)].map(m=>m[0]))].filter(x=>!/^\[(?:missing|ناقص)\]$/iu.test(x)).slice(0,6);

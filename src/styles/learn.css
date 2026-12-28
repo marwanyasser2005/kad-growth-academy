@@ -33,7 +33,7 @@
 .hero-town{min-width:0;margin-block:calc(var(--s6)*-1);margin-inline-end:calc(var(--s5)*-1)}
 .today-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr);gap:var(--s5);align-items:stretch}
 .today-row h2,.daily h2{font-size:var(--t-card)}
-.week{display:grid;gap:var(--s5);align-content:space-between}
+.week{display:grid;gap:var(--s5);align-content:start}
 .week-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s5);align-items:center;font-weight:600;line-height:1.7}
 .ring{position:relative;display:grid;place-items:center;flex:none}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -152,6 +152,7 @@
 /* ---- Achievements ---- */
 .level-hero{display:grid;grid-template-columns:12.5rem minmax(0,1fr) auto;gap:var(--s6);align-items:center;background:var(--hero);color:#fff;border-radius:var(--r4);padding:var(--s5) var(--s8)}
 .level-hero-art{margin-block:-1rem}.level-hero p{color:var(--on-night-2);margin-block-end:var(--s3)}.level-hero .bar{background:var(--night-3)}.level-hero .bar>i{background:var(--gold)}.level-hero .progress-line{max-width:26rem;font-weight:700;color:#fff}
+.level-hero .link{color:var(--on-night-2);margin-block-start:var(--s3)}
 .level-facts{display:flex;gap:var(--s5)}.level-facts>div{display:grid;justify-items:center;gap:var(--s2);text-align:center;font-size:.8125rem;color:var(--on-night-2)}.level-hero .ring .track{stroke:var(--night-3)}.level-hero .ring small{color:var(--on-night-2)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:var(--s5);margin-block-start:var(--s5)}
 .acard{position:relative;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r3);overflow:hidden;box-shadow:var(--shadow);transition:transform var(--mid) var(--ease),box-shadow var(--mid) var(--ease)}
@@ -172,7 +173,7 @@
 .cert-sheet svg,.cert-zoom svg{display:block;width:100%;height:auto}
 .cert-sheet.is-sample{cursor:default}
 .cert-split{display:grid;grid-template-columns:minmax(0,2fr) minmax(17rem,1fr);gap:var(--s6);align-items:start}
-.cert-name{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:var(--s4);align-items:center;border:2px solid var(--gold)}.cert-name h2{font-size:var(--t-card)}
+.name-card{border:2px solid var(--gold)}.name-card h2{font-size:var(--t-card)}
 .cert-zoom{overflow:auto;max-height:76dvh}.cert-zoom svg{min-width:62rem}
 .left-list{display:grid;gap:var(--s3)}.left-list li{display:grid;grid-template-columns:auto 1fr;gap:var(--s3)}.left-list .icon{color:var(--line-2);margin-block-start:.25em}.left-list .is-done .icon{color:var(--ok)}
 .left-list a{text-decoration:none;font-weight:600}.left-list a:hover{color:var(--a-text)}.left-list small{display:block;color:var(--text-3);font-size:var(--t-meta)}
@@ -191,7 +192,7 @@
   .level-hero{grid-template-columns:minmax(0,1fr);padding:var(--s5);text-align:center;justify-items:center}.level-hero-art{width:9.5rem;margin-block:-.5rem}.level-hero .progress-line{width:100%}.level-hero .hero-kicker{justify-content:center}.agrid,.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}.acard-art{height:7.5rem}.acard-art .iso{height:8rem}.acard-body{padding:var(--s3) var(--s4) var(--s4)}.acard h3{font-size:var(--t-small)}.medal{padding:var(--s4) var(--s3)}.medal p{display:none}
   .how{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
   .spec-path>li{grid-template-columns:auto minmax(0,1fr);padding:var(--s4);gap:var(--s3) var(--s4)}.spec-path .spec-art{display:none}.spec-end{grid-column:2;justify-items:start}
-  .cert-name{grid-template-columns:minmax(0,1fr)}.cert-tools .check{margin-inline-start:0}.scard.big .scard-body{padding:var(--s5)}.scard-body{padding:var(--s5)}
+  .cert-tools .check{margin-inline-start:0}.scard.big .scard-body{padding:var(--s5)}.scard-body{padding:var(--s5)}
 }
 @media print{
   /* Some PDF viewers fill the whole box of a text that has a gradient. */

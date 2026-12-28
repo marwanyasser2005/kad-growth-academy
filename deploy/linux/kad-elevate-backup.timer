@@ -1,0 +1,10 @@
+# /etc/systemd/system/kad-elevate-backup.timer
+[Unit]
+Description=Daily backup of KAD ELEVATE Academy
+
+[Timer]
+OnCalendar=*-*-* 02:17:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,6 +1,6 @@
 // The frame around every page: side navigation, header, mobile navigation and footer.
 import {cls,esc} from "../core/dom.mjs";
-import {T,nPoints,number,state,totalPoints,tr} from "../core/store.mjs";
+import {T,nPoints,number,state,teamFacts,totalPoints,tr} from "../core/store.mjs";
 import {levelOf} from "../core/levels.mjs";
 import {soundOn} from "../core/device.mjs";
 import {can,team} from "../core/team.mjs";
@@ -8,6 +8,7 @@ import {unread} from "../core/notices.mjs";
 import {icon} from "./icons.mjs";
 import {iconButton} from "./components.mjs";
 import {logo} from "./brand.mjs";
+import {myName} from "./names.mjs";
 import {hueStyle} from "./hues.mjs";
 import {NAV,allowed,currentNav,reach} from "./nav.mjs";
 
@@ -26,7 +27,7 @@ export function crumbs(items){
 }
 export const initials=name=>{const parts=String(name||"").trim().split(/\s+/).filter(Boolean);return parts.length?parts.slice(0,2).map(p=>[...p][0]).join(state.language==="ar"?"‌":"").toUpperCase():"";};
 export function header(trail){
-  const n=unread(),name=team.user?.name||state.profile.name;
+  const n=unread(),name=myName();
   return `${iconButton("menu",T("Open menu","فتح القائمة"),{action:"open-menu",attrs:'aria-controls="side" aria-expanded="false"'}).replace("icon-btn","icon-btn menu-btn")}${crumbs(trail)}
   <button type="button" class="find" data-action="palette">${icon("search")}<span>${T("What do you want to know?","ماذا تريد أن تعرف؟")}</span><kbd dir="ltr" aria-hidden="true">Ctrl K</kbd></button>
   <a class="points hide-s" href="#/achievements" aria-label="${T(`${number(totalPoints())} learning points`,`${nPoints(totalPoints())} تعلم`)}">${icon("star")}${number(totalPoints())}</a>
@@ -47,8 +48,11 @@ export const footer=()=>`<span>© 2026 KADesigns · ${T("Internal learning platf
 export function banner(){
   if(team.offline)return `<div class="banner" role="status">${icon("cloud-off")}<span>${T("The team service cannot be reached. You can keep learning; your work is sent when the connection returns.","تعذر الوصول إلى خدمة الفريق. يمكنك متابعة التعلم وسيُرسل عملك عند عودة الاتصال.")}</span><button type="button" class="link" data-action="team-retry">${T("Try again","إعادة المحاولة")}</button></div>`;
   if(team.expired)return `<div class="banner" role="status">${icon("clock-alert")}<span>${T("Your session has ended. Sign in to send your latest work.","انتهت جلستك. سجّل الدخول لإرسال آخر أعمالك.")}</span><a class="link" href="#/signin">${T("Sign in","تسجيل الدخول")}</a></div>`;
+  if(teamFacts.environment)return `<div class="banner" role="status">${icon("flask-conical")}<span>${testText()}</span></div>`;
   return "";
 }
+// A test installation says so on every page.
+export const testText=()=>T("Test installation. Do not enter real people or projects here.","نسخة تجربة. لا تُدخل هنا أشخاصًا أو مشروعات حقيقية.");
 export function shell(content,trail){
   return `<a class="skip" href="#main" data-action="skip">${T("Skip to content","انتقل إلى المحتوى")}</a>
   <div class="${cls("app",state.prefs.sidebar==="mini"&&"mini")}"><div class="side" id="side">${sidebar()}</div><div class="scrim" data-action="close-menu"></div>

@@ -2,10 +2,14 @@ import {id,now} from "../db.mjs";
 import {clean,reject} from "../lib/http.mjs";
 import {SESSION_HOURS} from "../api.mjs";
 import {hashPassword,parseCookies,passwordProblem,sha256,token,verifyPassword} from "../security.mjs";
+import {personName} from "../lib/language.mjs";
+import {namesOf} from "../../src/core/names.mjs";
 const WINDOW=15*60000,ACCOUNT_FAILURES=8,ADDRESS_FAILURES=100,RECOVERY_REQUESTS=3,RECOVERY_MINUTES=30;
 
-export const userView=(row,roles)=>({id:row.id,email:row.email,name:row.name,title:row.title||"",roles:["employee",...roles.filter(r=>r!=="employee")],department:row.department||"",stage:row.stage||"",mustChangePassword:Boolean(row.must_change_password)});
-export default function auth({one,run,transaction,audit,limiter,cookie,address,rolesOf,csrfFor,oidc,delivery,log,release}){
+// Both spellings, and which of them the person still has to write.
+export const accountNames=row=>{const {ar,en}=namesOf({name:row.name,ar:row.name_ar,en:row.name_en});return {ar,en};};
+export const userView=(row,roles)=>({id:row.id,email:row.email,name:personName(row),names:accountNames(row),title:row.title||"",roles:["employee",...roles.filter(r=>r!=="employee")],department:row.department||"",stage:row.stage||"",mustChangePassword:Boolean(row.must_change_password)});
+export default function auth({one,run,transaction,audit,limiter,cookie,address,rolesOf,csrfFor,oidc,delivery,log,release,environment}){
   // Compared against when the email is unknown, so the response time does not reveal which accounts exist.
   const decoy=hashPassword(token(24));
   const tooMany=()=>reject(429,"RATE_LIMIT","Too many attempts. Try again in 15 minutes","محاولات كثيرة. حاول مرة أخرى بعد 15 دقيقة");
@@ -16,7 +20,7 @@ export default function auth({one,run,transaction,audit,limiter,cookie,address,r
   }
   const signedIn=(raw,user)=>({body:{user:userView(user,rolesOf(user.id)),csrfToken:csrfFor(raw)},headers:{"Set-Cookie":cookie(raw,SESSION_HOURS*3600)}});
   return [
-    ["GET","/api/health",()=>{one("SELECT 1");return {body:{status:"ok",release,mode:"team",time:now(),sso:oidc?{label:oidc.label}:null,recovery:delivery.ready()}};},null,{public:true}],
+    ["GET","/api/health",()=>{one("SELECT 1");return {body:{status:"ok",release,mode:"team",...(environment&&environment!=="production"?{environment}:{}),time:now(),sso:oidc?{label:oidc.label}:null,recovery:delivery.ready()}};},null,{public:true}],
     ["POST","/api/auth/login",async({req,data})=>{
       const ip=address(req),email=clean(data.email,254).toLowerCase(),password=typeof data.password==="string"?data.password.slice(0,256):"",accountKey=`login:${ip}:${email}`,addressKey=`login:${ip}`;
       if(limiter.blocked(accountKey,ACCOUNT_FAILURES)||limiter.blocked(addressKey,ADDRESS_FAILURES))tooMany();
@@ -39,7 +43,7 @@ export default function auth({one,run,transaction,audit,limiter,cookie,address,r
       const limit=`reset:${address(req)}`;if(limiter.blocked(limit,20))tooMany();
       const hash=sha256(String(data.token||"").slice(0,100)),user=one("SELECT u.* FROM password_resets p JOIN users u ON u.id=p.user_id WHERE p.token_hash=? AND p.expires_at>? AND u.active=1",hash,now());
       if(!user){limiter.hit(limit,WINDOW);reject(400,"LINK_EXPIRED","This link was used already or is too old. Ask for a new one","استُخدم هذا الرابط من قبل أو انتهت مدته. اطلب رابطًا جديدًا");}
-      const problem=passwordProblem(data.next,[user.email.split("@")[0],user.name]);if(problem)reject(400,"WEAK_PASSWORD",problem.en,problem.ar);const secret=await hashPassword(data.next);
+      const problem=passwordProblem(data.next,[user.email.split("@")[0],user.name,user.name_en]);if(problem)reject(400,"WEAK_PASSWORD",problem.en,problem.ar);const secret=await hashPassword(data.next);
       transaction(()=>{
         if(!run("DELETE FROM password_resets WHERE token_hash=?",hash).changes)reject(400,"LINK_EXPIRED","This link was used already","استُخدم هذا الرابط من قبل");
         run("UPDATE users SET password_hash=?,must_change_password=0,updated_at=? WHERE id=?",secret,now(),user.id);run("DELETE FROM sessions WHERE user_id=?",user.id);audit(user.id,"password_changed","user",user.id,{link:true});
@@ -50,7 +54,7 @@ export default function auth({one,run,transaction,audit,limiter,cookie,address,r
     ["POST","/api/auth/password",async({req,session,data})=>{
       const key=`password:${session.userId}`;if(limiter.blocked(key,ACCOUNT_FAILURES))tooMany();
       if(!await verifyPassword(String(data.current||""),session.user.password_hash)){limiter.hit(key,WINDOW);reject(400,"WRONG_PASSWORD","The current password is not correct","كلمة المرور الحالية غير صحيحة");}
-      const problem=passwordProblem(data.next,[session.user.email.split("@")[0],session.user.name]);if(problem)reject(400,"WEAK_PASSWORD",problem.en,problem.ar);
+      const problem=passwordProblem(data.next,[session.user.email.split("@")[0],session.user.name,session.user.name_en]);if(problem)reject(400,"WEAK_PASSWORD",problem.en,problem.ar);
       if(await verifyPassword(data.next,session.user.password_hash))reject(400,"SAME_PASSWORD","Choose a password that you have not used here","اختر كلمة مرور لم تستخدمها هنا");
       const hash=await hashPassword(data.next);let raw;
       // Every session ends, also this one. A new one starts, so a stolen cookie becomes useless.

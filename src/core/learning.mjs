@@ -12,14 +12,16 @@ const PART=5;
 function finish(id,before){
   if(!before&&isDone(id)){const p=upsertProgress(id);p.completedAt??=new Date().toISOString();addActivity("lesson",Math.max(0,(lessonCard(id)?.minutes||15)-2*PART));}
 }
+// A reward is given once, also when somebody takes the confirmation back or deletes a text and writes it again.
+function once(p,kind){if(p.counted?.includes(kind))return false;p.counted=[...(p.counted||[]),kind];return true;}
 export function confirmRead(id,value=true){
-  const before=isDone(id),p=upsertProgress(id);if(value&&!p.readConfirmed)addActivity("read",PART);
+  const before=isDone(id),p=upsertProgress(id);if(value&&!p.readConfirmed&&once(p,"read"))addActivity("read",PART);
   p.readConfirmed=value;finish(id,before);persist();
   if(signedIn()&&enqueue("progress",id,{readConfirmed:value}))flushQueue().catch(()=>{});
 }
 export function saveApplication(id,text){
   const before=isDone(id),p=upsertProgress(id),first=(p.application||"").trim().length<UNIT_APPLICATION_MIN&&text.trim().length>=UNIT_APPLICATION_MIN;
-  p.application=text.slice(0,4000);if(first)addActivity("application",PART);finish(id,before);
+  p.application=text.slice(0,4000);if(first&&once(p,"application"))addActivity("application",PART);finish(id,before);
   if(state.unitDrafts[id])delete state.unitDrafts[id].application;persist();
   if(signedIn()&&enqueue("progress",id,{application:p.application}))flushQueue().catch(()=>{});
 }
@@ -81,7 +83,7 @@ export async function submitTest(kind,ref){
   record.attempts=[...record.attempts,{at,percent:result.percent,correct:result.correct,total:result.total,ids:draft.ids,wrong:result.items.filter(i=>!i.correct).map(i=>i.id),seconds:minutes*60}].slice(-100);
   const firstPass=result.passed&&!record.passedAt;record.best=Math.max(record.best,result.percent);if(firstPass)record.passedAt=at;
   if(kind==="review"){const [lesson,days]=ref.split("."),entry=state.reviews[lesson]??={at};entry[`d${days}`]={at,percent:result.percent};addActivity("review",minutes);}
-  else if(kind==="base")addActivity("base",minutes);else if(firstPass)addActivity(kind,minutes);else addActivity("",minutes);
+  else if(kind==="base")addActivity(record.attempts.length===1?"base":"",minutes);else if(firstPass)addActivity(kind,minutes);else addActivity("",minutes);
   delete state.testDrafts[id];persist();
   if(signedIn()&&kind==="final"&&firstPass)refreshTeam().catch(()=>{});
   return {...result,questions,answers:draft.answers,at};

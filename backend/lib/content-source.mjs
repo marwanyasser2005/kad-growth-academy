@@ -1,8 +1,11 @@
 // Reads the plain-text content sources. One line holds one bilingual field: "key: English || العربية".
 // A mistake stops the build with a file name and a line number.
+import {REPLY} from "../../src/core/mentor.mjs";
+import {GUIDE_SHELF,SHELF_IDS,TEMPLATE_SHELF} from "../../src/core/shelves.mjs";
 import {readFileSync,readdirSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
+import {readCases,readLead,readTalks} from "./content-programs.mjs";
 import {AI_FIELDS,buildQuestion,lessonProblems,splitLesson} from "../../src/core/lesson-schema.mjs";
 
 export const contentRoot=resolve(fileURLToPath(new URL("../../content",import.meta.url)));
@@ -231,7 +234,7 @@ export function loadContent({fresh=false}={}){
   const departments=guard(()=>readRecords("departments.txt",{pairs:["title","focus","interfaces"],plain:["icon","status","family"],ids:["technical","digital","ai","skills"],lists:{habit:"habits"},
     special:Object.fromEntries(["lead","connect","solve","deliver","adapt","craft"].map(track=>[`lens.${track}`,(record,value,where)=>{(record.lens??={})[track]=parsePair(value,where);}])),required:["title","focus","status","family","technical"]}));
   const specializations=guard(()=>readRecords("specializations.txt",{pairs:["title","short","summary"],lists:{outcome:"outcomes"},plain:["hue","icon"],ids:["courses","stages"],required:["title","short","summary","outcomes","hue","icon","courses"]}));
-  const clips=guard(()=>readRecords("videos.txt",{pairs:["title","source"],lists:{watch:"watch"},plain:["youtube","language","length","checked"],ids:["lessons"],required:["title","watch","youtube","source","language","length","checked","lessons"]}));
+  const clips=guard(()=>readRecords("videos.txt",{pairs:["title","source"],lists:{watch:"watch"},plain:["youtube","language","length","checked","captions"],ids:["lessons"],required:["title","watch","youtube","source","language","length","checked","lessons"]}));
   const stages=guard(()=>readRecords("stages.txt",{pairs:["title","summary"],plain:["old","rank"],ids:["levels","lessons"],required:["title","rank","levels"]}));
   const sectors=guard(()=>readRecords("sectors.txt",{pairs:["title","intro"],plain:["icon","projects","words"],lists:{driver:"drivers",risk:"risks",ask:"asks"},ids:["lessons"],questions:true,required:["title","intro","drivers","risks","asks","questions"]}));
   const templates=guard(()=>readRecords("templates.txt",{pairs:["title","purpose"],plain:["group"],lists:{field:"fields",tip:"tips"},required:["title","purpose","group","fields"]}));
@@ -249,12 +252,20 @@ export function loadContent({fresh=false}={}){
   const check=(owner,list,set,what)=>{for(const id of list||[])if(!set.has(id))problems.push(`${owner}: unknown ${what} ${id}`);};
   for(const d of departments){for(const key of ["technical","digital","ai"])check(`departments ${d.id}`,d[key],ids,"lesson");check(`departments ${d.id}`,d.skills,skillIds,"competency");}
   const courseIds=new Set(lessons.academies.map(a=>a.id));for(const x of specializations){check(`specializations ${x.id}`,x.courses,courseIds,"course");check(`specializations ${x.id}`,x.stages,new Set(stages.map(s=>s.id)),"stage");check(`specializations ${x.id}`,[x.hue],courseIds,"hue");if(x.courses.length<2||x.courses.length>5)problems.push(`specializations ${x.id}: use two to five courses`);}
-  const LENGTH=/^(\d+:)?\d{1,2}:\d{2}$/,seenVideos=new Set();for(const x of clips){check(`videos ${x.id}`,x.lessons,ids,"lesson");x.course=lessons.lessons.find(l=>l.lesson.id===x.lessons[0])?.lesson.academy;if(!/^[A-Za-z0-9_-]{11}$/.test(x.youtube))problems.push(`videos ${x.id}: the YouTube address is not valid`);if(!["ar","en"].includes(x.language))problems.push(`videos ${x.id}: language is ar or en`);if(!LENGTH.test(x.length))problems.push(`videos ${x.id}: write the length as 11:45`);if(!/^\d{4}-\d{2}-\d{2}$/.test(x.checked))problems.push(`videos ${x.id}: write the day of the check as 2026-12-27`);if(seenVideos.has(x.youtube))problems.push(`videos ${x.id}: the same video is listed twice`);seenVideos.add(x.youtube);}
+  const LENGTH=/^(\d+:)?\d{1,2}:\d{2}$/,seenVideos=new Set();for(const x of clips){check(`videos ${x.id}`,x.lessons,ids,"lesson");x.course=lessons.lessons.find(l=>l.lesson.id===x.lessons[0])?.lesson.academy;if(!/^[A-Za-z0-9_-]{11}$/.test(x.youtube))problems.push(`videos ${x.id}: the YouTube address is not valid`);if(!["ar","en"].includes(x.language))problems.push(`videos ${x.id}: language is ar or en`);if(x.captions&&!["yes","auto","no"].includes(x.captions))problems.push(`videos ${x.id}: captions is yes, auto or no, and only after somebody looked`);if(!LENGTH.test(x.length))problems.push(`videos ${x.id}: write the length as 11:45`);if(!/^\d{4}-\d{2}-\d{2}$/.test(x.checked))problems.push(`videos ${x.id}: write the day of the check as 2026-12-27`);if(seenVideos.has(x.youtube))problems.push(`videos ${x.id}: the same video is listed twice`);seenVideos.add(x.youtube);}
   for(const x of stages)check(`stages ${x.id}`,x.lessons,ids,"lesson");for(const x of sectors)check(`sectors ${x.id}`,x.lessons,ids,"lesson");
   for(const x of glossary)check(`glossary ${x.id}`,x.lessons,ids,"lesson");for(const x of articles)check(`articles ${x.id}`,x.lessons,ids,"lesson");
   for(const j of journeys)for(const p of j.phases)check(`journeys ${j.id}`,p.tasks.map(t=>t.lesson).filter(Boolean),ids,"lesson");
   for(const s of simulations){check(`simulations ${s.id}`,[s.next],ids,"lesson");check(`simulations ${s.id}`,s.skills,skillIds,"competency");}
   for(const c of careers)check(`careers ${c.id}`,c.skills,skillIds,"competency");
+  const samples=guard(()=>readRecords("samples.txt",{pairs:["title","use"],plain:["section","lesson"],lists:{line:"lines"},ids:["stages","depts"],required:["title","use","section","lesson","lines","stages"]}));
+  for(const x of samples)if(!SHELF_IDS.includes(x.section))problems.push(`samples ${x.id}: unknown section ${x.section}`);
+  for(const [list,map,name] of [[templates,TEMPLATE_SHELF,"templates"],[articles,GUIDE_SHELF,"articles"]])for(const x of list)if(!SHELF_IDS.includes(map[x.id]))problems.push(`${name} ${x.id}: give it a place in src/core/shelves.mjs`);
+  const tools={readItems,parsePair},studies=guard(()=>readCases(contentRoot,tools)),lead=guard(()=>readLead(contentRoot,tools),{units:[],levels:[],keys:{}}),stageIds=new Set(stages.map(s=>s.id)),departmentIds=new Set(departments.map(d=>d.id)),templateIds=new Set(templates.map(t=>t.id));
+  for(const x of samples){check(`samples ${x.id}`,[x.lesson],ids,"lesson");check(`samples ${x.id}`,x.stages.filter(s=>s!=="support"),stageIds,"stage");check(`samples ${x.id}`,x.depts,departmentIds,"department");}
+  const talks=guard(()=>readTalks(contentRoot,tools,REPLY));for(const x of talks)check(`mentor ${x.id}`,[x.lesson],ids,"lesson");
+  for(const x of studies){check(`cases ${x.id}`,[x.next],ids,"lesson");check(`cases ${x.id}`,x.skills,skillIds,"competency");check(`cases ${x.id}`,x.discipline,departmentIds,"department");check(`cases ${x.id}`,x.stage.filter(s=>s!=="pm"),stageIds,"stage");check(`cases ${x.id}`,[x.template],templateIds,"template");}
+  for(const x of lead.levels){check(`lead ${x.id}`,x.lessons,ids,"lesson");check(`lead ${x.id}`,x.stages,stageIds,"stage");check(`lead ${x.id}`,x.departments,departmentIds,"department");}
   const library=json("library/videos.json");for(const v of library.lessons){if(seenVideos.has(v.youtubeId))problems.push(`videos.txt: ${v.youtubeId} is already in library/videos.json`);if(!LENGTH.test(v.length))problems.push(`library/videos.json ${v.id}: write the length as 11:45`);}
   const cases=json("library/cases.json"),company=json("company.json");
   for(const x of company.services)check(`company ${x.title.en}`,x.departments,new Set(departments.map(d=>d.id)),"department");for(const x of company.projects)check(`company ${x.title}`,[x.sector],new Set(sectors.map(s=>s.id)),"sector");
@@ -265,6 +276,6 @@ export function loadContent({fresh=false}={}){
     const right=q.options.find(o=>o.id===q.correctId),built=buildQuestion(q.id,{type:"single",prompt:q.prompt,correct:[right.text],wrong:q.options.filter(o=>o!==right).map(o=>o.text),why:q.explanation});
     return {question:built.question,key:built.key};
   })]));
-  cache={...lessons,specializations,clips,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,company};
+  cache={...lessons,specializations,clips,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,studies,lead,samples,talks,company};
   return cache;
 }

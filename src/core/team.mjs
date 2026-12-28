@@ -11,10 +11,10 @@ export class TeamError extends Error{constructor(code,message,status=0,details=n
 const watchers=new Set();
 export const onTeamChange=fn=>watchers.add(fn);
 export function mark(flag,value){if(team[flag]===value)return;team[flag]=value;for(const fn of watchers)fn();}
-export async function request(method,path,body){
+export async function request(method,path,body,{signal}={}){
   let response;
-  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",headers:{Accept:"application/json","Accept-Language":state.language||"ar",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
-  catch{throw new TeamError("OFFLINE","The team service cannot be reached");}
+  try{response=await fetch(path.startsWith("api/")?path:`api${path}`,{method,credentials:"same-origin",signal,headers:{Accept:"application/json","Accept-Language":state.language||"ar",...(body===undefined?{}:{"Content-Type":"application/json"}),...(team.csrf?{"X-CSRF-Token":team.csrf}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});}
+  catch(error){if(error.name==="AbortError")throw new TeamError("STOPPED","Stopped");throw new TeamError("OFFLINE","The team service cannot be reached");}
   let data=null;try{data=await response.json();}catch{}
   if(!data)throw new TeamError("UNAVAILABLE","The team service is not available here",response.status);
   if(!response.ok){if(response.status===401&&data.error?.code==="AUTH_REQUIRED"&&team.user)mark("expired",true);throw new TeamError(data.error?.code||"FAILED",data.error?.message||"Request failed",response.status,data.error?.details||null);}
@@ -40,8 +40,8 @@ function mergeServerProgress(rows){
 }
 function applyMe(me){
   team.user=me.user;team.csrf=me.csrfToken;team.permissions=me.permissions||[];team.features=me.features||{};team.company=me.company||null;team.expired=false;team.offline=false;team.data={...team.data,...me};
-  teamFacts.active=true;teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];teamFacts.highlights=me.highlights||{workshops:[],articles:[]};teamFacts.mail=me.preferences?.mail||"important";
-  teamFacts.assignments=(me.assignments||[]).map(a=>({id:a.id,lesson:lessonCard(a.unit_id)?a.unit_id:"",due:a.due_at||"",by:a.assigned_by,status:a.status,at:a.created_at}));
+  teamFacts.active=true;teamFacts.environment=me.environment||"";teamFacts.company=me.company||null;teamFacts.companyTargets=me.skillTargets||null;teamFacts.records=me.skillRecords||[];teamFacts.highlights=me.highlights||{workshops:[],articles:[]};teamFacts.mail=me.preferences?.mail||"important";
+  teamFacts.assignments=(me.assignments||[]).map(a=>({id:a.id,lesson:lessonCard(a.unit_id)?a.unit_id:"",due:a.due_at||"",by:a.assigned_by,status:a.status,at:a.created_at,kind:a.kind||"mandatory",hold:Boolean(a.hold),reason:a.reason||"",...(a.title?{title:a.title,path:a.path}:{})}));teamFacts.approvals=me.approvals||{};teamFacts.agreed=me.agreedTargets||[];
   serverNotices.items=(me.notifications||[]).map(n=>({id:n.id,type:n.kind,title:n.title,text:n.body,path:n.link||"/",at:n.created_at,read:Boolean(n.read_at)}));
   applyDepartments(me.departments);setRules(me.testRules);
   if(me.content?.length||me.academies?.length)addTeamContent(me.content,async id=>(await request("GET",`/content/lessons/${encodeURIComponent(id)}`)).lesson,me.academies);
@@ -51,12 +51,15 @@ export async function refreshTeam(){
   if(!me.user){if(team.user)mark("expired",true);throw new TeamError("AUTH_REQUIRED","Sign in first",401);}
   if(!me.user.mustChangePassword&&rememberedAccount()!==me.user.id)await openRecord(me.user.id);
   applyMe(me);if(me.user.mustChangePassword)return;
-  if(!state.profile.name)state.profile.name=me.user.name;
+  // The record on this device keeps both spellings, so that a certificate made without a connection shows them, too.
+  state.profile.name=me.user.name;for(const l of ["ar","en"])if(me.user.names?.[l])state.drafts[`name:${l}`]=me.user.names[l];
   if(me.user.department)state.profile.department=me.user.department;
   if(me.user.stage)state.profile.role=me.user.stage;
   if(me.preferences?.language&&!state.language)state.language=me.preferences.language;
   mergeServerProgress(me.progress||[]);
   for(const [id,test] of Object.entries(me.tests||{})){const own=state.tests[id]??={attempts:[],best:0,passedAt:null};own.best=Math.max(own.best||0,test.best||0);own.passedAt=own.passedAt||test.passedAt||null;if(test.last)own.attempts=[...own.attempts.filter(a=>a.at!==test.last.at),test.last].slice(-100);}
+  // Cases that were finished on another device. Written answers never leave the device they were written on.
+  for(const run of [...(me.practice||[])].reverse()){if(!run.ref.startsWith("case:"))continue;const own=state.simulations[run.ref]??={runs:[],draft:[],reflection:""};if(!own.runs.some(r=>r.at===run.at||(r.points===run.points&&JSON.stringify(r.path)===JSON.stringify(run.path))))own.runs=[...own.runs,{at:run.at,points:run.points,end:"end",path:run.path}].slice(-50);}
   persist();
 }
 // Returns "signed-in", "signed-out", "ended" (a remembered session is over), "offline" or "personal".
@@ -72,7 +75,7 @@ export async function connect(){
 }
 function clearTeam(){
   Object.assign(team,{user:null,permissions:[],data:null,csrf:"",expired:false,features:{},company:null});serverNotices.items=[];setRules();
-  Object.assign(teamFacts,{active:false,assignments:[],records:[],companyTargets:null,company:null,highlights:{workshops:[],articles:[]}});
+  Object.assign(teamFacts,{active:false,environment:"",assignments:[],approvals:{},agreed:[],records:[],companyTargets:null,company:null,highlights:{workshops:[],articles:[]}});
 }
 export async function signIn(email,password){
   const result=await request("POST","/auth/login",{email,password});team.csrf=result.csrfToken;team.user=result.user;await refreshTeam();await flushQueue();
@@ -83,7 +86,7 @@ export async function signOut(keepCopy){
   if(!keepCopy&&userId)await forgetAccountRecord(userId);
   clearTeam();await openRecord();
 }
-// kind: "progress" | "quiz" | "test". The queue survives a restart, so nothing is lost offline.
+// kind: "progress" | "quiz" | "practice". The queue survives a restart, so nothing is lost offline.
 export function enqueue(kind,unitId,payload){
   if(!rememberedAccount())return false;
   const queue=state.teamQueue??=[],existing=kind==="progress"&&queue.find(item=>item.kind==="progress"&&item.unitId===unitId&&!item.sending);
@@ -98,6 +101,7 @@ async function drain(){
     const item=state.teamQueue[0],queue=state.teamQueue;item.sending=true;
     try{
       if(item.kind==="quiz")await request("POST",`/quizzes/${encodeURIComponent(item.unitId)}/attempts`,{...item.payload,requestId:item.id});
+      else if(item.kind==="practice")await request("POST","/practice",{...item.payload,ref:item.unitId,requestId:item.id});
       else await request("PUT",`/progress/${encodeURIComponent(item.unitId)}`,item.payload);
       mark("offline",false);
     }catch(error){

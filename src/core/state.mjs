@@ -126,6 +126,11 @@ export function mergeOlder(current,older,before=null){
   const marked=new Set(current.marks.map(m=>`${m.type}:${m.id}`));next.marks=[...older.marks.filter(m=>!was.saved.includes(m.id)&&!marked.has(`${m.type}:${m.id}`)),...current.marks];
   return next;
 }
+// A backup joined to the present record: nothing here is lost, nothing is doubled.
+export function combineRecords(current,other){
+  const base=freshState(),next=mergeOlder(current,other);for(const key of ["activities","simulations","drafts","reviews","badges"])if(isObject(current[key])&&isObject(other[key]))next[key]=join(current[key],other[key],base[key]);
+  const marked=new Set(current.marks.map(m=>`${m.type}:${m.id}`));next.marks=[...other.marks.filter(m=>!marked.has(`${m.type}:${m.id}`)),...current.marks];return next;
+}
 export let storageStatus={available:true,empty:false};
 // Personal mode uses STORAGE_KEY. Each signed-in team account has its own record on a shared device.
 export const accountKey=userId=>`${STORAGE_KEY}.account.${userId}`;

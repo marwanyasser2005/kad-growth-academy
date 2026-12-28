@@ -3,7 +3,7 @@
 const BASE=typeof __CONTENT__==="string"?__CONTENT__:"content/";
 export class ContentError extends Error{}
 const cache=new Map();
-export const catalog={academies:[],tracks:[],specializations:[],lessons:[],skills:[],departments:[],stages:[],sectors:[],simulations:[]};
+export const catalog={academies:[],tracks:[],specializations:[],lessons:[],skills:[],departments:[],stages:[],sectors:[],simulations:[],studies:[],lead:[],units:[]};
 export let details=null;
 const maps={};
 async function fetchJson(path){
@@ -16,7 +16,7 @@ export function loadFile(name){
   return cache.get(name);
 }
 function index(){
-  for(const key of ["academies","tracks","specializations","lessons","skills","departments","stages","sectors","simulations"])maps[key]=new Map(catalog[key].map(item=>[item.id,item]));
+  for(const key of ["academies","tracks","specializations","lessons","skills","departments","stages","sectors","simulations","studies","lead","units"])maps[key]=new Map((catalog[key]||[]).map(item=>[item.id,item]));
   catalog.modules=new Map(catalog.academies.flatMap((a,ai)=>a.modules.map((m,mi)=>[`${a.id}.${m.id}`,{...m,academy:a,key:`${a.id}.${m.id}`,number:mi+1,order:ai}])));
 }
 async function readCatalog(){
@@ -29,6 +29,7 @@ export async function loadDetails(){
   if(details)return details;
   const file=await loadFile("details.json");
   for(const [kind,rows] of [["lessons",file.lessons],["skills",file.skills],["departments",file.departments],["sectors",file.sectors],["simulations",file.simulations],["specializations",file.specializations]])for(const [id,row] of Object.entries(rows)){const item=maps[kind].get(id);if(item&&!item.team)Object.assign(item,row);}
+  for(const row of file.studies||[])Object.assign(maps.studies.get(row.id)||{},row);
   details=file;return details;
 }
 export const academy=id=>maps.academies?.get(id);
@@ -39,6 +40,9 @@ export const skill=id=>maps.skills?.get(id);
 export const department=id=>maps.departments?.get(id);
 export const stage=id=>maps.stages?.get(id);
 export const sector=id=>maps.sectors?.get(id);
+export const studyCard=id=>maps.studies?.get(id);
+export const leadLevel=id=>maps.lead?.get(id);
+export const leadUnit=id=>maps.units?.get(id);
 export const simulationCard=id=>maps.simulations?.get(id);
 export const moduleOf=lesson=>catalog.modules.get(`${lesson.academy}.${lesson.module}`);
 export const academyLessons=a=>a.modules.flatMap(m=>m.lessons).map(lessonCard).filter(Boolean);

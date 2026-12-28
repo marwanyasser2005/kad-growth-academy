@@ -10,6 +10,9 @@
 - دليل الموظف: [docs/EMPLOYEE_GUIDE.md](docs/EMPLOYEE_GUIDE.md)
 - دليل المدير: [docs/MANAGER_GUIDE.md](docs/MANAGER_GUIDE.md)
 - دليل مسؤول النظام: [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md)
+- دليل الموارد البشرية: [docs/HR_GUIDE.md](docs/HR_GUIDE.md)
+- برنامج القيادة والتجربة 90 يومًا: [docs/LEADERSHIP_PROGRAM.md](docs/LEADERSHIP_PROGRAM.md)
+- تشغيل الخادم على Windows أو Linux: [docs/OPERATIONS.md](docs/OPERATIONS.md)
 - ما الذي تحتاجه المنصة من الشركة: [docs/COMPANY_CONFIGURATION.md](docs/COMPANY_CONFIGURATION.md)
 
 ## Two ways to run it
@@ -84,11 +87,11 @@ docs/       Guides and reports
 
 | For | Documents |
 |---|---|
-| People who use it | [Employee guide](docs/EMPLOYEE_GUIDE.md) · [Manager guide](docs/MANAGER_GUIDE.md) · [AI usage guidelines](docs/AI_USAGE_GUIDELINES.md) |
-| People who run it | [Administrator guide](docs/ADMIN_GUIDE.md) · [Deployment](docs/DEPLOYMENT.md) · [Backup and restore](docs/BACKUP_AND_RESTORE.md) · [Database upgrades](docs/DATABASE_MIGRATION.md) · [Company configuration](docs/COMPANY_CONFIGURATION.md) · [AI integration](docs/AI_INTEGRATION.md) |
+| People who use it | [Employee guide](docs/EMPLOYEE_GUIDE.md) · [Manager guide](docs/MANAGER_GUIDE.md) · [HR guide](docs/HR_GUIDE.md) · [Leadership program and pilot](docs/LEADERSHIP_PROGRAM.md) · [KPI dictionary](docs/KPI_DICTIONARY.md) · [AI usage guidelines](docs/AI_USAGE_GUIDELINES.md) |
+| People who run it | [Administrator guide](docs/ADMIN_GUIDE.md) · [Running the service](docs/OPERATIONS.md) · [Integrations](docs/INTEGRATIONS.md) · [Deployment](docs/DEPLOYMENT.md) · [Backup and restore](docs/BACKUP_AND_RESTORE.md) · [Database upgrades](docs/DATABASE_MIGRATION.md) · [Company configuration](docs/COMPANY_CONFIGURATION.md) · [AI integration](docs/AI_INTEGRATION.md) |
 | People who write content | [Content guidelines](docs/CONTENT_GUIDELINES.md) · [Curriculum map](docs/CURRICULUM_MAP.md) · [Skills framework](docs/SKILLS_FRAMEWORK.md) · [Research and sources](docs/RESEARCH_SOURCES.md) |
 | People who develop it | [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/DESIGN_SYSTEM.md) · [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) |
-| Status | [Changelog](CHANGELOG.md) · [Quality report](docs/QA_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Progress](docs/PROGRESS.md) |
+| Status | [Changelog](CHANGELOG.md) · [Release readiness](docs/RELEASE_READINESS.md) · [Quality report](docs/QA_REPORT.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md) · [Progress](docs/PROGRESS.md) |
 
 ## Please note
 

@@ -15,7 +15,7 @@ before(async()=>{
 });
 after(async()=>{await t.stop();hook.close();});
 const flush=()=>t.team.api.deliver(),box=()=>{const folder=join(t.dataDir,"outbox");return existsSync(folder)?readdirSync(folder).sort().map(f=>JSON.parse(readFileSync(join(folder,f),"utf8"))):[];},on=value=>t.as.admin.put("/api/settings/features",{value});
-const assign=lesson=>t.as.manager.post("/api/team/assign",{people:["employee"],lessons:[lesson],due:"2030-01-15"});
+const assign=async lesson=>{await t.approve(lesson);return t.as.manager.post("/api/team/assign",{people:["employee"],lessons:[lesson],due:"2030-01-15"});};
 
 test("the settings are checked before the service starts",()=>{
   assert.deepEqual([deliveryConfig({}).mail,deliveryConfig({}).teams],["",""]);assert.throws(()=>deliveryConfig({KAD_MAIL:"pigeon"}),/outbox/);assert.throws(()=>deliveryConfig({KAD_MAIL:"smtp",KAD_ORIGIN:"https://a.example.com"}),/KAD_SMTP_URL/);assert.throws(()=>deliveryConfig({KAD_MAIL:"outbox"}),/KAD_ORIGIN/);assert.throws(()=>deliveryConfig({KAD_TEAMS_WEBHOOK:"http://example.com/x",KAD_ORIGIN:"https://a.example.com"}),/https/);
@@ -39,7 +39,7 @@ test("Teams gets company news without names, and a failure is tried again",async
   for(let i=0;i<6;i++){broken=9;if(!i)t.run("INSERT INTO deliveries(channel,data,next_at,created_at) VALUES('teams','{}','2020-01-01','2020-01-01')");t.run("UPDATE deliveries SET next_at='2020-01-01' WHERE status='waiting'");await flush();}broken=0;assert.equal(row().status,"failed","after six tries it gives up");t.logged.length=0;assert.equal((await t.as.admin.get("/api/admin/overview")).data.delivery.failed,1);
 });
 test("reminders for due dates go out once a day",async()=>{
-  const day=n=>new Date(Date.now()+n*86400000).toISOString().slice(0,10);t.run("INSERT INTO assignments(id,user_id,unit_id,due_at,assigned_by,status,created_at) VALUES('d1','manager','lead-coach',?,'hr','assigned','2026-01-01')",day(2));t.run("INSERT INTO preferences(user_id,language,updated_at) VALUES('manager','ar','x') ON CONFLICT(user_id) DO UPDATE SET language='ar'");
+  const day=n=>new Date(Date.now()+n*86400000).toISOString().slice(0,10);t.run("INSERT INTO assignments(id,user_id,unit_id,due_at,assigned_by,status,created_at,released_at) VALUES('d1','manager','lead-coach',?,'hr','assigned','2026-01-01','2026-01-01')",day(2));t.run("INSERT INTO preferences(user_id,language,updated_at) VALUES('manager','ar','x') ON CONFLICT(user_id) DO UPDATE SET language='ar'");
   t.team.api.housekeeping();t.team.api.housekeeping();await flush();const mine=box().filter(m=>m.to==="manager@example.com"&&m.subject==="اقترب موعد محدد");assert.equal(mine.length,1);assert(mine[0].text.includes(day(2)));
 });
 test("a real SMTP conversation works, and a broken server is reported",async()=>{

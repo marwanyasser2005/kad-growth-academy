@@ -106,7 +106,7 @@ mark{background:var(--warn-soft);color:inherit;border-radius:2px;padding:0 .1em}
   .dialog{width:calc(100vw - 1rem);max-height:calc(100dvh - 1rem)}
   .dialog-body{padding:var(--s4)}.dialog-foot{padding:var(--s3) var(--s4)}.dialog-foot .btn{flex:1}
   .row{padding:var(--s3) var(--s4)}
-  .filters .field{flex:1 1 9rem}.filters .search{flex-basis:100%}
+  .filters .field,.filters>.select{flex:1 1 9rem}.filters .search{flex-basis:100%}
   .head .hide-s{display:none}
   .tabs{margin-inline:calc(var(--s4)*-1);padding-inline:var(--s4)}
 }

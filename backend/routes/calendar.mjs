@@ -11,7 +11,7 @@ export default function calendar({one,all,run,audit,library,limiter,address,sett
   function events(user){
     const arabic=(one("SELECT language FROM preferences WHERE user_id=?",user.id)?.language||"ar")==="ar",since=new Date(Date.now()-30*DAY).toISOString(),T=(en,ar)=>arabic?ar:en;
     return [
-      ...all("SELECT id,unit_id,due_at FROM assignments WHERE user_id=? AND status='assigned' AND due_at IS NOT NULL",user.id).map(a=>({id:a.id,day:a.due_at,title:`${T("Learning, due","تعلم، موعد التسليم")}: ${library.title(a.unit_id)[arabic?"ar":"en"]}`})),
+      ...all("SELECT id,unit_id,due_at FROM assignments WHERE user_id=? AND status='assigned' AND released_at IS NOT NULL AND due_at IS NOT NULL",user.id).map(a=>({id:a.id,day:a.due_at,title:`${T("Learning, due","تعلم، موعد التسليم")}: ${library.title(a.unit_id)[arabic?"ar":"en"]}`})),
       ...(settings.feature("workshops")?all("SELECT w.* FROM workshops w JOIN workshop_registrations r ON r.workshop_id=w.id WHERE r.user_id=? AND w.cancelled=0 AND w.at>?",user.id,since).map(w=>({id:w.id,utc:true,start:new Date(w.at),minutes:w.minutes,title:w.title,place:w.place})):[]),
       ...(settings.feature("mentoring")?all("SELECT s.id,s.at,s.topic FROM mentor_sessions s JOIN mentorships m ON m.id=s.mentorship_id WHERE (m.mentee_id=? OR m.mentor_id=?) AND s.at>?",user.id,user.id,since).map(s=>({id:s.id,utc:true,start:new Date(s.at),minutes:45,title:`${T("Mentoring","إرشاد")}: ${s.topic}`})):[])
     ];

@@ -2,19 +2,21 @@ import {award,localNumber,markAwards} from "../core/awards.mjs";
 import {safeFilename,esc} from "../core/dom.mjs";
 import {academy,catalog,lessonCard,track} from "../core/content.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,isDone,nCourses,nLessons,number,persist,requiredModules,state,testPassed,tr} from "../core/store.mjs";
-import {request,signedIn,team} from "../core/team.mjs";
+import {T,isDone,nCourses,nLessons,number,requiredModules,state,testPassed,tr,gen} from "../core/store.mjs";
+import {request,signedIn} from "../core/team.mjs";
 import {certificateSvg,pageOf} from "../ui/cert.mjs";
 import {alert,bar,button,copyText,linkButton,openDialog,pageHead,row,rows,section,toast} from "../ui/components.mjs";
 import {specCard,specState} from "../ui/cards.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {icon} from "../ui/icons.mjs";
+import {nameFor} from "../core/names.mjs";
+import {myNames,nameForm,namesMissing} from "../ui/names.mjs";
 import {missing} from "./missing.mjs";
 
 const view={lang:"",sign:false};let open=null;
 const verifyUrl=code=>`${location.origin}${location.pathname}#/verify/${code}`;
-export const KIND=()=>({course:T("Course certificate","شهادة كورس"),track:T("Track certificate","شهادة مسار"),spec:T("Specialization certificate","شهادة تخصص مهني"),library:T("Certificate","شهادة")});
-const nameNow=()=>(team.user?.name||state.profile.name||"").trim();
+export const KIND=()=>({course:T("Course certificate","شهادة كورس"),track:T("Track certificate","شهادة مسار"),spec:T("Specialization certificate","شهادة إتمام التخصص"),library:T("Certificate","شهادة")});
+const nameNow=(language=view.lang||state.language)=>nameFor(myNames(),language);
 // Everything that the drawing needs, from the record and, in Team mode, from the server.
 function options(a,issued,sample=false){
   return {lang:view.lang||state.language,name:sample?"":nameNow(),number:sample?"KAD-••••-••••-••••":issued?.code||localNumber(a),at:issued?.issuedAt||a.at,verified:Boolean(issued?.code),url:issued?.code?verifyUrl(issued.code):"",sign:view.sign&&!sample,sample};
@@ -34,7 +36,7 @@ export const page={
       <div class="cert-split"><div class="cert-sheet is-sample">${certificateSvg(a,options(a,null,true))}</div><div class="card stack"><h2>${T("What is left","ما المتبقي")}</h2><div class="progress-line">${bar(a.percent,tr(a.title))}<span>${number(a.percent)}%</span></div>${left(a)}<div class="actions">${linkButton(a.path,a.done||a.percent?T("Continue","أكمل"):T("Start","ابدأ"),{variant:"primary",icon:"play"})}</div></div></div></div>`;
     const name=nameNow(),share=typeof navigator.canShare==="function";
     return `<div class="page cert-page hue" style="${hueStyle(a.hue)}">${pageHead(esc(tr(a.title)),a.kind==="spec"?T(`${nCourses(a.total)}, one specialization. Well earned.`,`${nCourses(a.total)}، تخصص واحد. عن جدارة.`):T("You have met every condition. Well earned.","استوفيت كل الشروط. عن جدارة."),{above:`<span class="tag gold">${icon("award")}${kind}</span>`})}
-    ${name?"":`<form class="card cert-name no-print" data-form="cert-name" novalidate><div><h2>${T("Which name should it show?","ما الاسم الذي تريده على الشهادة؟")}</h2><p class="small soft">${T("Write it the way you want it printed. It stays on this device.","اكتبه كما تريده مطبوعًا. يبقى على هذا الجهاز.")}</p></div><label class="sr" for="cert-name">${T("Your name","اسمك")}</label><input class="input" id="cert-name" maxlength="80" autocomplete="name" placeholder="${T("Your full name","اسمك بالكامل")}"><button class="btn primary" type="submit">${icon("check")}<span>${T("Put it on the certificate","ضعه على الشهادة")}</span></button></form>`}
+    ${namesMissing().length?nameForm("cert-name",T("Which name should it show?","ما الاسم الذي تريده على الشهادة؟"),T("The certificate comes in Arabic and in English. Write your name the way you want it printed in each.","تصدر الشهادة بالعربية وبالإنجليزية. اكتب اسمك كما تريده مطبوعًا في كل منهما.")):""}
     <div class="cert-tools no-print"><div class="seg" role="radiogroup" aria-label="${T("Language of the certificate","لغة الشهادة")}">${[["ar","عربي"],["en","English"]].map(([v,t])=>`<label><input type="radio" name="cert-lang" value="${v}" data-change="cert-lang"${v===lang?" checked":""}><span>${t}</span></label>`).join("")}</div>
       ${button("PDF",{action:"cert-pdf",variant:"primary",icon:"download",attrs:`aria-label="${T("Download as PDF","تنزيل بصيغة PDF")}"`})}${button(T("Picture","صورة"),{action:"cert-png",icon:"image",attrs:`aria-label="${T("Download as a picture","تنزيل كصورة")}"`})}${share?button(T("Share","مشاركة"),{action:"cert-share",icon:"share-2"}):""}${button(T("Print","طباعة"),{action:"cert-print",icon:"printer"})}
       <label class="check"><input type="checkbox" data-change="cert-sign"${view.sign?" checked":""}><span>${T("Space for a signature","مكان للتوقيع")}</span></label></div>
@@ -49,7 +51,7 @@ export const page={
 // What still separates a person from this certificate.
 function left(a){
   const list=(items,more)=>`<ul class="left-list">${items.join("")}</ul>${more>0?`<p class="small soft">${T(`and ${number(more)} more`,`و${number(more)} أخرى`)}</p>`:""}`,item=(done,path,title,text="")=>`<li class="${done?"is-done":""}">${icon(done?"circle-check":"circle-dot")}<span><a href="#${path}">${title}</a>${text?`<small>${text}</small>`:""}</span></li>`;
-  if(a.kind==="spec")return list(a.courses.map(c=>item(c.ready,`/academies/${c.id}`,esc(tr(c.title)),c.ready?T("Finished","مكتمل"):`${T(`${number(c.done)} of ${nLessons(c.total)}`,`${number(c.done)} من ${nLessons(c.total)}`)}${c.final?"":T(", then the final test","، ثم الاختبار النهائي")}`)),0);
+  if(a.kind==="spec")return list(a.courses.map(c=>item(c.ready,`/academies/${c.id}`,esc(tr(c.title)),c.ready?T("Finished","مكتمل"):`${T(`${number(c.done)} of ${nLessons(c.total)}`,`${number(c.done)} من ${gen(nLessons(c.total))}`)}${c.final?"":T(", then the final test","، ثم الاختبار النهائي")}`)),0);
   if(a.kind==="library")return `<p>${T("Pass the quizzes of the 20 video lessons, write the nine cases and submit the leadership challenge.","اجتز اختبارات دروس الفيديو العشرين، واكتب الحالات التسع، وسلّم تحدي القيادة.")}</p>`;
   const ids=a.kind==="track"?track(a.id).lessons:requiredModules(academy(a.id)).flatMap(m=>m.lessons),rest=ids.filter(x=>!isDone(x)),shown=rest.slice(0,5);
   return list([...shown.map(x=>item(false,`/lesson/${x}`,esc(tr(lessonCard(x).title)))),...(a.kind==="course"&&!testPassed("final",a.id)&&rest.length<=5?[item(false,`/test/final/${a.id}`,T("The final test","الاختبار النهائي"))]:[])],rest.length-shown.length);
@@ -63,12 +65,11 @@ function after(a){
 }
 const drawn=()=>certificateSvg(open.a,options(open.a,open.issued)),fileName=()=>safeFilename(`KAD-${open.a.ref}-${(open.a.at||"").slice(0,10)}`),title=()=>`${KIND()[open.a.kind]}: ${tr(open.a.title)}`;
 async function busy(el,run){
-  if(!nameNow()){toast(T("Write your name first.","اكتب اسمك أولًا."));document.getElementById("cert-name")?.focus();return;}
+  const l=view.lang||state.language;if(!myNames()[l]){toast(l==="ar"?T("Write your name in Arabic first.","اكتب اسمك بالعربية أولًا."):T("Write your name in English first.","اكتب اسمك بالإنجليزية أولًا."));document.querySelector('form[data-form="names"] input:not([readonly])')?.focus();return;}
   el.classList.add("busy");try{await run();}catch(error){console.error(error);toast(T("The file could not be made here. Use Print instead.","تعذر إنشاء الملف هنا. استخدم الطباعة بدلًا منه."));}finally{el.classList.remove("busy");}
 }
 on({
   "change cert-lang":el=>{view.lang=el.value;return refresh();},"change cert-sign":el=>{view.sign=el.checked;return refresh();},
-  "submit cert-name":form=>{const name=form.querySelector("input").value.trim().replace(/\s+/g," ");if(name.length<2){form.querySelector("input").focus();return;}state.profile.name=name.slice(0,80);persist();return refresh({focus:"#certificate"});},
   "click cert-pdf":el=>busy(el,async()=>{const m=await import("../ui/cert-files.mjs");m.saveFile(await m.pdfFile(drawn(),pageOf(open.a),fileName(),title()));toast(T("The PDF is in your downloads.","ملف PDF في التنزيلات."));}),
   "click cert-png":el=>busy(el,async()=>{const m=await import("../ui/cert-files.mjs");m.saveFile(await m.pngFile(drawn(),pageOf(open.a),fileName()));toast(T("The picture is in your downloads.","الصورة في التنزيلات."));}),
   "click cert-share":el=>busy(el,async()=>{const m=await import("../ui/cert-files.mjs"),file=await m.pngFile(drawn(),pageOf(open.a),fileName()),data={files:[file],title:title()};if(!navigator.canShare(data)){m.saveFile(file);return;}await navigator.share(data).catch(error=>{if(error.name!=="AbortError")m.saveFile(file);});}),

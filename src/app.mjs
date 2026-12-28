@@ -6,6 +6,7 @@ import {T,adoptExternalChange,flushRecord,onSave,openRecord,persist,rememberedAc
 import {connect,feature,flushQueue,onTeamChange,refreshTeam,saveLanguage,signedIn,team} from "./core/team.mjs";
 import {alert,applyAppearance,button,closeDialog,dialogOpen,skeleton,toast} from "./ui/components.mjs";
 import {accountMenu,banner,shell} from "./ui/shell.mjs";
+import {readNames,saveNames} from "./ui/names.mjs";
 import {setDevice,soundOn} from "./core/device.mjs";
 import {play} from "./ui/sound.mjs";
 
@@ -14,18 +15,19 @@ const PAGES={
   "/":()=>import("./pages/home.mjs"),"/welcome":()=>import("./pages/welcome.mjs"),"/signin":()=>import("./pages/signin.mjs"),
   "/learning":()=>import("./pages/learning.mjs"),"/academies":()=>import("./pages/academies.mjs"),"/academies/:id":()=>import("./pages/academy.mjs"),"/tracks/:id":()=>import("./pages/track.mjs"),"/specializations":()=>import("./pages/specializations.mjs"),"/specializations/:id":()=>import("./pages/specialization.mjs"),"/play/:id":()=>import("./pages/play.mjs"),
   "/lesson/:id":()=>import("./pages/lesson.mjs"),"/test/:kind/:ref":()=>import("./pages/test.mjs"),
-  "/plan":()=>import("./pages/plan.mjs"),"/skills":()=>import("./pages/skills.mjs"),"/skills/:id":()=>import("./pages/skill.mjs"),"/career":()=>import("./pages/career.mjs"),"/onboarding":()=>import("./pages/onboarding.mjs"),"/mentoring":()=>import("./pages/mentoring.mjs"),
+  "/plan":()=>import("./pages/plan.mjs"),"/plan/idp":()=>import("./pages/idp.mjs"),"/skills":()=>import("./pages/skills.mjs"),"/skills/:id":()=>import("./pages/skill.mjs"),"/career":()=>import("./pages/career.mjs"),"/onboarding":()=>import("./pages/onboarding.mjs"),"/mentoring":()=>import("./pages/mentoring.mjs"),
   "/practice":()=>import("./pages/practice.mjs"),"/practice/sim/:id":()=>import("./pages/simulation.mjs"),"/practice/case/:id":()=>import("./pages/case.mjs"),"/practice/challenge":()=>import("./pages/challenge.mjs"),
+  "/cases":()=>import("./pages/studies.mjs"),"/cases/:id":()=>import("./pages/study.mjs"),"/lead":()=>import("./pages/lead.mjs"),"/lead/experiment":()=>import("./pages/experiment.mjs"),"/lead/workshop/:unit":()=>import("./pages/workshop-kit.mjs"),"/lead/:level":()=>import("./pages/lead-level.mjs"),"/lead/:level/:unit":()=>import("./pages/lead-unit.mjs"),
   "/ai":()=>import("./pages/ai.mjs"),"/ai/prompts":()=>import("./pages/prompts.mjs"),"/ai/prompts/:id":()=>import("./pages/prompt.mjs"),"/ai/checker":()=>import("./pages/checker.mjs"),"/ai/documents":()=>import("./pages/documents.mjs"),
   "/knowledge":()=>import("./pages/knowledge.mjs"),"/knowledge/glossary":()=>import("./pages/glossary.mjs"),"/knowledge/sectors":()=>import("./pages/sectors.mjs"),"/knowledge/sectors/:id":()=>import("./pages/sector.mjs"),
-  "/knowledge/videos":()=>import("./pages/videos.mjs"),"/knowledge/video/:id":()=>import("./pages/video.mjs"),"/knowledge/guide/:id":()=>import("./pages/guide.mjs"),"/knowledge/article/:id":()=>import("./pages/article.mjs"),"/knowledge/write":()=>import("./pages/write.mjs"),"/knowledge/write/:id":()=>import("./pages/write.mjs"),
-  "/knowledge/people":()=>import("./pages/people.mjs"),"/knowledge/workshops":()=>import("./pages/workshops.mjs"),"/knowledge/departments":()=>import("./pages/departments.mjs"),"/knowledge/departments/:id":()=>import("./pages/department.mjs"),
+  "/knowledge/videos":()=>import("./pages/videos.mjs"),"/knowledge/video/:id":()=>import("./pages/video.mjs"),"/knowledge/guide/:id":()=>import("./pages/guide.mjs"),"/knowledge/shelf/:id":()=>import("./pages/shelf.mjs"),"/knowledge/sample/:id":()=>import("./pages/sample.mjs"),"/knowledge/article/:id":()=>import("./pages/article.mjs"),"/knowledge/write":()=>import("./pages/write.mjs"),"/knowledge/write/:id":()=>import("./pages/write.mjs"),
+  "/knowledge/people":()=>import("./pages/people.mjs"),"/knowledge/workshops":()=>import("./pages/workshops.mjs"),"/knowledge/workshops/:id":()=>import("./pages/workshop.mjs"),"/knowledge/departments":()=>import("./pages/departments.mjs"),"/knowledge/departments/:id":()=>import("./pages/department.mjs"),
   "/resources":()=>import("./pages/resources.mjs"),"/resources/:id":()=>import("./pages/template.mjs"),"/innovation":()=>import("./pages/innovation.mjs"),"/innovation/:id":()=>import("./pages/idea.mjs"),
   "/progress":()=>import("./pages/progress.mjs"),"/achievements":()=>import("./pages/achievements.mjs"),"/certificate/:id":()=>import("./pages/certificate.mjs"),"/verify/:code":()=>import("./pages/verify.mjs"),"/notes":()=>import("./pages/notes.mjs"),"/search":()=>import("./pages/search.mjs"),
   "/notifications":()=>import("./pages/notifications.mjs"),"/profile":()=>import("./pages/profile.mjs"),"/settings":()=>import("./pages/settings.mjs"),"/help":()=>import("./pages/help.mjs"),
   "/about":()=>import("./pages/about.mjs"),"/company":()=>import("./pages/company.mjs"),"/sources":()=>import("./pages/sources.mjs"),"/privacy":()=>import("./pages/privacy.mjs"),"/terms":()=>import("./pages/terms.mjs"),
   "/team":()=>import("./pages/team.mjs"),"/team/evidence":()=>import("./pages/evidence.mjs"),"/team/assign":()=>import("./pages/assign.mjs"),"/team/person/:id":()=>import("./pages/person.mjs"),
-  "/analytics":()=>import("./pages/analytics.mjs"),"/studio":()=>import("./pages/studio.mjs"),"/studio/:kind/:id":()=>import("./pages/editor.mjs"),"/admin":()=>import("./pages/admin.mjs"),"/admin/:tab":()=>import("./pages/admin.mjs")
+  "/analytics":()=>import("./pages/analytics.mjs"),"/studio/videos":()=>import("./pages/video-register.mjs"),"/mentor":()=>import("./pages/mentor.mjs"),"/mentor/talk/:id":()=>import("./pages/talk.mjs"),"/about/brand":()=>import("./pages/brand-review.mjs"),"/insights":()=>import("./pages/insights.mjs"),"/pilot":()=>import("./pages/pilot.mjs"),"/pilot/:id":()=>import("./pages/pilot.mjs"),"/studio":()=>import("./pages/studio.mjs"),"/studio/approvals":()=>import("./pages/approvals.mjs"),"/studio/:kind/:id":()=>import("./pages/editor.mjs"),"/admin":()=>import("./pages/admin.mjs"),"/admin/:tab":()=>import("./pages/admin.mjs")
 };
 const TABLE=Object.entries(PAGES).map(([pattern,load])=>({pattern,load,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 // Addresses from releases 1 to 3.
@@ -135,7 +137,12 @@ on({
   "click close-menu":(el,event)=>{event.stopPropagation();document.body.classList.remove("nav-open");document.querySelector(".menu-btn")?.focus();},
   "click toggle-sidebar":()=>{state.prefs.sidebar=state.prefs.sidebar==="mini"?"open":"mini";persist();render({keep:true,focus:'[data-action="toggle-sidebar"]'});},
   "click account-menu":el=>{const menu=document.getElementById("account-menu"),open=menu.hidden;menu.innerHTML=accountMenu();menu.hidden=!open;el.setAttribute("aria-expanded",String(open));if(open)menu.querySelector("a,button").focus();},
-  "click language":()=>{state.language=state.language==="ar"?"en":"ar";persist();saveLanguage();return render({keep:true});},
+  "click language":async()=>{
+    state.language=state.language==="ar"?"en":"ar";persist();saveLanguage();await render({keep:true});
+    // Names of colleagues come from the server in the language of the reader.
+    if(signedIn()&&!team.offline)await refreshTeam().then(()=>render({keep:true})).catch(()=>{});
+  },
+  "submit names":async form=>{const names=readNames(form.dataset.prefix);if(!names)return;await saveNames(names);toast(T("Your name is saved.","حُفظ اسمك."));return render({keep:true,focus:"h1"});},
   "click theme":()=>{state.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";persist();return render({keep:true});},
   "click sound":()=>{setDevice({sound:!soundOn()});play("right");toast(soundOn()?T("Sound is on.","الصوت يعمل."):T("Sound is off.","الصوت متوقف."));return render({keep:true});},
   "click close-dialog":()=>closeDialog(),

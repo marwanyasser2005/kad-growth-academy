@@ -2,7 +2,7 @@
 // The text comes from the record. The certificate can be in another language than the page.
 import {esc} from "../core/dom.mjs";
 import {skill,track} from "../core/content.mjs";
-import {dateText,nCourses,nHours,nLessons} from "../core/store.mjs";
+import {dateText,nCourses,nHours,nLessons,gen} from "../core/store.mjs";
 import {CORNER,MARK,RED,markAt} from "./brand.mjs";
 import {hue} from "./hues.mjs";
 import {building,paint,stairs} from "./iso.mjs";
@@ -30,7 +30,7 @@ function seal(cx,cy,R,id){
 const defs=(id,h)=>`<linearGradient id="gold-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8771B"/><stop offset=".28" stop-color="#F2D27A"/><stop offset=".48" stop-color="#FFF3C8"/><stop offset=".68" stop-color="#DDAA3E"/><stop offset="1" stop-color="#8F6212"/></linearGradient><pattern id="grid-${id}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="${h.a}" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="wave-${id}" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13C8 -3 16 -3 24 13S40 29 48 13M0 13C8 29 16 29 24 13S40 -3 48 13M0 13C8 5 16 5 24 13S40 21 48 13" fill="none" stroke="${h.a}" stroke-opacity=".55" stroke-width="1"/></pattern>`;
 // Written words of a certificate in its own language.
 function words(lang){
-  const L=(en,ar)=>lang==="ar"?ar:en,about=minutes=>`${L("about","نحو")} ${nHours(Math.max(1,Math.round(minutes/60)),lang)}`;
+  const L=(en,ar)=>lang==="ar"?ar:en,about=minutes=>`${L("about","نحو")} ${gen(nHours(Math.max(1,Math.round(minutes/60)),lang))}`;
   return {L,about,date:at=>dateText(at||new Date().toISOString(),{day:"numeric",month:"long",year:"numeric"},lang),lessons:n=>nLessons(n,lang),courses:n=>nCourses(n,lang),pick:pair=>pair?.[lang]||pair?.en||""};
 }
 const note=(L,verified)=>verified?L("Issued by the company’s KAD ELEVATE server. An internal certificate, not a professional license or an external accreditation.","صادرة عن خادم KAD ELEVATE في الشركة. شهادة داخلية وليست ترخيصًا مهنيًا أو اعتمادًا خارجيًا.")
@@ -87,14 +87,14 @@ function large(a,o){
     ${T(ix(30),cy+122,pick(c.title),{s:titleS,w:700,rtl})}${T(ix(30),cy+166,line(c),{s:lineS,w:500,fill:SOFT,rtl})}<path d="M${f(x+30)} ${cy+190}h${f(cw-60)}" stroke="${INK}" stroke-opacity=".12" stroke-width="1.5"/>${T(ix(30),cy+224,o.sample?"—":date(c.at),{s:20,w:500,fill:QUIET,rtl})}${T(rtl?x+30:x+cw-30,cy+224,o.sample?"":`${c.score}%`,{s:23,w:800,fill:p.a,a:rtl?"start":"end"})}`;}).join("");
   const facts=[[L("Courses","الكورسات"),courses(n)],[L("Lessons","الدروس"),lessons(a.lessons)],[L("Learning time","ساعات التعلم"),about(a.minutes)],[L("Completed on","تاريخ الإتمام"),o.sample?"—":date(o.at||a.at)]];
   let at=0;const row=facts.map(([label,value])=>{const x=at,s=32;at+=Math.max(measure(value,s,700),measure(label,21,500))+64;return `${t(x,1448,label,{s:21,w:500,fill:QUIET})}${t(x,1490,value,{s,w:700})}`;}).join("");
-  const heading=L("Professional specialization","شهادة تخصص مهني"),lines=balanced(title,86,textW,800),ts=Math.min(...lines.map(x=>fit(x,86,textW,800))),end=o.url?width-126:width,under=note(L,o.verified);
+  const heading=L("Professional specialization","شهادة إتمام التخصص"),lines=balanced(title,86,textW,800),ts=Math.min(...lines.map(x=>fit(x,86,textW,800))),end=o.url?width-126:width,under=note(L,o.verified);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="${FONT}" direction="ltr" role="img" aria-label="${esc(`${heading}: ${title}. ${name}. ${a.courses.map(c=>pick(c.title)).join(L(", ","، "))}`)}"><defs>${defs(id,h)}<linearGradient id="night-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0D28"/><stop offset=".62" stop-color="#1B2060"/><stop offset="1" stop-color="#3D43AB"/></linearGradient><linearGradient id="frame-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9982F"/><stop offset=".25" stop-color="#F0D07C"/><stop offset=".5" stop-color="#C08C24"/><stop offset=".75" stop-color="#E3BC5B"/><stop offset="1" stop-color="#A3741A"/></linearGradient></defs>
   <rect width="${W}" height="${H}" fill="#fff"/><rect y="${BAND}" width="${W}" height="${H-BAND}" fill="url(#grid-${id})"/>
   <svg width="${W}" height="${BAND}" viewBox="0 0 ${W} ${BAND}"><rect width="${W}" height="${BAND}" fill="url(#night-${id})"/><g fill="#fff">${stars}</g>${rosette(x0+dx*(n-1)/2,430,640,14,9,.18,"#E9C766",1.3,.3)}${city}</svg>
   <rect y="${BAND}" width="${W}" height="10" fill="url(#frame-${id})"/><path d="${rtl?`M${W} 0h-190l190 190z`:"M0 0h190L0 190z"}" fill="${RED}"/>
   <rect x="38" y="38" width="${W-76}" height="${H-76}" fill="none" stroke="url(#frame-${id})" stroke-width="4"/><rect x="50" y="50" width="${W-100}" height="${H-100}" fill="none" stroke="url(#frame-${id})" stroke-width="1.5"/>
   ${markAt(rtl?S-204:S,128,204,"#fff")}<path d="M${sx(236)} 128v77" stroke="#fff" stroke-opacity=".4" stroke-width="2"/>${T(sx(264),160,"ELEVATE",{s:30,w:800,a:rtl?"end":"start",ls:3,fill:"#fff"})}${T(sx(264),199,L("Learning academy","أكاديمية التعلم والتطوير"),{s:22,w:500,fill:"#C9CEF5",rtl})}
-  ${t(0,372,heading,{s:fit(heading,76,textW,800),w:800,fill:`url(#gold-${id})`,cls:"cert-gold"})}${T(sx(3),424,rtl?"PROFESSIONAL SPECIALIZATION":"شهادة تخصص مهني",{s:rtl?22:28,w:600,fill:"#C9CEF5",rtl:!rtl,a:"end",ls:rtl?5:0})}
+  ${t(0,372,heading,{s:fit(heading,76,textW,800),w:800,fill:`url(#gold-${id})`,cls:"cert-gold"})}${T(sx(3),424,rtl?"PROFESSIONAL SPECIALIZATION":"شهادة إتمام التخصص",{s:rtl?22:28,w:600,fill:"#C9CEF5",rtl:!rtl,a:"end",ls:rtl?5:0})}
   ${lines.map((x,i)=>t(0,(lines.length>1?536:566)+i*ts*1.28,x,{s:ts,w:800,fill:"#fff"})).join("")}
   ${t(0,884,L("This certificate is presented to","تُمنح هذه الشهادة إلى"),{s:29,fill:SOFT})}${t(0,998,name,{s:fit(name,108,width*.72,800),w:800,o:o.name?1:.35})}
   <path d="M${sx(0)} 1040H${sx(width*.74)}M${sx(width*.74)} 1028v24" stroke="${h.a}" stroke-width="2.5"/><path d="M${sx(0)} 1040h${rtl?-160:160}" stroke="${RED}" stroke-width="7"/>${t(0,1100,L("for completing every course of this specialization and passing their final tests","لإتمام جميع كورسات هذا التخصص المهني واجتياز اختباراتها النهائية"),{s:28,fill:SOFT})}

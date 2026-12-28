@@ -2,6 +2,14 @@
 
 This describes what the software does. It is not a certificate, and nobody outside the project has tested an installed copy yet.
 
+## New after 5.0.1
+
+- Drafts of the knowledge hub never pass `published()` in `backend/lib/reading.mjs`, the one rule for lists, search, workshops and Mentor.
+- Views without names need five people, also when a filter could be subtracted from another view. Looks at the successor view and exports are logged.
+- `KAD_ENVIRONMENT=production` refuses to start without HTTPS, with insecure cookies, or with data inside the program folder.
+- Private data is masked before a request to the AI service, on the server.
+- Self-ratings, notes, reflections and private drafts have no route to a manager.
+
 ## Accounts and sessions
 
 - Passwords need 12 to 128 characters. Common patterns, names and email addresses are refused. They are stored with scrypt (N 32768, r 8, p 1) and a random salt.

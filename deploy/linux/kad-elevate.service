@@ -1,0 +1,31 @@
+# /etc/systemd/system/kad-elevate.service
+# Program: /opt/kad-elevate   Settings: /etc/kad-elevate/production.env   Data: /var/lib/kad-elevate
+[Unit]
+Description=KAD ELEVATE Academy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kad-elevate
+Group=kad-elevate
+WorkingDirectory=/opt/kad-elevate
+EnvironmentFile=/etc/kad-elevate/production.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning backend/server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+StateDirectory=kad-elevate
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

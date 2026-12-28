@@ -1,5 +1,42 @@
 # Changelog
 
+## 5.0.1, second edition · 28 December 2026
+
+The steps 5.1 to 6.0 of the assignment in one release: names in two scripts, approvals, a leadership program for every level, individual plans, a 90-day pilot, a knowledge hub, and KAD Mentor. The owner chose to keep the number 5.0.1. Where this text says 5.0.1 below, it means the first edition of the same day.
+
+### Added
+
+- **A name in Arabic and in English.** Everybody is asked once for both. Greetings, lists, notices and certificates use the spelling of their language.
+- **Approvals.** Lessons, cases, leadership levels, videos, templates and samples go from review to technical review to the approval of KAD, for exactly one version of the text. Only approved content can be required. Everything else stays open and says that it is a proposal.
+- **KAD LEAD.** Ten levels, two units each, with practice, a worksheet, a real application, a four-point review, and follow-ups after 30, 60 and 90 days. Three workshop kits to print.
+- **KAD Case Studies.** Twelve engineering situations with the effects of every decision, one of them across six roles.
+- **Individual development plans** with reasons, dates, a reviewer and a history. The way from learning to habit appears as six stages of a building.
+- **Company view.** Figures without names, small groups hidden, skills that only one person holds, figures of the quality team, and a restricted view for the development of successors.
+- **The 90-day pilot** as a template with targets, samples of real handovers, and a human decision.
+- **Knowledge hub** with twelve shelves and 27 bilingual samples. A workshop can end in an article that somebody else approves.
+- **KAD Mentor.** Eight conversations to rehearse, a check for emails, lessons in four steps, a plan for a coaching talk, the next step with its reasons, and questions with sources. It needs no AI service.
+- **Register of videos** with ratings, reports of broken ones, and who has really watched them.
+- **Running the service:** settings for three kinds of installation, files for Windows and Linux, a restore drill, a status check, log files.
+- A brand review sheet for the decision of KAD about colours and names.
+- Backups show what they hold and can be combined with the present record. Lessons from Personal mode can be kept on the company server as an own statement.
+
+### Changed
+
+- Specialization certificates are called "شهادة إتمام التخصص". Numbers of lessons and tests name their total everywhere.
+- The optional AI service has a monthly budget, a Stop button and one retry at most. Email addresses, phone numbers, long numbers and passwords are taken out on the server before a request.
+- Assignments can hold courses, tracks, specializations, cases and leadership levels, with a start date and a reason.
+
+### Fixed
+
+- White text on the red of the dark theme had a contrast of 4.25. It is 4.69 now.
+- Finished lessons from release 3 count in the points again.
+
+### Upgrading
+
+- The database gets the steps 9 and 10 at the first start, after a complete copy (`kad-elevate.before-v10.sqlite`). A database of 5.0.1 was upgraded without a lost row.
+- **Open assignments stay visible. New required assignments need approved content.** Approve the lessons that you use before you upgrade a running installation.
+- Browser records need nothing. 5.0.1 opens the new records without a loss.
+
 ## 5.0.1 · December 2026
 
 - After the start of the very first lesson, Home no longer says "0 lessons done". It says that the first floor is on its way.

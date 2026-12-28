@@ -18,7 +18,7 @@ export const TOOLS=()=>[
   ["quiz","list-checks",T("Practice questions","أسئلة تدريب"),T("Writes draft questions from your notes. A person must review them.","يكتب مسودة أسئلة من ملاحظاتك، ويجب أن يراجعها شخص."),T("Paste your notes or a topic.","الصق ملاحظاتك أو اكتب موضوعًا.")]
 ];
 // Conversations live in memory only. They are gone when the page is left or reloaded.
-const talks=new Map();let info=null,busy=false,visit=0,current="assistant",context={};
+const talks=new Map();let info=null,halt=null,busy=false,visit=0,current="assistant",context={};
 const talk=()=>talks.get(current)||talks.set(current,[]).get(current);
 const rules=()=>section(T("What may I paste?","ماذا يمكنني أن ألصق؟"),`<div class="rows">${[["circle-check","ok",T("Public","عام"),T("Published texts, general questions, invented examples. Fine in any tool that the company allows.","نصوص منشورة وأسئلة عامة وأمثلة مخترعة. مناسبة لأي أداة تسمح بها الشركة.")],["triangle-alert","warn",T("Internal","داخلي"),T("Procedures, drafts, notes without names. Only in a tool that the company approved.","إجراءات ومسودات وملاحظات دون أسماء. فقط في أداة معتمدة من الشركة.")],["lock","danger",T("Confidential","سري"),T("Client names, prices, drawings, contracts, personal data. Only with an approved tool and clear permission. If unsure, do not paste.","أسماء العملاء والأسعار والرسومات والعقود والبيانات الشخصية. فقط بأداة معتمدة وإذن واضح. وإذا شككت فلا تلصق.")]].map(([i,t,a,b])=>`<div class="row lead"><span class="row-mark" style="color:var(--${t});background:var(--${t}-soft)">${icon(i,"s")}</span><div class="row-main"><span class="row-title">${a}</span><span class="row-text">${b}</span></div></div>`).join("")}</div>`);
 export const page={
@@ -38,13 +38,13 @@ export const page={
     <div class="chips" role="group" aria-label="${T("Tools","الأدوات")}">${TOOLS().filter(([x])=>status.tools.includes(x)).map(([x,,t])=>`<a class="chip" href="#/ai?tool=${x}"${x===id?' aria-current="page"':""}>${t}</a>`).join("")}</div>
     <section class="stack"><h2>${title}</h2><p class="soft">${text}${sim?` <b>${esc(tr(sim.title))}</b>`:""}</p>
     ${id==="coach"?field({id:"ai-lesson",label:T("Lesson","الدرس"),control:select({id:"ai-lesson",value:lesson?.id||"",options:[["",T("No lesson, general question","دون درس، سؤال عام")],...catalog.lessons.map(l=>[l.id,esc(tr(l.title))])],attrs:'data-change="ai-lesson"'})}):""}
-    <div class="talk" id="talk" aria-live="polite">${list.map(messageMarkup).join("")}${busy?`<p class="soft" role="status">${T("Writing…","جارٍ الكتابة…")}</p>`:""}</div>
+    <div class="talk" id="talk" aria-live="polite">${list.map(messageMarkup).join("")}${busy?`<p class="soft" role="status">${T("Writing…","جارٍ الكتابة…")} ${button(T("Stop","إيقاف"),{action:"ai-stop",small:true,variant:"quiet",icon:"x"})}</p>`:""}</div>
     <form class="stack" data-form="ai-send">${field({id:"ai-text",label:list.length?T("Your next message","رسالتك التالية"):hint,control:textarea({id:"ai-text",value:state.drafts[`ai:${id}`]||"",rows:list.length?4:8,max:12000,attrs:'data-input="ai-draft"'})})}<div class="actions">${button(T("Send","إرسال"),{type:"submit",variant:"primary",icon:"send",attrs:busy||left<=0?"disabled":""})}${list.length?button(T("New conversation","محادثة جديدة"),{action:"ai-reset",variant:"quiet"}):""}<span class="count">${T(`${number(Math.max(0,left))} of ${number(status.limit)} requests left today`,`المتبقي اليوم ${number(Math.max(0,left))} من ${number(status.limit)} طلبًا`)}</span></div></form></section></div>
     <aside class="stack l"><section class="card stack"><h2 style="font-size:var(--t-card)">${T("Where your text goes","إلى أين يذهب نصك")}</h2><p class="small soft">${T(`Your message is sent to ${esc(status.label)}, which your company connected. The academy stores only the time, the tool and the size of the request, not the text. This conversation disappears when you leave the page.`,`تُرسل رسالتك إلى ${esc(status.label)} الذي ربطته شركتك. وتحفظ الأكاديمية وقت الطلب والأداة والحجم فقط وليس النص. وتختفي هذه المحادثة عند مغادرة الصفحة.`)}</p>${status.notice?`<p class="small">${esc(tr(status.notice))}</p>`:""}</section>
     <section class="card stack"><h2 style="font-size:var(--t-card)">${T("AI must not decide","ما لا يقرره الذكاء الاصطناعي")}</h2><p class="small soft">${T("Calculations, code compliance, structural safety, approvals, contracts and decisions about people always need a responsible person.","الحسابات والمطابقة للأكواد والسلامة الإنشائية والاعتمادات والعقود وقرارات الأشخاص تحتاج دائمًا إلى شخص مسؤول.")}</p></section></aside></div>
     <div class="stack l" style="margin-block-start:var(--s8)">${rules()}</div></div></div>`;
   },
-  leave(){visit++;talks.clear();busy=false;}
+  leave(){visit++;halt?.abort();talks.clear();busy=false;}
 };
 const messageMarkup=(m,i)=>m.role==="user"?`<div class="msg me"><p class="pre">${esc(m.text)}</p></div>`:`<div class="msg ai"><span class="who">${icon("sparkles","s")} ${T("AI answer. Check it before you use it.","إجابة ذكاء اصطناعي. راجعها قبل استخدامها.")}</span><div class="rich" dir="auto">${richText(m.text)}</div><div class="actions">${button(T("Copy","نسخ"),{action:"ai-copy",small:true,variant:"quiet",icon:"copy",attrs:`data-value="${i}"`})}${button(T("Report a problem","أبلغ عن مشكلة"),{action:"ai-report",small:true,variant:"quiet",icon:"flag",attrs:`data-value="${i}"`})}</div></div>`;
 // A last look at the text before it leaves the browser.
@@ -53,17 +53,18 @@ export async function confirmRisks(text){
   return confirmDialog({title:T("Check your text first","راجع نصك أولًا"),text:`${T("It seems to contain","يبدو أنه يحتوي على")} ${risks.map(r=>`${esc(tr(r.title))} (<bdi>${esc(r.sample)}</bdi>)`).join(T(", ","، "))}. ${T("Send it only if this is allowed for the connected service.","أرسله فقط إذا كان ذلك مسموحًا للخدمة المتصلة.")}`,confirm:T("Send anyway","إرسال على أي حال"),cancel:T("Edit text","عدّل النص"),danger:true});
 }
 export function aiError(error){
-  const text={AI_LIMIT:T("You have used today’s requests. They are renewed tomorrow.","استخدمت طلبات اليوم، وتتجدد غدًا."),AI_BUSY:T("The AI service is busy. Wait a moment and try again. Your text is still here.","خدمة الذكاء الاصطناعي مشغولة. انتظر قليلًا وحاول مرة أخرى. نصك ما زال هنا."),AI_TIMEOUT:T("The AI service took too long. Your text is still here.","استغرقت الخدمة وقتًا طويلًا. نصك ما زال هنا."),AI_REFUSED:T("The service did not answer this request. Rephrase it or do this task without AI.","لم تُجب الخدمة عن هذا الطلب. أعد صياغته أو نفّذ المهمة دون ذكاء اصطناعي."),AI_OFF:T("The AI service is switched off.","خدمة الذكاء الاصطناعي متوقفة.")}[error.code];
+  const text={AI_LIMIT:T("You have used today’s requests. They are renewed tomorrow.","استخدمت طلبات اليوم، وتتجدد غدًا."),AI_BUDGET:T("The company has used its AI budget for this month. Everything else keeps working.","استُهلكت ميزانية الشركة للذكاء الاصطناعي هذا الشهر. وكل ما عدا ذلك يعمل."),AI_BUSY:T("The AI service is busy. Wait a moment and try again. Your text is still here.","خدمة الذكاء الاصطناعي مشغولة. انتظر قليلًا وحاول مرة أخرى. نصك ما زال هنا."),AI_TIMEOUT:T("The AI service took too long. Your text is still here.","استغرقت الخدمة وقتًا طويلًا. نصك ما زال هنا."),AI_REFUSED:T("The service did not answer this request. Rephrase it or do this task without AI.","لم تُجب الخدمة عن هذا الطلب. أعد صياغته أو نفّذ المهمة دون ذكاء اصطناعي."),AI_OFF:T("The AI service is switched off.","خدمة الذكاء الاصطناعي متوقفة.")}[error.code];
   toast(text||(error.code==="OFFLINE"?T("No connection. Your text is still here.","لا يوجد اتصال. نصك ما زال هنا."):T("The AI service could not answer. Your text is still here.","تعذر الحصول على إجابة. نصك ما زال هنا.")));
 }
 on({
+  "click ai-stop":()=>halt?.abort(),
   "input ai-draft":el=>{state.drafts[`ai:${current}`]=el.value.slice(0,12000);},
   "change ai-lesson":el=>{context.lesson=el.value;},
   "submit ai-send":async()=>{
     const box=document.getElementById("ai-text"),text=box.value.trim();if(!text||busy)return;if(!await confirmRisks(text))return;
-    const list=talk();list.push({role:"user",text});busy=true;const here=visit;await refresh({fields:false});
-    try{const r=await request("POST",`/ai/${current}`,{language:state.language,messages:list,lesson:context.lesson,simulation:context.sim});list.push({role:"assistant",text:r.text});info.used=r.used;delete state.drafts[`ai:${current}`];persist();}
-    catch(error){list.pop();state.drafts[`ai:${current}`]=text;aiError(error);}
+    const list=talk();list.push({role:"user",text});busy=true;halt=new AbortController();const here=visit;await refresh({fields:false});
+    try{const r=await request("POST",`/ai/${current}`,{language:state.language,messages:list,lesson:context.lesson,simulation:context.sim},{signal:halt.signal});if(r.masked)toast(T("An address, number or password was taken out before sending.","حُذف عنوان أو رقم أو كلمة مرور قبل الإرسال."));list.push({role:"assistant",text:r.text});info.used=r.used;delete state.drafts[`ai:${current}`];persist();}
+    catch(error){list.pop();state.drafts[`ai:${current}`]=text;if(error.code==="STOPPED")toast(T("Stopped. Your text is still here.","توقف. نصك ما زال هنا."));else aiError(error);}
     finally{if(here===visit)busy=false;}
     // The answer may arrive when the person is already on another page. That page stays as it is.
     if(here!==visit)return;return refresh({fields:false,focus:"#ai-text"});

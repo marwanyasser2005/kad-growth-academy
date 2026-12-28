@@ -32,3 +32,6 @@ export const integer=(value,min,max,fallback=min)=>{const n=Math.round(Number(va
 export const strings=(value,max=100,length=200)=>[...new Set((Array.isArray(value)?value:[]).filter(x=>typeof x==="string").map(x=>clean(x,length)).filter(Boolean))].slice(0,max);
 export const pair=(value,max=4000)=>({en:clean(value?.en,max),ar:clean(value?.ar,max)});
 export const parse=(json,fallback)=>{try{return JSON.parse(json);}catch{return fallback;}};
+// Runs work that should stop when the person closes the page or presses Stop. The connection stays open between requests,
+// so the listener goes as soon as the work is over.
+export async function whileOpen(req,work){const gone=new AbortController(),end=()=>gone.abort();req.socket.once("close",end);try{return await work(gone.signal);}finally{req.socket.off("close",end);}}
