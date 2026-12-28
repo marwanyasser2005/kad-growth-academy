@@ -25,7 +25,8 @@ test("optional lessons count on the certificate only when they are done",()=>{
 test("a specialization is ready when all its courses are, and never before",()=>{
   for(const spec of catalog.specializations){
     const tests=Object.fromEntries(spec.courses.map((c,i)=>[`final:${c}`,passed(80+i*4)])),ids=spec.courses.flatMap(required);setState({unitProgress:progress(ids.slice(1)),tests});assert.equal(award(`spec.${spec.id}`).ready,false,spec.id);
-    setState({unitProgress:progress(ids)});const a=award(`spec.${spec.id}`);assert.equal(a.ready,true,spec.id);assert.equal(a.courses.length,spec.courses.length);assert.equal(a.lessons,ids.length);assert.equal(a.score,Math.round(spec.courses.reduce((n,c,i)=>n+80+i*4,0)/spec.courses.length));
+    setState({unitProgress:progress(ids),tests:{}});assert.equal(award(`spec.${spec.id}`).percent,99,"the last percent waits for the final tests");
+    setState({unitProgress:progress(ids),tests});const a=award(`spec.${spec.id}`);assert.equal(a.ready,true,spec.id);assert.equal(a.percent,100,"optional lessons do not hold it back");assert.equal(a.courses.length,spec.courses.length);assert.equal(a.lessons,ids.length);assert.equal(a.score,Math.round(spec.courses.reduce((n,c,i)=>n+80+i*4,0)/spec.courses.length));
   }
   assert.equal(award("spec.nothing"),null);assert.equal(award("track.nothing"),null);assert.equal(award("nothing"),null);
 });

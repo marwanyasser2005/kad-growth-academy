@@ -1,11 +1,12 @@
 // Picture cards: courses, lessons, videos and specializations. The drawing carries the colour of the course.
 import {cls,esc} from "../core/dom.mjs";
 import {academy,academyLessons,catalog,lessonCard,moduleOf} from "../core/content.mjs";
-import {T,academyRecordReady,academyState,isDone,isStarted,nCourses,nLessons,nMinutes,nTime,number,outOf,tr} from "../core/store.mjs";
+import {T,academyRecordReady,academyState,groupPercent,isDone,isStarted,nCourses,nLessons,nMinutes,nTime,number,outOf,tr} from "../core/store.mjs";
 import {bar,tag} from "./components.mjs";
 import {SPRITE,icon} from "./icons.mjs";
 import {hue,hueStyle} from "./hues.mjs";
 import {buildingSvg,plates,stairsSvg,town} from "./iso.mjs";
+import {hasVideo} from "./videos.mjs";
 
 // How far a course is, seen as a building: lessons first, and the roof waits for the final test.
 export const heightOf=a=>{const s=academyState(a);return academyRecordReady(a)?1:Math.min(.99,s.percent/100);};
@@ -26,7 +27,7 @@ export function trackCard(t){
 export const lessonArt=(lesson,extra="")=>plates(lesson.academy,lesson.icon||academy(lesson.academy)?.icon||"book-open",SPRITE,{cls:extra});
 export function lessonTile(id,{note="",number:n=""}={}){
   const l=lessonCard(id);if(!l)return "";const done=isDone(id),m=moduleOf(l);
-  return `<article class="lcard hue" style="${hueStyle(l.academy)}"><div class="lcard-art">${lessonArt(l)}${n===""?"":`<span class="lcard-n">${number(n)}</span>`}${done?`<span class="lcard-done">${icon("check")}</span>`:l.video?`<span class="lcard-video">${icon("clapperboard")}<span class="sr">${T("With a video","معه فيديو")}</span></span>`:""}</div>
+  return `<article class="lcard hue" style="${hueStyle(l.academy)}"><div class="lcard-art">${lessonArt(l)}${n===""?"":`<span class="lcard-n">${number(n)}</span>`}${done?`<span class="lcard-done">${icon("check")}</span>`:hasVideo(l)?`<span class="lcard-video">${icon("clapperboard")}<span class="sr">${T("With a video","معه فيديو")}</span></span>`:""}</div>
   <div class="lcard-body"><span class="lcard-kicker">${esc(tr(m?.academy.title)||"")}</span><h3><a class="cover-link" href="#/lesson/${id}">${esc(tr(l.title))}</a></h3>${note?`<p>${note}</p>`:""}<span class="meta"><span>${icon("clock")}${nMinutes(l.minutes)}</span>${done?`<span class="ok-text">${T("Completed","مكتمل")}</span>`:isStarted(id)?`<span class="a-text">${T("In progress","قيد التقدم")}</span>`:""}</span></div></article>`;
 }
 // Covers are drawn here. Nothing is loaded from YouTube before somebody presses Play.
@@ -35,7 +36,7 @@ export function videoCard({path,title,source,language,minutes=0,hueId="soft",sym
 }
 export function specState(s){
   const courses=s.courses.map(academy).filter(Boolean),states=courses.map(a=>({a,...academyState(a),ready:academyRecordReady(a)})),lessons=states.reduce((n,x)=>n+x.lessons,0),done=states.reduce((n,x)=>n+x.done,0);
-  return {courses:states,lessons,done,minutes:courses.flatMap(academyLessons).reduce((n,l)=>n+l.minutes,0),finished:states.filter(x=>x.ready).length,ready:states.length>0&&states.every(x=>x.ready),percent:lessons?Math.round(done/lessons*100):0};
+  return {courses:states,lessons,done,minutes:courses.flatMap(academyLessons).reduce((n,l)=>n+l.minutes,0),finished:states.filter(x=>x.ready).length,ready:states.length>0&&states.every(x=>x.ready),percent:groupPercent(courses)};
 }
 export const specTown=(s,{links=false,mode="night",u=20}={})=>town(s.courses.map(academy).filter(Boolean).map(a=>({id:a.id,title:esc(tr(a.title)),progress:heightOf(a),...(links?{path:`/academies/${a.id}`,note:esc(tr(a.title))}:{})})),{columns:s.courses.length,mode,u});
 export function specCard(s,{badge="",big=false}={}){

@@ -3,7 +3,7 @@
 // Names: "soft" is a course, "track.lead" a track, "spec.team-leadership" a specialization, "leadership" the video library.
 import {canIssueRecord,checksumString} from "./engine.mjs";
 import {academy,academyLessons,catalog,details,lessonCard,specialization,track} from "./content.mjs";
-import {academyRecordReady,academyState,isDone,persist,progressOf,requiredModules,state,testOf} from "./store.mjs";
+import {academyRecordReady,academyState,groupPercent,isDone,persist,progressOf,requiredModules,state,testOf} from "./store.mjs";
 
 const latest=list=>list.filter(Boolean).sort().at(-1)||"",finished=id=>progressOf(id).completedAt||progressOf(id).attempts?.at(-1)?.at||"";
 const minutesOf=ids=>ids.reduce((sum,id)=>sum+(lessonCard(id)?.minutes||0),0),mean=list=>list.length?Math.round(list.reduce((a,b)=>a+b,0)/list.length):0;
@@ -27,7 +27,7 @@ function trackAward(t){
 function specAward(s){
   const courses=s.courses.map(academy).filter(Boolean).map(courseAward);
   return {ref:`spec.${s.id}`,kind:"spec",id:s.id,path:`/specializations/${s.id}`,hue:s.hue,code:s.id.split("-").map(w=>w[0]).join("").toUpperCase(),icon:s.icon,title:s.title,courses,lessons:courses.reduce((n,c)=>n+c.lessons,0),minutes:courses.reduce((n,c)=>n+c.minutes,0),score:mean(courses.map(c=>c.score)),ready:courses.length>0&&courses.every(c=>c.ready),
-    percent:mean(courses.map(c=>c.percent)),done:courses.filter(c=>c.ready).length,total:courses.length,at:latest(courses.map(c=>c.at)),skills:mainSkills(s.courses.map(academy).filter(Boolean).flatMap(required),4)};
+    percent:groupPercent(s.courses.map(academy).filter(Boolean)),done:courses.filter(c=>c.ready).length,total:courses.length,at:latest(courses.map(c=>c.at)),skills:mainSkills(s.courses.map(academy).filter(Boolean).flatMap(required),4)};
 }
 // The certificate of releases 1 to 3: twenty video lessons, nine written cases and the leadership challenge.
 export const foundationReady=()=>Boolean(details)&&canIssueRecord(details.videos.lessons,details.cases,state);

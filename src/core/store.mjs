@@ -170,6 +170,11 @@ export function academyState(a){
 // An academy record needs every required module and the final test. Modules named "advanced" are optional.
 export const requiredModules=a=>a.modules.filter(m=>m.id!=="advanced");
 export function academyRecordReady(a){return requiredModules(a).every(m=>m.lessons.every(isDone))&&testPassed("final",a.id);}
+// The way to the certificate of several courses: required lessons only, and the last percent waits for the final tests.
+export function groupPercent(courses){
+  const must=courses.flatMap(requiredModules).flatMap(m=>m.lessons),done=must.filter(isDone).length;
+  return courses.length&&courses.every(academyRecordReady)?100:Math.min(99,must.length?Math.round(done/must.length*100):0);
+}
 
 // ---- Activity: points and minutes are added up per day and only on this record ----
 export const POINTS={read:5,lesson:15,application:10,module:30,final:60,review:8,simulation:12,activity:4,base:10,idea:10};

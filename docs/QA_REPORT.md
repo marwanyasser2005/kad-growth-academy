@@ -36,7 +36,7 @@
 |---|---|---|
 | `npm run check` | ناجح | صحة الكود والاستيراد وأسماء الأوامر، وكل المحتوى، وخلو مثال الإعدادات من أي مفتاح |
 | `npm test` | 220 من 220 | كل ما كان في 4.0، ومعه شروط الشهادات والتخصصات، والمستويات، وكلمة اليوم، ورمز QR، وملفات PDF وPNG، والفيديوهات |
-| `npm run test:e2e` | 60 من 60 | 33 سيناريو للوضع الشخصي، و12 لوضع الفريق، و15 فحصًا شاملًا للصفحات |
+| `npm run test:e2e` | 61 من 61 | 34 سيناريو للوضع الشخصي، و12 لوضع الفريق، و15 فحصًا شاملًا للصفحات |
 | قواعد الوصولية الآلية (axe-core، WCAG 2.2 حتى AA) | لا مخالفات | 69 صفحة شخصية في 4 تركيبات من اللغة والمظهر والمقاس، و39 صفحة لوضع الفريق |
 | التمرير الأفقي | لا يوجد | 69 صفحة على 11 عرضًا من 320 إلى 1920 بكسل باللغتين، و160 درسًا على 4 مقاسات |
 | الفيديوهات على يوتيوب | 136 من 136 | العنوان والناشر وإتاحة العرض من خدمة oEmbed، والمدة من نتائج البحث |
@@ -66,6 +66,8 @@
 
 | المشكلة | الأثر | كيف تم التحقق |
 |---|---|---|
+| القفز في العرض مباشرة إلى الأسئلة كان يسجل الدرس «مقروءًا» | شهادة لا تعبّر عن تعلم فعلي | اختبار متصفح. القراءة تُحسب الآن بعد كل شاشات الشرح |
+| الشرح الصوتي يعيد قراءة السؤال كله بعد الاختيار | تجربة مزعجة | اختبار متصفح. يقرأ التعليق فقط ثم يكمل وحده |
 | صفحتان تستخدمان اسم الأمر نفسه لزر الفيديو | الزر يتوقف في صفحة الدرس بعد زيارة العرض التفاعلي | قاعدة جديدة في `npm run check` واختبار متصفح يتنقل بين الصفحتين |
 | ملف الأيقونات يُطلب من جديد مع كل صفحة على الموقع المنشور | طلب زائد في كل صفحة | اختبار خادم، وقاعدة تخزين في ملفات الاستضافة |
 | الكتابة في بحث الفيديوهات 216 مللي ثانية لكل حرف على معالج بطيء | كتابة متقطعة | 88 مللي ثانية بعد تأجيل رسم ما هو خارج الشاشة |
@@ -106,4 +108,4 @@
 
 ---
 
-**In English.** Release 5.0 keeps the curriculum and changes how it is learned: a player with short screens and a voice, 136 videos, a colour and a building for every course, and certificates for tracks, courses and seven specializations. It passes 220 unit and API tests, 60 browser scenarios and the automatic WCAG 2.2 AA rules in both languages and themes. Lighthouse on a simulated phone: 98, LCP 2.3 s. Title, publisher and length of all videos were looked up, but nobody has watched them in full for KAD, and the spoken explanation was tested as captions only, because the test browser has no voices. It is ready for a limited pilot, not for a company-wide launch.
+**In English.** Release 5.0 keeps the curriculum and changes how it is learned: a player with short screens and a voice, 136 videos, a colour and a building for every course, and certificates for tracks, courses and seven specializations. It passes 220 unit and API tests, 61 browser scenarios and the automatic WCAG 2.2 AA rules in both languages and themes. Lighthouse on a simulated phone: 98, LCP 2.3 s. Title, publisher and length of all videos were looked up, but nobody has watched them in full for KAD, and the spoken explanation was tested as captions only, because the test browser has no voices. It is ready for a limited pilot, not for a company-wide launch.

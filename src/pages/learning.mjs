@@ -1,6 +1,7 @@
 import {esc,today} from "../core/dom.mjs";
 import {catalog,lessonCard} from "../core/content.mjs";
 import {T,academyState,dateText,isDone,isStarted,nDays,nLessons,number,passMark,recommendations,reviewsDue,state,teamFacts,tr} from "../core/store.mjs";
+import {hueStyle} from "../ui/hues.mjs";
 import {icon} from "../ui/icons.mjs";
 import {bar,empty,linkButton,pageHead,row,rows,section,tabs,tag} from "../ui/components.mjs";
 import {itemRow,kindTag,lessonRow,reasonText,recentItems} from "../ui/learning.mjs";
@@ -23,7 +24,7 @@ export const page={
       ${due.length?section(T("Review checks that are due","اختبارات مراجعة مستحقة"),rows(due.slice(0,6).map(r=>row({path:`/test/review/${r.lesson}.${r.days}`,title:esc(tr(lessonCard(r.lesson).title)),text:T(`${number(r.days)}-day check, three questions`,`مراجعة بعد ${nDays(r.days)}، ثلاثة أسئلة`),mark:icon("history","s"),end:icon("chevron-right","s")}))),{text:T("Remembering after a gap makes knowledge last.","التذكر بعد فترة يثبت المعرفة.")}):""}
       ${section(open.length?T("Suggested next","المقترح بعد ذلك"):T("Suggested for you","مقترح لك"),rows(rec.map(i=>lessonRow(i.lesson.id,{showAcademy:true,reason:reasonText(i.reasons)}))),{actions:linkButton("/academies",T("Browse all lessons","تصفح كل الدروس"),{small:true})})}
       ${recentItems().length?section(T("Recently opened","فتحته مؤخرًا"),rows(recentItems(6).map(r=>itemRow(r)))):""}
-      ${section(T("All courses","كل الكورسات"),rows(catalog.academies.map(a=>{const s=academyState(a);return row({path:`/academies/${a.id}`,title:esc(tr(a.title)),text:s.done?bar(s.percent,tr(a.title)):`<span class="tiny muted">${nLessons(s.lessons)}</span>`,mark:esc(a.code),end:s.done?`<span class="num">${number(s.percent)}%</span>`:icon("chevron-right","s")});})))}`;
+      ${section(T("All courses","كل الكورسات"),rows(catalog.academies.map(a=>{const s=academyState(a);return row({path:`/academies/${a.id}`,title:esc(tr(a.title)),text:s.done?bar(s.percent,tr(a.title)):`<span class="tiny muted">${nLessons(s.lessons)}</span>`,mark:icon(a.icon,"s"),hue:hueStyle(a.id),end:s.done?`<span class="num">${number(s.percent)}%</span>`:icon("chevron-right","s")});})))}`;
     }
     return `<div class="page">${pageHead(T("My learning","تعلمي"),T("Everything you started, saved, finished or still have to do.","كل ما بدأته أو حفظته أو أنهيته أو ما زال عليك."))}<div>${tabs(TABS(),current,T("My learning","تعلمي"))}<div class="stack l">${body}</div></div></div>`;
   }

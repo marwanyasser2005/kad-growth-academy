@@ -20,6 +20,7 @@ export function allVideos(){
   const clips=details.clips.map(c=>({kind:"clip",id:c.id,path:`/knowledge/video/${c.id}`,title:esc(tr(c.title)),text:`${c.title.en} ${c.title.ar} ${c.source.en} ${c.source.ar}`,source:publisher(c.source),language:c.language,minutes:c.minutes,hueId:c.course,symbol:lessonCard(c.lessons[0])?.icon||"clapperboard",course:c.course,lessons:c.lessons,done:clipSeen(c.id)}));
   return mine([...clips,...library]);
 }
+export const hasVideo=l=>Boolean(l.video||details?.clips.some(c=>c.lessons.includes(l.id)));
 // The videos of one lesson: the one that its text names, and the clips that belong to it.
 export function lessonVideos(l){
   const known=l.video&&details.videos.lessons.find(v=>v.youtubeId===l.video.youtubeId);

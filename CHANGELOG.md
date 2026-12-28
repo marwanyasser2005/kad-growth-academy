@@ -28,6 +28,7 @@ The same curriculum, but easier, livelier and more rewarding: lessons play as sh
 ### Fixed
 
 - The icon file was requested again on every page of the published site. It is now cached like scripts and fonts.
+- A jump over the explanation to the questions does not count as reading a lesson.
 - Two pages could use the same name for a button, so that the button of one page stopped working after a visit to the other. The checks now report this.
 
 ### Upgrading
