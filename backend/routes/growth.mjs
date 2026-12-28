@@ -1,8 +1,8 @@
-// Onboarding, mentoring, workshops, records and external certificates.
+// Onboarding, mentoring, records and external certificates.
 import {bothNames,personName} from "../lib/language.mjs";
 import {randomInt} from "node:crypto";
 import {id,now} from "../db.mjs";
-import {clean,dateOnly,httpsLink,integer,moment,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
+import {clean,dateOnly,httpsLink,moment,notFound,oneOf,parse,reject,text} from "../lib/http.mjs";
 
 export default function growth({one,all,run,transaction,audit,library,settings,delivery,notify,scoped,requirePerson,nameOf}){
   const journeys=new Map(library.base.journeys.map(j=>[j.id,j])),taskOf=(o,taskId)=>journeys.get(o.journey)?.phases.flatMap(p=>p.tasks).find(t=>t.id===taskId);
@@ -15,9 +15,6 @@ export default function growth({one,all,run,transaction,audit,library,settings,d
   }
   const MAY={self:["self","mentor"],mentor:["mentor"],manager:["manager","company","mentor"]};
   const mentorship=(session,key)=>{const m=one("SELECT * FROM mentorships WHERE id=?",key);if(!m||![m.mentee_id,m.mentor_id].includes(session.userId))notFound();return m;};
-  const workshopView=(w,userId)=>({id:w.id,title:w.title,description:w.description,speaker:w.speaker,place:w.place,at:w.at,minutes:w.minutes,seats:w.seats,lesson:w.lesson,recording:w.recording,cancelled:Boolean(w.cancelled),taken:one("SELECT COUNT(*) n FROM workshop_registrations WHERE workshop_id=?",w.id).n,mine:(r=>r?(r.attended?"attended":"registered"):"")(one("SELECT attended FROM workshop_registrations WHERE workshop_id=? AND user_id=?",w.id,userId))});
-  const workshop=key=>one("SELECT * FROM workshops WHERE id=?",key)||notFound();
-  function workshopFields(data){return [text(data.title,{min:4,max:160,en:"The title",ar:"العنوان"}),text(data.description,{min:10,max:3000,en:"The description",ar:"الوصف"}),clean(data.speaker,120),clean(data.place,300),moment(data.at),integer(data.minutes,15,480,60),integer(data.seats,0,500,0),library.has(data.lesson)?data.lesson:""];}
   // Easy to read on paper: no 0/O, 1/I/L.
   const code=()=>`KAD-${Array.from({length:3},()=>Array.from({length:4},()=>"23456789ABCDEFGHJKMNPQRSTUVWXYZ"[randomInt(31)]).join("")).join("-")}`;
   function academyDone(userId,academy){
@@ -71,23 +68,6 @@ export default function growth({one,all,run,transaction,audit,library,settings,d
     },null,{feature:"mentoring"}],
     ["POST","/api/mentoring/:id/sessions",({session,params,data})=>{const m=mentorship(session,params.id);if(m.status!=="active")reject(409,"INVALID_STATUS","The mentoring is not active","الإرشاد غير نشط");const at=moment(data.at),topic=text(data.topic,{min:4,max:200,en:"The topic",ar:"الموضوع"});run("INSERT INTO mentor_sessions(id,mentorship_id,at,topic,created_at) VALUES(?,?,?,?,?)",id("meeting"),m.id,at,topic,now());run("UPDATE mentorships SET updated_at=? WHERE id=?",now(),m.id);notify(m.mentor_id===session.userId?m.mentee_id:m.mentor_id,"mentoring","A mentoring meeting was planned","خُطط لقاء إرشاد",{bodyEn:topic,bodyAr:topic,link:"/mentoring"});return {status:201,body:{ok:true}};},null,{feature:"mentoring"}],
     ["PUT","/api/mentoring/:id/sessions/:session",({session,params,data})=>{const m=mentorship(session,params.id);if(!run("UPDATE mentor_sessions SET notes=? WHERE id=? AND mentorship_id=?",clean(data.notes,4000),params.session,m.id).changes)notFound();return {body:{ok:true}};},null,{feature:"mentoring"}],
-    // ---- Workshops ----
-    ["GET","/api/workshops",({session})=>({body:{manage:session.can("workshops"),items:all("SELECT * FROM workshops ORDER BY at DESC LIMIT 100").sort((a,b)=>a.at.localeCompare(b.at)).map(w=>workshopView(w,session.userId))}}),null,{feature:"workshops"}],
-    ["POST","/api/workshops",({session,data})=>{const f=workshopFields(data),key=id("workshop"),at=now();run("INSERT INTO workshops(id,title,description,speaker,place,at,minutes,seats,lesson,created_by,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",key,...f,session.userId,at,at);audit(session.userId,"workshop_created","workshop",key);delivery.announce(`New workshop: ${f[0]}`,`ورشة جديدة: ${f[0]}`,"/knowledge/workshops");return {status:201,body:{id:key}};},"workshops",{feature:"workshops"}],
-    ["PUT","/api/workshops/:id",({session,params,data})=>{const w=workshop(params.id),f=workshopFields(data);run("UPDATE workshops SET title=?,description=?,speaker=?,place=?,at=?,minutes=?,seats=?,lesson=?,updated_at=? WHERE id=?",...f,now(),w.id);if(f[4]!==w.at)for(const r of all("SELECT user_id FROM workshop_registrations WHERE workshop_id=?",w.id))notify(r.user_id,"workshop","A workshop has a new time","تغيّر موعد ورشة",{bodyEn:f[0],bodyAr:f[0],link:"/knowledge/workshops"});audit(session.userId,"workshop_updated","workshop",w.id);return {body:{ok:true}};},"workshops",{feature:"workshops"}],
-    ["POST","/api/workshops/:id/cancel",({session,params})=>{const w=workshop(params.id);run("UPDATE workshops SET cancelled=1,updated_at=? WHERE id=?",now(),w.id);for(const r of all("SELECT user_id FROM workshop_registrations WHERE workshop_id=?",w.id))notify(r.user_id,"workshop","A workshop was cancelled","أُلغيت ورشة",{bodyEn:w.title,bodyAr:w.title,link:"/knowledge/workshops"});audit(session.userId,"workshop_cancelled","workshop",w.id);return {body:{ok:true}};},"workshops",{feature:"workshops"}],
-    ["PUT","/api/workshops/:id/recording",({session,params,data})=>{
-      const w=workshop(params.id),recording=httpsLink(data.recording);if(w.at>now()||w.cancelled)reject(409,"INVALID_STATUS","A recording can be added after the workshop","يمكن إضافة التسجيل بعد انتهاء الورشة");
-      run("UPDATE workshops SET recording=?,updated_at=? WHERE id=?",recording,now(),w.id);if(recording&&!w.recording)for(const r of all("SELECT user_id FROM workshop_registrations WHERE workshop_id=?",w.id))notify(r.user_id,"workshop","The recording of a workshop is ready","تسجيل إحدى الورش جاهز",{bodyEn:w.title,bodyAr:w.title,link:"/knowledge/workshops"});
-      audit(session.userId,"workshop_updated","workshop",w.id);return {body:{ok:true}};
-    },"workshops",{feature:"workshops"}],
-    ["POST","/api/workshops/:id/registration",({session,params})=>transaction(()=>{
-      const w=workshop(params.id);if(w.cancelled||w.at<now())reject(409,"CLOSED","Registration is closed","التسجيل مغلق");const taken=one("SELECT COUNT(*) n FROM workshop_registrations WHERE workshop_id=?",w.id).n;
-      if(w.seats&&taken>=w.seats&&!one("SELECT 1 ok FROM workshop_registrations WHERE workshop_id=? AND user_id=?",w.id,session.userId))reject(409,"FULL","All seats are taken","اكتمل العدد");run("INSERT OR IGNORE INTO workshop_registrations(workshop_id,user_id,created_at) VALUES(?,?,?)",w.id,session.userId,now());return {status:201,body:{ok:true}};
-    }),null,{feature:"workshops"}],
-    ["DELETE","/api/workshops/:id/registration",({session,params})=>{run("DELETE FROM workshop_registrations WHERE workshop_id=? AND user_id=? AND attended=0",workshop(params.id).id,session.userId);return {body:{ok:true}};},null,{feature:"workshops"}],
-    ["GET","/api/workshops/:id/registrations",({params})=>({body:{items:all("SELECT u.id,shown_name(u.name,u.name_ar,u.name_en) name,r.attended FROM workshop_registrations r JOIN users u ON u.id=r.user_id WHERE r.workshop_id=? ORDER BY u.name",workshop(params.id).id).map(r=>({...r,attended:Boolean(r.attended)}))}}),"workshops",{feature:"workshops"}],
-    ["PUT","/api/workshops/:id/registrations",({session,params,data})=>{const w=workshop(params.id),there=new Set(strings(data.attended,500,80));transaction(()=>{for(const r of all("SELECT user_id FROM workshop_registrations WHERE workshop_id=?",w.id))run("UPDATE workshop_registrations SET attended=? WHERE workshop_id=? AND user_id=?",there.has(r.user_id)?1:0,w.id,r.user_id);audit(session.userId,"attendance_recorded","workshop",w.id,{attended:there.size});});return {body:{ok:true}};},"workshops",{feature:"workshops"}],
     // ---- Records and external certificates ----
     ["GET","/api/achievements",({session})=>({body:{articles:one("SELECT COUNT(*) n FROM articles WHERE author_id=? AND status='published'",session.userId).n,evidence:one("SELECT COUNT(DISTINCT e.id) n FROM evidence e JOIN reviews r ON r.evidence_id=e.id WHERE e.user_id=? AND r.decision='acknowledged'",session.userId).n,mentoring:one("SELECT COUNT(*) n FROM mentor_sessions s JOIN mentorships m ON m.id=s.mentorship_id WHERE m.mentor_id=? AND s.at<? AND s.notes<>''",session.userId,now()).n,certificates:all("SELECT academy,code,issued_at issuedAt FROM certificates WHERE user_id=? AND revoked_at IS NULL",session.userId),certifications:all("SELECT id,name,issuer,issued_on issuedAt,expires_on expiresAt,link,skill,status FROM certifications WHERE user_id=? ORDER BY created_at DESC",session.userId)}})],
     ["POST","/api/certificates",({session,data})=>{

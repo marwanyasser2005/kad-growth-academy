@@ -1,5 +1,6 @@
 // Reads the plain-text content sources. One line holds one bilingual field: "key: English || العربية".
 // A mistake stops the build with a file name and a line number.
+import {GUIDE_SHELF,SHELF_IDS,TEMPLATE_SHELF} from "../../src/core/shelves.mjs";
 import {readFileSync,readdirSync,existsSync} from "node:fs";
 import {resolve} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -256,7 +257,11 @@ export function loadContent({fresh=false}={}){
   for(const j of journeys)for(const p of j.phases)check(`journeys ${j.id}`,p.tasks.map(t=>t.lesson).filter(Boolean),ids,"lesson");
   for(const s of simulations){check(`simulations ${s.id}`,[s.next],ids,"lesson");check(`simulations ${s.id}`,s.skills,skillIds,"competency");}
   for(const c of careers)check(`careers ${c.id}`,c.skills,skillIds,"competency");
+  const samples=guard(()=>readRecords("samples.txt",{pairs:["title","use"],plain:["section","lesson"],lists:{line:"lines"},ids:["stages","depts"],required:["title","use","section","lesson","lines","stages"]}));
+  for(const x of samples)if(!SHELF_IDS.includes(x.section))problems.push(`samples ${x.id}: unknown section ${x.section}`);
+  for(const [list,map,name] of [[templates,TEMPLATE_SHELF,"templates"],[articles,GUIDE_SHELF,"articles"]])for(const x of list)if(!SHELF_IDS.includes(map[x.id]))problems.push(`${name} ${x.id}: give it a place in src/core/shelves.mjs`);
   const tools={readItems,parsePair},studies=guard(()=>readCases(contentRoot,tools)),lead=guard(()=>readLead(contentRoot,tools),{units:[],levels:[],keys:{}}),stageIds=new Set(stages.map(s=>s.id)),departmentIds=new Set(departments.map(d=>d.id)),templateIds=new Set(templates.map(t=>t.id));
+  for(const x of samples){check(`samples ${x.id}`,[x.lesson],ids,"lesson");check(`samples ${x.id}`,x.stages.filter(s=>s!=="support"),stageIds,"stage");check(`samples ${x.id}`,x.depts,departmentIds,"department");}
   for(const x of studies){check(`cases ${x.id}`,[x.next],ids,"lesson");check(`cases ${x.id}`,x.skills,skillIds,"competency");check(`cases ${x.id}`,x.discipline,departmentIds,"department");check(`cases ${x.id}`,x.stage.filter(s=>s!=="pm"),stageIds,"stage");check(`cases ${x.id}`,[x.template],templateIds,"template");}
   for(const x of lead.levels){check(`lead ${x.id}`,x.lessons,ids,"lesson");check(`lead ${x.id}`,x.stages,stageIds,"stage");check(`lead ${x.id}`,x.departments,departmentIds,"department");}
   const library=json("library/videos.json");for(const v of library.lessons){if(seenVideos.has(v.youtubeId))problems.push(`videos.txt: ${v.youtubeId} is already in library/videos.json`);if(!LENGTH.test(v.length))problems.push(`library/videos.json ${v.id}: write the length as 11:45`);}
@@ -269,6 +274,6 @@ export function loadContent({fresh=false}={}){
     const right=q.options.find(o=>o.id===q.correctId),built=buildQuestion(q.id,{type:"single",prompt:q.prompt,correct:[right.text],wrong:q.options.filter(o=>o!==right).map(o=>o.text),why:q.explanation});
     return {question:built.question,key:built.key};
   })]));
-  cache={...lessons,specializations,clips,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,studies,lead,company};
+  cache={...lessons,specializations,clips,skills,sources,departments,stages,sectors:sectorBuilt.map(s=>s.sector),sectorKeys:Object.assign({},...sectorBuilt.map(s=>s.keys)),templates,glossary,faq,articles,journeys,careers,prompts,simulations,library,libraryQuestions,cases,studies,lead,samples,company};
   return cache;
 }
