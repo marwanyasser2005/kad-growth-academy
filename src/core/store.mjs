@@ -118,7 +118,7 @@ export function adoptExternalChange(event){
 }
 
 // ---- Team facts that personal mode does not have. team.mjs fills them in. ----
-export const teamFacts={active:false,assignments:[],approvals:{},records:[],companyTargets:null,company:null,features:null,practice:{},highlights:{workshops:[],articles:[]},mail:"important"};
+export const teamFacts={active:false,assignments:[],approvals:{},agreed:[],records:[],companyTargets:null,company:null,features:null,practice:{},highlights:{workshops:[],articles:[]},mail:"important"};
 
 // ---- Learning ----
 export const progressOf=id=>state.unitProgress[id]||{};

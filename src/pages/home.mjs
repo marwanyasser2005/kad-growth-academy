@@ -9,6 +9,9 @@ import {bestSpecialization,courseCard,heightOf,lessonArt,lessonTile,ring,specCar
 import {buildingSvg,town} from "../ui/iso.mjs";
 import {hueStyle} from "../ui/hues.mjs";
 import {assignmentRow} from "../ui/assignments.mjs";
+import {readIdp} from "../core/idp.mjs";
+import {followUpsDue} from "../core/lead.mjs";
+import {stagesView} from "../ui/stages.mjs";
 import {nextAction,nextPath} from "../ui/next.mjs";
 import {myFirstName,nameForm,namesMissing} from "../ui/names.mjs";
 import {dailyCard,fillDaily} from "../ui/daily.mjs";
@@ -34,8 +37,9 @@ export const page={
     <div class="today-row">
       <section class="card week"><h2>${T("Your week","أسبوعك")}</h2><div class="week-body">${ring(Math.min(100,used/goal*100),T(`${nMinutes(used)} of ${nMinutes(goal)} this week`,`${nMinutes(used)} من ${gen(nMinutes(goal))} هذا الأسبوع`),{size:104,text:number(used),small:T("min","دقيقة")})}<p>${used?used>=goal?T("Weekly goal reached. Well done.","حققت هدف الأسبوع. أحسنت."):T(`${nMinutes(goal-used)} left to your weekly goal`,`باقي ${nMinutes(goal-used)} على هدف الأسبوع`):T("Your first lesson starts this week’s count.","أول درس يبدأ عدّاد هذا الأسبوع.")}</p></div><div class="today" aria-hidden="true">${days.map(d=>`<div class="day ${d.minutes?"on":""} ${d.key===today()?"now":""}"><span>${d.date.toLocaleDateString(state.language==="ar"?"ar-EG":"en-GB",{weekday:"narrow"})}</span><b>${d.minutes?icon("check","s"):number(d.date.getDate())}</b></div>`).join("")}</div></section>
       ${dailyCard()}
-      ${certificateCard(active)}
+      <div class="today-side">${certificateCard(active)}${stagesView({},{compact:true})}</div>
     </div>
+    ${planCard()}
     ${!dept||!stage?alert("",T("Get suggestions that fit your role","احصل على اقتراحات تناسب دورك"),T("Tell us your department and career stage. It takes ten seconds.","حدد قسمك ومرحلتك المهنية. يستغرق الأمر عشر ثوانٍ."),{actions:linkButton("/profile",T("Complete my profile","أكمل ملفي"),{small:true})}):""}
     ${due.length?section(T("Keep it in your memory","ثبّت ما تعلمته"),rows(due.map(r=>row({path:`/test/review/${r.lesson}.${r.days}`,title:esc(tr(lessonCard(r.lesson).title)),text:T("Three questions to remember it longer","ثلاثة أسئلة لتتذكره مدة أطول"),mark:icon("history","s"),end:nMinutes(3)})))):""}
     ${section(T("Chosen for you","مختار لك"),`<div class="shelf">${rest.map(i=>lessonTile(i.lesson.id,{note:reasonText(i.reasons,1)})).join("")}</div>`,{actions:textLink("/plan",T("My plan","خطتي"))})}
@@ -50,6 +54,13 @@ export const page={
   },
   after(){fillDaily();}
 };
+// The individual plan and what waits in it, before anything optional. In Team mode the news of the reviewer stands here.
+function planCard(){
+  const idp=readIdp(),open=idp.rows.map((r,i)=>({...r,i})).filter(r=>r.status!=="done"),late=open.filter(r=>r.due&&r.due<today()),due=followUpsDue(),next=[...open].sort((a,b)=>a.priority-b.priority||a.due.localeCompare(b.due))[0];
+  const w=teamFacts.highlights.work||{},news=[...(w.toReview?[row({path:"/team/evidence",title:T("Work waits for your review","أعمال تنتظر مراجعتك"),text:w.lateReviews?T(`${number(w.toReview)} waiting, ${number(w.lateReviews)} for more than seven days`,`ينتظر ${number(w.toReview)}، منها ${number(w.lateReviews)} لأكثر من سبعة أيام`):T(`${number(w.toReview)} waiting`,`ينتظر ${number(w.toReview)}`),mark:icon("clipboard-check","s"),end:icon("chevron-right","s")})]:[]),...(w.revise?[row({path:"/team/evidence?mine=1",title:T("Your evidence needs one more step","يحتاج دليلك إلى خطوة إضافية"),text:T("Read the comment and send it again.","اقرأ التعليق وأرسله مجددًا."),mark:icon("undo-2","s"),end:icon("chevron-right","s")})]:w.pending?[row({path:"/team/evidence?mine=1",title:T("Your evidence is being reviewed","دليلك قيد المراجعة"),text:T("Nothing to do for you now.","لا شيء مطلوب منك الآن."),mark:icon("hourglass","s"),end:icon("chevron-right","s")})]:[]),...(w.followups?[row({path:"/team/evidence?mine=1",title:T("Time to look back","حان وقت المراجعة اللاحقة"),text:T("Do you still use what was accepted?","هل ما زلت تستخدم ما قُبل؟"),mark:icon("history","s"),end:icon("chevron-right","s")})]:[])];
+  if(!next&&!due.length&&!news.length)return "";
+  return section(T("Your development plan","خطة تطويرك"),rows([...news,...(due.length?[row({path:`/lead/${due[0].level}/${due[0].unit}?at=follow`,title:T("Look back at something you applied","راجع شيئًا طبقته"),text:T(`Day ${number(due[0].day)}: is it still in use?`,`اليوم ${number(due[0].day)}: هل ما زال مستخدمًا؟`),mark:icon("history","s"),end:icon("chevron-right","s")})]:[]),...(next?[row({path:"/plan/idp",title:esc(tr(skill(next.skill)?.title)),text:next.task?esc(next.task):T("Choose a real task for this skill","اختر مهمة حقيقية لهذه المهارة"),mark:icon("target","s"),end:`<span>${next.due?dateText(next.due,{day:"numeric",month:"short"}):""}</span>`})]:[])]),{actions:textLink("/plan/idp",T("Individual plan","الخطة الفردية")),text:late.length?T(`${number(late.length)} dates have passed.`,`مواعيد مرت: ${number(late.length)}.`):""});
+}
 // The certificate that is closest, or the way to the first one.
 function certificateCard(active){
   const [a,s]=active[0]||[];if(!a){const first=catalog.tracks.find(t=>t.lessons.length<=5)||catalog.tracks[0];return `<a class="card cert-card" href="#/tracks/${first.id}"><span class="cert-mini">${icon("award")}</span><div><h2>${T("Your first certificate","شهادتك الأولى")}</h2><p class="small soft">${T(`Five lessons away: ${esc(tr(first.title))}`,`على بُعد خمسة دروس: ${esc(tr(first.title))}`)}</p></div></a>`;}

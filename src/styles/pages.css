@@ -231,3 +231,16 @@
   .task-card,.cut-cards>div,.rubric-sheet{break-inside:avoid}.kit .task-card{border:1px solid #999}
 }
 .as-form{position:sticky;inset-block-start:calc(var(--head) + 1rem);max-height:calc(100dvh - var(--head) - 2rem);overflow:auto}@media (max-width:1000px){.as-form{position:static;max-height:none}}
+/* Individual plan */
+.idp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--s3) var(--s5);font-size:var(--t-small)}.idp-facts dt{font-size:var(--t-meta);color:var(--text-3)}
+.path-line{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);list-style:none;font-size:var(--t-meta);color:var(--text-2);border-block-start:1px solid var(--line);padding-block-start:var(--s3)}.path-line li{display:flex;gap:var(--s1);align-items:center}.path-line .is-done{color:var(--ok);font-weight:600}.path-line .is-team{color:var(--text-3)}
+.idp-head{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+/* The building of a learner */
+.today-side{display:grid;gap:var(--s5);align-content:start}@media (max-width:1180px){.today-side{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:760px){.today-side{grid-template-columns:minmax(0,1fr)}}
+.stages{display:grid;list-style:none;max-width:52rem}
+.stages li{display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(8rem,14rem);gap:var(--s4);align-items:center;padding:var(--s4) var(--s5);background:var(--surface);border:1px solid var(--line);border-block-end:0}
+.stages li:first-child{border-radius:var(--r3) var(--r3) 0 0;margin-inline:0}.stages li:last-child{border-block-end:6px solid var(--ink)}
+.stages h3{font-size:var(--t-small)}.stages p{font-size:var(--t-meta);color:var(--text-2)}.stages-mark{width:2.5rem;height:2.5rem;border-radius:var(--r1);display:grid;place-items:center;background:var(--surface-2);color:var(--text-3)}
+.stages .is-done .stages-mark{background:var(--ok-soft);color:var(--ok)}.stages .is-now{background:var(--a-soft)}.stages .is-now .stages-mark{background:var(--a);color:#fff}
+.stage-card{display:grid;gap:var(--s2);text-decoration:none;align-content:start}.stage-card h2{font-size:var(--t-card)}.stage-mini{display:grid;gap:3px;margin-block:var(--s2)}.stage-mini i{height:.625rem;border-radius:2px;background:linear-gradient(to right,var(--a) var(--v),var(--surface-3) var(--v))}[dir="rtl"] .stage-mini i{background:linear-gradient(to left,var(--a) var(--v),var(--surface-3) var(--v))}.stage-mini .is-done{background:var(--ok-2)}
+@media (max-width:640px){.stages li{grid-template-columns:2.5rem minmax(0,1fr);padding:var(--s3) var(--s4)}.stages .progress-line{grid-column:1/-1}}

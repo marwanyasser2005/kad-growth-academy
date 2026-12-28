@@ -3,7 +3,7 @@ import {TESTS,answered,passFor,pickQuestions,testLessons} from "../../src/core/a
 import {clean,isObject,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 import {userView} from "./auth.mjs";
 
-export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer}){
+export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer,reviewed}){
   const lessonId=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف");
   const progress=(userId,unit)=>one("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=? AND unit_id=?",userId,unit);
   function testsOf(userId){
@@ -18,7 +18,12 @@ export default function learning({one,all,run,transaction,audit,library,settings
   // What a learner may see after a graded test. "why" is always given; answers only after a pass or the third attempt.
   const present=(grade,{passed,reveal,explain=true})=>({percent:grade.percent,passed,correct:grade.correct,total:grade.total,revealed:reveal,items:grade.items.map(i=>({id:i.id,correct:i.correct,...(explain?{why:i.why}:{}),...(reveal&&explain?{answer:i.answer}:{})}))});
   // The next workshops and the newest company articles, for the home page.
-  const highlights=session=>({
+  const CURRENT="(SELECT r.decision FROM reviews r WHERE r.evidence_id=e.id AND r.second=0 AND r.created_at>=e.updated_at ORDER BY r.created_at DESC,r.rowid DESC LIMIT 1)";
+  function work(session){
+    const own=all(`SELECT ${CURRENT} decision FROM evidence e WHERE e.user_id=? AND e.shared_with_manager=1`,session.userId),ids=new Set(reviewed(session).map(p=>p.id)),open=ids.size?all(`SELECT e.user_id,e.updated_at FROM evidence e WHERE e.shared_with_manager=1 AND ${CURRENT} IS NULL`).filter(e=>ids.has(e.user_id)):[],week=new Date(Date.now()-7*86400000).toISOString();
+    return {pending:own.filter(e=>!e.decision).length,revise:own.filter(e=>e.decision==="revise").length,toReview:open.length,lateReviews:open.filter(e=>e.updated_at<week).length,followups:one("SELECT COUNT(*) n FROM followups WHERE user_id=? AND status='open' AND due_on<=?",session.userId,now().slice(0,10)).n};
+  }
+  const highlights=session=>({work:work(session),
     workshops:settings.feature("workshops")?all("SELECT w.id,w.title,w.at,w.place,EXISTS(SELECT 1 FROM workshop_registrations r WHERE r.workshop_id=w.id AND r.user_id=?) registered FROM workshops w WHERE w.cancelled=0 AND w.at>? ORDER BY w.at LIMIT 3",session.userId,now()).map(w=>({...w,registered:Boolean(w.registered)})):[],
     articles:all("SELECT id,json_extract(live,'$.title') title,published_at at FROM articles WHERE live IS NOT NULL AND (json_array_length(live,'$.audience')=0 OR EXISTS(SELECT 1 FROM json_each(live,'$.audience') a WHERE a.value=?)) ORDER BY published_at DESC LIMIT 3",session.user.department)
   });
@@ -30,7 +35,7 @@ export default function learning({one,all,run,transaction,audit,library,settings
       return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),permissions:locked?[]:[...session.permissions,...(isReviewer(uid)?["review"]:[])],features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
         preferences:one("SELECT language,mail FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
         ...(locked?{progress:[],assignments:[],notifications:[],skillRecords:[],tests:{},content:[],academies:[]}:{
-          skillTargets:settings.targetsFor(user.stage),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
+          skillTargets:settings.targetsFor(user.stage),agreedTargets:all("SELECT p.skill,p.level,p.reason,p.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM plan_targets p JOIN users u ON u.id=p.by_user WHERE p.user_id=? ORDER BY p.created_at,p.rowid",uid),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
           progress:all("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=?",uid),
           assignments:(assignments.release(),assignments.ofUser(uid)),approvals:approvals.map(),practice:all("SELECT ref,points,max,path,created_at at FROM practice_runs WHERE user_id=? ORDER BY created_at DESC LIMIT 200",uid).map(r=>({...r,path:parse(r.path,[])})),
           notifications:notices(uid,arabic),highlights:highlights(session),tests:testsOf(uid),content:extra.lessons,academies:extra.academies})}};
