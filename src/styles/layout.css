@@ -52,7 +52,7 @@
 .points{display:inline-flex;align-items:center;gap:.375rem;min-height:2.25rem;padding:0 .75rem;border-radius:var(--r-full);background:var(--gold-soft);color:var(--gold-text);font-weight:700;font-size:var(--t-meta);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 .points .icon{width:1.0625rem;height:1.0625rem;fill:var(--gold);color:var(--gold-text)}
 .avatar{display:grid;place-items:center;width:2.375rem;height:2.375rem;border-radius:50%;background:var(--a);color:#fff;font-weight:700;font-size:.8125rem}
-.badge-n{position:absolute;inset-block-start:.3125rem;inset-inline-end:.3125rem;min-width:1.125rem;height:1.125rem;border-radius:var(--r-full);background:#c81f31;color:#fff;font-size:.6875rem;font-weight:700;display:grid;place-items:center;padding:0 .25rem;line-height:1;box-shadow:0 0 0 2px var(--bg)}
+.badge-n{position:absolute;inset-block-start:.3125rem;inset-inline-end:.3125rem;min-width:1.125rem;height:1.125rem;border-radius:var(--r-full);background:#be1e2d;color:#fff;font-size:.6875rem;font-weight:700;display:grid;place-items:center;padding:0 .25rem;line-height:1;box-shadow:0 0 0 2px var(--bg)}
 .pop{position:relative}
 /* ---- Page ---- */
 .main{flex:1;padding:var(--s4) var(--s6) var(--s16);min-width:0}

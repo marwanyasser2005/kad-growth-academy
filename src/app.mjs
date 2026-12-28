@@ -177,6 +177,8 @@ async function start(){
   if(result!=="personal"&&state.language)redraw({fields:false});
   setInterval(()=>{if(team.user&&state.teamQueue.length)flushQueue().catch(()=>{});},30000);
   idle(()=>loadDetails().then(d=>setJourneys(d.journeys)).catch(()=>{}));
+  // Long Arabic text has its own typeface. It arrives while the first page is read, ready for the first lesson.
+  idle(()=>document.fonts?.load?.('400 1em "IBM Plex Sans Arabic"',"ا").catch(()=>{}));
   if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!["0"].includes(new URLSearchParams(location.search).get("sw")))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 start();

@@ -97,7 +97,7 @@ fieldset>legend.label{margin-block-end:var(--s2)}
 .progress-line{display:grid;grid-template-columns:1fr auto;gap:var(--s3);align-items:center;font-size:var(--t-meta);color:var(--text-2);font-variant-numeric:tabular-nums}
 .level{display:inline-flex;gap:3px;align-items:center}
 .level>i{width:1.25rem;height:.5625rem;background:var(--surface-3);border-radius:3px}
-.level>i.on{background:var(--a)}.level>i.goal{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--corner)}
+.level>i.on{background:var(--a)}.level>i.goal{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--brand)}
 .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--line-2);flex:none}.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.danger{background:var(--danger)}.dot.info{background:var(--info)}
 /* ---- Alerts, empty, error, skeleton ---- */
 .alert{--t:var(--info);--ts:var(--info-soft);display:grid;grid-template-columns:auto 1fr;gap:var(--s3);padding:var(--s4) var(--s5);background:var(--ts);border-radius:var(--r3);font-size:var(--t-small);line-height:var(--lh)}

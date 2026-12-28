@@ -1,5 +1,5 @@
 /* Design tokens. Components use these names only, never raw colors or sizes.
-   Red, white and black belong to KADesigns (kadesigns-eg.com). Night blue, the course colors and the functional
+   #be1e2d is the brand red of KADesigns (kadesigns-eg.com). Night blue, the course colors and the functional
    colors are the palette of this academy, not official brand colors. */
 :root{
   color-scheme:light;
@@ -10,7 +10,7 @@
   /* text */
   --text:#14163a;--text-2:#44476a;--text-3:#5f6388;--on-ink:#ffffff;--on-brand:#ffffff;
   /* brand and ink */
-  --brand:#c81f31;--brand-2:#a51526;--brand-soft:#fdeaec;--brand-text:#b01a2b;--corner:#d7263d;
+  --brand:#be1e2d;--brand-2:#a51526;--brand-soft:#fdeaec;--brand-text:#b01a2b;--corner:#be1e2d;
   --ink:#14163a;--ink-2:#2c3069;
   /* the night: sidebar, heroes, the player */
   --night:#10122f;--night-2:#1a1d49;--night-3:#2b2f73;--hero:#10122f;--on-night:#ffffff;--on-night-2:#c9cdf0;--on-night-3:#a0a5d8;--night-line:#2d3169;
@@ -45,7 +45,7 @@
   --bg:#0c0e24;--surface:#161938;--surface-2:#1f2349;--surface-3:#2d3266;--overlay:rgb(4 5 18/.7);
   --line:#292e5b;--line-2:#454b85;--control-line:#8086bd;
   --text:#f3f4ff;--text-2:#c8ccec;--text-3:#a0a5d0;--on-ink:#14163a;--on-brand:#ffffff;
-  --brand:#e23a4d;--brand-2:#c82b3d;--brand-soft:#3d1a2c;--brand-text:#ff9aa5;--corner:#e8364c;
+  --brand:#e23a4d;--brand-2:#c82b3d;--brand-soft:#3d1a2c;--brand-text:#ff9aa5;--corner:#be1e2d;
   --ink:#f3f4ff;--ink-2:#d5d9f8;
   --night:#0a0c20;--hero:#161a48;--night-2:#161938;--night-3:#262b66;--night-line:#292e5b;
   --a:#5a5fee;--a2:#7f8aff;--a3:#b3bbff;--ad:#1b1e66;--p:#3d41dd;--a-text:var(--a3);--a-soft:color-mix(in oklab,var(--a) 24%,#161938);--a-line:color-mix(in oklab,var(--a) 48%,#161938);

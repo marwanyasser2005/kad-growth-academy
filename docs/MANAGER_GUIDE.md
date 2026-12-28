@@ -10,6 +10,8 @@
 - ترى الدروس المكتملة وأفضل الدرجات والتكليفات والاختبارات، وما شاركه الشخص معك من أدلة أو خطة.
 - لا ترى الملاحظات أو التأملات أو التقييم الذاتي أو نص التطبيق داخل الدروس. اسأل عنها في لقائكما.
 
+النقاط والمستوى و«المدينة» والشارات يراها الموظف وحده.
+
 هذه الأرقام توضح نشاط التعلم وليست قياسًا للأداء. لا تستخدمها لقرارات الأجر أو الترقية أو الجزاء، فالمنصة لا تصدر توصيات من هذا النوع.
 
 ## عشر دقائق كل أسبوع
@@ -48,6 +50,8 @@
 # Manager guide
 
 **What you see.** Managers see their direct reports; heads see their department, analytics and ideas. You see completed lessons, best scores, assignments, tests, and evidence or plans that a person shares. You never see notes, reflections, self-ratings or the text of applications.
+
+Points, levels, badges and the town are visible to the employee only.
 
 **What the numbers are not.** They show learning activity, not performance. The academy gives no recommendation about pay, promotion or dismissal, and its numbers are not a basis for such a decision.
 

@@ -3,12 +3,12 @@
 import {esc} from "../core/dom.mjs";
 import {skill,track} from "../core/content.mjs";
 import {dateText,nCourses,nHours,nLessons} from "../core/store.mjs";
-import {CORNER,MARK,markAt} from "./brand.mjs";
+import {CORNER,MARK,RED,markAt} from "./brand.mjs";
 import {hue} from "./hues.mjs";
 import {building,paint,stairs} from "./iso.mjs";
 import {qrPath} from "./qr.mjs";
 
-const INK="#14163A",SOFT="#474A6E",QUIET="#62668A",RED="#D7263D",f=n=>Math.round(n*10)/10;
+const INK="#14163A",SOFT="#474A6E",QUIET="#62668A",f=n=>Math.round(n*10)/10;
 export const FONT="Alexandria, 'Plus Jakarta Sans', sans-serif";
 let pen=null;
 // Width of a text in the fonts of the page. The browser measures it.
@@ -25,7 +25,7 @@ function rosette(cx,cy,R,n,k,amp,stroke,w,o){
 function seal(cx,cy,R,id){
   const n=40,k=R/104;let d="";for(let t=0;t<n*4;t++){const th=t/(n*2)*Math.PI,r=R*(1+.035*Math.cos(n*th));d+=`${t?"L":"M"}${f(cx+r*Math.cos(th))} ${f(cy+r*Math.sin(th))}`;}
   return `<path d="${d}Z" fill="url(#gold-${id})"/><circle cx="${cx}" cy="${cy}" r="${f(R*.9)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${f(R*.66)}" fill="${INK}"/><circle cx="${cx}" cy="${cy}" r="${f(R*.61)}" fill="none" stroke="url(#gold-${id})" stroke-width="2"/><path id="ring-${id}" d="M${f(cx-R*.735)} ${cy}a${f(R*.735)} ${f(R*.735)} 0 1 1 ${f(R*1.47)} 0a${f(R*.735)} ${f(R*.735)} 0 1 1 ${f(-R*1.47)} 0" fill="none"/><text font-size="${f(R*.135)}" font-weight="800" fill="#5B3F05" letter-spacing="${f(R*.021)}"><textPath href="#ring-${id}" startOffset="0" textLength="${f(R*.735*Math.PI*2*.985)}">KAD ELEVATE ACADEMY ★ LEARN ★ BUILD ★ RISE ★ </textPath></text>
-  <g transform="translate(${cx} ${cy}) scale(${f(k*100)/100})"><g transform="translate(-37 -14) scale(${f(74/122*1000)/1000})"><path fill="#fff" d="${MARK}"/><path fill="#F0384A" d="${CORNER}"/></g><path d="M-26 34l7 -10l7 10zM-7 34l7 -14l7 14zM12 34l7 -10l7 10z" fill="url(#gold-${id})"/></g>`;
+  <g transform="translate(${cx} ${cy}) scale(${f(k*100)/100})"><g transform="translate(-37 -14) scale(${f(74/122*1000)/1000})"><path fill="#fff" d="${MARK}"/><path fill="${RED}" d="${CORNER}"/></g><path d="M-26 34l7 -10l7 10zM-7 34l7 -14l7 14zM12 34l7 -10l7 10z" fill="url(#gold-${id})"/></g>`;
 }
 const defs=(id,h)=>`<linearGradient id="gold-${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8771B"/><stop offset=".28" stop-color="#F2D27A"/><stop offset=".48" stop-color="#FFF3C8"/><stop offset=".68" stop-color="#DDAA3E"/><stop offset="1" stop-color="#8F6212"/></linearGradient><pattern id="grid-${id}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="${h.a}" stroke-opacity=".07" stroke-width="1"/></pattern><pattern id="wave-${id}" width="48" height="26" patternUnits="userSpaceOnUse"><path d="M0 13C8 -3 16 -3 24 13S40 29 48 13M0 13C8 29 16 29 24 13S40 -3 48 13M0 13C8 5 16 5 24 13S40 21 48 13" fill="none" stroke="${h.a}" stroke-opacity=".55" stroke-width="1"/></pattern>`;
 // Written words of a certificate in its own language.

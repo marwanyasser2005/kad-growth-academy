@@ -18,6 +18,8 @@
 | 7 | 4.0 | Ideas, AI usage without texts, queue of messages |
 | 8 | 4.0 | Document link of evidence, recording of a workshop, password links, calendar addresses |
 
+Release 5.0 has no new step. It writes certificates of tracks and specializations into the existing table: the column `academy` then holds `track:lead` or `spec:team-leadership` instead of the id of a course.
+
 No step removes or renames a table or column. The test `tests/migrations.test.mjs` upgrades a real database of release 3.0 and compares every record.
 
 **Roles.** Administrators of 3.0 become administrator and HR. Managers stay managers. Everybody else is an employee.
@@ -32,6 +34,8 @@ The safe way is:
 
 Work saved after the upgrade is not in that copy.
 
+Release 4.0 can be put back at any time, because the database did not change. It shows certificates of tracks and specializations with their short code instead of a title.
+
 Release 3.0 can also open a database of version 8, because nothing was removed. Signing in, reading and saving progress were tested. It ignores the new tables, and accounts created or changed with it do not receive roles of 4.0. Use this only to bridge a short time.
 
 ## Adding a step
@@ -40,4 +44,4 @@ Add a function to the end of `MIGRATIONS` in `backend/migrations.mjs`. Only add 
 
 ## Records in the browser
 
-The browser record has its own version. Records and backup files of releases 1 to 3 are upgraded when they are opened: completed lessons, scores, applications, notes, saved items, cases and ratings are kept. A half-finished quiz of release 3.0 starts again, because its questions changed.
+The browser record has its own version. Records and backup files of releases 1 to 3 are upgraded when they are opened: completed lessons, scores, applications, notes, saved items, cases and ratings are kept. A half-finished quiz of release 3.0 starts again, because its questions changed. Release 5.0 uses the same record as 4.0; sound, speed and voice are kept apart from it, on the device only.

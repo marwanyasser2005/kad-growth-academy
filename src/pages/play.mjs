@@ -37,13 +37,16 @@ function build(){
     {id:"steps",part:"steps",count:l.steps.length},{id:"judge",part:"steps",count:statements().length,wait:true},...(l.ai?[{id:"ai",part:"steps",count:7}]:[]),...(videos().length?[{id:"video",part:"try",wait:true}]:[]),{id:"activity",part:"try",wait:true},
     ...l.check.map((q,i)=>({id:`q${i}`,kind:"question",i,part:"check",wait:true})),{id:"result",part:"check",wait:true},{id:"plan",part:"apply",wait:true},{id:"finish",part:"apply",wait:true}];
 }
+// The screens that explain. Whoever went through all of them has read the lesson. A jump to the questions is allowed,
+// but it does not count as reading: the place is then kept with a "~" in front.
+const unread=(before=screens.length)=>screens.find((s,i)=>i<before&&s.id!=="cover"&&["start","idea","steps"].includes(s.part)&&!run.done.has(s.id));
 const screen=()=>screens[run.at],kindOf=s=>s.kind||s.id,where=id=>screens.findIndex(s=>s.id===id);
 export const page={
   bare:true,details:true,title:(p,x)=>tr((x||lessonCard(p.id))?.title)||T("Lesson","درس"),
   async load({id}){if(id==="next"){location.replace(`#${nextPath(nextAction())}`);return {moved:true};}voicesReady();return loadLesson(id);},
   view({id},x){
     if(!x)return missing();if(x.moved)return `<main id="main" class="play">${skeleton()}</main>`;
-    if(l!==x||!run){l=x;screens=build();const saved=where(state.drafts[key()]);run={at:saved>0&&!["result","finish"].includes(state.drafts[key()])?saved:0,shown:state.drafts[key()]==="judge"?1:99,guess:"",judged:{},result:null,show:false,before:heightOf(course()),points:totalPoints(),was:isDone(id),plan:{when:-1,who:-1,sign:-1,step:-1,own:""},spoken:""};}
+    if(l!==x||!run){l=x;screens=build();const place=state.drafts[key()]||"",id=place.replace("~",""),saved=["result","finish"].includes(id)?0:Math.max(0,where(id));run={at:saved,shown:id==="judge"?1:99,done:new Set(place.startsWith("~")?[]:screens.slice(0,saved).map(s=>s.id)),guess:"",judged:{},result:null,show:false,before:heightOf(course()),points:totalPoints(),was:isDone(id),plan:{when:-1,who:-1,sign:-1,step:-1,own:""},spoken:""};}
     const s=screen(),kind=kindOf(s),h=hue(l.academy),parts=PARTS(),now=parts.findIndex(p=>p[0]===s.part),pale=h.o!=="#FFFFFF",m=moduleOf(l);
     return `<main id="main" tabindex="-1" class="${cls("play hue",pale&&"pale",`on-${kind}`)}" style="${hueStyle(l.academy)}">
     <header class="play-head"><a class="icon-btn" href="#/lesson/${id}" aria-label="${T("Close the player","إغلاق المشغّل")}">${icon("x")}</a><div class="play-name"><span>${esc(tr(m?.academy.title)||"")}</span><h1>${esc(tr(l.title))}</h1></div>
@@ -85,8 +88,9 @@ const SCREENS={
   },
   case:()=>`${head({en:"Does this sound familiar?",ar:"هل مررت بهذا الموقف؟"},T("A real situation","موقف من الواقع"))}<blockquote class="play-quote">${said(l.case)}</blockquote>`,
   guess(){
-    const pair=shuffled(["weak","strong"],`${l.id}:guess`),done=Boolean(run.guess);
-    return `${head({en:"Which one works better?",ar:"أي النسختين أفضل؟"},T("Your first guess","تخمينك الأول"))}<div class="guess">${pair.map((k,i)=>`<button type="button" class="${cls("guess-card",done&&(k==="strong"?"right":"wrong"),run.guess===k&&"mine")}" data-action="play-guess" data-value="${k}"${done?' aria-disabled="true"':""}><span class="guess-n">${done?icon(k==="strong"?"circle-check":"circle-x"):number(i+1)}${done?`<b>${k==="strong"?T("Better","أفضل"):T("Weak","ضعيف")}</b>`:""}</span><span>${said(l[k])}</span></button>`).join("")}</div>${done?`<div class="play-note ${run.guess==="strong"?"ok":"no"}" role="status"><b>${run.guess==="strong"?T("Good eye!","عين خبيرة!"):T("Easy to miss.","سهل أن يفوتك.")}</b> ${said(l.diff)}</div>`:""}`;
+    // After the choice the voice goes on with the explanation. It does not read the two versions again.
+    const pair=shuffled(["weak","strong"],`${l.id}:guess`),done=Boolean(run.guess),read=done?x=>esc(tr(x)):said;
+    return `${head({en:"Which one works better?",ar:"أي النسختين أفضل؟"},T("Your first guess","تخمينك الأول"),!done)}<div class="guess">${pair.map((k,i)=>`<button type="button" class="${cls("guess-card",done&&(k==="strong"?"right":"wrong"),run.guess===k&&"mine")}" data-action="play-guess" data-value="${k}"${done?' aria-disabled="true"':""}><span class="guess-n">${done?icon(k==="strong"?"circle-check":"circle-x"):number(i+1)}${done?`<b>${k==="strong"?T("Better","أفضل"):T("Weak","ضعيف")}</b>`:""}</span><span>${read(l[k])}</span></button>`).join("")}</div>${done?`<div class="play-note ${run.guess==="strong"?"ok":"no"}" role="status"><b>${run.guess==="strong"?T("Good eye!","عين خبيرة!"):T("Easy to miss.","سهل أن يفوتك.")}</b> ${said(l.diff)}</div>`:""}`;
   },
   why(){
     const dept=myDepartment(),track=catalog.tracks.find(t=>t.lessons.includes(l.id)),lens=track&&dept?.lens?.[track.id];
@@ -97,7 +101,7 @@ const SCREENS={
   steps:()=>`${head({en:"Step by step",ar:"خطوة بخطوة"},T("How to do it","كيف تنفذها"),run.shown<2)}${list(l.steps,true)}`,
   judge(s){
     const items=statements(),at=Math.min(run.shown,s.count)-1,item=items[at],mine=run.judged[at],done=mine!==undefined,right=mine===item.good;
-    return `${head({en:"Do it or avoid it?",ar:"أفعلها أم أتجنبها؟"},T("Quick round","جولة سريعة"),at===0)}<p class="judge-text ${done?item.good?"good":"bad":""}">${said(item.x)}</p><div class="judge">${[[true,"thumbs-up",T("Do it","أفعلها")],[false,"thumbs-down",T("Avoid it","أتجنبها")]].map(([v,i,t])=>`<button type="button" class="${cls("judge-btn",v?"yes":"no",done&&mine===v&&"mine",done&&mine!==v&&"off")}" data-action="play-judge" data-value="${v}"${done?' aria-disabled="true"':""}>${icon(i)}<span>${t}</span></button>`).join("")}</div><div class="play-note ${done?right?"ok":"no":"is-empty"}" role="status">${done?`<b>${right?T("Right.","صحيح."):T("Not quite.","ليس تمامًا.")}</b> ${item.good?T("This is a practical tip for this topic.","هذه نصيحة عملية في هذا الموضوع."):T("This is a common mistake.","هذا خطأ شائع.")}`:""}</div>`;
+    return `${head({en:"Do it or avoid it?",ar:"أفعلها أم أتجنبها؟"},T("Quick round","جولة سريعة"),at===0&&!done)}<p class="judge-text ${done?item.good?"good":"bad":""}">${done?esc(tr(item.x)):said(item.x)}</p><div class="judge">${[[true,"thumbs-up",T("Do it","أفعلها")],[false,"thumbs-down",T("Avoid it","أتجنبها")]].map(([v,i,t])=>`<button type="button" class="${cls("judge-btn",v?"yes":"no",done&&mine===v&&"mine",done&&mine!==v&&"off")}" data-action="play-judge" data-value="${v}"${done?' aria-disabled="true"':""}>${icon(i)}<span>${t}</span></button>`).join("")}</div><div class="play-note ${done?right?"ok":"no":"is-empty"}" role="status">${done?`<b data-say>${right?T("Right.","صحيح."):T("Not quite.","ليس تمامًا.")}</b> <span data-say>${item.good?T("This is a practical tip for this topic.","هذه نصيحة عملية في هذا الموضوع."):T("This is a common mistake.","هذا خطأ شائع.")}</span>`:""}</div>`;
   },
   ai(){
     const rows=AI(),at=Math.min(run.shown,7)-1,[k,,label]=rows[at];
@@ -119,8 +123,8 @@ const SCREENS={
   },
   finish(){
     const p=progressOf(l.id),done=isDone(l.id),gained=totalPoints()-run.points,order=course().modules.flatMap(m=>m.lessons),next=order.slice(order.indexOf(l.id)+1).find(x=>!isDone(x))||order.find(x=>!isDone(x)),left=[[T("Read the lesson","قراءة الدرس"),p.readConfirmed],[T(`Pass the check (${number(passMark(l.id))}%)`,`اجتياز الاختبار (${number(passMark(l.id))}%)`),(p.bestScore||0)>=passMark(l.id)],[T("Save a plan or result","حفظ خطة أو نتيجة"),(p.application||"").trim().length>=UNIT_APPLICATION_MIN]];
-    return `<h2 id="play-h" tabindex="-1">${done?run.was?T("Well reviewed!","مراجعة ممتازة!"):T("Lesson completed!","اكتمل الدرس!"):T("Almost done","اقتربت من النهاية")}</h2><p class="play-text">${done?run.was?T("Coming back is how knowledge stays.","العودة للمراجعة هي ما يثبت المعرفة."):T("Your building has grown.","ارتفع مبناك."):T("One thing is still open:","بقي شيء واحد:")}</p>
-    ${done?`<div class="finish-facts">${gained?`<span class="tag gold">${icon("star")}+${nPoints(gained)}</span>`:""}<span class="tag a">${icon("building-2")}${esc(tr(course().title))}: ${number(Math.round(heightOf(course())*100))}%</span></div>`:`<ul class="left-list">${left.map(([t,d],i)=>`<li class="${d?"is-done":""}">${icon(d?"circle-check":"circle-dot")}<span>${d?t:`<button type="button" class="link" data-action="play-part" data-value="${where(["steps","q0","plan"][i])}">${t}</button>`}</span></li>`).join("")}</ul>`}
+    return `<h2 id="play-h" tabindex="-1">${done?run.was?T("Well reviewed!","مراجعة ممتازة!"):T("Lesson completed!","اكتمل الدرس!"):T("Almost done","اقتربت من النهاية")}</h2><p class="play-text">${done?run.was?T("Coming back is how knowledge stays.","العودة للمراجعة هي ما يثبت المعرفة."):T("Your building has grown.","ارتفع مبناك."):left.filter(x=>!x[1]).length>1?T("Still open:","بقي لك:"):T("One thing is still open:","بقي شيء واحد:")}</p>
+    ${done?`<div class="finish-facts">${gained?`<span class="tag gold">${icon("star")}+${nPoints(gained)}</span>`:""}<span class="tag a">${icon("building-2")}${esc(tr(course().title))}: ${number(Math.round(heightOf(course())*100))}%</span></div>`:`<ul class="left-list">${left.map(([t,d],i)=>`<li class="${d?"is-done":""}">${icon(d?"circle-check":"circle-dot")}<span>${d?t:`<button type="button" class="link" data-action="play-part" data-value="${i?where(["","q0","plan"][i]):screens.indexOf(unread())}">${t}</button>`}</span></li>`).join("")}</ul>`}
     <div class="take"><h3>${icon("sparkles")}${T("Take it with you","خذها معك")}</h3><ul>${l.take.map(x=>`<li>${esc(tr(x))}</li>`).join("")}</ul></div>
     <div class="play-start">${next?linkButton(`/play/${next}`,T("Next lesson","الدرس التالي"),{variant:"primary big",icon:"play"}):linkButton(`/test/final/${l.academy}`,T("Take the final test","ادخل الاختبار النهائي"),{variant:"primary big",icon:"list-checks"})}${linkButton(`/academies/${l.academy}`,T("Back to the course","العودة إلى الكورس"),{variant:"big"})}</div>${next?`<p class="small soft">${T("Next","التالي")}: ${esc(tr(lessonCard(next)?.title))}</p>`:""}`;
   }
@@ -133,9 +137,8 @@ function planText(){
 // ---- Moving ----
 function go(to,{shown=1}={}){
   const at=Math.max(0,Math.min(screens.length-1,to)),old=run.at;run.at=at;run.shown=shown;run.edit=false;const s=screen();
-  // Whoever has seen every screen of the lesson has read it.
-  if(at>old&&["try","check","apply"].includes(s.part)&&!progressOf(l.id).readConfirmed)confirmRead(l.id);
-  if(s.id==="cover"||s.id==="finish")delete state.drafts[key()];else state.drafts[key()]=s.id;persist();stopSpeaking();
+  if(at>old&&["try","check","apply"].includes(s.part)&&!progressOf(l.id).readConfirmed&&!unread())confirmRead(l.id);
+  if(s.id==="cover"||s.id==="finish")delete state.drafts[key()];else state.drafts[key()]=`${unread(at)?"~":""}${s.id}`;persist();stopSpeaking();
   document.querySelector(".play-card")?.scrollTo?.(0,0);const done=redraw({focus:"#play-h",fields:false});
   return Promise.resolve(done).then(()=>{window.scrollTo(0,0);if(s.id==="finish")arrive();});
 }
@@ -153,7 +156,7 @@ async function forward(){
     if(s.i===l.check.length-1)return grade();
   }
   if(kind==="plan"&&!savePlan())return;
-  if(s.id==="cover")play("step");else if(kind!=="plan")play("step");
+  if(kind!=="plan")play("step");run.done.add(s.id);
   return go(run.at+1);
 }
 async function grade(){
@@ -174,7 +177,9 @@ function narrate(){
   const texts=spots.map(el=>el.textContent);if(!texts.length)return;const mine=run;
   speak(texts,{language:state.language,local:Boolean(l.team),
     onPart(i){for(const el of spots)el.classList.remove("speaking");spots[i].classList.add("speaking");if(spots[i].getBoundingClientRect().bottom>innerHeight-110)spots[i].scrollIntoView({block:"center",behavior:"smooth"});},
-    onEnd(){for(const el of spots)el.classList.remove("speaking");if(run!==mine||!run.show)return;const more=s.count&&run.shown<s.count;if(!s.wait||(more&&!s.wait))setTimeout(()=>{if(run===mine&&run.show&&screen()===s)forward();},650);},
+    onEnd(){for(const el of spots)el.classList.remove("speaking");if(run!==mine||!run.show||screen()!==s)return;
+      // It waits while it is the turn of the person: a guess, a choice, an activity, a question.
+      const chosen=s.id==="guess"?run.guess:s.id==="judge"&&run.judged[Math.min(run.shown,s.count)-1]!==undefined,mark=run.spoken;if(!s.wait||chosen)setTimeout(()=>{if(run===mine&&run.show&&run.spoken===mark)forward();},650);},
     onBlocked(){run.show=false;redraw({fields:false});}});
 }
 async function listen(value){

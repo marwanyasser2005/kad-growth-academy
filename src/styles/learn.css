@@ -137,7 +137,7 @@
 .page-art .plates{width:8.5rem}.page-art{margin-block:-.75rem}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 .how li{display:flex;gap:var(--s4);align-items:center;background:var(--surface);border-radius:var(--r3);padding:var(--s4) var(--s5);box-shadow:var(--shadow)}
-.how li:nth-child(1){--a:#0f7a86}.how li:nth-child(2){--a:#c81f31}.how li:nth-child(3){--a:#9a6a00}
+.how li:nth-child(1){--a:#0f7a86}.how li:nth-child(2){--a:#be1e2d}.how li:nth-child(3){--a:#9a6a00}
 .how-mark{display:grid;place-items:center;width:3rem;height:3rem;border-radius:14px;background:var(--a);color:#fff;flex:none}.how-mark .icon{width:1.5rem;height:1.5rem}
 .how b{display:block;line-height:1.5}.how small{color:var(--text-2);font-size:var(--t-meta);display:block;line-height:1.5}
 .spec-path{display:grid;gap:var(--s4)}

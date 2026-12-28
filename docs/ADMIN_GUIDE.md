@@ -59,10 +59,15 @@ Example Lead,lead@example.com,Head of Architecture,architecture,department-manag
 - قبل الإرسال تظهر قائمة بما ينقص: لغة، أو سؤال، أو شرح.
 - يبقى سجل من أكملوا الدرس عند تعديله أو أرشفته.
 - بلاغات الموظفين تظهر في الاستوديو، ويصل ردك إلى صاحب البلاغ.
+- يمكنك اختيار رمز للدرس يظهر على غلافه. ودروس الشركة تعمل في العرض التفاعلي مثل غيرها، ويقرؤها فقط صوت مثبت على الجهاز حتى لا يخرج نصها منه.
+
+## الشهادات
+
+يصدر الخادم شهادة المسار أو الكورس أو التخصص عندما يطلبها الموظف بعد إكمال المتطلبات، ويسجل رقمها وتاريخها. يفتح رمز QR صفحة التحقق التي تعرض نوع الشهادة وتاريخها دون اسم صاحبها، حفاظًا على الخصوصية. لا تصدر شهادة ناقصة المتطلبات، ولا يستطيع أحد إصدارها لغيره. التخصصات السبعة مقترحة، وتُعدّل في `content/specializations.txt`.
 
 ## التقارير
 
-في **التحليلات** اختر الفترة والقسم والمرحلة والأكاديمية، ثم نزّل CSV أو Excel أو اطبع. تعريف كل رقم مكتوب أسفل الصفحة. تُجمع الأقسام الأقل من 5 أشخاص معًا. لا يوجد ترتيب للموظفين، ولا تستخدم الأرقام لقرارات الأجر أو الترقية أو الجزاء.
+في **التحليلات** اختر الفترة والقسم والمرحلة والكورس، ثم نزّل CSV أو Excel أو اطبع. تعريف كل رقم مكتوب أسفل الصفحة. تُجمع الأقسام الأقل من 5 أشخاص معًا. لا يوجد ترتيب للموظفين، ولا تستخدم الأرقام لقرارات الأجر أو الترقية أو الجزاء.
 
 ## البريد وTeams
 
@@ -87,6 +92,8 @@ Example Lead,lead@example.com,Head of Architecture,architecture,department-manag
 **People.** *More* next to a name gives a temporary password, ends all sessions, downloads the data of a person (who is told about it) or erases a deactivated account for good. Deactivating keeps the records.
 
 **Content studio.** Draft → review → approved → published → archived. The author cannot approve their own work, and HR publishes. Problems are listed before sending. Versions can be restored, and completion records stay.
+
+**Certificates.** The server issues a certificate for a track, a course or a specialization when the employee asks for it and every requirement is met. The QR code opens a page that confirms the certificate and its date. It shows no name, to protect privacy. The seven specializations are proposals and are defined in `content/specializations.txt`.
 
 **Rules and data.** Set the pass mark, when right answers appear, a waiting time after a failed final test, and how long old notifications, audit entries and AI usage are kept. Raising the pass mark takes no finished lesson away.
 

@@ -56,10 +56,21 @@ export const checks={
     for(const q of l.check){await answer(page,"play",[q],0);await next();}assert.match(await text(page,".play-score"),/Almost/);assert.equal(await page.locator(".play-answers details.no").count(),l.check.length);await page.locator(".play-answers summary").first().click();assert((await page.locator(".play-answers details[open] p").innerText()).length>10,"the note says why");
     await page.click('[data-action="play-again"]');await settle(page);assert.equal(await page.locator(".play-card input:checked").count(),0);await go(page,"/lesson/lead-trust");const p=(await saved(page)).unitProgress["lead-trust"];assert.equal(p.attempts.length,1);assert(!p.completedAt);
   },
+  async "a jump to the questions does not count as reading, going through the screens does"({open}){
+    const page=await open(site.url),l=lesson("lead-trust"),next=async()=>{await page.click('[data-action="play-next"]');await settle(page);},on=async()=>(await page.getAttribute(".play","class")).match(/on-(\w+)/)[1],unit=async()=>(await saved(page)).unitProgress["lead-trust"]||{},jump=async n=>{await page.locator('[data-action="play-part"]').nth(n).click();await settle(page);};
+    await go(page,"/play/lead-trust");await jump(4);assert.equal(Boolean((await unit()).readConfirmed),false);for(const q of l.check){await answer(page,"play",[q]);await next();}assert.equal(await on(),"result");
+    // Leaving and coming back does not turn the jump into reading either.
+    await jump(4);await go(page,"/");await go(page,"/play/lead-trust");assert.equal(await on(),"question");await jump(5);for(const name of ["step","when","who","sign"])await page.locator(`[data-action="play-plan"][data-name="${name}"]`).first().click();await settle(page);await next();
+    assert.equal(await on(),"finish");assert.match(await text(page,".play-card .play-text"),/One thing is still open/);assert(!(await unit()).completedAt);await page.click(".left-list li:not(.is-done) button");await settle(page);assert.equal(await on(),"case","the link leads to the first screen that was not seen");
+    for(let i=0;i<40&&["case","guess","why","learn","ideas","steps","judge","ai"].includes(await on());i++){if(await on()==="guess")await page.click('[data-action="play-guess"][data-value="weak"]');if(await on()==="judge")await page.locator('[data-action="play-judge"]').first().click();await settle(page);await next();}
+    const p=await unit();assert.equal(p.readConfirmed,true);assert(p.completedAt,"now all three steps are done");
+  },
   async "the explanation runs by itself, as captions where the device has no voice"({open}){
     const page=await open(site.url);await page.evaluate(()=>localStorage.setItem("kad-growth.device",JSON.stringify({rate:1.5})));await page.reload();await page.waitForSelector("#main h1");await go(page,"/play/connect-listen");
     assert.equal(await page.evaluate(()=>speechSynthesis.getVoices().length),0,"this browser has no voices");await page.click('[data-action="play-listen"]');assert.match(await toast(page),/captions/);await page.waitForSelector(".speaking");assert.equal(await page.getAttribute('[data-action="play-show"]',"aria-pressed"),"true");
-    await page.waitForSelector(".play.on-guess",{timeout:14000});await page.waitForTimeout(300);await page.click('[data-action="play-show"]');await settle(page);assert.equal(await page.locator(".speaking").count(),0,"pause stops it");
+    await page.waitForSelector(".play.on-guess",{timeout:14000});await page.waitForTimeout(300);
+    // It waits for the guess, then reads the explanation only, and goes on by itself.
+    await page.click('[data-action="play-guess"][data-value="strong"]');await page.waitForSelector(".play-note .speaking");assert.equal(await page.locator(".play-card [data-say]").count(),await page.locator(".play-note [data-say]").count(),"the two versions are not read again");await page.waitForSelector(".play.on-why",{timeout:14000});await page.waitForSelector(".speaking");await page.click('[data-action="play-show"]');await settle(page);assert.equal(await page.locator(".speaking").count(),0,"pause stops it");
   },
   async "certificates: a specialization names every course, as PDF and picture, in both languages"({open}){
     const spec=content.specializations.find(s=>s.id==="career-launch"),state=finished(spec.courses);state.profile.name="Mona Example";state.notices={read:["onboarding","security","soft","track.connect","spec.career-launch"].map(x=>`award:${x}`),off:[]};const page=await open(site.url,{state});await go(page,"/certificate/spec.career-launch");

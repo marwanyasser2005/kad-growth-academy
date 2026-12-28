@@ -21,13 +21,15 @@
 - [ ] **السياسات.** روابط `https` للسياسات المعتمدة. المنصة لا تكتب أي سياسة.
 - [ ] **الأشخاص.** الاسم والبريد والقسم والمرحلة والمدير، بملف CSV أو يدويًا.
 - [ ] **المرشدون.** من يوافق على أن يكون مرشدًا.
+- [ ] **التخصصات المهنية.** سبعة تخصصات مقترحة، كل منها 3 أو 4 كورسات. راجع أسماءها وكورساتها، وتُعدّل في `content/specializations.txt`.
+- [ ] **الشهادات.** هل توقَّع؟ ومن يوقعها؟ التصميم فيه مكان اختياري للتوقيع، ومكتوب عليها أنها داخلية وليست اعتمادًا.
 
 ## مراجعة المحتوى
 
 - [ ] 13 درسًا تحمل علامة «يحتاج مراجعة متخصص». القائمة في [CURRICULUM_MAP.md](CURRICULUM_MAP.md#waiting-for-a-specialist).
 - [ ] مراجعة شخص خبير من كل قسم لمسار قسمه.
 - [ ] البرامج المتاحة فعلًا في الشركة. الدروس التي تذكر Revit أو Primavera أو Power BI وغيرها مكتوب عليها أن التوفر حسب الشركة.
-- [ ] الفيديوهات العشرون: تشغيلها من شبكة الشركة، ومراجعة إذن استخدامها في تدريب رسمي.
+- [ ] الفيديوهات الـ136: تشغيلها من شبكة الشركة، ومشاهدتها كاملة، ومراجعة إذن استخدامها في تدريب رسمي. ابدأ بفيديوهات الدروس التي ستكلف بها الموظفين.
 
 ## بيانات فنية اختيارية
 
@@ -36,7 +38,7 @@
 | الدخول الموحد (Microsoft Entra ID) | المُصدر ومعرف التطبيق والسر | جاهز ومتوقف |
 | خدمة ذكاء اصطناعي | مزود معتمد ونموذج ومفتاح وعقد | جاهزة ومتوقفة |
 | البحث بالمعنى في الوثائق | خدمة embeddings معتمدة | جاهز ومتوقف |
-| الهوية البصرية | دليل الهوية الرسمي والشعار بصيغة SVG | الألوان مأخوذة من الموقع |
+| الهوية البصرية | دليل الهوية الرسمي والشعار بصيغة SVG | الأحمر والشعار من موقع الشركة. الكحلي وألوان الكورسات مقترحة |
 | البريد | خادم SMTP وعنوان مرسل | جاهز ومتوقف |
 | قناة Teams لأخبار الأكاديمية | عنوان Webhook للقناة | جاهزة ومتوقفة |
 | عناوين تقويم خاصة يقرؤها Outlook | قرار فقط، دون بيانات اعتماد | جاهزة ومتوقفة |
@@ -49,4 +51,4 @@
 
 ---
 
-**In English.** The project knows only public facts about KAD. Before launch the company decides on the mode, administrators, privacy notice and AI policy. HR completes departments, stages, targets, onboarding text, policy links, people and mentors in Administration. Specialists review thirteen marked lessons. Single sign-on, AI, search by meaning, email and a Teams channel are built and switched off until the company supplies approved credentials.
+**In English.** The project knows only public facts about KAD. Before launch the company decides on the mode, administrators, privacy notice and AI policy. HR completes departments, stages, targets, onboarding text, policy links, people and mentors in Administration, and confirms the seven proposed specializations and who signs certificates. Specialists review thirteen marked lessons, and somebody watches the external videos before formal use. Single sign-on, AI, search by meaning, email and a Teams channel are built and switched off until the company supplies approved credentials.

@@ -58,7 +58,7 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
     `<link rel="preload" href="content/${contentHash}/catalog.json" as="fetch" crossorigin="anonymous">`
   ].join("\n  ");
   const page=(await readFile(resolve(root,"index.html"),"utf8")).replace("<!--build:head-->",head).replace("<!--build:script-->",`<script type="module" src="${entry.path}"></script>`)
-    .replace("%FONT_AR%",font("alexandria-arabic")).replace("%FONT_AR_TEXT%",font("plex-arabic-400")).replace("%FONT_EN%",font("jakarta-latin-")||font("jakarta-latin"));
+    .replace("%FONT_AR%",font("alexandria-arabic")).replace("%FONT_EN%",font("jakarta-latin-")||font("jakarta-latin"));
   await writeFile(resolve(outdir,"index.html"),page);
 
   // Offline copy: the shell and every page chunk are stored at install, lessons when they are first opened.

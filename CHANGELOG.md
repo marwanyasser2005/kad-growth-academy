@@ -1,5 +1,40 @@
 # Changelog
 
+## 5.0.0 · 28 December 2026
+
+The same curriculum, but easier, livelier and more rewarding: lessons play as short screens with a voice, 116 more videos, a new identity, and a certificate for every track, course and professional specialization.
+
+### Added
+
+- **The lesson player.** A lesson runs as short screens in six parts: situation, idea, steps, try, check, apply. It starts with a guess, asks for a choice on most screens, and ends with a plan that is put together in four taps. Leaving and coming back continues at the same place.
+- **A voice that explains.** On request the device reads the lesson aloud in Arabic or English and turns the screens by itself, in four speeds. A device without a voice in that language shows the text as timed captions instead. Nothing is recorded or sent to a server of ours.
+- **Videos for every course.** 116 clips from known publishers next to the 20 of the leadership library, 40 of all 136 in Arabic. They can be searched and filtered by topic and language, appear inside the lessons that they belong to, and come with a hint of what to look for.
+- **Certificates** for every track, every course and every specialization, in Arabic or English, as PNG, PDF or on paper. In Team mode the server issues them with a number and a code that opens the verification page. A sample shows the certificate before it is earned.
+- **Seven professional specializations.** Three to four courses each. The large certificate shows every completed course with its lessons, hours, result and date.
+- **A town that grows.** Every course is a building that rises with its lessons, every track a staircase, every specialization a district. Points lead through nine levels, from the foundation stone to the city. All of it is private; nobody is compared.
+- **Quick answers.** Search answers a question such as "ما معنى RFI" or "how do I get a certificate" at once, above the results.
+- **Word of the day** on the home page: ten seconds, three choices.
+- **Short sounds** for right answers and certificates. They can be switched off at the top of every page.
+
+### Changed
+
+- New identity: night blue, a colour for each of the 12 courses, drawings instead of empty covers, larger cards. The red of KADesigns stays the accent. The colours are a proposal of this academy, not official brand colours.
+- Arabic headings, menus and buttons use the typeface Alexandria. Long Arabic text stays in IBM Plex Sans Arabic.
+- "Academies" are called courses. Addresses, saved progress and reports keep working.
+- Home shows one next step, this week, the word of the day and the next certificate before anything else. A lesson page begins with its summary in 30 seconds.
+- The menu has nine places, and everything else under "More". Phones have a bar at the bottom with a button that continues where you stopped.
+- The page of a video says that nobody has reviewed the whole video for KAD yet.
+
+### Fixed
+
+- The icon file was requested again on every page of the published site. It is now cached like scripts and fonts.
+- Two pages could use the same name for a button, so that the button of one page stopped working after a visit to the other. The checks now report this.
+
+### Upgrading
+
+- Nothing to do. The learning record has the same form as in 4.0: a device can go back to 4.0 and forward again without losing anything. The database has no new step.
+- Completion records that a team server issued with 4.0 stay valid and open with the new design.
+
 ## 4.0.0 · 27 December 2026
 
 The academy grew from a leadership course into a learning and development platform for the whole office.

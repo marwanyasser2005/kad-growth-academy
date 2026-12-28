@@ -3,7 +3,9 @@
 منصة تعلّم وتطوير مهني ثنائية اللغة لموظفي كاد ديزاينز (Kader & Associates Designs).
 **تعلّم. طبّق. ارتقِ.** · Learn. Apply. Elevate.
 
-12 أكاديمية، 160 درسًا قصيرًا، 567 سؤالًا، 19 محاكاة، 78 أمرًا جاهزًا للذكاء الاصطناعي، 27 نموذج عمل، و26 مسار قسم. كل نص موجود بالعربية والإنجليزية.
+12 كورسًا في 160 درسًا قصيرًا، و7 تخصصات مهنية، و136 فيديو، و567 سؤالًا، و19 محاكاة، و78 أمرًا جاهزًا للذكاء الاصطناعي، و27 نموذج عمل، و26 مسار قسم. كل نص موجود بالعربية والإنجليزية.
+
+كل درس يعمل كعرض تفاعلي قصير بشرح صوتي اختياري، وكل مسار وكورس وتخصص ينتهي بشهادة.
 
 - دليل الموظف: [docs/EMPLOYEE_GUIDE.md](docs/EMPLOYEE_GUIDE.md)
 - دليل المدير: [docs/MANAGER_GUIDE.md](docs/MANAGER_GUIDE.md)
@@ -70,7 +72,7 @@ Open http://localhost:3000 and sign in as `hr@example.com`, `manager@example.com
 ## Where things are
 
 ```
-content/    All lessons, questions, prompts, glossary and company facts as plain text files
+content/    All lessons, questions, videos, specializations, prompts, glossary and company facts as plain text files
 src/        The browser application: core (rules, no page), ui (building blocks), pages, styles
 backend/    Team mode: server, database, routes, optional AI, documents and single sign-on
 scripts/    Build, local server and checks
