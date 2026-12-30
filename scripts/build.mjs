@@ -35,7 +35,10 @@ export async function buildSite({outdir=resolve(root,"dist"),minify=true}={}){
   for(const list of [files["catalog.json"].academies,files["catalog.json"].tracks,files["catalog.json"].departments,files["catalog.json"].sectors,files["catalog.json"].specializations,files["catalog.json"].lessons])for(const item of list)if(item.icon&&!known.has(item.icon))missing.add(`${item.icon} (content: ${item.id})`);
   if(missing.size)throw new Error(`Icons that are not in public/assets/icons.svg: ${[...missing].join(", ")}`);
 
-  const define={__VERSION__:JSON.stringify(VERSION),__CONTENT__:JSON.stringify(`content/${contentHash}/`),__ICONS__:JSON.stringify(iconPath)};
+  const host=process.env.VITE_SUPABASE_URL||process.env.NEXT_PUBLIC_SUPABASE_URL||"";
+  const key=process.env.VITE_SUPABASE_PUBLISHABLE_KEY||process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||"";
+  if(key&&!key.startsWith("sb_publishable_"))throw Error("Expected publishable key only");
+  const define={"import.meta.env.VITE_SUPABASE_URL":JSON.stringify(host),"import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY":JSON.stringify(key),__VERSION__:JSON.stringify(VERSION),__CONTENT__:JSON.stringify(`content/${contentHash}/`),__ICONS__:JSON.stringify(iconPath)};
   const common={absWorkingDir:root,bundle:true,minify,metafile:true,logLevel:"warning",define,sourcemap:minify?false:"linked"};
   const js=await build({...common,entryPoints:{app:"src/app.mjs"},outdir:resolve(outdir,"js"),format:"esm",splitting:true,target:"es2022",entryNames:"[name]-[hash]",chunkNames:"[name]-[hash]"});
   const css=await build({...common,entryPoints:{app:"src/styles/index.css"},outdir:resolve(outdir,"css"),entryNames:"[name]-[hash]",assetNames:"../fonts/[name]-[hash]",loader:{".woff2":"file"},target:["chrome111","firefox115","safari16.4"]});

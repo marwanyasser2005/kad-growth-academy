@@ -22,13 +22,15 @@ function scope(p){return p?(custom===null?p.courses:[...new Set([...baseline,...
 function renderPath(p,ids,preview=false){
  if(!p)return `<p class="card">${staffOnly()?T('Ask HR to assign your position before opening courses.','يرجى تعيين وظيفتك من الموارد البشرية لفتح الدورات.'):T('Choose a position above.','اختر وظيفتك بالأعلى.')}</p>`;
  const open=p.focus.filter(id=>ids.includes(lessonCard(id)?.academy)),lessons=catalog.lessons.filter(l=>ids.includes(l.academy)),mins=lessons.reduce((n,l)=>n+l.minutes,0);
+ const next=[...new Set([p.focus[1],...open])].find(id=>open.includes(id)&&!isDone(id))||lessons.find(l=>!isDone(l.id))?.id;
  const done=preview?0:lessons.filter(l=>isDone(l.id)).length;
  return `<section class="card stack l"><div class="role-head"><div><span class="tag">${esc(tr(p.group))}</span><h2>${esc(tr(p.role))}</h2><p class="soft">${esc(gradeLabel(p.grade))} · ${esc(branchLabel(preview?branch:(own()?.branch||branch)))}</p></div><span class="tag">${preview?T('Assignment preview','معاينة التعيين'):T('My learning path','مساري التعليمي')}</span></div>
  <div class="role-stats"><div><b>${number(ids.length)}</b><span>${T('Open courses','دورات متاحة')}</span></div><div><b>${number(lessons.length)}</b><span>${T('Lessons','الدروس')}</span></div><div><b>${number(Math.round(mins/60*10)/10)}</b><span>${T('Estimated hours','ساعات تقديرية')}</span></div>${preview?'':`<div><b>${number(done)}/${number(lessons.length)}</b><span>${T('Completed','مكتمل')}</span></div>`}</div>
- <h3>${T('Start here','ابدأ من هنا')}</h3><p>${T('Apply each lesson to a real workplace example.','طبّق كل درس على موقف عملي حقيقي.')}</p>
+ ${!preview&&next?`<a class="kad-path" href="#/lesson/${next}"><b>${T('One next step','خطوتك التالية')}</b><span>${esc(tr(lessonCard(next).title))}</span></a>`:''}
+ <details ${preview?'open':''}><summary>${T('Full roadmap','خطة التطوير كاملة')}</summary><p>${T('Apply each lesson to a real workplace example.','طبّق كل درس على موقف عملي حقيقي.')}</p>
  ${open.map((id,i)=>{const content=`<b>${i+1} · ${esc(tr(lessonCard(id)?.title))}</b><span>${!preview&&isDone(id)?'✓':lessonCard(id)?.minutes+' '+T('min','دقيقة')}</span>`;return preview?`<div class="role-lesson">${content}</div>`:`<a class="kad-path" href="#/lesson/${id}">${content}</a>`;}).join('')||`<p class="soft">${T('Begin with the foundation courses.', 'ابدأ بالدورات الأساسية.')}</p>`}
  ${!preview&&ids.includes('lead')&&catalog.lead.some(x=>x.id===p.lead)?`<a class="btn" href="#/lead/${p.lead}">KAD LEAD · ${T('Role application','تطبيق قيادي')}</a>`:''}
- <h3>${T('Course access','الدورات المتاحة')}</h3><div class="actions">${ids.map(id=>{const a=academy(id);if(!a)return '';return preview?`<span class="tag">${esc(tr(a.title))}</span>`:`<a class="btn" href="#/academies/${id}">${esc(tr(a.title))}</a>`;}).join('')}</div></section>`;
+ <h3>${T('Course access','الدورات المتاحة')}</h3><div class="actions">${ids.map(id=>{const a=academy(id);if(!a)return '';return preview?`<span class="tag">${esc(tr(a.title))}</span>`:`<a class="btn" href="#/academies/${id}">${esc(tr(a.title))}</a>`;}).join('')}</div></details></section>`;
 }
 export const page={
  title:()=>T('Position pathways','مسارات الوظائف'),

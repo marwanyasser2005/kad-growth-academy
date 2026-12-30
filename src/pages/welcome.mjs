@@ -22,6 +22,7 @@ export const page={
   view(){
     if(!state.language)return `<main class="welcome" id="main" tabindex="-1"><div class="welcome-side">${logo(150)}<div class="welcome-words"><strong>تعلّم. طبّق. ارتقِ.<br><span lang="en" dir="ltr">Learn. Apply. Elevate.</span></strong></div>${picture()}</div><div class="welcome-main"><h1 tabindex="-1">اختر لغتك<br><span lang="en" dir="ltr">Choose your language</span></h1><div class="pick"><button type="button" data-action="pick-language" data-value="ar" lang="ar" dir="rtl"><b>العربية</b><span class="muted small">يمكنك تغييرها في أي وقت</span></button><button type="button" data-action="pick-language" data-value="en" lang="en" dir="ltr"><b>English</b><span class="muted small">You can change it at any time</span></button></div></div></main>`;
     return `<main class="welcome" id="main" tabindex="-1">${side()}<div class="welcome-main"><div class="stack s"><h1 tabindex="-1">${T("Set up your path","جهّز مسارك")}</h1><p class="soft">${T("Your name appears in greetings and on certificates in both languages. The other answers choose your first lessons. You can change everything later in your profile.","يظهر اسمك في الترحيب وعلى الشهادات باللغتين، وبقية الإجابات تختار دروسك الأولى. ويمكنك تغيير كل ذلك لاحقًا من ملفك الشخصي.")}</p></div>
+    ${document.querySelector('meta[name="kad-mode"]')?.content==="personal"?`<a class="btn primary" href="#/journey">${T("Student, graduate or employee roadmap","خطة الطالب أو الخريج أو الموظف")}</a>`:""}
     <form class="form" data-form="setup" novalidate>${nameFields("w-name")}
     <div class="form-grid">${field({id:"w-department",label:T("Department","القسم"),control:select({id:"w-department",value:state.profile.department,options:departmentOptions()})})}${field({id:"w-stage",label:T("Career stage","المرحلة المهنية"),control:select({id:"w-stage",value:state.profile.role,options:stageOptions()})})}</div>
     ${field({id:"w-time",label:T("Time for learning","وقت التعلم"),control:select({id:"w-time",value:state.profile.weeklyGoal,options:timeOptions()})})}
@@ -33,7 +34,7 @@ const done=()=>{state.prefs.setup=true;persist();navigate(target());};
 on({
   "click pick-language":el=>{state.language=el.dataset.value;persist();
     // Somebody who came to sign in, or to choose a new password, does that first.
-    if(state.prefs.setup||target().startsWith("/signin"))return navigate(target());if(route.path!=="/welcome"||!location.hash.startsWith("#/welcome"))return navigate(`/welcome${target()==="/"?"":`?to=${encodeURIComponent(target())}`}`);return refresh({focus:"h1"});},
+    if(state.prefs.setup||target().startsWith("/signin")||target().startsWith("/journey"))return navigate(target());if(route.path!=="/welcome"||!location.hash.startsWith("#/welcome"))return navigate(`/welcome${target()==="/"?"":`?to=${encodeURIComponent(target())}`}`);return refresh({focus:"h1"});},
   "submit setup":async()=>{const names=readNames("w-name");if(!names)return;await saveNames(names);state.profile.department=document.getElementById("w-department").value;state.profile.role=document.getElementById("w-stage").value;state.profile.weeklyGoal=Number(document.getElementById("w-time").value)||60;done();},
   "click setup-skip":done
 });

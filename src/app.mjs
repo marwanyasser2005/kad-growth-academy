@@ -14,7 +14,7 @@ import {play} from "./ui/sound.mjs";
 const app=document.getElementById("app");
 const PAGES={
   "/positions":()=>import("./pages/positions.mjs"),
-  "/":()=>import("./pages/home.mjs"),"/welcome":()=>import("./pages/welcome.mjs"),"/signin":()=>import("./pages/signin.mjs"),
+  "/journey":()=>import("./pages/journey.mjs"),"/":()=>import("./pages/home.mjs"),"/welcome":()=>import("./pages/welcome.mjs"),"/signin":()=>import("./pages/signin.mjs"),
   "/learning":()=>import("./pages/learning.mjs"),"/academies":()=>import("./pages/academies.mjs"),"/academies/:id":()=>import("./pages/academy.mjs"),"/tracks/:id":()=>import("./pages/track.mjs"),"/specializations":()=>import("./pages/specializations.mjs"),"/specializations/:id":()=>import("./pages/specialization.mjs"),"/play/:id":()=>import("./pages/play.mjs"),
   "/lesson/:id":()=>import("./pages/lesson.mjs"),"/test/:kind/:ref":()=>import("./pages/test.mjs"),
   "/plan":()=>import("./pages/plan.mjs"),"/plan/idp":()=>import("./pages/idp.mjs"),"/skills":()=>import("./pages/skills.mjs"),"/skills/:id":()=>import("./pages/skill.mjs"),"/career":()=>import("./pages/career.mjs"),"/onboarding":()=>import("./pages/onboarding.mjs"),"/mentoring":()=>import("./pages/mentoring.mjs"),
@@ -175,6 +175,7 @@ let warned=false;
 onSave(ok=>{if(!ok&&!warned){warned=true;toast(T("This browser cannot save. Export a backup in Settings before you leave.","لا يستطيع هذا المتصفح الحفظ. صدّر نسخة من الإعدادات قبل المغادرة."));}});
 
 async function start(){
+  if(location.search.includes("code=")&&document.querySelector('meta[name="kad-mode"]')?.content==="personal")history.replaceState(null,"",location.pathname+location.search+"#/journey");
   // The page and its data travel together with the catalog, not one after the other.
   const quiet=job=>job?.catch(()=>{}),opened=await openRecord(rememberedAccount()),first=!state.language;applyAppearance();
   if(state.language){quiet(loadFile("details.json"));quiet(parse().row?.load());}else await render();
