@@ -1,3 +1,9 @@
+# 6.4.0 — Test cloud roadmaps
+- Email sign-in with Supabase Auth, distinct student, graduate and employee profiles, role-specific next steps and private self-reported records.
+- HR approval and career transitions remain database-operator-controlled; employee permissions are not granted by a self-selected title.
+- The Vercel test site connects to the configured public project. Account-based roadmap milestones remain separate from personal course assessment and Team-mode records.
+- Verified the SQL Editor setup through protected API responses; authenticated browser scenarios use a mock service.
+
 # 6.3.0 — Arabic-first certificate refinement
 
 - Fully mirrored RTL artwork and LTR English layout, independent fonts and localized wording, dates, counts and duration.

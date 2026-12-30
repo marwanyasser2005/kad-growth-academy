@@ -46,15 +46,21 @@ async function load(){
  if(!db||document.querySelector('meta[name="kad-mode"]')?.content!=="personal")return {offline:true};
  try{
   const callback=new URL(location.href);
+  let callbackError=false;
   if(callback.searchParams.has("code")){
    const code=callback.searchParams.get("code");
-   callback.searchParams.delete("code");history.replaceState(history.state,"",callback);
-   checked(await db.auth.exchangeCodeForSession(code));
+   const flowId=callback.searchParams.get("sb_flow_id");
+   try{checked(await db.auth.exchangeCodeForSession(code,flowId?{flowId}:undefined));}
+   catch{callbackError=true;}
+   finally{
+    callback.searchParams.delete("code");callback.searchParams.delete("sb_flow_id");
+    history.replaceState(history.state,"",callback);
+   }
   }
   const {session}=checked(await db.auth.getSession());
   if(!session){
    const probe=await db.from("kad_journeys").select("id").limit(0).abortSignal(AbortSignal.timeout(4500));
-   return {offline:!!probe.error&&probe.error.code!=="42501"};
+   return {offline:!!probe.error&&probe.error.code!=="42501",callbackError};
   }
   const user=checked(await db.auth.getUser()).user;
   const rows=checked(await db.from("kad_journeys").select("*,kad_milestones(task)").eq("person",user.id));
@@ -86,17 +92,17 @@ function renderPlan({j,plan,live,lesson,history=[]}){
  <h2>${T("Practical outcome","الناتج العملي")}</h2><p>${j.path==="employee"?T("Document one process improvement with before and after measures.","وثّق تحسينًا في إجراء من شغلك، وقارن النتيجة قبل التطبيق وبعده."):hint(j.path)}</p>
  ${live&&(!remaining.length||next)&&left!==0&&(left===null||left>0)?`<form class="form" data-form="road-file"><label>${T("Private work sample · PDF up to 5 MiB · no client information","ملف أعمال خاص بك فقط · PDF حتى 5 ميجابايت · بدون بيانات عملاء")}<input class="input" type="file" name="work" required accept="application/pdf"></label>${submit(T("Save privately","حفظ خاص"))}</form>`:""}
  ${history.map(r=>`<p>${T("Previous path","مسار سابق")} · ${paths()[r.path]} · ${r.kad_milestones.length}</p>`).join("")}
- ${live?action(T("Check server record","مراجعة سجل الخادم"),"verify"):action(T("Change preview","تغيير المعاينة"),"reset")}`;
+ ${live?action(T("Check server record","مراجعة سجل الخادم"),"verify"):action(T("Back to sign in or change preview","العودة للتسجيل أو تغيير المعاينة"),"reset")}`;
 }
 function stop(){if(channel){db.removeChannel(channel);channel=null;}}
 export const page={
  title:label,load,
  view(_,data){
-  const {live,j,offline,error}=data;
+  const {live,j,offline,error,callbackError}=data;
   const auth=`<form class="form" data-form="road-login"><label>${T("Email","البريد الإلكتروني")}<input class="input" type="email" name="email" required autocomplete="email" dir="ltr"></label>${submit(T("Email me a registration or sign-in link","أرسل رابط التسجيل أو الدخول"))}</form>`;
   return `<div class="page read stack road-page"><h1 tabindex="-1">${label()}</h1>
   ${!live?`<p>${offline?T("Cloud registration is not available yet. Preview only. Nothing is saved.","التسجيل السحابي غير متاح حاليًا. المعاينة لا تحفظ بياناتك."):T("Preview only. Sign in to save your path.","معاينة فقط. سجّل الدخول لحفظ مسارك.")}</p>`:""}
-  <p role="status" id="road-msg"></p>
+  <p role="status" id="road-msg">${callbackError?T("This sign-in link could not be opened. Request a new link in this browser.","تعذر فتح رابط الدخول. اطلب رابطًا جديدًا من هذا المتصفح."):""}</p>
   ${!live&&!offline&&!j?auth:""}${j?renderPlan(data):picker(live)}
   ${live||error?action(T("Sign out","تسجيل الخروج"),"logout"):""}</div>`;
  },
@@ -138,8 +144,10 @@ on({
    f.reset();notice(T("Saved privately.","تم الحفظ بشكل خاص."));
  }),
  "click road-verify":()=>run(async()=>{
-   const r=checked(await db.functions.invoke("kad-status",{body:{}}));
-   notice(T("Self-reported steps on server: ","عدد الخطوات المسجلة ذاتيًا على الخادم ")+r.reported);
+   const {j}=page.data;
+   const result=await db.from("kad_milestones").select("task",{count:"exact",head:true}).eq("journey",j.id);
+   if(result.error)throw result.error;
+   notice(T("Self-reported steps on server: ","عدد الخطوات المسجلة ذاتيًا على الخادم ")+result.count);
  }),
  "click road-reset":()=>{preview=null;return refresh({fields:false});},
  "click road-reload":()=>refresh({fields:false}),

@@ -2,7 +2,7 @@
   "version": 2,
   "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "VITE_SUPABASE_URL=${VITE_SUPABASE_URL:-https://medyprhhhivwbfupfrha.supabase.co} VITE_SUPABASE_PUBLISHABLE_KEY=${VITE_SUPABASE_PUBLISHABLE_KEY:-sb_publishable_GSWJGEtVgFALYu1h6zli2g_pPcBObTN} npm run build",
   "outputDirectory": "dist",
   "headers": [
     {

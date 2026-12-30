@@ -51,6 +51,15 @@ begin
  else raise exception 'Invalid transition'; end if;
 end $$;
 revoke all on function public.kad_transition(uuid,text) from public,anon,authenticated;
+-- Private bucket provisioned manually in the test project's SQL Editor.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+ values ('kad-work','kad-work',false,5242880,array['application/pdf'])
+ on conflict(id) do nothing;
+do $$ begin
+ if exists(select from storage.buckets where id='kad-work' and public) then
+ raise exception 'Existing kad-work bucket is public. Review its settings first.';
+ end if;
+end $$;
 -- Restrict uploads to the owner's current training record.
 create policy kad_work_insert on storage.objects for insert to authenticated
  with check (bucket_id='kad-work' and (storage.foldername(name))[1]=auth.uid()::text
@@ -59,7 +68,12 @@ create policy kad_work_view on storage.objects for select to authenticated
  using(bucket_id='kad-work' and (storage.foldername(name))[1]=auth.uid()::text);
 do $$ begin
  if exists(select from pg_publication where pubname='supabase_realtime' and not puballtables) then
- alter publication supabase_realtime add table public.kad_journeys, public.kad_milestones;
+ if not exists(select from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='kad_journeys') then
+  alter publication supabase_realtime add table public.kad_journeys;
+ end if;
+ if not exists(select from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='kad_milestones') then
+  alter publication supabase_realtime add table public.kad_milestones;
+ end if;
  end if;
 end $$;
 commit;

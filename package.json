@@ -1,6 +1,6 @@
 {
   "name": "kad-growth-academy",
-  "version": "6.3.0",
+  "version": "6.4.0",
   "private": true,
   "description": "KAD ELEVATE Academy: bilingual learning, professional development, digital and AI enablement, with an optional team service.",
   "type": "module",
@@ -17,6 +17,7 @@
     "check": "node scripts/check.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e/run.mjs",
+    "test:roadmap": "node tests/e2e/roadmap.mjs && node tests/e2e/roadmap-cloud.mjs",
     "test:staff": "node tests/e2e/staff-smoke.mjs",
     "test:certificates": "node tests/e2e/certificate-gallery.mjs",
     "team": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env backend/server.mjs",

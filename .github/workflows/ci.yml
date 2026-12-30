@@ -41,6 +41,8 @@ jobs:
           npm run test:e2e
           npm run test:staff
           npm run test:certificates
+          sh -c "$(node -p "require('./vercel.json').buildCommand")"
+          npm run test:roadmap
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 15

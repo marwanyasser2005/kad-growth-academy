@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 const db=new PGlite()
 const q=s=>db.exec(s)
 const a='11111111-1111-1111-1111-111111111111', b=a.replace(/^1/,'2')
-await q(`create schema storage;create table storage.objects(name text,bucket_id text);create function storage.foldername(text) returns text[] language sql as $$ select string_to_array($1,'/') $$;create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);insert into auth.users values('${a}'),('${b}');create function auth.uid() returns uuid language sql as $$ select current_setting('test.id')::uuid $$;grant usage on schema auth to authenticated;`)
+await q(`create schema storage;create table storage.objects(name text,bucket_id text);create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);create function storage.foldername(text) returns text[] language sql as $$ select string_to_array($1,'/') $$;create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);insert into auth.users values('${a}'),('${b}');create function auth.uid() returns uuid language sql as $$ select current_setting('test.id')::uuid $$;grant usage on schema auth to authenticated;`)
 await q(fs.readFileSync('supabase/migrations/20261230135725_roadmap_profiles.sql','utf8'))
 await q(`set role authenticated;set test.id='${a}'`)
 await assert.rejects(q("select kad_enroll('student',90,'Test User','ai-digital_ai-expert','junior','ai')"))
