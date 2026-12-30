@@ -1,3 +1,4 @@
+import {staffDirectory} from "./lib/staff.mjs";
 // The API of Team mode: sessions, permissions and the routes of every area.
 import {PERMISSIONS,permissionsOf} from "./lib/roles.mjs";
 import {createLibrary} from "./lib/library.mjs";
@@ -84,9 +85,10 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
   const ai=createAi({...database,settings,config:aiConfig,log}),documents=createDocuments({...database,settings,ai,log});
   const completion=createCompletion(database,{library,settings}),gaps=createGaps(database,{library,settings});
   const items=createItems(library),approvals=createApprovals(database,{items,library}),assignments=createAssignments(database,{items,approvals,notify});
-  const context={...database,library,settings,completion,gaps,items,approvals,assignments,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,isReviewer:userId=>Boolean(one(`SELECT 1 ok FROM users u WHERE u.active=1 AND ${REVIEWS}`,userId,userId,now().slice(0,10))),leads,personView,nameOf,ai,documents,oidc,origin,environment,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
+  const staff=staffDirectory({...database,library});
+  const context={staff,...database,library,settings,completion,gaps,items,approvals,assignments,delivery,limiter,cookie,address,rolesOf,notify,usersWith,scopeSql,scoped,requirePerson,reviewed,requireReviewed,reviewersOf,isReviewer:userId=>Boolean(one(`SELECT 1 ok FROM users u WHERE u.active=1 AND ${REVIEWS}`,userId,userId,now().slice(0,10))),leads,personView,nameOf,ai,documents,oidc,origin,environment,secureCookie,log,csrfFor,release:RELEASE,startedAt:now()};
   // [method, path pattern, handler, permission or null, options]. ":name" matches one path segment.
-  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,workshopRoutes,videoRoutes,mentorRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,approvalRoutes,practiceRoutes,insightRoutes,pilotRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context))
+  const routes=[authRoutes,learningRoutes,calendarRoutes,peopleRoutes,teamRoutes,growthRoutes,workshopRoutes,videoRoutes,mentorRoutes,knowledgeRoutes,documentRoutes,ideaRoutes,analyticsRoutes,studioRoutes,approvalRoutes,practiceRoutes,insightRoutes,pilotRoutes,adminRoutes,aiRoutes].flatMap(make=>make(context)).concat(staff.routes)
     .map(([method,pattern,handler,permission=null,options={}])=>({method,pattern,handler,permission,options,regex:new RegExp(`^${pattern.replace(/:(\w+)/g,"(?<$1>[^/]+)")}$`)}));
 
   const handle=(req,url)=>{const arabic=/^ar\b/i.test(String(req.headers["accept-language"]||""));return inLanguage(arabic?"ar":"en",()=>answer(req,url,arabic));};
@@ -105,6 +107,10 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
       if(session.user.must_change_password&&!route.options.early)reject(403,"PASSWORD_CHANGE_REQUIRED","Change the temporary password first","غيّر كلمة المرور المؤقتة أولًا");
       if(route.permission&&![].concat(route.permission).some(p=>session.can(p)))reject(403,"FORBIDDEN","Your role does not allow this","دورك لا يسمح بهذا");
       if(route.options.feature&&!settings.feature(route.options.feature))reject(404,"FEATURE_OFF","This feature is switched off","هذه الميزة متوقفة");
+      if(staff.enabled&&/^\/api\/(progress|quizzes|tests|certificates|content\/lessons)(\/|$)/.test(path)){
+        session.pathway=await staff.info(session);
+        if(params.id&&!path.startsWith("/api/tests"))staff.guard(session,[params.id]);
+      }
       return await route.handler({req,url,params,arabic,session,data:await body()});
     }catch(error){if(error instanceof ApiError&&arabic)error.message=error.ar;throw error;}
   }
@@ -118,5 +124,5 @@ export function createApi(database,{secureCookie=false,origin="",trustProxy=fals
     if(keep.audit)gone.audit=run("DELETE FROM audit_events WHERE created_at<?",before(keep.audit)).changes;if(keep.aiUsage)gone.aiUsage=run("DELETE FROM ai_usage WHERE created_at<?",before(keep.aiUsage)).changes;
     if(gone.audit||gone.aiUsage)audit(null,"retention_applied","setting","retention",gone);
   }
-  return {handle,housekeeping,deliver:delivery.flush,context,routes};
+  return {currentSession,handle,housekeeping,deliver:delivery.flush,context,routes};
 }

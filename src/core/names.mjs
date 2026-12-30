@@ -4,7 +4,7 @@ const ARABIC=/[\u0621-\u064A]/,LATIN=/[A-Za-z]/;
 export const tidyName=value=>String(value??"").normalize("NFC").replace(/[\u0000-\u001F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g,"").replace(/\s+/g," ").trim().slice(0,80);
 // Accounts and records from before 5.1 hold one name. Its letters say to which language it belongs.
 export function namesOf({name="",ar="",en=""}={}){
-  const main=tidyName(name);ar=tidyName(ar)||(ARABIC.test(main)?main:"");en=tidyName(en)||(!ARABIC.test(main)&&LATIN.test(main)?main:"");
+  const main=tidyName(name),valid=(v,l)=>!nameProblem(v,l)?tidyName(v):"";ar=valid(ar,"ar")||valid(main,"ar");en=valid(en,"en")||valid(main,"en");
   return {ar,en,main:main||en||ar};
 }
 export const nameFor=(names,language)=>names[language]||names[language==="ar"?"en":"ar"]||names.main||"";

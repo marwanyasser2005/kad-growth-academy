@@ -319,12 +319,12 @@ do order: Put the first minutes of an incident in order. || رتب الدقائ�
 > Describe what happened and when || وصف ما حدث ومتى
 > Follow instructions || اتباع التعليمات
 > Write a short timeline || كتابة تسلسل زمني قصير
-q: Files are being renamed on your screen. What first? || أسماء الملفات تتغير أمامك. ما أول خطوة؟
-+ Disconnect from the network || فصل الشبكة
-- Open files to save them || فتح الملفات لحفظها
-- Pay quickly || الدفع بسرعة
-- Finish the drawing || إنهاء اللوحة
-? It stops the problem from reaching shared drives. || يمنع وصول المشكلة إلى الأقراص المشتركة.
+q: A colleague reports a suspicious sign-in prompt. What should IT do? || أبلغ زميل عن نافذة دخول مشبوهة. ماذا يفعل قسم IT؟
++ Record and investigate through the incident process || سجل البلاغ وحققه عبر إجراءات الحوادث
+- Ask the colleague to enter their password || اطلب من الزميل إدخال كلمة السر
+- Share the prompt with everyone || شارك النافذة مع الجميع
+- Ignore it until another report arrives || تجاهله حتى يأتي بلاغ آخر
+? Use the approved reporting process. || اتبع آلية الإبلاغ المعتمدة.
 q: A journalist calls about the incident. What do you say? || يتصل صحفي بشأن الحادث. ماذا تقول؟
 + "Please contact our spokesperson." || «يرجى التواصل مع المتحدث الرسمي.»
 - What you know so far || ما تعرفه حتى الآن

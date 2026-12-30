@@ -3,7 +3,7 @@ import {TESTS,answered,passFor,pickQuestions,testLessons} from "../../src/core/a
 import {clean,isObject,notFound,oneOf,parse,reject,strings,text} from "../lib/http.mjs";
 import {userView} from "./auth.mjs";
 
-export default function learning({one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer,reviewed,environment}){
+export default function learning({staff,one,all,run,transaction,audit,library,settings,rolesOf,csrfFor,nameOf,notify,usersWith,completion,assignments,approvals,isReviewer,reviewed,environment}){
   const lessonId=value=>library.has(value)?value:reject(404,"LESSON_NOT_FOUND","Unknown lesson","درس غير معروف");
   const progress=(userId,unit)=>one("SELECT unit_id,read_confirmed,application,best_score,completed_at,updated_at FROM unit_progress WHERE user_id=? AND unit_id=?",userId,unit);
   function testsOf(userId){
@@ -29,10 +29,10 @@ export default function learning({one,all,run,transaction,audit,library,settings
   });
   return [
     // Answers calmly when nobody is signed in: asking is not an error.
-    ["GET","/api/me",({session,arabic})=>{
+    ["GET","/api/me",async({session,arabic})=>{
       if(!session)return {body:{user:null}};
       const user=session.user,locked=Boolean(user.must_change_password),uid=session.userId,extra=locked?{academies:[],lessons:[]}:library.additions();
-      return {body:{user:userView(user,session.roles),csrfToken:csrfFor(session.raw),environment:environment==="production"?"":environment||"",permissions:locked?[]:[...session.permissions,...(isReviewer(uid)?["review"]:[])],features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
+      return {body:{user:{...userView(user,session.roles),...(staff.enabled&&!locked?{pathway:await staff.info(session)}:{})},csrfToken:csrfFor(session.raw),environment:environment==="production"?"":environment||"",permissions:locked?[]:[...session.permissions,...(isReviewer(uid)?["review"]:[])],features:locked?{}:settings.read("features"),company:locked?null:settings.read("company"),departments:locked?null:settings.read("departments"),testRules:settings.read("tests"),
         preferences:one("SELECT language,mail FROM preferences WHERE user_id=?",uid)||null,manager:user.manager_id?nameOf(user.manager_id):null,
         ...(locked?{progress:[],assignments:[],notifications:[],skillRecords:[],tests:{},content:[],academies:[]}:{
           skillTargets:settings.targetsFor(user.stage),agreedTargets:all("SELECT p.skill,p.level,p.reason,p.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM plan_targets p JOIN users u ON u.id=p.by_user WHERE p.user_id=? ORDER BY p.created_at,p.rowid",uid),skillRecords:all("SELECT r.skill,r.level,r.source,r.note,r.created_at at,shown_name(u.name,u.name_ar,u.name_en) by FROM skill_records r JOIN users u ON u.id=r.by_user WHERE r.user_id=? ORDER BY r.created_at",uid),
@@ -77,7 +77,7 @@ export default function learning({one,all,run,transaction,audit,library,settings
       return {body:{score:view.percent,passed,correct:view.correct,total:view.total,revealed:view.revealed,results:view.items.map(({why,...i})=>({...i,explanation:why}))}};
     }],
     ["POST","/api/tests",({session,data})=>{
-      const kind=oneOf(data.kind,["module","final","base"]),ref=clean(data.ref,140),uid=session.userId,ids=testLessons(library.catalog,kind,ref);if(!ids.length)notFound();
+      const kind=oneOf(data.kind,["module","final","base"]),ref=clean(data.ref,140),uid=session.userId,ids=testLessons(library.catalog,kind,ref);if(!ids.length)notFound();staff.guard(session,ids);
       const open=one("SELECT * FROM test_sessions WHERE user_id=? AND kind=? AND ref=? AND submitted_at IS NULL AND started_at>? ORDER BY started_at DESC",uid,kind,ref,new Date(Date.now()-86400000).toISOString());
       if(open&&parse(open.questions,[]).every(q=>library.question(q)))return {body:{id:open.id,questions:parse(open.questions,[]),answers:{},startedAt:open.started_at}};
       // The company can ask for a pause after a failed final test, so that people learn before they try again.
@@ -89,7 +89,7 @@ export default function learning({one,all,run,transaction,audit,library,settings
       return {status:201,body:{id:testId,questions,answers:{},startedAt}};
     }],
     ["POST","/api/tests/review",({session,data})=>{
-      const ref=clean(data.ref,140),lesson=library.lesson(testLessons(library.catalog,"review",ref)[0]);if(!lesson)notFound();
+      const ref=clean(data.ref,140),lesson=library.lesson(testLessons(library.catalog,"review",ref)[0]);if(!lesson)notFound();staff.guard(session,[lesson.id]);
       const own=new Set(lesson.check.map(q=>q.id)),ids=strings(data.ids,3,160).filter(q=>own.has(q));if(!ids.length)reject(400,"INCOMPLETE","No questions were sent","لم تُرسل أسئلة");
       const grade=library.grade(ids,isObject(data.answers)?data.answers:{}),view=present(grade,{passed:null,reveal:true}),at=now();
       run("INSERT INTO test_sessions(id,user_id,kind,ref,questions,started_at,submitted_at,percent,correct,total,passed,wrong) VALUES(?,?,'review',?,?,?,?,?,?,?,0,?)",id("test"),session.userId,ref,JSON.stringify(ids),at,at,grade.percent,grade.correct,grade.total,JSON.stringify(grade.items.filter(i=>!i.correct).map(i=>i.id)));
@@ -97,7 +97,7 @@ export default function learning({one,all,run,transaction,audit,library,settings
     }],
     ["POST","/api/tests/:id/submit",({session,data,params})=>{
       const row=one("SELECT * FROM test_sessions WHERE id=? AND user_id=?",params.id,session.userId);if(!row)notFound();
-      if(row.submitted_at)return {body:parse(row.result,{})};
+      staff.guard(session,testLessons(library.catalog,row.kind,row.ref));if(row.submitted_at)return {body:parse(row.result,{})};
       const ids=parse(row.questions,[]),pass=passFor(row.kind,settings.read("tests").pass),grade=library.grade(ids,isObject(data.answers)?data.answers:{}),passed=pass===null?null:grade.percent>=pass,attempts=one("SELECT COUNT(*) n FROM test_sessions WHERE user_id=? AND kind=? AND ref=? AND submitted_at IS NOT NULL",session.userId,row.kind,row.ref).n+1;
       const view=present(grade,{passed,reveal:row.kind!=="base"&&(passed||attempts>=settings.read("tests").reveal),explain:row.kind!=="base"});
       transaction(()=>{run("UPDATE test_sessions SET submitted_at=?,percent=?,correct=?,total=?,passed=?,wrong=?,result=? WHERE id=?",now(),grade.percent,grade.correct,grade.total,passed?1:0,JSON.stringify(grade.items.filter(i=>!i.correct).map(i=>i.id)),JSON.stringify(view),row.id);audit(session.userId,"test_graded","test",`${row.kind}:${row.ref}`,{score:grade.percent});});

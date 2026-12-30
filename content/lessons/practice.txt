@@ -176,12 +176,12 @@ b> Can we make an opening in this beam? || هل يمكن عمل فتحة في ه
 c> Can the duct be wider and flatter? || هل يمكن أن يكون الدكت أعرض وأقل ارتفاعًا؟
 a> Is the access panel acceptable here? || هل لوحة الوصول مقبولة هنا؟
 c> Which pipe can change route? || أي ماسورة يمكن تغيير مسارها؟
-q: What should be agreed before the first clash check? || ما الذي يُتفق عليه قبل أول فحص تعارضات؟
-+ Grids, levels and the origin point || المحاور والمناسيب ونقطة الأصل
-- The colors used for each discipline in the final presentation || ألوان كل تخصص في العرض النهائي
-- Which team has the best model || أي فريق لديه أفضل نموذج
-- The date of the final report || موعد التقرير النهائي
-? Without shared references every result is misleading. || دون مراجع مشتركة تصبح كل النتائج مضللة.
+q: A duct clashes with a beam. What is the first useful action? || يوجد تعارض بين دكت وكمرة. ما أول إجراء مفيد؟
++ Log the clash with location and both disciplines || سجل التعارض بالموقع والتخصصين
+- Move the beam in your own drawing || حرك الكمرة في لوحتك
+- Ignore the clash || تجاهل التعارض
+- Issue both drawings unchanged || أصدر اللوحتين دون تعديل
+? A shared issue helps both disciplines resolve it. || تسجيل المشكلة يساعد التخصصين على حلها.
 q: The model shows no clashes, but a valve sits behind a fixed wall. What was missed? || لا يُظهر النموذج تعارضات لكن محبسًا يقع خلف حائط ثابت. ما الذي فات؟
 + Access for operation and maintenance || الوصول للتشغيل والصيانة
 - The software was not updated to its latest available version || البرنامج لم يُحدَّث إلى آخر إصدار متاح
@@ -244,12 +244,12 @@ do match: Match each state with its meaning. || وصّل كل حالة بمعن�
 = Shared || مشترك || Checked and usable for coordination || مراجع ويصلح للتنسيق
 = Published || منشور || Authorized for its stated use || معتمد للغرض المذكور
 = Archived || مؤرشف || Kept as a record || محفوظ كسجل
-q: Which message leaves the least doubt? || أي رسالة لا تترك مجالًا للشك؟
-+ “S-110 rev B, for coordination, replaces rev A. Change: beam B4.” || «S-110 إصدار B للتنسيق يحل محل A. التغيير: الكمرة B4.»
-- “Attached are the latest and final structural drawings, please use them from now on.” || «مرفق أحدث وآخر الرسومات الإنشائية، يرجى استخدامها من الآن.»
-- “Updated drawings on the server.” || «الرسومات المحدثة على السيرفر.»
-- “See the new beam.” || «انظر الكمرة الجديدة.»
-? Number, revision, purpose, replacement and change are all there. || الرقم والإصدار والغرض والاستبدال والتغيير كلها موجودة.
+q: Two drawing revisions arrive in your inbox. Which should you use? || وصل إصداران من لوحة إلى بريدك. أيهما تستخدم؟
++ The latest approved revision from document control || آخر إصدار معتمد من ضبط المستندات
+- The smaller file || الملف الأصغر
+- The one from a friend || الملف المرسل من صديق
+- The oldest one || الملف الأقدم
+? Check the controlled revision before working. || راجع الإصدار المعتمد قبل العمل.
 q: A colleague asks for your unfinished file “just to have a look.” What do you do? || طلب زميل ملفك غير المكتمل «للاطلاع فقط». ماذا تفعل؟
 + Show it on screen, or share a marked preliminary copy through the agreed route || اعرضه على الشاشة أو شارك نسخة مبدئية مميزة عبر المسار المتفق عليه
 - Send it by chat to be helpful || أرسله عبر الدردشة للمساعدة
@@ -456,12 +456,12 @@ do spot: Select the parts a bidder cannot price or verify. || اختر الأج�
 * To the satisfaction of the engineer || بما يرضي المهندس || It depends on opinion. || يعتمد على الرأي.
 . BOQ item 9.3, details on A-501 || البند 9.3، التفاصيل في A-501
 * And all other necessary works || وكل الأعمال الأخرى اللازمة || The quantity is unknown. || الكمية غير معروفة.
-q: The drawings and specification disagree on the door material. When is it cheapest to fix? || اختلفت الرسومات والمواصفات في مادة الأبواب. متى يكون الإصلاح أرخص؟
-+ Before the tender is issued || قبل إصدار الطرح
-- During the tender, when at least one of the bidders asks about it || أثناء الطرح عندما يسأل عنه أحد المتقدمين
-- After award, through a variation || بعد الترسية من خلال أمر تغيير
-- On site, when doors arrive || في الموقع عند وصول الأبواب
-? Each later step adds people, money and dispute. || كل خطوة لاحقة تضيف أشخاصًا ومالًا وخلافًا.
+q: A bidder excludes a required BOQ item. What should you do? || استبعد مقاول بندًا مطلوبًا في المقايسة. ماذا تفعل؟
++ Request written clarification against the tender scope || اطلب إيضاحًا مكتوبًا مقابل نطاق الطرح
+- Assume the price includes it || افترض أن السعر يشمله
+- Delete the item from the tender || احذف البند من الطرح
+- Approve the offer immediately || اعتمد العرض فورًا
+? Written clarification makes the comparison fair. || الإيضاح المكتوب يجعل المقارنة عادلة.
 q: Which specification sentence is measurable? || أي جملة مواصفات قابلة للقياس؟
 + “Install a 2 m² sample for approval before proceeding.” || «تُنفذ عينة 2 م² للاعتماد قبل الاستمرار.»
 - “Work shall be done to the highest international standards of quality.” || «يُنفذ العمل وفق أعلى معايير الجودة العالمية.»

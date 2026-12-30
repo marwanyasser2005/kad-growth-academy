@@ -212,12 +212,12 @@ do rewrite: Turn this claim into evidence. || حوّل هذا الادعاء إ�
 # It gives a number or name that can be checked || يعطي رقمًا أو اسمًا يمكن التحقق منه
 # It links to this client's need || يرتبط بحاجة هذا العميل
 ! "We designed [number] schools, two of them extended while classes continued, as yours will be. References are on page 8." || «صممنا [عدد] مدارس، اثنتان منها توسعتا أثناء الدراسة كما في حالتكم. المراجع في صفحة 8.»
-q: What belongs on the first page? || ما الذي يوضع في الصفحة الأولى؟
-+ The client's need and your answer to it || حاجة العميل وإجابتك عنها
-- The founding year of the company || سنة تأسيس الشركة
-- All certificates || كل الشهادات
-- The CV of the director || السيرة الذاتية للمدير
-? The evaluator looks for understanding first. || يبحث المقيّم عن الفهم أولًا.
+q: A client asks for extra services outside the proposal. What is the best response? || طلب عميل خدمات إضافية خارج العرض. ما أفضل رد؟
++ Clarify the scope and request formal approval of the change || وضح النطاق واطلب اعتماد التغيير رسميًا
+- Promise it free of charge || عد بتنفيذها مجانًا
+- Ignore the email || تجاهل الإيميل
+- Start without telling the team || ابدأ دون إبلاغ الفريق
+? A documented scope change protects both parties. || توثيق تغيير النطاق يحمي الطرفين.
 q: You are not sure if an award in the old text is real. What do you do? || لست متأكدًا من صحة جائزة مذكورة في نص قديم. ماذا تفعل؟
 + Verify it, or leave it out || تتحقق منها أو تحذفها
 - Keep it, nobody will check || تبقيها فلن يراجع أحد

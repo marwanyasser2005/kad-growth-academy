@@ -37,7 +37,7 @@ export function pdfBytes(jpeg,width,height,page,title){
   const out=new Uint8Array(size);let at=0;for(const b of parts){out.set(b,at);at+=b.length;}return out;
 }
 export async function pdfFile(svg,page,name,title){
-  const [w,h]=page.px,k=w>2000?1.6:2,W=Math.round(w*k),H=Math.round(h*k),jpeg=new Uint8Array(await (await blobOf(await canvasOf(svg,W,H),"image/jpeg",.92)).arrayBuffer());
+  const W=Math.round(page.w/25.4*300),H=Math.round(page.h/25.4*300),jpeg=new Uint8Array(await (await blobOf(await canvasOf(svg,W,H),"image/jpeg",.98)).arrayBuffer());
   return new File([pdfBytes(jpeg,W,H,page,title)],`${name}.pdf`,{type:"application/pdf"});
 }
 export function saveFile(file){const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}

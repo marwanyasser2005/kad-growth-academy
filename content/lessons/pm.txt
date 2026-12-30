@@ -477,12 +477,12 @@ p: Match the response with its example. || وصّل الاستجابة بمثا�
 = Transfer || نقل || Insure or agree it in a contract || التأمين أو الاتفاق عليه في العقد
 = Accept || قبول || Keep a small reserve and watch it || الاحتفاظ باحتياطي صغير ومتابعته
 ? Avoid removes the cause, reduce lowers it, transfer shares the cost, accept is a conscious choice. || التجنب يزيل السبب والتقليل يخفضه والنقل يشارك التكلفة والقبول اختيار واعٍ.
-q: Which is a well-written risk? || أي خطر مكتوب جيدًا؟
-+ "Because the survey is old, levels may differ, which could change the ramp" || «لأن الرفع قديم قد تختلف المناسيب مما قد يغيّر المنحدر»
-- "Survey!!" || «الرفع المساحي!!»
-- "The surveyor is not good" || «المسّاح غير جيد»
-- "We must all be very careful with the levels and the ramp in this project" || «يجب أن نحذر جميعًا من المناسيب والمنحدر في هذا المشروع»
-? Cause, event and effect show where to act. || السبب والحدث والأثر توضح أين نتصرف.
+q: A late client approval may delay IFC. What should the PM do? || تأخر اعتماد العميل وقد يؤخر IFC. ماذا يفعل مدير المشروع؟
++ Record the risk, owner, impact and next action || سجل الخطر والمسؤول والأثر والإجراء التالي
+- Wait until the milestone is missed || انتظر حتى يفوت الموعد
+- Remove the deadline from the schedule || احذف الموعد من الجدول
+- Tell only one colleague verbally || أبلغ زميلًا واحدًا شفهيًا
+? Visible ownership and action help prevent delay. || المسؤولية والإجراء الواضحان يساعدان على منع التأخير.
 q: A risk has happened. What changes? || وقع الخطر. ما الذي يتغير؟
 + It becomes an issue with an immediate action || يصبح مشكلة بإجراء فوري
 - It is deleted || يُحذف

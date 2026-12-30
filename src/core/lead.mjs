@@ -1,4 +1,6 @@
 // KAD LEAD: which level fits a person, and how far each unit is. The steps are the same in both modes.
+import {pathway} from "./positions.mjs";
+import {team} from "./team.mjs";
 import {readDraft} from "./drafts.mjs";
 import {addDays,today} from "./dom.mjs";
 import {catalog} from "./content.mjs";
@@ -10,7 +12,7 @@ export function suggestedLevel(department=myDepartment()?.id||"",stage=myStage()
   const byDepartment=catalog.lead.find(l=>l.departments.includes(department)&&(!stage||l.stages.includes(stage)));
   return (byDepartment||catalog.lead.find(l=>!l.departments.length&&l.stages.includes(stage))||catalog.lead[0])?.id||"";
 }
-export const myLevel=()=>{const own=state.drafts[LEVEL_KEY];return catalog.lead.some(l=>l.id===own)?own:suggestedLevel();};
+export const myLevel=()=>{const staff=team.user?.pathway||readDraft("kad-position"),p=pathway(staff.job,staff.grade),own=state.drafts[LEVEL_KEY];return p&&catalog.lead.some(l=>l.id===p.lead)?p.lead:catalog.lead.some(l=>l.id===own)?own:suggestedLevel();};
 export const EMPTY={answers:{},checked:null,choice:null,exercise:"",seen:false,fields:{},apply:{text:"",at:"",none:""},rubric:[],follow:{},start:""};
 export const unitWork=(level,unit)=>readDraft(unitKey(level,unit),EMPTY);
 // Six steps. Application counts when it is written or when there was honestly no opportunity yet; that never counts as done work.

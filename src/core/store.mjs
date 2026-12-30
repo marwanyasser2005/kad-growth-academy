@@ -118,7 +118,7 @@ export function adoptExternalChange(event){
 }
 
 // ---- Team facts that personal mode does not have. team.mjs fills them in. ----
-export const teamFacts={active:false,environment:"",assignments:[],approvals:{},agreed:[],records:[],companyTargets:null,company:null,features:null,practice:{},highlights:{workshops:[],articles:[]},mail:"important"};
+export const teamFacts={pathway:null,active:false,environment:"",assignments:[],approvals:{},agreed:[],records:[],companyTargets:null,company:null,features:null,practice:{},highlights:{workshops:[],articles:[]},mail:"important"};
 
 // ---- Learning ----
 export const progressOf=id=>state.unitProgress[id]||{};
@@ -161,7 +161,7 @@ let journeys=[];
 export const setJourneys=list=>{journeys=list||[];};
 export function recommendations(){
   const order=catalog.academies.flatMap(a=>a.modules.flatMap(m=>m.lessons));
-  return recommend({lessons:catalog.lessons,progress:state.unitProgress,department:myDepartment(),stage:myStage(),statuses:myStage()||Object.keys(state.selfSkills).length?statuses():{},
+  return recommend({lessons:teamFacts.pathway?catalog.lessons.filter(l=>teamFacts.pathway.courses.includes(l.academy)):catalog.lessons,progress:state.unitProgress,department:myDepartment(),stage:myStage(),statuses:myStage()||Object.keys(state.selfSkills).length?statuses():{},
     assignments:teamFacts.assignments.filter(a=>a.status==="assigned"&&a.lesson&&a.kind!=="suggested"&&!a.hold),pinned:state.plan.pinned,hidden:state.plan.hidden,missed:missedLessons(),
     goalSkills:state.plan.goals.filter(g=>!g.done&&g.skill).map(g=>g.skill),sectors:mySectors().map(s=>s.lessons),interests:INTERESTS.filter(i=>state.plan.interests.includes(i.id)),journey:journeyLessons(),order,today:today()});
 }

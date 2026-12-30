@@ -151,12 +151,12 @@ b> "Can I take leave next week?" || «هل يمكنني أخذ إجازة الأ
 a> "Which mistakes do juniors make in details?" || «ما الأخطاء التي يقع فيها المبتدئون في التفاصيل؟»
 b> "Which of these two tasks has priority?" || «أي المهمتين لها الأولوية؟»
 b> "Can you approve my training budget?" || «هل يمكنك اعتماد ميزانية تدريبي؟»
-q: What is the best thing to send before a mentoring talk? || ما أفضل شيء ترسله قبل جلسة الإرشاد؟
-+ One question with one example of your work || سؤال واحد مع مثال من عملك
-- Your full CV || سيرتك الذاتية كاملة
-- A list of twenty questions || قائمة من عشرين سؤالًا
-- Nothing, so that the talk stays natural || لا شيء حتى يبقى الحديث طبيعيًا
-? One example gives the mentor something real to respond to. || المثال الواحد يعطي المرشد شيئًا حقيقيًا يرد عليه.
+q: A new employee does not know the KAD review workflow. What helps most? || موظف جديد لا يعرف مسار مراجعات كاد. ما أفضل مساعدة؟
++ Show one example and agree a short follow-up || اعرض مثالًا واتفق على متابعة قصيرة
+- Send every policy without guidance || أرسل كل السياسات دون توجيه
+- Wait for a mistake || انتظر وقوع خطأ
+- Assign work with no instructions || كلفه بعمل دون تعليمات
+? A short example and follow-up help learning at work. || مثال قصير ومتابعة يساعدان على التعلم في العمل.
 q: You tried the agreed step and it did not work. What do you do? || جربت الخطوة المتفق عليها ولم تنجح. ماذا تفعل؟
 + Tell your mentor what happened and what you learned || تخبر مرشدك بما حدث وما تعلمته
 - Cancel the next meeting || تلغي اللقاء القادم

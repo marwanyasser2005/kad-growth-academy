@@ -929,12 +929,12 @@ d> A colleague's medical certificate || شهادة مرضية لزميل
 b> The booking plan for meeting rooms || جدول حجز غرف الاجتماعات
 c> A concept that the client has not announced || فكرة لم يعلنها العميل
 d> A list of applicants with phone numbers || قائمة متقدمين بأرقام هواتفهم
-q: A text mixes public facts with one confidential price. How do you treat it? || نص يخلط حقائق عامة بسعر سري واحد. كيف تتعامل معه؟
-+ As confidential, until the price is removed || كنص سري حتى يُحذف السعر
-- As public, because most of it is public || كنص عام لأن معظمه عام
-- As internal, a middle way || كنص داخلي كحل وسط
-- It depends on the length || حسب الطول
-? The strictest class decides. || الفئة الأشد هي التي تحدد.
+q: A client drawing is confidential. Can you upload it to an unapproved AI tool? || لوحة عميل سرية. هل ترفعها لأداة AI غير معتمدة؟
++ No; use the approved process and sanitized data || لا؛ استخدم الآلية المعتمدة وبيانات منزوعة الحساسية
+- Yes, if the file is small || نعم إذا كان الملف صغيرًا
+- Yes, if you delete the chat later || نعم إذا حذفت المحادثة لاحقًا
+- Yes, if you use a personal account || نعم إذا استخدمت حسابًا شخصيًا
+? Confidential project data requires authorization. || بيانات المشروع السرية تحتاج تصريحًا.
 q: Which text is really anonymous? || أي نص مجهول فعلًا؟
 + "A clinic lobby feels crowded at noon. Suggest questions for the client." || «ردهة عيادة مزدحمة ظهرًا. اقترح أسئلة للعميل.»
 - "The only planetarium we are designing has a roof problem." || «القبة السماوية الوحيدة التي نصممها بها مشكلة في السقف.»
@@ -1293,12 +1293,12 @@ c> AI signs structural approvals || توقيع الأداة على اعتماد�
 b> An assistant that shows the same 10 answers || مساعد يعرض الإجابات العشر نفسها
 c> AI ranks employees for dismissal || ترتيب الأداة للموظفين لإنهاء عملهم
 a> Draft site-report texts from cleaned notes || صياغة تقارير موقع من ملاحظات منظفة
-q: What should exist before a test starts? || ما الذي يجب أن يوجد قبل بدء الاختبار؟
-+ Cases with known answers and a pass mark || حالات بإجابات معروفة ودرجة نجاح
-- A logo for the project || شعار للمشروع
-- A company-wide announcement with a start date || إعلان لكل الشركة مع تاريخ بدء محدد ومعلن
-- Contracts for three years || عقود لثلاث سنوات
-? Without known answers you can only measure how it feels. || دون إجابات معروفة لا تقيس إلا الانطباع.
+q: You propose automating invoice checks. What is the best pilot? || اقترحت أتمتة فحص الفواتير. ما أفضل اختبار أول؟
++ Use synthetic examples and compare errors with a manual review || استخدم أمثلة تجريبية وقارن الأخطاء بمراجعة يدوية
+- Connect every finance account immediately || اربط كل حسابات المالية فورًا
+- Skip the comparison || تجاوز المقارنة
+- Measure only how attractive the interface looks || قس شكل الواجهة فقط
+? A small pilot shows measurable benefit and risk. || اختبار صغير يظهر الفائدة والمخاطر بشكل قابل للقياس.
 q: The tool finds 29 of 30 clauses but invents two more. Your rule was "nothing invented". What now? || وجدت الأداة 29 من 30 بندًا لكنها اختلقت اثنين. وكانت قاعدتك «لا اختلاق». ماذا الآن؟
 + It fails the test; improve it or stop || فشلت في الاختبار؛ تُحسَّن أو تتوقف
 - It passes, because 29 is a very good number || نجحت لأن 29 رقم ممتاز في أي اختبار من هذا النوع

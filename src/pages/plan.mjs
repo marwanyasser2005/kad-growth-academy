@@ -1,3 +1,4 @@
+import {phaseDays} from "../core/dates.mjs";
 import {calendarFile,nextWeekday} from "../core/calendar.mjs";
 import {addDays,downloadFile,esc,localDay,today,uid} from "../core/dom.mjs";
 import {catalog,skill} from "../core/content.mjs";
@@ -31,7 +32,9 @@ export const page={
     }
     const horizon=state.plan.horizon,plan=buildPlan(list,{horizon,weekly:state.profile.weeklyGoal}),week=weekPlan(list,state.profile.weeklyGoal),gaps=Object.values(statuses()).filter(s=>s.gap>0).sort((a,b)=>b.gap-a.gap||b.target-a.target).slice(0,3),open=state.plan.goals.filter(g=>!g.done);
     const wanted=new Set([...open.map(g=>g.skill),...gaps.map(g=>g.skill)].filter(Boolean)),sims=catalog.simulations.filter(s=>!state.simulations[s.id]?.runs?.length&&s.skills.some(x=>wanted.has(x))),helpers=(server?.mentors||[]).filter(m=>m.skills.some(x=>wanted.has(x))).slice(0,3);
-    let from=new Date();const phases=plan.phases.map((ph,i)=>{const start=from;from=addDays(from,ph.weeks*7);return {...ph,start:localDay(start),end:localDay(addDays(from,-1)),title:horizon==="year"?T(`Quarter ${number(i+1)}`,`الربع ${number(i+1)}`):horizon==="7"?T("This week","هذا الأسبوع"):horizon==="90"||horizon==="60"||horizon==="quarter"?T(`Days ${number(i*30+1)}–${number(horizon==="60"&&i===1?60:Math.min(i===2?90:(i+1)*30,90))}`,`الأيام ${number(i*30+1)}–${number((i+1)*30)}`):T(`Weeks ${number(i*2+1)}–${number(i*2+2)}`,`الأسابيع ${number(i*2+1)}–${number(i*2+2)}`)};});
+    let from=new Date();const phases=plan.phases.map((ph,i)=>{const start=from;const days=phaseDays(horizon,i,start);from=addDays(from,days);
+    const offset=horizon==="30"?15:30;
+    return {...ph,start:localDay(start),end:localDay(addDays(from,-1)),title:horizon==="year"?T(`Quarter ${number(i+1)}`,`الربع ${number(i+1)}`):horizon==="quarter"?T(`Month ${number(i+1)}`,`الشهر ${number(i+1)}`):horizon==="7"?T("This week","هذا الأسبوع"):T(`Days ${number(i*offset+1)}–${number((i+1)*offset)}`,`الأيام ${number(i*offset+1)}–${number((i+1)*offset)}`)};});
     return `<div class="page">${head}<div class="split"><div class="stack l">
     ${!dept||!stage?alert("",T("Make the plan yours","اجعل الخطة تناسبك"),T("Without a department and a career stage, the plan can only suggest general lessons.","دون قسم ومرحلة مهنية تقترح الخطة دروسًا عامة فقط."),{actions:linkButton("/profile",T("Complete my profile","أكمل ملفي"),{small:true})}):""}
     ${section(T("This week","هذا الأسبوع"),rows(week.items.map((i,n)=>lessonRow(i.lesson.id,{number:n+1,reason:reasonText(i.reasons),end:i.kind==="mandatory"?kindTag(i.kind):manage(i.lesson.id,state.plan.pinned.includes(i.lesson.id))}))),{text:`${nMinutes(week.minutes)} ${T("planned","مخطط")} · ${nMinutes(weekMinutes())} ${T("done","منجز")}`})}

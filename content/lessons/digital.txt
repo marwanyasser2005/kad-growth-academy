@@ -457,12 +457,12 @@ do spot: Select the habits that make a sheet dangerous. || اختر العادا
 * A rate typed inside 60 formulas || نسبة مكتوبة داخل 60 معادلة || One change must be made 60 times. || التغيير الواحد يتكرر 60 مرة.
 . A check row that compares two totals || صف مراجعة يقارن إجمالين
 * Hidden rows that nobody mentions || صفوف مخفية لا يذكرها أحد || They still count in many totals. || ما زالت تُحسب في إجماليات كثيرة.
-q: You need the total area per floor from 900 rows. What is the quickest reliable way? || تحتاج إجمالي المساحة لكل دور من 900 صف. ما أسرع طريقة موثوقة؟
-+ A pivot table with floor and sum of area || جدول محوري بالدور ومجموع المساحة
-- Add the numbers by hand || جمع الأرقام يدويًا
-- Copy each floor to a new file and add the numbers there || نسخ كل دور في ملف جديد ثم جمع الأرقام هناك
-- Color the rows and count them || تلوين الصفوف وعدّها
-? It groups, sums and updates from one table. || يجمّع ويجمع ويتحدث من جدول واحد.
+q: Your finance sheet has the same invoice number twice. What next? || ظهر رقم فاتورة مكرر في شيت الحسابات. ماذا تفعل؟
++ Check the source invoices before changing totals || راجع الفواتير الأصلية قبل تعديل الإجماليات
+- Delete both rows || احذف الصفين
+- Ignore the duplicate || تجاهل التكرار
+- Change one invoice number || غيّر رقم إحدى الفواتير
+? Verify the source before correcting data. || تحقق من المصدر قبل تصحيح البيانات.
 q: The tax rate changes. In a good workbook, how many cells do you edit? || تغيرت نسبة الضريبة. كم خلية تعدّل في ملف جيد؟
 + One || خلية واحدة
 - One per row || خلية لكل صف

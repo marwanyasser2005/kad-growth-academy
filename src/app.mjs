@@ -1,3 +1,4 @@
+import {staffOnly,blocked} from "./core/guard.mjs";
 // Application frame: start, routes, drawing and events. Pages load on demand.
 import {esc,uid} from "./core/dom.mjs";
 import {ContentError,loadCatalog,loadDetails,loadFile,loadLesson} from "./core/content.mjs";
@@ -12,6 +13,7 @@ import {play} from "./ui/sound.mjs";
 
 const app=document.getElementById("app");
 const PAGES={
+  "/positions":()=>import("./pages/positions.mjs"),
   "/":()=>import("./pages/home.mjs"),"/welcome":()=>import("./pages/welcome.mjs"),"/signin":()=>import("./pages/signin.mjs"),
   "/learning":()=>import("./pages/learning.mjs"),"/academies":()=>import("./pages/academies.mjs"),"/academies/:id":()=>import("./pages/academy.mjs"),"/tracks/:id":()=>import("./pages/track.mjs"),"/specializations":()=>import("./pages/specializations.mjs"),"/specializations/:id":()=>import("./pages/specialization.mjs"),"/play/:id":()=>import("./pages/play.mjs"),
   "/lesson/:id":()=>import("./pages/lesson.mjs"),"/test/:kind/:ref":()=>import("./pages/test.mjs"),
@@ -63,14 +65,16 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   const next=parse();
   if(next.moved!==undefined){location.replace(`#${next.moved}`);return;}
   if(!state.language&&next.path!=="/welcome"){setRoute({path:"/welcome",params:{},query:new URLSearchParams({to:String(next.query)?`${next.path}?${next.query}`:next.path}),row:TABLE.find(r=>r.pattern==="/welcome")});}
-  else setRoute(next);
+  else if(staffOnly()&&!signedIn()&&!["/signin","/welcome","/privacy","/terms"].includes(next.path)){
+    setRoute({path:"/signin",params:{},query:new URLSearchParams(),row:TABLE.find(r=>r.pattern==="/signin")});
+  }else setRoute(next);
   const mine=++ticket,same=keep&&drawn===location.hash;document.body.classList.remove("nav-open");
   const moved=!same&&!keep;if(moved){closeDialog();leavePlace();current?.leave?.();current=null;}
   let module,html,trail=[],title="KAD ELEVATE Academy",problem=null;
   const wait=!same&&setTimeout(()=>{if(mine===ticket&&main())main().innerHTML=`<div class="page">${skeleton()}</div>`;},180);
-  if(route.row.pattern==="/lesson/:id")loadLesson(route.params.id).catch(()=>{});
+  if(!staffOnly()&&route.row.pattern==="/lesson/:id")loadLesson(route.params.id).catch(()=>{});
   try{
-    module=await route.row.load();
+    module=blocked(route)?await import("./pages/positions.mjs"):await route.row.load();
     const page=module.page;
     if(page.feature&&signedIn()&&!feature(page.feature)){html=switchedOff();trail=[[T("Not available","غير متاح")]];title=T("Not available","غير متاح");}
     else if(page.team&&!team.user){html=needSignIn();trail=[[T("Sign in","تسجيل الدخول")]];title=T("Sign in","تسجيل الدخول");}
@@ -92,7 +96,7 @@ async function render({keep=false,fields=true,focus="",local=false}={}){
   applyAppearance();app.innerHTML=module?.page?.bare&&!problem?html:shell(html,trail);if(moved&&!first)document.querySelector("#main .page")?.classList.add("enter");
   document.title=`${title||"KAD ELEVATE"} | KAD ELEVATE Academy`;
   if(same)restoreForm(values);
-  window.scrollTo(0,same?scroll:place?.y||0);drawn=location.hash;
+  window.scrollTo(0,same?scroll:place?.y||0);drawn=location.hash;app.dataset.renderedHash=drawn;
   if(!problem)current?.after?.(route.params,current.data);
   if(moved&&!problem&&!module?.page?.bare)celebrate();
   const target=(focus&&document.querySelector(focus))||(key&&document.querySelector(key))||(moved&&!first&&place?.focus&&document.querySelector(place.focus));
@@ -186,6 +190,6 @@ async function start(){
   idle(()=>loadDetails().then(d=>setJourneys(d.journeys)).catch(()=>{}));
   // Long Arabic text has its own typeface. It arrives while the first page is read, ready for the first lesson.
   idle(()=>document.fonts?.load?.('400 1em "IBM Plex Sans Arabic"',"ا").catch(()=>{}));
-  if("serviceWorker" in navigator&&location.protocol.startsWith("http")&&!["0"].includes(new URLSearchParams(location.search).get("sw")))navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if(!staffOnly()&&"serviceWorker" in navigator&&location.protocol.startsWith("http")&&!["0"].includes(new URLSearchParams(location.search).get("sw")))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 start();

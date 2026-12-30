@@ -1,3 +1,16 @@
+# 6.3.0 — Arabic-first certificate refinement
+
+- Fully mirrored RTL artwork and LTR English layout, independent fonts and localized wording, dates, counts and duration.
+- Adaptive wrapping for long names and course titles; isolated LTR certificate identifiers; bilingual export names and metadata.
+- Preserves A4 course/track and A3 specialization sizes, honest sample and issuance states.
+
+# 6.2.0 — Staff Learning & Certificate Suite
+
+- Includes the 6.1 staff-directory pilot: 154 positions, 30 job families, 8 grades, role-based course gates, and optional Supabase directory sync.
+- HR can preview and customize course access per employee, retaining company foundation courses. Server enforces the effective scope.
+- Course, track and specialization certificates have three visually distinct KAD print layouts, exact estimated learning duration, clear issue status, and bilingual watermarked sample PDF/PNG exports.
+- Vercel remains the static Personal deployment; authenticated Team runs on a persistent Node server.
+
 # Changelog
 
 ## 5.0.1, second edition · 28 December 2026

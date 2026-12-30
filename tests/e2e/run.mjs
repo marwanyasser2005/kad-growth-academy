@@ -8,7 +8,7 @@ import * as pages from "./pages.mjs";
 import * as personal from "./personal.mjs";
 import * as team from "./team.mjs";
 if(!existsSync(resolve(root,"dist/index.html"))){console.error("dist/ is missing. Run: npm run build");process.exit(1);}
-const args=process.argv.slice(2).filter(a=>!a.startsWith("--")),only=args[0]||"",browser=await chromium.launch(),started=Date.now(),queue=[],failed=[];
+const args=process.argv.slice(2).filter(a=>!a.startsWith("--")),only=args[0]||"",browser=await chromium.launch(process.env.KAD_TEST_CHROMIUM?{executablePath:process.env.KAD_TEST_CHROMIUM,args:["--no-sandbox","--disable-dev-shm-usage"]}:{}),started=Date.now(),queue=[],failed=[];
 for(const [group,module] of Object.entries({personal,team,pages}))for(const [name,run] of Object.entries(module.checks))if(`${group}: ${name}`.toLowerCase().includes(only.toLowerCase()))queue.push({name:`${group}: ${name}`,run,module});
 const modules=[...new Set(queue.map(q=>q.module))];await Promise.all(modules.map(m=>m.start()));
 async function worker(){

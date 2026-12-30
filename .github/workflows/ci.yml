@@ -39,6 +39,8 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.3
           npx playwright install --with-deps chromium
           npm run test:e2e
+          npm run test:staff
+          npm run test:certificates
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 15

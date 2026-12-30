@@ -103,12 +103,12 @@ b> A change in shaft size || تغيير أبعاد المنور
 a> The tile layout inside the agreed type || توزيع البلاط ضمن النوع المتفق عليه
 b> A promise of a new date to the client || وعد العميل بموعد جديد
 a> Which colleague checks the draft || الزميل الذي يراجع المسودة
-q: Which instruction delegates an outcome? || أي تعليمات تفوض نتيجة؟
-+ “Issue a coordinated ceiling plan for level 2 by Sunday; heights are yours to propose.” || «أصدر مخطط أسقف منسقًا للدور الثاني بحلول الأحد، واقتراح الارتفاعات لك.»
-- “Open the ceiling file, move the lights to the grid, then send me a screenshot of each room.” || «افتح ملف الأسقف وحرك الإنارة على الشبكة ثم أرسل لي صورة لكل غرفة.»
-- “Help the team with ceilings whenever you have some free time.” || «ساعد الفريق في الأسقف كلما كان لديك وقت فراغ.»
-- “Do the ceilings the way that we did them last time.” || «نفّذ الأسقف بالطريقة التي نفذناها المرة الماضية.»
-? It gives a result, a date and a decision space. || تعطي نتيجة وموعدًا ومساحة قرار.
+q: You assign a drawing review to a junior. What do you agree first? || كلفت مهندسًا مبتدئًا بمراجعة لوحة. على ماذا تتفق أولًا؟
++ Scope, review checklist and deadline || النطاق وقائمة الفحص والموعد
+- Only the deadline || الموعد فقط
+- Let them guess the checks || اتركه يخمن الفحوص
+- Do it yourself without telling them || نفذها بنفسك دون إبلاغه
+? Agree the output and when to check it. || اتفق على المطلوب وموعد المراجعة.
 q: You delegated façade studies and now feel tempted to check hourly. What helps most? || فوضت دراسات الواجهة وتشعر برغبة في المتابعة كل ساعة. ما الأنفع؟
 + Keep to the agreed checkpoint and name what would need an earlier call || التزم بنقطة المتابعة المتفق عليها وحدد ما يستدعي اتصالًا أبكر
 - Take the study back until the person proves that they can work without help || استرجع الدراسة منه حتى يثبت الشخص أنه قادر على العمل بمفرده دون مساعدة

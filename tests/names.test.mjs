@@ -16,3 +16,5 @@ test("wrong scripts, short names and hidden characters",()=>{
 test("compound first names stay together in a greeting",()=>{
   for(const [full,first] of [["عبد الرحمن سالم","عبد الرحمن"],["نور الدين محمد","نور الدين"],["أبو بكر علي","أبو بكر"],["محمد علي","محمد"],["Abd El Rahman Salem","Abd El Rahman"],["Abdel Rahman Salem","Abdel Rahman"],["Nour El Din Mohamed","Nour El Din"],["Nour Eldin Mohamed","Nour Eldin"],["Mariam Ahmed","Mariam"],["Mona","Mona"],["",""]])assert.equal(firstName(full),first,full);
 });
+
+test("Mixed-script legacy names cannot become certificate spellings",()=>{assert.deepEqual(namesOf({name:"Mona منى",ar:"Mona منى"}),{ar:"",en:"",main:"Mona منى"});});

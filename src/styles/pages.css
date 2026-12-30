@@ -262,3 +262,19 @@
 .rule-points{list-style:none;display:grid;gap:var(--s3)}.rule-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2);align-items:start}.rule-points .icon{margin-block-start:.2em}.rule-points .ok .icon{color:var(--ok)}.rule-points .open .icon{color:var(--text-3)}.rule-points small{color:var(--text-2)}
 .source-tag{display:inline-flex;gap:var(--s1);align-items:center;padding:.1rem .5rem;border-radius:var(--r-full);border:1px solid var(--line-2);font-size:var(--t-meta);color:var(--text-2);background:var(--surface)}.from-ai{border-style:dashed}.source-list{display:grid;gap:var(--s3);padding-inline-start:1.4em}.ai-offer{border-block-start:1px solid var(--line);padding-block-start:var(--s3);display:grid;gap:var(--s2);justify-items:start}
 .link-list{list-style:none;display:grid;gap:var(--s2)}.link-list a{display:inline-block;min-height:1.5rem}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.job-grid label,.job-grid select{min-width:0;max-width:100%}
+.kad-path{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#102344;color:white!important;border-inline-start:5px solid #cf3045;padding:16px 22px;border-radius:12px;text-decoration:none}
+.kad-path span{color:#e3ecff;font-size:.9rem}
+.kad-path:hover{background:#203965}
+.case-prep{display:none}
+@media(max-width:950px){.case-prep{display:grid;gap:10px}.case-layout>aside>section:first-child{display:none}.page:has(.case-layout) .block .facts{grid-template-columns:1fr 1fr}}
+.role-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.role-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.role-stats>div{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line,#d6dae6);border-radius:12px;gap:4px}
+.role-stats b{font-size:1.65rem;font-weight:800}
+.role-stats span{font-size:.9rem}
+.role-lesson{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line,#d6dae6);padding:10px 0}
+.role-scope{border:1px solid var(--line,#d6dae6);border-radius:12px;padding:14px;min-width:0}
+.role-scope legend{font-weight:700;padding-inline:6px}
+.role-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}

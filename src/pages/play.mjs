@@ -1,7 +1,6 @@
 // The lesson as a sequence of short screens: one thought at a time, something to do on most of them, and a voice
 // that explains when it is asked to. Progress, answers and results are the same as on the lesson page.
 import {answered,shuffled} from "../core/assess.mjs";
-import {device,setDevice} from "../core/device.mjs";
 import {cls,esc} from "../core/dom.mjs";
 import {academy,catalog,lessonCard,loadLesson,moduleOf} from "../core/content.mjs";
 import {UNIT_APPLICATION_MIN,applicationProblem} from "../core/engine.mjs";
@@ -11,14 +10,14 @@ import {T,isDone,myDepartment,nMinutes,nPoints,number,outOf,passMark,persist,pro
 import {activityMarkup} from "../ui/activity.mjs";
 import {heightOf,ring} from "../ui/cards.mjs";
 import {celebrateAwards,confetti} from "../ui/celebrate.mjs";
-import {button,iconButton,linkButton,openDialog,skeleton,toast} from "../ui/components.mjs";
+import {button,linkButton,skeleton,toast} from "../ui/components.mjs";
 import {hue,hueStyle} from "../ui/hues.mjs";
 import {SPRITE,icon} from "../ui/icons.mjs";
 import {buildingSvg,built,layers,plates,stairsSvg} from "../ui/iso.mjs";
 import {nextAction,nextPath} from "../ui/next.mjs";
 import {questionMarkup,setAnswers,startOrder} from "../ui/questions.mjs";
 import {play} from "../ui/sound.mjs";
-import {sentences,speak,stopSpeaking,voiceFor,voicesFor,voicesReady} from "../ui/speech.mjs";
+import {sentences,stopSpeaking} from "../ui/speech.mjs";
 import {lessonVideos,openVideo,videoButtons} from "../ui/videos.mjs";
 import {missing} from "./missing.mjs";
 
@@ -43,14 +42,14 @@ const unread=(before=screens.length)=>screens.find((s,i)=>i<before&&s.id!=="cove
 const screen=()=>screens[run.at],kindOf=s=>s.kind||s.id,where=id=>screens.findIndex(s=>s.id===id);
 export const page={
   bare:true,details:true,title:(p,x)=>tr((x||lessonCard(p.id))?.title)||T("Lesson","درس"),
-  async load({id}){if(id==="next"){location.replace(`#${nextPath(nextAction())}`);return {moved:true};}voicesReady();return loadLesson(id);},
+  async load({id}){if(id==="next"){location.replace(`#${nextPath(nextAction())}`);return {moved:true};}return loadLesson(id);},
   view({id},x){
     if(!x)return missing();if(x.moved)return `<main id="main" class="play">${skeleton()}</main>`;
     if(l!==x||!run){l=x;screens=build();const place=state.drafts[key()]||"",id=place.replace("~",""),saved=["result","finish"].includes(id)?0:Math.max(0,where(id));run={at:saved,shown:id==="judge"?1:99,done:new Set(place.startsWith("~")?[]:screens.slice(0,saved).map(s=>s.id)),guess:"",judged:{},result:null,show:false,before:heightOf(course()),points:totalPoints(),was:isDone(id),plan:{when:-1,who:-1,sign:-1,step:-1,own:""},spoken:""};}
     const s=screen(),kind=kindOf(s),h=hue(l.academy),parts=PARTS(),now=parts.findIndex(p=>p[0]===s.part),pale=h.o!=="#FFFFFF",m=moduleOf(l);
     return `<main id="main" tabindex="-1" class="${cls("play hue",pale&&"pale",`on-${kind}`)}" style="${hueStyle(l.academy)}">
     <header class="play-head"><a class="icon-btn" href="#/lesson/${id}" aria-label="${T("Close the player","إغلاق المشغّل")}">${icon("x")}</a><div class="play-name"><span>${esc(tr(m?.academy.title)||"")}</span><h1>${esc(tr(l.title))}</h1></div>
-      <div class="play-tools"><button type="button" class="play-voice" data-action="play-show" aria-pressed="${run.show}" aria-label="${run.show?T("Pause the voice","أوقف الشرح مؤقتًا"):T("Play the lesson aloud","اسمع الدرس")}">${icon(run.show?"pause":"headphones")}<span>${run.show?T("Pause","إيقاف مؤقت"):T("Play aloud","اسمع الدرس")}</span></button>${iconButton("settings",T("Voice and speed","الصوت والسرعة"),{action:"play-options"})}<button type="button" class="lang-btn hide-s" data-action="language" aria-label="${T("Switch to Arabic","التبديل إلى الإنجليزية")}">${T("ع","EN")}</button></div></header>
+      <div class="play-tools"><button type="button" class="lang-btn hide-s" data-action="language" aria-label="${T("ع · Switch to Arabic","EN · التبديل إلى الإنجليزية")}">${T("ع","EN")}</button></div></header>
     <nav class="play-parts" aria-label="${T("Parts of the lesson","أجزاء الدرس")}">${parts.map(([part,label],i)=>{const own=screens.filter(q=>q.part===part),first=screens.indexOf(own[0]),done=i<now?100:i>now?0:Math.round((run.at-first+1)/own.length*100);return `<button type="button" data-action="play-part" data-value="${first}"${i===now?' aria-current="step"':""}><i><b style="--v:${done}%"></b></i><span>${label}</span></button>`;}).join("")}</nav>
     <div class="play-stage"><div class="play-art" aria-hidden="true">${art(s,kind)}</div><section class="play-card" aria-labelledby="play-h">${SCREENS[kind](s)}</section></div>
     ${kind==="cover"||kind==="finish"?"":`<footer class="play-foot">${button(T("Back","السابق"),{action:"play-back",icon:"arrow-left",variant:"ghost"})}<div class="play-dots">${s.count&&kind!=="ai"?`<span class="sr">${outOf(Math.min(run.shown,s.count),s.count)}</span>${Array.from({length:s.count},(_,i)=>`<i class="${i<run.shown?"on":""}"></i>`).join("")}`:kind==="question"?`<span>${T("Question","سؤال")} ${outOf(s.i+1,l.check.length)}</span>`:""}</div>${button(nextLabel(s,kind),{action:"play-next",variant:"light",after:"arrow-right"})}</footer>`}</main>`;
@@ -58,7 +57,7 @@ export const page={
   after({id},x){
     if(!x||x.moved||!run)return;const s=screen();setAnswers("play",{questions:l.check,answers:draft().answers??={},seed:seed()});
     if(run.at===0){remember("lesson",id);state.lastLesson=id;}
-    const mark=`${s.id}:${run.shown}:${state.language}:${run.guess}:${Object.keys(run.judged).length}`;if(run.show&&run.spoken!==mark){run.spoken=mark;narrate();}
+    const mark=`${s.id}:${run.shown}:${state.language}:${run.guess}:${Object.keys(run.judged).length}`;
   },
   leave(){stopSpeaking();run=null;l=null;}
 };
@@ -83,7 +82,7 @@ const SCREENS={
   cover(){
     const done=isDone(l.id);
     return `<span class="play-kicker">${esc(tr(moduleOf(l)?.title)||"")}</span><h2 id="play-h" tabindex="-1">${esc(tr(l.title))}</h2><p class="play-text">${said(l.summary)}</p><ul class="play-goals">${l.goals.slice(0,3).map(g=>`<li>${icon("check")}<span>${esc(tr(g))}</span></li>`).join("")}</ul>
-    <div class="play-start">${button(T("Start with the voice","ابدأ مع الشرح الصوتي"),{action:"play-listen",variant:"primary big",icon:"headphones"})}${button(done?T("Review without voice","راجع دون صوت"):T("Start without voice","ابدأ دون صوت"),{action:"play-next",variant:"big",icon:"play"})}</div>
+    <div class="play-start">${button(done?T("Review lesson","راجع الدرس"):T("Start lesson","ابدأ الدرس"),{action:"play-next",variant:"primary big",icon:"play"})}</div>
     <p class="small soft">${icon("clock","s")} ${nMinutes(l.minutes)} · ${T("stop and continue at any time","توقف وأكمل في أي وقت")}</p>`;
   },
   case:()=>`${head({en:"Does this sound familiar?",ar:"هل مررت بهذا الموقف؟"},T("A real situation","موقف من الواقع"))}<blockquote class="play-quote">${said(l.case)}</blockquote>`,
@@ -173,34 +172,8 @@ function savePlan(){
   // An earlier note about this lesson stays: the new plan is added to it.
   saveApplication(l.id,old&&!old.includes(text)?`${text}\n\n${old}`:text);return true;
 }
-// ---- The voice ----
-function narrate(){
-  const s=screen(),spots=[...document.querySelectorAll(".play-card [data-say]")].filter(el=>!el.closest("[data-old]"));for(const el of document.querySelectorAll(".play-card .speaking"))el.classList.remove("speaking");
-  const texts=spots.map(el=>el.textContent);if(!texts.length)return;const mine=run;
-  speak(texts,{language:state.language,local:Boolean(l.team),
-    onPart(i){for(const el of spots)el.classList.remove("speaking");spots[i].classList.add("speaking");if(spots[i].getBoundingClientRect().bottom>innerHeight-110)spots[i].scrollIntoView({block:"center",behavior:"smooth"});},
-    onEnd(){for(const el of spots)el.classList.remove("speaking");if(run!==mine||!run.show||screen()!==s)return;
-      // It waits while it is the turn of the person: a guess, a choice, an activity, a question.
-      const chosen=s.id==="guess"?run.guess:s.id==="judge"&&run.judged[Math.min(run.shown,s.count)-1]!==undefined,mark=run.spoken;if(!s.wait||chosen)setTimeout(()=>{if(run===mine&&run.show&&run.spoken===mark)forward();},650);},
-    onBlocked(){run.show=false;redraw({fields:false});}});
-}
-async function listen(value){
-  if(value){await voicesReady();if(!run)return;}
-  run.show=value;run.spoken="";if(!value){stopSpeaking();return redraw({focus:'[data-action="play-show"]',fields:false});}
-  if(!voiceFor(state.language,{local:Boolean(l.team)})&&!run.told){run.told=true;toast(state.language==="ar"?"لا يوجد صوت عربي على هذا الجهاز، لذلك يظهر الشرح مكتوبًا بإيقاع القراءة. جرّب متصفح Edge أو هاتفك لصوت طبيعي.":"This device has no English voice, so the text runs as captions. Edge or a phone usually has a natural voice.");}
-  return screen().id==="cover"?go(1):redraw({focus:'[data-action="play-show"]',fields:false});
-}
-const options=()=>{
-  const voices=voicesFor(state.language,{local:Boolean(l?.team)}),own=voiceFor(state.language,{local:Boolean(l?.team)});
-  return `<div class="stack"><div><h3 class="small">${T("Speed","السرعة")}</h3><div class="seg" role="radiogroup" aria-label="${T("Speed","السرعة")}">${[.8,1,1.2,1.5].map(v=>`<label><input type="radio" name="rate" value="${v}" data-change="play-rate"${device().rate===v?" checked":""}><span dir="ltr">${v}×</span></label>`).join("")}</div></div>
-  <div class="field"><label for="play-voice">${T("Voice","الصوت")}</label>${voices.length?`<select class="select" id="play-voice" data-change="play-voice">${voices.slice(0,30).map(v=>`<option value="${esc(v.voiceURI)}"${v===own?" selected":""}>${esc(v.name.replace(/^Microsoft |\s*Online|\(Natural\)/g,"").trim())}</option>`).join("")}</select>`:`<p class="hint">${T("This device has no voice for this language. The text runs as captions instead. The browser Edge and most phones have natural voices.","لا يوجد صوت لهذه اللغة على هذا الجهاز، فيظهر الشرح مكتوبًا. متصفح Edge ومعظم الهواتف بها أصوات طبيعية.")}</p>`}</div>
-  <label class="switch"><span><b>${T("Short sounds","أصوات قصيرة")}</b><br><span class="hint">${T("For answers and finished lessons","للإجابات والدروس المكتملة")}</span></span><input type="checkbox" role="switch" data-change="play-sound"${device().sound?" checked":""}></label>
-  <p class="hint">${T("The voice comes from your device or browser. Some browser voices are created on the servers of their maker, which then receive the text of the lesson, not your data.","الصوت من جهازك أو متصفحك. بعض أصوات المتصفح تُنشأ على خوادم الشركة المنتجة له، فتستقبل نص الدرس فقط وليس بياناتك.")}</p></div>`;
-};
 on({
   "click play-next":()=>forward(),"click play-back":()=>{const s=screens[run.at-1];if(s)return go(run.at-1,{shown:s.count||1});},"click play-part":el=>{const to=Number(el.dataset.value);return go(to);},
-  "click play-listen":()=>listen(true),"click play-show":()=>listen(!run.show),"click play-options":()=>{const was=run.show;stopSpeaking();openDialog({title:T("Voice and speed","الصوت والسرعة"),body:options(),onClose:()=>{if(run&&was){run.spoken="";redraw({fields:false});}}});},
-  "change play-rate":el=>setDevice({rate:Number(el.value)}),"change play-voice":el=>{setDevice({voices:{...device().voices,[state.language]:el.value}});speak([T("This is how I sound.","هكذا سيكون صوتي.")],{language:state.language});},"change play-sound":el=>{setDevice({sound:el.checked});play("right");},
   "click play-guess":el=>{if(run.guess)return;run.guess=el.dataset.value;play(run.guess==="strong"?"right":"wrong");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>show(".play-card .play-note"));},
   "click play-judge":el=>{const at=Math.min(run.shown,screen().count)-1;if(run.judged[at]!==undefined)return;const v=el.dataset.value==="true";run.judged[at]=v;play(v===statements()[at].good?"right":"wrong");stopSpeaking();return Promise.resolve(redraw({focus:'[data-action="play-next"]',fields:false})).then(()=>show(".play-card .play-note"));},
   "click play-reveal":el=>{run.shown=Number(el.dataset.value);return redraw({fields:false});},

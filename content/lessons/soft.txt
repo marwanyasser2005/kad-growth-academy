@@ -1089,12 +1089,12 @@ do spot: Select the parts that make this email hard to answer. || اختر ال�
 * "Also, about the parking and the invoices…" || «وأيضًا بخصوص المواقف والفواتير…» || New topics hide the first request. || الموضوعات الجديدة تخفي الطلب الأول.
 . "The changed doors are marked in red." || «الأبواب المعدلة محددة بالأحمر.»
 * "Someone should check the hardware." || «على أحدكم مراجعة الإكسسوارات.» || "Someone" means nobody. || «أحدكم» تعني لا أحد.
-q: Which subject line works best? || أي عنوان أفضل؟
-+ "Hospital lobby: choose option A or B by 6 March" || «ردهة المستشفى: اختيار البديل A أو B قبل 6 مارس»
-- "Important!!! Please read" || «هام جدًا!!! برجاء القراءة»
-- "Lobby" || «الردهة»
-- "Following our previous email regarding the above-mentioned subject" || «إلحاقًا ببريدنا السابق بخصوص الموضوع المذكور أعلاه»
-? It names the project, the action and the date. || يذكر المشروع والإجراء والموعد.
+q: A drawing needs a decision from another team by Thursday. What should your email include? || لوحة تحتاج قرارًا من قسم آخر قبل الخميس. ماذا تكتب في الإيميل؟
++ Decision needed, drawing reference and deadline || القرار المطلوب ومرجع اللوحة والموعد
+- A long recap of the entire project || شرح مطول لكل المشروع
+- Only “urgent” in the subject || كلمة «عاجل» فقط في العنوان
+- A drawing with no explanation || لوحة دون توضيح
+? A clear request helps the recipient act. || الطلب الواضح يساعد المستلم على التصرف.
 q: Your manager should know about a request but does not need to act. Where do you put them? || يجب أن يعلم مديرك بالطلب دون أن يتصرف. أين تضعه؟
 + In CC || في CC
 - In To, with the others || في To مع الآخرين

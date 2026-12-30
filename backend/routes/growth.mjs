@@ -4,7 +4,7 @@ import {randomInt} from "node:crypto";
 import {id,now} from "../db.mjs";
 import {clean,dateOnly,httpsLink,moment,notFound,oneOf,parse,reject,text} from "../lib/http.mjs";
 
-export default function growth({one,all,run,transaction,audit,library,settings,delivery,notify,scoped,requirePerson,nameOf}){
+export default function growth({staff,one,all,run,transaction,audit,library,settings,delivery,notify,scoped,requirePerson,nameOf}){
   const journeys=new Map(library.base.journeys.map(j=>[j.id,j])),taskOf=(o,taskId)=>journeys.get(o.journey)?.phases.flatMap(p=>p.tasks).find(t=>t.id===taskId);
   const onboardingView=(o,role="")=>({id:o.id,userId:o.user_id,person:nameOf(o.user_id),journey:o.journey,start:o.start_on,mentor:o.mentor_id?nameOf(o.mentor_id):"",mentorId:o.mentor_id||"",manager:nameOf(one("SELECT manager_id FROM users WHERE id=?",o.user_id)?.manager_id).replace("—",""),role,
     done:Object.fromEntries(all("SELECT t.task_id,t.done_at,shown_name(u.name,u.name_ar,u.name_en) name FROM onboarding_tasks t LEFT JOIN users u ON u.id=t.done_by WHERE t.onboarding_id=?",o.id).map(t=>[t.task_id,{at:t.done_at,by:t.name||""}])),checkins:all("SELECT n.text,n.created_at at,shown_name(u.name,u.name_ar,u.name_en) author FROM onboarding_notes n JOIN users u ON u.id=n.author_id WHERE n.onboarding_id=? ORDER BY n.created_at",o.id)});
@@ -72,6 +72,10 @@ export default function growth({one,all,run,transaction,audit,library,settings,d
     ["GET","/api/achievements",({session})=>({body:{articles:one("SELECT COUNT(*) n FROM articles WHERE author_id=? AND status='published'",session.userId).n,evidence:one("SELECT COUNT(DISTINCT e.id) n FROM evidence e JOIN reviews r ON r.evidence_id=e.id WHERE e.user_id=? AND r.decision='acknowledged'",session.userId).n,mentoring:one("SELECT COUNT(*) n FROM mentor_sessions s JOIN mentorships m ON m.id=s.mentorship_id WHERE m.mentor_id=? AND s.at<? AND s.notes<>''",session.userId,now()).n,certificates:all("SELECT academy,code,issued_at issuedAt FROM certificates WHERE user_id=? AND revoked_at IS NULL",session.userId),certifications:all("SELECT id,name,issuer,issued_on issuedAt,expires_on expiresAt,link,skill,status FROM certifications WHERE user_id=? ORDER BY created_at DESC",session.userId)}})],
     ["POST","/api/certificates",({session,data})=>{
       const what=subject(String(data.academy||""));if(!what)notFound();const own=one("SELECT code,issued_at issuedAt FROM certificates WHERE user_id=? AND academy=? AND revoked_at IS NULL",session.userId,what.ref);if(own)return {body:own};
+      if(staff.enabled){
+        if(what.kind==="track")staff.guard(session,what.item.lessons);
+        else if((what.kind==="spec"?what.item.courses:[what.item.id]).some(x=>!session.pathway.courses.includes(x)))reject(403,"OUT_OF_PATH","Outside your path","خارج مسارك");
+      }
       const score=earned(session.userId,what);if(score===null)reject(409,"NOT_READY",what.kind==="track"?"The server has not recorded every lesson yet":"The server has not recorded every lesson and the final test yet",what.kind==="track"?"لم يسجل الخادم كل الدروس بعد":"لم يسجل الخادم كل الدروس والاختبار النهائي بعد");
       const made={code:code(),issuedAt:now()};run("INSERT INTO certificates(id,user_id,academy,code,score,issued_at) VALUES(?,?,?,?,?,?)",id("certificate"),session.userId,what.ref,made.code,score,made.issuedAt);audit(session.userId,"certificate_issued","certificate",made.code,{academy:what.ref});return {status:201,body:made};
     }],

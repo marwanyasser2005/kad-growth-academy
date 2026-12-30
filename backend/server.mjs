@@ -27,6 +27,7 @@ export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,or
     let data;try{data=await readFile(file);}catch(error){if(["ENOENT","EISDIR","ENOTDIR"].includes(error.code))return null;throw error;}
     // The browser talks to an API only when the page says that there is one.
     if(name==="index.html")data=Buffer.from(data.toString("utf8").replace('name="kad-mode" content="personal"','name="kad-mode" content="team"'));
+    if(name==="index.html"&&api.context.staff.enabled)data=Buffer.from(data.toString().replace("</head>",'<meta name="kad-staff" content="yes"></head>'));
     const type=mime[extname(file)]||"application/octet-stream",entry={data,type,etag:`"${createHash("sha256").update(data).digest("base64url").slice(0,22)}"`,gzip:/text|json|javascript|svg/.test(type)?gzipSync(data):null};files.set(name,entry);return entry;
   }
   async function serveStatic(req,res,url){
@@ -34,6 +35,19 @@ export function createTeamServer({dataDir,dist=defaultDist,secureCookie=false,or
     let name;try{name=decodeURIComponent(url.pathname.slice(1))||"index.html";}catch{return sendError(res,400,"PATH","Invalid path");}
     // Answer keys never leave a team server: tests are graded here. Source maps are not served either.
     if(name.includes("\0")||/(^|\/)keys\//.test(name)||name.endsWith(".map"))return sendError(res,404,"NOT_FOUND","Not found");
+    if(api.context.staff.enabled){
+      if(name.includes("\\")||name.split("/").some(x=>!x||x==="."||x===".."))return sendError(res,404,"PATH","Invalid path");
+      if(name.startsWith("content/")&&!["catalog.json","details.json"].includes(name.split("/").at(-1))){
+        const session=api.currentSession(req);
+        if(!session||session.user.must_change_password)return sendError(res,401,"AUTH_REQUIRED","Sign in");
+        if(name.includes("/lessons/")){
+          const path=await api.context.staff.info(session);
+          if(!path.courses.includes(name.split("/").at(-1).split(".")[0]))return sendError(res,403,"OUT_OF_PATH","Outside your path");
+        }
+        const file=await loadFile(name);if(!file)return sendError(res,404,"PATH","Not found");
+        res.writeHead(200,{...headers,"Cache-Control":"private, no-store","Content-Type":file.type});res.end(req.method==="HEAD"?undefined:file.data);return;
+      }
+    }
     const entry=await loadFile(name);if(!entry)return sendError(res,404,"NOT_FOUND","Not found");
     const cache=/^(?:(?:js|css|fonts|content)\/|assets\/icons-)/.test(name)?"public, max-age=31536000, immutable":name.startsWith("assets/")?"public, max-age=86400":"no-cache",reply={...headers,"Content-Type":entry.type,"Cache-Control":cache,ETag:entry.etag,Vary:"Accept-Encoding"};
     if(req.headers["if-none-match"]===entry.etag){res.writeHead(304,reply);res.end();return;}
