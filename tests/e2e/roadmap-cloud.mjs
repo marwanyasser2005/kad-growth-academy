@@ -11,7 +11,7 @@ const session={access_token:encode({alg:"HS256",typ:"JWT"})+"."+encode({sub:iden
 try{
  for(const kind of ["student","graduate","employee"]){
   let enrolled=null,steps=[],otpCount=0,redirect=null;
-  const p=await kit.open(site.url,{language:"en",expected:[/401 GET \/rest\/v1\/kad_journeys/],viewport:{width:390,height:850}});
+  const p=await kit.open(site.url,{language:"en",viewport:{width:390,height:850}});
   await p.routeWebSocket("wss://"+host+"/**",ws=>ws.close());
   await p.route("https://"+host+"/**",async r=>{
    const req=r.request(),url=new URL(req.url()),path=url.pathname,m=req.method(),authenticated=(req.headers().authorization||"").includes(session.access_token);
@@ -21,7 +21,7 @@ try{
    if(path==="/auth/v1/token")return json(session);
    if(path==="/auth/v1/logout")return r.fulfill({status:204});
    if(path==="/rest/v1/kad_journeys"&&m==="GET"){
-    if(!authenticated)return json({code:"42501",message:"permission denied"},401);
+    assert(authenticated,"Private journey data must not be queried before sign-in");
     return json(enrolled?[{...enrolled,kad_milestones:steps.map(task=>({task}))}]:[]);
    }
    if(path==="/rest/v1/rpc/kad_enroll"&&m==="POST"){

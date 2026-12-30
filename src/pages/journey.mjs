@@ -58,10 +58,9 @@ async function load(){
    }
   }
   const {session}=checked(await db.auth.getSession());
-  if(!session){
-   const probe=await db.from("kad_journeys").select("id").limit(0).abortSignal(AbortSignal.timeout(4500));
-   return {offline:!!probe.error&&probe.error.code!=="42501",callbackError};
-  }
+  // Authentication must not depend on an anonymous data probe: RLS denies it
+  // and a slow response must not hide the sign-in form.
+  if(!session)return {callbackError};
   const user=checked(await db.auth.getUser()).user;
   const rows=checked(await db.from("kad_journeys").select("*,kad_milestones(task)").eq("person",user.id));
   const j=rows.find(r=>r.state!=="closed");
