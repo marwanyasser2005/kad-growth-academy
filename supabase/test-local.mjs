@@ -1,28 +1,42 @@
-import {PGlite} from '@electric-sql/pglite'
-import fs from 'node:fs'
-import assert from 'node:assert/strict'
-const db=new PGlite()
-const q=s=>db.exec(s)
-const a='11111111-1111-1111-1111-111111111111', b=a.replace(/^1/,'2')
-await q(`create schema storage;create table storage.objects(name text,bucket_id text);create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);create function storage.foldername(text) returns text[] language sql as $$ select string_to_array($1,'/') $$;create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);insert into auth.users values('${a}'),('${b}');create function auth.uid() returns uuid language sql as $$ select current_setting('test.id')::uuid $$;grant usage on schema auth to authenticated;`)
-await q(fs.readFileSync('supabase/migrations/20261230135725_roadmap_profiles.sql','utf8'))
-await q(`set role authenticated;set test.id='${a}'`)
-await assert.rejects(q("select kad_enroll('student',90,'Test User','ai-digital_ai-expert','junior','ai')"))
-await q("select kad_enroll('student',45,'Test User','ai-digital_ai-expert','junior','ai')")
-const row=async()=> (await db.query("select * from kad_journeys where state!='closed'")).rows[0]
-const id=(await row()).id
-await q(`insert into kad_milestones(journey,task) values('${id}','email')`)
-await assert.rejects(q(`select kad_transition('${id}','graduate')`))
-await q(`set test.id='${b}';select kad_enroll('employee',null,'Test User','ai-digital_ai-expert','junior','ai')`)
-assert.equal((await row()).state,'pending')
-await assert.rejects(q(`insert into kad_milestones(journey,task) values('${id}','test')`))
-assert.equal((await db.query('select * from kad_milestones')).rows.length,0)
-await q(`reset role;select kad_transition('${(await row()).id}','employee')`)
-await q(`update kad_journeys set started=current_date-45 where id='${id}';set role authenticated;set test.id='${a}'`)
-await assert.rejects(q(`insert into kad_milestones(journey,task) values('${id}','late')`))
-await q(`reset role;select kad_transition('${id}','graduate');set role authenticated`)
-assert.equal((await row()).path,'graduate')
-await q(`reset role;select kad_transition('${(await row()).id}','employee');set role authenticated`)
-assert.equal((await row()).path,'employee')
-assert.equal((await db.query('select * from kad_milestones')).rows.length,1)
-console.log('PASS')
+import {PGlite} from '@electric-sql/pglite';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {groups} from '../src/core/positions.mjs';
+import {allowedGrades} from '../src/core/intake.mjs';
+const db=new PGlite(),q=s=>db.exec(s);
+const a='11111111-1111-4111-8111-111111111111',b='21111111-1111-4111-8111-111111111111',c='31111111-1111-4111-8111-111111111111';
+await q(`create schema storage;create table storage.objects(name text,bucket_id text);create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);create function storage.foldername(text) returns text[] language sql as $$ select string_to_array($1,'/') $$;create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);insert into auth.users values('${a}'),('${b}'),('${c}');create function auth.uid() returns uuid language sql as $$ select current_setting('test.id',true)::uuid $$;grant usage on schema auth to authenticated;`);
+await q(fs.readFileSync('supabase/migrations/20261230135725_roadmap_profiles.sql','utf8'));
+// A legacy malformed profile is intentionally retained after upgrade.
+await q(`set role authenticated;set test.id='${c}';select kad_enroll('student',30,'Historic User','bd_department-head','intern','ai');reset role;`);
+await q(fs.readFileSync('supabase/migrations/20261231005500_career_profile_policy.sql','utf8'));
+const rules=(await db.query('select path,job,grade from kad_private.intake_rules')).rows;
+const expected=[];for(const path of ['student','graduate','employee'])for(const g of groups)for(const j of g.jobs)for(const grade of allowedGrades(path,j.id))expected.push(`${path}|${j.id}|${grade}`);
+assert.deepEqual(rules.map(x=>`${x.path}|${x.job}|${x.grade}`).sort(),expected.sort());
+const old=(await db.query(`select * from kad_journeys where person='${c}'`)).rows[0];assert.equal(old.job,'bd_department-head');
+await q(`set role authenticated;set test.id='${c}'`);
+await assert.rejects(q(`insert into kad_milestones(journey,task) values('${old.id}','invalid')`));
+await assert.rejects(q(`select kad_correct_profile('${old.id}','bd_bd-specialist','intern','ai','test reason')`));
+await q(`reset role;select kad_correct_profile('${old.id}','bd_bd-specialist','intern','ai','Reviewed with HR')`);
+assert.equal((await db.query(`select count(*)::int n from kad_journeys where person='${c}'`)).rows[0].n,2);
+await q(`set role authenticated;set test.id='${a}'`);
+for(const invalid of ["'student',90,'Test User','ai-digital_ai-expert','intern','ai'","'student',30,'Test User','bd_department-head','intern','ai'","'graduate',null,'Test User','executive_general-manager','junior','ai'","'employee',null,'Test User','bd_department-head','junior','ai'","'student',30,'Test User','ai-digital_ai-expert','senior','ai'","'student',30,'Test User','made-up','intern','ai'"]){await assert.rejects(q(`select kad_enroll(${invalid})`));}
+await q("select kad_enroll('student',45,'Test User','ai-digital_ai-expert','intern','ai')");
+const row=async()=> (await db.query("select * from kad_journeys where state!='closed'")).rows[0];
+const id=(await row()).id;
+await assert.rejects(q(`update kad_journeys set job='bd_department-head' where id='${id}'`));
+await assert.rejects(q("select kad_enroll('employee',null,'Test User','ai-digital_ai-expert','junior','ai')"));
+await q(`insert into kad_milestones(journey,task) values('${id}','email')`);
+await assert.rejects(q(`select kad_transition('${id}','graduate')`));
+await q(`set test.id='${b}';select kad_enroll('employee',null,'Test User','ai-digital_ai-expert','junior','ai')`);
+assert.equal((await row()).state,'pending');
+await assert.rejects(q(`insert into kad_milestones(journey,task) values('${id}','test')`));
+assert.equal((await db.query('select * from kad_milestones')).rows.length,0);
+await q(`reset role;select kad_transition('${(await row()).id}','employee')`);
+await q(`update kad_journeys set started=current_date-45 where id='${id}';set role authenticated;set test.id='${a}'`);
+await assert.rejects(q(`insert into kad_milestones(journey,task) values('${id}','late')`));
+await q(`reset role;select kad_transition('${id}','graduate');set role authenticated`);
+assert.equal((await row()).path,'graduate');
+await q(`reset role;select kad_transition('${(await row()).id}','employee');set role authenticated`);
+assert.equal((await row()).path,'employee');assert.equal((await db.query('select * from kad_milestones')).rows.length,1);
+console.log('PASS:',rules.length,'server rules, invalid RPCs, direct updates denied, RLS isolation, historical corrections, confirmed transitions');await db.close();

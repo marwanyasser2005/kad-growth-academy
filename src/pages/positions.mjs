@@ -1,5 +1,6 @@
 import {esc} from '../core/dom.mjs';
-import {groups,grades,branches,pathway} from '../core/positions.mjs';
+import {groups,branches,pathway} from '../core/positions.mjs';
+import {allowedGrades,availableJobs} from '../core/intake.mjs';
 import {readDraft,writeDraft} from '../core/drafts.mjs';
 import {staffOnly} from '../core/guard.mjs';
 import {T,tr,isDone,number} from '../core/store.mjs';
@@ -15,8 +16,10 @@ const gradeLabel=id=>tr(catalog.stages.find(s=>s.id===id)?.title)||id;
 const branchLabel=id=>T(id,({'Cairo HQ':'القاهرة · المقر الرئيسي','Creative Hub USA':'الولايات المتحدة · المركز الإبداعي','Dubai':'دبي','Madinah (proposed)':'المدينة المنورة · مقترح'}[id])||id);
 const baseline=['soft','security'];
 const get=id=>document.getElementById(id)?.value;
+const firstJob=g=>availableJobs('employee',g)[0]?.id||'';
+const normalizeGrade=()=>{const choices=allowedGrades('employee',job);if(!choices.includes(grade))grade=choices[0]||'';};
 const readFields=()=>{job=get('job')||job;grade=get('job-grade')||grade;branch=get('job-branch')||branch;};
-function choose(r,c=null){job=r?.position_id||r?.job||'';group=groups.find(g=>g.jobs.some(j=>j.id===job))?.id||groups[0].id;job=job||groups[0].jobs[0].id;grade=r?.grade||'junior';branch=r?.branch||branches[0];custom=Array.isArray(c)?[...c]:null;}
+function choose(r,c=null){job=r?.position_id||r?.job||'';group=groups.find(g=>g.jobs.some(j=>j.id===job))?.id||groups[0].id;job=job||firstJob(group);grade=r?.grade||'junior';normalizeGrade();branch=r?.branch||branches[0];custom=Array.isArray(c)?[...c]:null;}
 const own=()=>staffOnly()?team.user?.pathway:readDraft('kad-position');
 function scope(p){return p?(custom===null?p.courses:[...new Set([...baseline,...custom])]):[];}
 function renderPath(p,ids,preview=false){
@@ -36,6 +39,7 @@ export const page={
  title:()=>T('Position pathways','مسارات الوظائف'),
  async load(){roster=manage()?(await request('GET','/staff-paths')).people:[];selected='';choose(own(),own()?.custom);},
  view(){
+ if(document.querySelector('meta[name="kad-mode"]')?.content==='personal')return `<div class="page read stack"><h1>${T('Your career roadmap','مسارك المهني')}</h1><section class="card stack"><p>${T('Your career profile is now managed in the roadmap, not this local position picker.','ملفك المهني أصبح يُدار من صفحة المسار، وليس من الاختيارات المحلية.')}</p><a class="btn primary" href="#/journey">${T('Open my roadmap','افتح مساري المهني')}</a></section></div>`;
  const g=groups.find(x=>x.id===group)||groups[0],p=pathway(own()?.job,own()?.grade),draft=pathway(job,grade),isManage=manage(),preview=isManage&&selected;
  const active=preview?scope(draft):staffOnly()?(own()?.courses||[]):p?.courses||[];
  return `<div class="page stack l"><header><span class="tag">KAD · ELEVATE</span><h1>${T('Your role at KAD','دورك في كاد')}</h1><p>${staffOnly()?T('HR controls courses. A title does not grant administrative privileges.','تحدد الموارد البشرية الدورات. المسمى لا يمنح صلاحيات إدارية.'):T('Personal preview. All courses remain available.','معاينة شخصية. تظل كل الدورات متاحة.')}</p></header>
@@ -43,8 +47,8 @@ export const page={
  ${isManage?pick(T('Employee','الموظف'),'job-person',[['',T('Select employee','اختر الموظف')],...roster.map(r=>[r.id,r.name+' · '+(r.path?.position_id||r.department||'—')])],selected,'job-person'):''}
  <div class="job-grid">${pick(T('Branch','الفرع'),'job-branch',branches.map(x=>[x,branchLabel(x)]),branch,'job-branch')}
  ${pick(T('Department or discipline','القسم أو التخصص'),'job-group',groups.map(x=>[x.id,tr(x)]),group,'job-group')}
- ${pick(T('Position','الوظيفة'),'job',g.jobs.map(j=>[j.id,tr(j)]),job,'job-position')}
- ${pick(T('Career grade','الدرجة المهنية'),'job-grade',grades.map(id=>[id,gradeLabel(id)]),grade,'job-grade')}</div>
+ ${pick(T('Position','الوظيفة'),'job',availableJobs('employee',g.id).map(j=>[j.id,tr(j)]),job,'job-position')}
+ ${pick(T('Career grade','الدرجة المهنية'),'job-grade',allowedGrades('employee',job).map(id=>[id,gradeLabel(id)]),grade,'job-grade')}</div>
  ${preview?`<fieldset class="role-scope"><legend>${T('Course access policy','سياسة إتاحة الدورات')}</legend><label class="check"><input type="checkbox" data-change="job-custom" ${custom!==null?'checked':''}><span>${T('Customize courses for this employee','تخصيص الدورات لهذا الموظف')}</span></label><p class="small soft">${T('Soft skills and security stay enabled for every employee.','تظل المهارات الشخصية وأمن المعلومات متاحة لجميع الموظفين.')}</p>${custom===null?'':`<div class="role-checks">${catalog.academies.filter(a=>!a.team).map(a=>`<label class="check"><input type="checkbox" data-change="job-course" value="${esc(a.id)}" ${active.includes(a.id)?'checked':''} ${baseline.includes(a.id)?'disabled':''}><span>${esc(tr(a.title))}</span></label>`).join('')}</div>`}</fieldset>`:''}
  <div class="actions"><button class="btn primary" data-action="view-job" ${isManage&&!selected?'disabled':''}>${isManage?T('Save assignment','حفظ التعيين'):T('Show my pathway','اعرض مساري')}</button>
  ${isManage&&team.user.pathway?.mode==='cloud'?`<button class="btn" data-action="staff-sync">${T('Sync completion dates only','مزامنة تواريخ الإتمام فقط')}</button>`:''}</div><p role="status" id="job-status"></p></section>`:''}
@@ -53,8 +57,8 @@ export const page={
 const rerender=()=>refresh({local:true,fields:false});
 on({
  'change job-person':el=>{selected=el.value;const r=roster.find(r=>r.id===selected);choose(r?.path,r?.custom);return rerender();},
- 'change job-group':el=>{grade=get('job-grade');branch=get('job-branch');group=el.value;job=groups.find(g=>g.id===group).jobs[0].id;return rerender();},
- 'change job-position':el=>{job=el.value;return rerender();},
+ 'change job-group':el=>{grade=get('job-grade');branch=get('job-branch');group=el.value;job=firstJob(group);normalizeGrade();return rerender();},
+ 'change job-position':el=>{job=el.value;normalizeGrade();return rerender();},
  'change job-grade':el=>{grade=el.value;return rerender();},
  'change job-branch':el=>{branch=el.value;return rerender();},
  'change job-custom':el=>{custom=el.checked?[...scope(pathway(job,grade))]:null;return rerender();},

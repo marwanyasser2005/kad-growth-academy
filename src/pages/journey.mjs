@@ -1,17 +1,22 @@
-import {groups,grades} from "../core/positions.mjs";
+import {availableDivisions,availableDepartments,availableJobs,allowedGrades,gradeNames,roleLabel,findRole,priorityOptions,validProfile,validIntake} from "../core/intake.mjs";
 import {roadmap} from "../core/roadmap.mjs";
 import {supabase as db} from "../core/supabase.mjs";
 import {esc} from "../core/dom.mjs";
 import {on,refresh} from "../core/kit.mjs";
-import {T,tr,state,nMinutes} from "../core/store.mjs";
+import {T,tr,state,nMinutes,number} from "../core/store.mjs";
 import {lessonCard,loadLesson} from "../core/content.mjs";
 import {button} from "../ui/components.mjs";
 
-let preview=null,channel=null,posting=false;
+let preview=null,channel=null,posting=false,review=null,selection={},authEmail="",guestPreview=false;
 const label=()=>T("My roadmap","خطة تطويري");
 const paths=()=>({student:T("Student","طالب"),graduate:T("Graduate","خريج"),employee:T("Employee","موظف")});
-const goals=()=>({communication:T("Communication","التواصل"),digital:T("Digital productivity","الإنتاجية الرقمية"),ai:T("AI at work","الذكاء الاصطناعي في العمل")});
-const opts=items=>Object.entries(items).map(([id,text])=>`<option value="${esc(id)}">${esc(text)}</option>`).join("");
+const productionOrigin='https://kad-growth-academy-main.vercel.app';
+const authHost=()=>location.origin===productionOrigin||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const goals=j=>priorityOptions(j.path,j.job,j.grade);
+const goalLabel=j=>tr(goals(j)[j.goal])||T("Development priority","أولوية التطوير");
+const selected=(items,value="")=>items.map(([id,description])=>`<option value="${esc(id)}" ${id===value?"selected":""}>${esc(description)}</option>`).join("");
+const prompt=()=>[["",T("Choose…","اختر…")]];
+const select=(name,label,items,value,{hidden=false,disabled=false,change="road-select"}={})=>`<label id="road-${name}" ${hidden?"hidden":""}><span>${label}</span><select class="select" name="${name}" data-change="${change}" ${disabled?"disabled":"required"}>${selected(items,value)}</select></label>`;
 const submit=text=>button(text,{type:"submit",variant:"primary"});
 const action=(text,name)=>button(text,{action:"road-"+name});
 const notice=text=>{const el=document.getElementById("road-msg");if(el){el.textContent=text;el.scrollIntoView({block:"nearest"});}};
@@ -21,21 +26,46 @@ const invalid=()=>T("Could not save. Check your connection and try again.","تع
 async function run(fn){
   if(posting)return;
   posting=true;
-  try{await fn();}catch{notice(invalid());}finally{posting=false;}
+  const buttons=[...document.querySelectorAll('.road-page button:not(:disabled)')];buttons.forEach(b=>b.disabled=true);
+  try{await fn();}catch(error){
+   if(error?.code==='23505'||error?.message?.includes('Already enrolled'))notice(T('A profile already exists. Refresh to open it.','يوجد ملف مسجل بالفعل. حدّث الصفحة لفتحه.'));
+   else if(error?.status===429||error?.code==='over_email_send_rate_limit')notice(T('Too many email requests. Wait before sending another.','تم تجاوز عدد طلبات البريد. انتظر قبل إرسال طلب آخر.'));
+   else if(error?.code==='otp_expired')notice(T('The email code expired. Request a fresh code.','انتهت صلاحية رمز البريد. اطلب رمزًا جديدًا.'));
+   else notice(invalid());
+  }finally{posting=false;buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}
 }
+const pathOf=v=>v.kind==='employee'?'employee':v.kind==='trainee'?v.education:'';
+function selectionProfile(v){const path=pathOf(v);return {path,division:v.division||'',department:v.department||'',job:v.job||'',grade:path==='student'?'intern':path==='graduate'?'junior':v.grade||'',goal:v.goal||'',days:path==='student'?Number(v.duration):null,fullName:(v.fullname||'').trim(),state:'active',started:new Date().toISOString().slice(0,10)};}
 function picker(live){
- const names=["متدرب","مبتدئ","متوسط","أول","قائد فريق","رئيس وحدة","مدير قسم","مدير قطاع"];
- return `<form class="card form stack" data-form="road-profile">
- ${live?`<label>${T("Full name","الاسم الكامل")}<input class="input" name="fullname" required minlength="2" maxlength="100" autocomplete="name"></label>`:""}
- <label>${T("I am a","نوع الحساب")}<select class="select" name="kind" data-change="road-kind"><option value="trainee">${T("Trainee","متدرب")}</option><option value="employee">${paths().employee}</option></select></label>
- <label id="road-edu">${T("Education","الحالة الدراسية")}<select class="select" name="education" data-change="road-kind">${opts({student:paths().student,graduate:paths().graduate})}</select></label>
- <label id="road-days">${T("Training length in days","مدة التدريب بالأيام")}<select class="select" name="duration"><option>30</option><option>45</option><option>60</option></select></label>
- <label id="road-grade" hidden>${T("Grade","الدرجة الوظيفية")}<select class="select" name="grade">${opts(Object.fromEntries(grades.map((g,i)=>[g,T(g,names[i])])))}</select></label>
- <p class="soft" id="road-hint">${hint("student")}</p>
- <label>${T("Current or target position","الوظيفة الحالية أو المستهدفة")}<select class="select" name="job" required><option value="">${T("Select a position","اختر الوظيفة")}</option>${groups.map(g=>`<optgroup label="${esc(tr(g))}">${opts(Object.fromEntries(g.jobs.map(j=>[j.id,tr(g)+" · "+tr(j)])))}</optgroup>`).join("")}</select></label>
- <label>${T("First development goal","أولوية التطوير")}<select class="select" name="goal">${opts(goals())}</select></label>
- ${submit(live?T("Submit my profile","تسجيل بياناتي"):T("Preview my roadmap","معاينة خطتي"))}</form>`;
+ const v=selection,p=selectionProfile(v),path=p.path,employee=path==='employee',trainee=path==='student'||path==='graduate';
+ const ds=availableDivisions(path),depts=availableDepartments(path,p.division),jobs=availableJobs(path,p.department),levels=allowedGrades(path,p.job);
+ const priorities=Object.entries(priorityOptions(path,p.job,p.grade)).map(([id,x])=>[id,tr(x)]);
+ return `<form class="card form stack road-intake" data-form="road-profile">
+ <div class="road-section"><h2>${T('1. Your career stage','١. مرحلتك المهنية')}</h2><p class="soft">${T('Choose your real situation today, not the job you hope to hold later.','اختر وضعك الفعلي الآن، وليس المنصب الذي تطمح إليه مستقبلًا.')}</p></div>
+ ${live?`<label>${T('Full name','الاسم الكامل')}<input class="input" name="fullname" value="${esc(v.fullname||'')}" required minlength="2" maxlength="100" autocomplete="name" data-input="road-name"></label>`:''}
+ ${select('kind',T('Account type','نوع الحساب'),[...prompt(),['trainee',T('Trainee','متدرب')],['employee',T('Employee','موظف')]],v.kind)}
+ ${select('education',T('Education status','الحالة الدراسية'),[...prompt(),['student',T('Current student','طالب يدرس حاليًا')],['graduate',T('Graduate','خريج')]],v.education,{hidden:v.kind!=='trainee',disabled:v.kind!=='trainee'})}
+ ${select('duration',T('Training duration','مدة التدريب'),[...prompt(),...[30,45,60].map(d=>[String(d),T(`${d} days`,`${number(d)} يومًا`)])],v.duration,{hidden:path!=='student',disabled:path!=='student'})}
+ ${path?`<p class="road-hint" id="road-hint">${hint(path)}</p>`:''}
+ <div class="road-section"><h2>${T('2. Your discipline','٢. مجالك وتخصصك')}</h2></div>
+ <div class="road-grid">
+ ${select('division',T('Business area','القطاع المهني'),[...prompt(),...ds.map(d=>[d.id,tr(d)])],p.division,{disabled:!path})}
+ ${select('department',T('Department / discipline','القسم أو التخصص'),[...prompt(),...depts.map(g=>[g.id,tr(g)])],p.department,{disabled:!depts.length})}
+ ${select('job',employee?T('Current job title','المسمى الوظيفي الحالي'):T('Training specialization','مجال التدريب التخصصي'),[...prompt(),...jobs.map(j=>[j.id,tr(roleLabel(path,j))])],p.job,{disabled:!jobs.length})}
+ ${select('grade',T('Actual career grade','الدرجة الوظيفية الفعلية'),[...prompt(),...levels.map(g=>[g,tr(gradeNames[g])])],v.grade,{hidden:!employee,disabled:!employee||!levels.length})}
+ </div>
+ ${trainee&&p.job?`<p class="road-hint">${T('Training level: ','مستوى التأهيل: ')}<b>${esc(tr(gradeNames[p.grade]))}</b> · ${T('This is not a job title or management appointment.','هذا مجال تدريب وليس تعيينًا أو منصبًا إداريًا.')}</p>`:''}
+ <div class="road-section"><h2>${T('3. Your first development priority','٣. أولوية تطويرك الأولى')}</h2></div>
+ ${select('goal',T('Development priority','أولوية التطوير'),[...prompt(),...priorities],p.goal,{disabled:!priorities.length})}
+ ${p.job&&priorities.length?`<p class="soft">${T('Your core role activities stay in the plan whatever you choose.','أنشطة تخصصك الأساسية تظل ضمن الخطة مهما كانت الأولوية المختارة.')}</p>`:''}
+ <div class="road-submit">${submit(T('Review my choices','راجع اختياراتي'))}</div>
+ </form>`;
 }
+function profileFacts(j){const found=findRole(j.job);return [[T('Career stage','المرحلة المهنية'),paths()[j.path]], [T('Department','القسم'),tr(found?.group)], [j.path==='employee'?T('Current job','الوظيفة الحالية'):T('Training specialization','مجال التدريب'),found?tr(roleLabel(j.path,found.role)):j.job],[T('Level','المستوى'),tr(gradeNames[j.grade])],[T('Development priority','أولوية التطوير'),goalLabel(j)],...(j.days?[[T('Duration','المدة'),T(`${j.days} days`,`${number(j.days)} يومًا`)]]:[])];}
+const factList=j=>`<dl class="road-facts">${profileFacts(j).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v||'—')}</dd></div>`).join('')}</dl>`;
+function reviewCard(live){return `<section class="card stack road-review"><h2>${T('Confirm your roadmap profile','راجع واعتمد بيانات مسارك')}</h2>${live?`<p class="soft">${T('Name','الاسم')}: <b>${esc(review.fullName)}</b></p>`:''}${factList(review)}
+ <p class="road-hint">${live?T('After saving, your career stage, department, role and priority are locked. HR must review any correction or transition.','بعد الحفظ تُقفل المرحلة والقسم والتخصص والدرجة والأولوية. أي تصحيح أو انتقال مهني يحتاج مراجعة الموارد البشرية.'):T('This is a preview only. No profile is saved.','هذه معاينة فقط، ولن يُحفظ ملفك.')}</p>
+ <form class="form" data-form="road-confirm">${live?`<label class="road-check"><input type="checkbox" name="confirmed" required><span>${T('I confirm that these are my actual details.','أؤكد أن هذه البيانات صحيحة وتمثل وضعي الحالي.')}</span></label>`:''}<div class="actions">${button(T('Edit before saving','تعديل قبل الاعتماد'),{action:'road-edit'})}${submit(live?T('Confirm and save','اعتماد وحفظ المسار'):T('Open preview','اعرض المعاينة'))}</div></form></section>`;}
 function hint(kind){
  if(kind==="student")return T("Build workplace habits and present a small portfolio project.","تتدرب على مواقف العمل وتعرض مشروعًا صغيرًا لملف أعمالك.");
  if(kind==="graduate")return T("Complete a role-specific brief and handover for review. Hiring requires a separate decision.","نفّذ مهمة في تخصصك وجهّز ملف تسليم للمراجعة. التعيين بقرار مستقل من الشركة.");
@@ -46,7 +76,8 @@ async function load(){
  if(!db||document.querySelector('meta[name="kad-mode"]')?.content!=="personal")return {offline:true};
  try{
   const callback=new URL(location.href);
-  let callbackError=false;
+  let callbackError=callback.searchParams.has("error")||callback.searchParams.has("error_code")||new URLSearchParams(callback.hash.slice(1)).has("error");
+  if(callbackError){for(const key of ["error","error_code","error_description"])callback.searchParams.delete(key);callback.hash="/journey";history.replaceState(history.state,"",callback);}
   if(callback.searchParams.has("code")){
    const code=callback.searchParams.get("code");
    const flowId=callback.searchParams.get("sb_flow_id");
@@ -64,7 +95,7 @@ async function load(){
   const user=checked(await db.auth.getUser()).user;
   const rows=checked(await db.from("kad_journeys").select("*,kad_milestones(task)").eq("person",user.id));
   const j=rows.find(r=>r.state!=="closed");
-  return j?{...await model(j,j.kad_milestones.map(m=>m.task),true),history:rows.filter(r=>r.state==="closed")}:{live:true};
+  return j?(validProfile(j)?{...await model(j,j.kad_milestones.map(m=>m.task),true),history:rows.filter(r=>r.state==="closed")}:{live:true,j,legacy:true}):{live:true};
  }catch{return {offline:true,error:true};}
 }
 async function model(j,done,live){
@@ -73,13 +104,12 @@ async function model(j,done,live){
 }
 function renderPlan({j,plan,live,lesson,history=[]}){
  const {role,remaining,steps,next,left}=plan;
- const heading=`<p>${paths()[j.path]} · ${esc(tr(role.role))} · ${esc(tr(role.group))} · ${goals()[j.goal]}</p>`;
+ const heading=`<section class="road-identity card stack"><div class="road-eyebrow">${live?T('Saved career profile','الملف المهني المحفوظ'):T('Preview','معاينة')}</div><h2>${esc(tr(roleLabel(j.path,role.role)))}</h2><p class="soft">${paths()[j.path]} · ${esc(tr(role.group))} · ${esc(tr(gradeNames[j.grade]))}</p><details><summary>${T('Profile details','بيانات المسار')}</summary>${factList(j)}${live?`<p class="road-hint">${T('Profile changes require HR review.','تغيير بيانات الملف يحتاج مراجعة الموارد البشرية.')}</p>`:''}</details></section>`;
  if(j.state==="pending")return heading+`<h2>${T("Awaiting HR confirmation","بانتظار اعتماد الموارد البشرية")}</h2><p>${hint(j.path)}</p>`+action(T("Refresh","تحديث"),"reload");
  const reasons={base:T("Foundation for your path","من أساسيات مسارك"),job:T("Selected for your role and grade","حسب وظيفتك ودرجتك"),goal:T("Your development priority","حسب هدفك الشخصي"),apply:T("Put it into practice","تطبيق في العمل")};
- const remainingText=left===null?"":T(` · ${Math.max(0,left)} days left`,` · المتبقي بالأيام ${Math.max(0,left)}`);
- return heading+`<p>${T("Completed","المكتمل")} ${steps.length-remaining.length} / ${steps.length}${remainingText}</p>
- <progress style="width:100%" aria-label="${label()}" value="${steps.length-remaining.length}" max="${steps.length}"></progress>
- ${next?`<section class="stack"><strong>${T("Your next step","خطوتك التالية")} · ${reasons[next.reason]}</strong>
+ return heading+`<section class="card stack road-progress"><div class="road-metrics"><div><span>${T('Completed activities','أنشطة مكتملة')}</span><strong>${number(steps.length-remaining.length)} / ${number(steps.length)}</strong></div><div><span>${T('Progress','نسبة التقدم')}</span><strong>${number(Math.round((steps.length-remaining.length)*100/steps.length))}%</strong></div>${left===null?'':`<div><span>${T('Days remaining','أيام متبقية')}</span><strong>${number(Math.max(0,left))}</strong></div>`}</div>
+ <progress aria-label="${label()}" value="${steps.length-remaining.length}" max="${steps.length}"></progress></section>
+ ${next?`<section class="card stack road-next"><strong>${T("Your next step","خطوتك التالية")} · ${reasons[next.reason]}</strong>
  <h2>${title(next.id)}</h2><p>${nMinutes(lesson.minutes)} · ${esc(tr(lesson.why))}</p>
  <details><summary>${T("Open the activity","افتح التدريب")}</summary>
  <article class="lesson-body stack"><p>${esc(tr(lesson.case))}</p>
@@ -97,39 +127,63 @@ function stop(){if(channel){db.removeChannel(channel);channel=null;}}
 export const page={
  title:label,load,
  view(_,data){
-  const {live,j,offline,error,callbackError}=data;
-  const auth=`<form class="form" data-form="road-login"><label>${T("Email","البريد الإلكتروني")}<input class="input" type="email" name="email" required autocomplete="email" dir="ltr"></label>${submit(T("Email me a registration or sign-in link","أرسل رابط التسجيل أو الدخول"))}</form>`;
-  return `<div class="page read stack road-page"><h1 tabindex="-1">${label()}</h1>
-  ${!live?`<p>${offline?T("Cloud registration is not available yet. Preview only. Nothing is saved.","التسجيل السحابي غير متاح حاليًا. المعاينة لا تحفظ بياناتك."):T("Preview only. Sign in to save your path.","معاينة فقط. سجّل الدخول لحفظ مسارك.")}</p>`:""}
+  const {live,j,offline,error,callbackError,legacy}=data;
+  const auth=authHost()?`<section class="card stack road-auth"><h2>${T('Sign in or create an account','تسجيل الدخول أو إنشاء حساب')}</h2><p class="soft">${T('Use your own email. Confirm it before saving your career profile.','استخدم بريدك الشخصي أو بريد العمل. أكّد البريد قبل حفظ الملف المهني.')}</p><form class="form" data-form="road-login"><label>${T('Email','البريد الإلكتروني')}<input class="input" type="email" name="email" value="${esc(authEmail)}" required autocomplete="email" dir="ltr"></label>${submit(T('Send secure sign-in email','إرسال رسالة التسجيل أو الدخول'))}</form>${authEmail?`<details><summary>${T('Received a one-time code instead?','وصلك رمز تحقق بدل الرابط؟')}</summary><form class="form" data-form="road-otp"><label>${T('Email code','رمز البريد الإلكتروني')}<input class="input" name="token" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" required maxlength="10" dir="ltr"></label>${submit(T('Verify code','تحقق من الرمز'))}</form></details>`:''}<details><summary>${T('Email link opened a localhost error?','رابط البريد فتح صفحة localhost؟')}</summary><p class="soft">${T('Temporary recovery: in the same browser, copy the address of the failed localhost page here. Never send the link or code to anyone. An expired link needs a new request.','استعادة مؤقتة: من نفس المتصفح، انسخ عنوان صفحة localhost المعطّلة هنا. لا ترسل الرابط أو الرمز إلى أي شخص. إذا انتهت الصلاحية اطلب رسالة جديدة.')}</p><form class="form" data-form="road-recover"><label>${T('Address of the failed page','عنوان الصفحة المعطلة')}<input class="input" name="callback" type="url" required dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="2048"></label>${submit(T('Complete secure sign-in','استكمل الدخول الآمن'))}</form></details></section>`:`<section class="card stack"><h2>${T('Use the published academy for sign-in','سجّل الدخول من رابط الأكاديمية الرسمي')}</h2><a class="btn primary" href="${productionOrigin}/#/journey">${T('Open the published app','افتح الموقع المنشور')}</a></section>`;
+  return `<div class="page read stack road-page"><header class="road-header"><div><span class="road-eyebrow">KAD ELEVATE</span><h1 tabindex="-1">${label()}</h1><p>${T("One career path. One clear next step.","مسار مهني واحد وخطوة تطوير واضحة.")}</p></div></header>
+  ${!live&&(offline||guestPreview||j)?`<p>${offline?T("Cloud registration is not available yet. Preview only. Nothing is saved.","التسجيل السحابي غير متاح حاليًا. المعاينة لا تحفظ بياناتك."):T("Preview only. Sign in to save your path.","معاينة فقط. سجّل الدخول لحفظ مسارك.")}</p>`:""}
   <p role="status" id="road-msg">${callbackError?T("This sign-in link could not be opened. Request a new link in this browser.","تعذر فتح رابط الدخول. اطلب رابطًا جديدًا من هذا المتصفح."):""}</p>
-  ${!live&&!offline&&!j?auth:""}${j?renderPlan(data):picker(live)}
+  ${!live&&!offline&&!j?auth:''}${legacy?`<section class="card stack"><h2>${T('Your saved profile needs HR review','ملفك المحفوظ يحتاج مراجعة الموارد البشرية')}</h2><p>${T('Your previous profile does not match the new role policy. No data was deleted or changed. Ask HR to correct it before continuing.','ملفك السابق لا يتوافق مع قواعد المسارات الجديدة. لم نحذف أو نعدّل بياناتك. اطلب مراجعة الموارد البشرية قبل المتابعة.')}</p>${action(T('Refresh','تحديث'),'reload')}</section>`:j?renderPlan(data):review?reviewCard(live):(live||offline||guestPreview)?picker(live):`<section class="card stack"><p class="soft">${T("Want to see how a roadmap works before registering?","عايز تشوف شكل خطة التطوير قبل التسجيل؟")}</p>${action(T("Preview without saving","معاينة بدون حفظ"),"preview")}</section>`}
   ${live||error?action(T("Sign out","تسجيل الخروج"),"logout"):""}</div>`;
  },
  after(_,data){
   stop();
-  if(document.querySelector('[data-form="road-profile"]'))document.querySelector('[name="kind"]').dispatchEvent(new Event("change",{bubbles:true}));
   if(data.live&&data.j){
    const id=data.j.id;
    channel=db.channel("journey-"+id).on("postgres_changes",{event:"UPDATE",schema:"public",table:"kad_journeys",filter:"id=eq."+id},()=>refresh({fields:false})).subscribe();
   }
- },leave(){stop();preview=null;this.data=null;}
+ },leave(){stop();preview=null;review=null;selection={};authEmail="";guestPreview=false;this.data=null;}
 };
 on({
- "change road-kind":el=>{
-  const f=el.form,employee=f.elements.kind.value==="employee",kind=employee?"employee":f.elements.education.value;
-  for(const [id,hide] of [["edu",employee],["grade",!employee],["days",kind!=="student"]])document.getElementById("road-"+id).hidden=hide;
-  document.getElementById("road-hint").textContent=hint(kind);
+ "click road-preview":()=>{guestPreview=true;return refresh({local:true,fields:false});},
+ "input road-name":el=>{selection.fullname=el.value;},
+ "change road-select":el=>{
+  const v=Object.fromEntries(new FormData(el.form)),name=el.name;
+  const cascade={kind:['education','duration','division','department','job','grade','goal'],education:['duration','division','department','job','grade','goal'],division:['department','job','grade','goal'],department:['job','grade','goal'],job:['grade','goal'],grade:['goal']};
+  selection={...selection,...v,[name]:el.value};for(const key of cascade[name]||[])delete selection[key];
+  if(name==='job'&&pathOf(selection)==='employee'){const levels=allowedGrades('employee',selection.job);if(levels.length===1)selection.grade=levels[0];}
+  return refresh({local:true,fields:false,keep:true});
  },
- "submit road-profile":f=>run(async()=>{
-   const v=Object.fromEntries(new FormData(f)),path=v.kind==="trainee"?v.education:"employee";
-   const j={path,goal:v.goal,job:v.job,grade:path==="employee"?v.grade:path==="graduate"?"junior":"intern",days:path==="student"?Number(v.duration):null,state:"active",started:new Date().toISOString().slice(0,10)};
-   if(page.data.live)checked(await db.rpc("kad_enroll",{kind:path,duration:j.days,student_name:v.fullname.trim(),position_code:j.job,level_code:j.grade,priority:j.goal}));
-   else preview=j;
-   await refresh({fields:false});
+ "submit road-profile":f=>{
+  selection={...selection,...Object.fromEntries(new FormData(f))};const p=selectionProfile(selection);
+  if(!validIntake(p)){notice(T('Check the department, role, level and priority. Choose each field in order.','راجع القسم والتخصص والدرجة والأولوية، واختر كل حقل بالترتيب.'));return;}
+  if(page.data.live&&(p.fullName.length<2||p.fullName.length>100)){notice(T('Enter your full name.','أدخل اسمك الكامل.'));return;}
+  review=Object.freeze({...p});return refresh({local:true,fields:false,focus:'h2'});
+ },
+ "click road-edit":()=>{review=null;return refresh({local:true,fields:false});},
+ "submit road-confirm":f=>run(async()=>{
+  const j=review;if(!validIntake(j)||page.data.j){notice(T('Review your profile again.','راجع ملفك مرة أخرى.'));return;}
+  if(page.data.live){if(!f.elements.confirmed?.checked)return;await checked(await db.rpc('kad_enroll',{kind:j.path,duration:j.days,student_name:j.fullName,position_code:j.job,level_code:j.grade,priority:j.goal}));}
+  else preview=j;
+  review=null;selection={};await refresh({fields:false});
  }),
  "submit road-login":f=>run(async()=>{
-   checked(await db.auth.signInWithOtp({email:f.elements.email.value.trim(),options:{emailRedirectTo:location.origin+"/"}}));
-   notice(T("Open the email link in this browser.","افتح رابط البريد من نفس المتصفح."));
+  if(!authHost()){notice(T('Use the published academy.','استخدم رابط الأكاديمية المنشور.'));return;}
+  const email=f.elements.email.value.trim();
+  checked(await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/'}}));
+  authEmail=email;await refresh({local:true,fields:false});
+  notice(T('Open the newest email link in this browser. If you received a code, enter it below.','افتح أحدث رابط وصل لبريدك من نفس المتصفح. إذا وصلك رمز، أدخله بالأسفل.'));
+ }),
+ "submit road-otp":f=>run(async()=>{
+  if(!authEmail)return;checked(await db.auth.verifyOtp({email:authEmail,token:f.elements.token.value.trim(),type:'email'}));
+  authEmail='';review=null;selection={};await refresh({fields:false});
+ }),
+ "submit road-recover":f=>run(async()=>{
+  if(!authHost())return;
+  let u;try{u=new URL(f.elements.callback.value);}catch{notice(T('Enter the localhost address from the failed page.','أدخل عنوان localhost من الصفحة المعطلة.'));return;}
+  const code=u.searchParams.get('code'),flowId=u.searchParams.get('sb_flow_id');
+  if(!['http:','https:'].includes(u.protocol)||!['localhost','127.0.0.1','[::1]'].includes(u.hostname)||u.username||u.password||!code||code.length>512){notice(T('That is not a valid localhost callback address.','هذا ليس عنوان تأكيد localhost صالحًا.'));return;}
+  f.reset();checked(await db.auth.exchangeCodeForSession(code,flowId?{flowId}:undefined));
+  authEmail='';review=null;selection={};await refresh({fields:false});
  }),
  "click road-done":()=>run(async()=>{
    const {j,plan}=page.data;
@@ -148,7 +202,7 @@ on({
    if(result.error)throw result.error;
    notice(T("Self-reported steps on server: ","عدد الخطوات المسجلة ذاتيًا على الخادم ")+result.count);
  }),
- "click road-reset":()=>{preview=null;return refresh({fields:false});},
+ "click road-reset":()=>{preview=null;review=null;selection={};guestPreview=false;return refresh({fields:false});},
  "click road-reload":()=>refresh({fields:false}),
- "click road-logout":()=>run(async()=>{stop();checked(await db.auth.signOut({scope:"local"}));await refresh({fields:false});})
+ "click road-logout":()=>run(async()=>{stop();checked(await db.auth.signOut({scope:"local"}));authEmail="";review=null;selection={};guestPreview=false;await refresh({fields:false});})
 });

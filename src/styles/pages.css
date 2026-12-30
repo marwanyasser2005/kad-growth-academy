@@ -287,3 +287,25 @@
 .road-page ol {padding-inline-start:1.5rem;line-height:1.95}
 .road-page progress {accent-color:var(--a)}
 .road-page #road-msg:empty {display:none}
+/* Career onboarding: clear hierarchy, reviewed profile, one next activity. */
+.road-page{max-width:55rem;gap:var(--s5);padding-block-end:var(--s10)}
+.road-header{background:var(--hero);color:var(--on-night);padding:clamp(1.2rem,3.5vw,2.3rem);border-radius:var(--r3);border-inline-start:5px solid var(--brand);box-shadow:var(--shadow)}
+.road-header h1{margin-block:.25rem .4rem;color:var(--on-night)}
+.road-header p{margin:0;color:var(--on-night-2)}
+.road-eyebrow{font-size:var(--t-meta);font-weight:700;letter-spacing:.035em;color:var(--text-3)}
+.road-header .road-eyebrow{color:var(--on-night-2)}
+.road-auth,.road-intake,.road-review,.road-identity,.road-progress,.road-next{padding:clamp(1rem,3vw,1.65rem);border-radius:var(--r3)}
+.road-auth .form{max-width:100%}.road-auth h2,.road-section h2,.road-identity h2{margin:0;font-size:var(--t-section)}
+.road-section{padding-block-start:var(--s3);border-block-start:1px solid var(--line)}.road-intake .road-section:first-child{border:0;padding-block-start:0}
+.road-section p{margin-block:var(--s1) 0}.road-intake label span:first-child{font-weight:650}
+.road-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
+.road-page .select{width:100%;text-overflow:ellipsis}.road-page .select:disabled{opacity:.65;background:var(--surface-2)}
+.road-hint{margin:0;padding:var(--s3) var(--s4);background:var(--info-soft);color:var(--text);border-inline-start:3px solid var(--info);border-radius:var(--r1);font-size:var(--t-small)}
+.road-submit .btn{width:100%;justify-content:center;min-height:3.1rem}
+.road-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2) var(--s4);margin:0}.road-facts div{padding:var(--s3);background:var(--surface-2);border-radius:var(--r2)}
+.road-facts dt{color:var(--text-2);font-size:var(--t-meta)}.road-facts dd{margin:.2rem 0 0;font-weight:650;overflow-wrap:anywhere}
+.road-page label.road-check{display:flex;align-items:flex-start;gap:var(--s2)}.road-check input{flex:0 0 auto;margin-block-start:.3em}
+.road-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:var(--s3)}.road-metrics div{display:grid;gap:.2rem}.road-metrics span{color:var(--text-2);font-size:var(--t-meta)}.road-metrics strong{font-size:var(--t-section);font-variant-numeric:tabular-nums}
+.road-page progress{width:100%;height:.8rem}.road-next{border-inline-start:4px solid var(--a);box-shadow:var(--shadow)}
+.road-page #road-msg:not(:empty){padding:var(--s3);border:1px solid var(--line-2);background:var(--surface);border-radius:var(--r2)}
+@media(max-width:600px){.road-grid,.road-facts{grid-template-columns:1fr}.road-review .actions>.btn{flex:1 1 100%;justify-content:center}.road-page .select{font-size:1rem}.road-header{border-inline-start-width:4px}}

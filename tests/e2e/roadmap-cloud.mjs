@@ -18,7 +18,7 @@ try{
    const json=(data,status=200,headers={})=>r.fulfill({status,json:data,headers});
    if(path==="/auth/v1/otp"){otpCount++;redirect=url.searchParams.get("redirect_to");return json({});}
    if(path==="/auth/v1/user")return json(user);
-   if(path==="/auth/v1/token")return json(session);
+   if(path==="/auth/v1/token"||path==="/auth/v1/verify")return json(session);
    if(path==="/auth/v1/logout")return r.fulfill({status:204});
    if(path==="/rest/v1/kad_journeys"&&m==="GET"){
     assert(authenticated,"Private journey data must not be queried before sign-in");
@@ -40,27 +40,31 @@ try{
   await go(p,"/journey");
   const login=p.locator('[data-form="road-login"]');
   await login.locator('input').fill("example@example.invalid");await login.locator('button').click();
-  await p.locator('#road-msg').getByText("Open the email link in this browser.").waitFor();
+  await p.locator('#road-msg').getByText(/Open the newest email link in this browser/).waitFor();
   assert.equal(otpCount,1);
   // Simulate a successful PKCE callback from the email provider.
   assert(redirect);
   const callback=new URL(redirect);
   callback.searchParams.set("code","test-code");callback.hash="/journey";
-  await p.goto(callback.href);
+  if(kind==="graduate"){await p.getByText("Received a one-time code instead?").click();await p.locator('[data-form="road-otp"] input').fill("123456");await p.locator('[data-form="road-otp"] button').click();}
+  else if(kind==="employee"){await p.getByText("Email link opened a localhost error?").click();await p.locator('[data-form="road-recover"] input').fill("http://localhost:3000/?code=test-code");await p.locator('[data-form="road-recover"] button').click();}
+  else await p.goto(callback.href);
   const form=p.locator('[data-form="road-profile"]');await form.locator('[name="fullname"]').fill("Example Person");
   if(kind==="employee")await form.locator('[name="kind"]').selectOption("employee");
-  else await form.locator('[name="education"]').selectOption(kind);
+  else{await form.locator('[name="kind"]').selectOption("trainee");await form.locator('[name="education"]').selectOption(kind);}
   if(kind==="student")await form.locator('[name="duration"]').selectOption("45");
-  if(kind==="employee")await form.locator('[name="grade"]').selectOption("junior");
+  await form.locator('[name="division"]').selectOption("technology");await form.locator('[name="department"]').selectOption("ai-digital");
   await form.locator('[name="job"]').selectOption("ai-digital_ai-expert");
+  if(kind==="employee")await form.locator('[name="grade"]').selectOption("junior");
   await form.locator('[name="goal"]').selectOption("ai");
-  await form.locator('button').click();
+  await form.locator('button[type=submit]').click();
+  const confirm=p.locator('[data-form=road-confirm]');await confirm.waitFor();assert.equal(enrolled,null);await confirm.locator('[name=confirmed]').check();await confirm.locator('button[type=submit]').click();
   if(kind==="employee"){
    await p.getByText("Awaiting HR confirmation").waitFor();
    assert.equal(await p.locator('[data-action="road-done"]').count(),0);
    enrolled.state="active";await p.locator('[data-action="road-reload"]').click();
   }
-  await p.locator('progress').waitFor();
+  await p.locator('progress').waitFor();assert.equal(await p.locator('[data-form=road-profile]').count(),0);
   await p.getByText("Open the activity",{exact:true}).click();
   await p.locator('[data-action="road-done"]').click();
   await p.waitForFunction(()=>document.querySelector('progress')?.value===1);

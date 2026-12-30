@@ -1,5 +1,6 @@
 // The user id comes only from an authenticated Team session. No names in the cloud.
 import {pathway,branches} from '../../src/core/positions.mjs';
+import {allowedGrades} from '../../src/core/intake.mjs';
 import {reject} from './http.mjs';
 export function staffDirectory({db,one,all,run,audit,library},mode=process.env.KAD_STAFF||'off',fetcher=fetch){
  if(!['local','cloud','off'].includes(mode)) throw Error('Unknown KAD_STAFF mode');
@@ -33,7 +34,7 @@ export function staffDirectory({db,one,all,run,audit,library},mode=process.env.K
  },['people','admin']],
  ['PUT','/api/staff-paths/:id',async({session,params,data})=>{
  const p=pathway(data.job,data.grade);
- if(!p||!branches.includes(data.branch)||!one('SELECT id FROM users WHERE active=1 AND id=?',params.id))reject(400,'BAD_PATH','Invalid employee, position or branch','تحقق من الموظف والوظيفة والفرع');
+ if(!p||!allowedGrades('employee',data.job).includes(data.grade)||!branches.includes(data.branch)||!one('SELECT id FROM users WHERE active=1 AND id=?',params.id))reject(400,'BAD_PATH','Invalid employee, position or branch','تحقق من الموظف والوظيفة والفرع');
  const custom=data.custom;
  if(custom!==undefined&&custom!==null&&(!Array.isArray(custom)||custom.length>known.size||custom.some(id=>typeof id!=='string'||!known.has(id))))reject(400,'BAD_SCOPE','Choose valid courses','اختر دورات صالحة');
  if(cloud)await remote('kad_staff',{employee_ref:params.id,position_id:p.job,grade:p.grade,branch:data.branch,changed_at:new Date().toISOString()});

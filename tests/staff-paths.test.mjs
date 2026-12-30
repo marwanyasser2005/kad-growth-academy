@@ -9,6 +9,7 @@ test('staff directory: paths, fail closed, HR only, and course guards',async()=>
   const {employee,hr,outsider}=t.as, lesson='craft-brief',p={job:'ai-digital_ai-expert',grade:'junior',branch:'Cairo HQ'};
   assert.equal((await employee.put('/api/progress/'+lesson,{readConfirmed:true})).status,403);
   assert.equal((await employee.put('/api/staff-paths/employee',p)).status,403);
+  assert.equal((await hr.put('/api/staff-paths/employee',{...p,job:'bd_department-head',grade:'junior'})).status,400);
   assert.equal((await hr.put('/api/staff-paths/employee',p)).status,200);
   assert.equal((await employee.get('/api/me')).data.user.pathway.job,p.job);
   assert.equal((await employee.put('/api/progress/ai-what',{readConfirmed:true})).status,200);

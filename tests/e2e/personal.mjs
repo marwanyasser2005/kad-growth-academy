@@ -84,7 +84,7 @@ export const checks={
     const page=await open(site.url);await go(page,"/play/connect-listen");assert.equal(await page.locator('[data-action="play-listen"],[data-action="play-show"]').count(),0);await page.click('[data-action="play-next"]');await page.waitForSelector(".play.on-case");
   },
   async "role route includes AI Expert and a mapped learning path"({open}){
-    const page=await open(site.url);await go(page,"/positions");await page.selectOption("#job-group","ai-digital");await page.waitForSelector('#job option[value="ai-digital_ai-expert"]',{state:"attached"});await page.click('[data-action="view-job"]');await page.waitForSelector('a[href="#/lesson/ai-accountability"]');
+    const page=await open(site.url);await go(page,"/positions");await page.locator('#main a[href="#/journey"]').click();await page.waitForSelector('[data-form="road-profile"], [data-action="road-preview"]');assert.equal(await page.locator('#job-group').count(),0);
   },
   async "case studies: search, decide, see the effects, compare, own version, retry"({open}){
     const page=await open(site.url);await go(page,"/cases");assert.equal(await page.locator(".stcard").count(),12);await page.fill("#st-q","duct");await settle(page);assert.equal(await page.locator(".stcard").count(),1);await page.click(".stcard .cover-link");await settle(page);assert.match(page.url(),/cases\/beam-duct/);assert.match(await page.locator("#main").innerText(),/waiting for KAD review/);

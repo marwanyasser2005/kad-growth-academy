@@ -17,3 +17,18 @@ The kad-status function verifies the caller using Supabase Auth and reads only t
 
 ### Test deployment
 The test project schema was provisioned manually through SQL Editor. Reconcile its migration history after authenticating the CLI; do not re-run the CREATE statements on that project. Vercel's build command uses the test project's publishable URL/key as defaults, with configured environment variables taking precedence. These values are public. To change the project, set the VITE variables and update the CSP accordingly. The roadmap's server-record check uses RLS-protected PostgREST directly. The optional kad-status Edge Function can be deployed separately once a project CLI session is available.
+
+## 6.5.0 career profile policy and email repair
+
+The public-site production auth settings must be set in **Authentication → URL Configuration** on the correct project (`medyprhhhivwbfupfrha`): Site URL `https://kad-growth-academy-main.vercel.app/`; add the exact same URL to Redirect URLs. Do not remove other authorized production URLs without reviewing their uses. The localhost fallback shown by an older email means its redirect was not allowed or its link was created with the old Site URL. Request a new message after saving. If the browser already has a valid PKCE verifier, use the same browser for the new link. The revised `supabase/config.jsonc` tracks these settings. Do not push all config defaults over an existing project. Optionally use the provided bilingual `templates/kad-auth.html` body for Confirm signup and Magic Link email templates to deliver both the direct link and a one-time code (`{{ .Token }}`). The registration form supports either. It also includes a temporary same-browser localhost callback recovery for an unexpired PKCE code, without sharing the code outside the login form. The built-in SMTP service is limited; configure company SMTP before a broad rollout.
+
+Apply only `migrations/20261231005500_career_profile_policy.sql` to the already-initialized test project, after checking its history and obtaining owner approval. `node scripts/generate-intake-migration.mjs` generates its exact allowlist from the same application taxonomy. The migration is transactional, adds no new user accounts, retains invalid historical rows, and rejects invalid new or changed profiles. Existing invalid profiles appear as needing review; authorized database operators can correct them with `select public.kad_correct_profile('<journey-id>'::uuid, 'ai-digital_ai-expert', 'junior', 'ai', 'Confirmed by HR');`. This closes the previous profile without deleting it or its milestones. No self-selected title confers any admin role. Confirm employee approvals and graduate transitions explicitly through `kad_transition`. A real HR dashboard for the separate cloud journey table remains future work.
+
+To audit previously accepted inconsistent records as a database operator without changing them:
+
+```sql
+select id, path, job, grade, state from public.kad_journeys
+where state <> 'closed' and not public.kad_profile_policy_valid(path,job,grade,goal,days);
+```
+
+Tests: install PGlite in a disposable checkout as described above and run `node supabase/test-local.mjs`. It verifies every generated rule, rejects invalid direct RPC combinations, forbids client edits and HR-only actions, and checks old records survive a correction. Browser tests mock email link and code verification (no hosted accounts or real email created). The taxonomy should be reviewed by KAD HR against its actual department and grade definitions.

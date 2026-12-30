@@ -175,7 +175,7 @@ let warned=false;
 onSave(ok=>{if(!ok&&!warned){warned=true;toast(T("This browser cannot save. Export a backup in Settings before you leave.","لا يستطيع هذا المتصفح الحفظ. صدّر نسخة من الإعدادات قبل المغادرة."));}});
 
 async function start(){
-  if(location.search.includes("code=")&&document.querySelector('meta[name="kad-mode"]')?.content==="personal")history.replaceState(null,"",location.pathname+location.search+"#/journey");
+  if(document.querySelector('meta[name="kad-mode"]')?.content==="personal"){const callback=new URL(location.href),fragment=new URLSearchParams(callback.hash.slice(1));if(callback.searchParams.has("code")||callback.searchParams.has("error_code")||callback.searchParams.has("error")||fragment.has("error_code")||fragment.has("error")){for(const key of ["error","error_code"])if(fragment.has(key))callback.searchParams.set(key,fragment.get(key));callback.hash="/journey";history.replaceState(null,"",callback);}}
   // The page and its data travel together with the catalog, not one after the other.
   const quiet=job=>job?.catch(()=>{}),opened=await openRecord(rememberedAccount()),first=!state.language;applyAppearance();
   if(state.language){quiet(loadFile("details.json"));quiet(parse().row?.load());}else await render();
