@@ -6,6 +6,21 @@
 
 The server also stores: the name in two scripts; who reviews whom; reviews with four points; answers after 30, 60 and 90 days; shared development plans with earlier versions; membership in a pilot, its one question and who left; notes and follow-ups of workshops; ratings of articles and videos; and, only if somebody sends it, a list of lessons learned before Team mode. All of it is part of the export of personal data and of the erasure. Text written in KAD Mentor stays in the browser.
 
+## Cloud roadmap on the Personal site (proposal, waiting for legal review)
+
+Only for people who create a cloud account under **My career roadmap**. Everything else works without it. The data is stored by Supabase, an outside provider.
+
+| Data | Saved when | Who can see it |
+|---|---|---|
+| Email address, sign-in times | A sign-in email is requested | The person, and the people who run the database |
+| Name, job, department, grade, priority | The profile is confirmed | The same. HR uses it to confirm employees |
+| Steps marked as practised | The button is pressed | The same |
+| Uploaded PDF files | At the upload | The person. No manager receives them; the people who run the storage could open them |
+
+Test results, notes, drafts, reflections and self-ratings are not sent. People download a copy and delete files or the account themselves on the same page, once the migration `20261231200000_own_data.sql` is applied.
+
+Still to decide by the company: country of storage, contract with the provider, retention period, contact person, and who may run the database.
+
 ## What is stored, and where
 
 | Data | Personal mode | Team mode | Who can see it |

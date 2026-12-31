@@ -29,7 +29,7 @@ answer: In Team mode: completed lessons, best scores, assignments, verified skil
 === storage
 group: privacy
 title: Where is my work saved? || أين يُحفظ عملي؟
-answer: In Personal mode, only in this browser. Export a backup in Settings before you change device. In Team mode, progress is also saved on the company server. || في الوضع الشخصي داخل هذا المتصفح فقط. صدّر نسخة من الإعدادات قبل تغيير الجهاز. وفي وضع الفريق يُحفظ التقدم أيضًا على خادم الشركة.
+answer: In Personal mode, in this browser. Export a backup in Settings before you change device. If you create a cloud account under My career roadmap, your profile, recorded steps and uploaded files are saved online as well; you can delete them there. In Team mode, progress is also saved on the company server. || في الوضع الشخصي داخل هذا المتصفح. صدّر نسخة من الإعدادات قبل تغيير الجهاز. وإذا أنشأت حسابًا سحابيًا من «مساري المهني» يُحفظ ملفك المهني والخطوات المسجلة والملفات المرفوعة على الإنترنت أيضًا، ويمكنك حذفها من هناك. وفي وضع الفريق يُحفظ التقدم أيضًا على خادم الشركة.
 === ai-data
 group: ai
 title: Does the academy send my text to an AI service? || هل ترسل الأكاديمية نصوصي إلى خدمة ذكاء اصطناعي؟

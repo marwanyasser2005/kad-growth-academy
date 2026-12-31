@@ -5,7 +5,7 @@ import {groups} from '../src/core/positions.mjs';
 import {allowedGrades} from '../src/core/intake.mjs';
 const db=new PGlite(),q=s=>db.exec(s);
 const a='11111111-1111-4111-8111-111111111111',b='21111111-1111-4111-8111-111111111111',c='31111111-1111-4111-8111-111111111111';
-await q(`create schema storage;create table storage.objects(name text,bucket_id text);create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);create function storage.foldername(text) returns text[] language sql as $$ select string_to_array($1,'/') $$;create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);insert into auth.users values('${a}'),('${b}'),('${c}');create function auth.uid() returns uuid language sql as $$ select current_setting('test.id',true)::uuid $$;grant usage on schema auth to authenticated;`);
+await q(`create schema storage;create table storage.objects(name text,bucket_id text);create table storage.buckets(id text primary key,name text,public boolean,file_size_limit integer,allowed_mime_types text[]);create function storage.foldername(text) returns text[] language sql as $$ select string_to_array($1,'/') $$;create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);insert into auth.users values('${a}'),('${b}'),('${c}');create function auth.uid() returns uuid language sql as $$ select nullif(current_setting('test.id',true),'')::uuid $$;grant usage on schema auth to authenticated;`);
 await q(fs.readFileSync('supabase/migrations/20261230135725_roadmap_profiles.sql','utf8'));
 // A legacy malformed profile is intentionally retained after upgrade.
 await q(`set role authenticated;set test.id='${c}';select kad_enroll('student',30,'Historic User','bd_department-head','intern','ai');reset role;`);
@@ -39,4 +39,17 @@ await q(`reset role;select kad_transition('${id}','graduate');set role authentic
 assert.equal((await row()).path,'graduate');
 await q(`reset role;select kad_transition('${(await row()).id}','employee');set role authenticated`);
 assert.equal((await row()).path,'employee');assert.equal((await db.query('select * from kad_milestones')).rows.length,1);
+// Own data: only the owner can delete files and the account, and the account waits until the files are gone.
+await q('reset role;alter table storage.objects enable row level security;grant usage on schema storage to authenticated;grant select,insert,delete on storage.objects to authenticated;');
+const own=fs.readFileSync('supabase/migrations/20261231200000_own_data.sql','utf8');await q(own);await q(own);
+const journeyOf=async who=>(await db.query(`select id from kad_journeys where person='${who}' order by started desc limit 1`)).rows[0].id,fileA=`${a}/${await journeyOf(a)}/one.pdf`,fileB=`${b}/${await journeyOf(b)}/two.pdf`;
+await q(`insert into storage.objects(name,bucket_id) values('${fileA}','kad-work'),('${fileB}','kad-work'),('${a}/x/other.pdf','another-bucket')`);
+const names=async()=>(await db.query('select name from storage.objects order by name')).rows.map(r=>r.name);
+await q(`set role authenticated;set test.id='${a}'`);await q(`delete from storage.objects where name='${fileB}'`);await assert.rejects(q('select kad_delete_account()'),/files first/);
+await q('delete from storage.objects');await q('reset role');assert.deepEqual(await names(),[`${a}/x/other.pdf`,fileB].sort(),'only the own file in the own bucket');
+await q("set role authenticated;set test.id=''");await assert.rejects(q('select kad_delete_account()'));await q('reset role;set role anon');await assert.rejects(q('select kad_delete_account()'));
+await q(`reset role;set role authenticated;set test.id='${a}';select kad_delete_account();reset role`);
+assert.equal((await db.query(`select count(*)::int n from kad_journeys where person='${a}'`)).rows[0].n,0);assert.equal((await db.query('select count(*)::int n from kad_milestones m where not exists(select from kad_journeys j where j.id=m.journey)')).rows[0].n,0);
+assert.deepEqual((await db.query('select id from auth.users order by id')).rows.map(r=>r.id),[b,c],'the others stay');assert((await db.query(`select count(*)::int n from kad_journeys where person='${b}'`)).rows[0].n>0);
+console.log('PASS: own files and own account only');
 console.log('PASS:',rules.length,'server rules, invalid RPCs, direct updates denied, RLS isolation, historical corrections, confirmed transitions');await db.close();

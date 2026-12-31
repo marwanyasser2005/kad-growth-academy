@@ -32,3 +32,11 @@ where state <> 'closed' and not public.kad_profile_policy_valid(path,job,grade,g
 ```
 
 Tests: install PGlite in a disposable checkout as described above and run `node supabase/test-local.mjs`. It verifies every generated rule, rejects invalid direct RPC combinations, forbids client edits and HR-only actions, and checks old records survive a correction. Browser tests mock email link and code verification (no hosted accounts or real email created). The taxonomy should be reviewed by KAD HR against its actual department and grade definitions.
+
+## Own data and deletion
+
+Apply `migrations/20261231200000_own_data.sql` once in the SQL Editor of the project, after the two earlier migrations. It can be run again without harm. It adds one storage rule (people delete their own PDF files) and `kad_delete_account()` (people delete their own account; the profile, the steps and the correction notes go with it). The function refuses while files are left, because files have to go through the storage service.
+
+Check afterwards with a test account of your own: upload a PDF, delete it, then delete the account, and look in **Authentication → Users**. This was tested in PGlite with stand-ins for the auth and storage schemas, not on the hosted project.
+
+A pending employee sees the plan and learns in the browser. The rules for recording steps did not change: they still need an active profile.

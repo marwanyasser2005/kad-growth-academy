@@ -1,3 +1,11 @@
+# Next release · not published yet
+
+- An employee can start at once. The plan and all lessons are open while HR confirms the job details. Steps are recorded on the profile after the confirmation, as before.
+- **My data in the cloud:** a list of the own files, a copy of everything as JSON, deletion of single files and of the whole cloud account. Needs `supabase/migrations/20261231200000_own_data.sql`. Until it is applied the page says that nothing was deleted.
+- The privacy page, the help text, the sign-in form and the confirmation name what is saved at Supabase and who can see it.
+- The repair of old localhost links is no longer shown to everybody. Support opens it with `#/journey?repair=1`. Everybody else sees plain help for a missing email.
+- The browser test of the roadmap no longer opens a WebSocket to the real project.
+
 # 6.5.0 — Career enrollment integrity
 - Guided bilingual onboarding: career stage → business area → department → role or training specialization → compatible grade → contextual development priority → review and confirmation.
 - Students and graduates cannot select leadership titles or executive departments. Employee management titles require a matching grade. Generic duplicate project-manager choices are removed from discipline menus. The taxonomy is a proposed KAD HR model, not official appointments.
